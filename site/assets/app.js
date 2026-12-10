@@ -25,9 +25,14 @@ function make(tag, text, className) {
   if (className) node.className = className;
   return node;
 }
-function addSourceLink(container, item, label = 'READ ORIGINAL SOURCE') {
+function localArticle(item) {
+  return typeof item.article_path==='string' && /^stories\/[a-z0-9-]+\.html$/.test(item.article_path) ? item.article_path : null;
+}
+function addSourceLink(container, item, label = 'READ ARTICLE ON UK LIVE BRIEF') {
   const link = make('a', label + ' ↗');
-  link.href = item.url; link.target='_blank'; link.rel='noopener noreferrer';
+  const local=localArticle(item);
+  link.href = local || item.url;
+  if(!local){link.target='_blank';link.rel='noopener noreferrer';}
   container.append(link);
   return link;
 }
@@ -83,7 +88,7 @@ function renderTodayRules(feed){
 
 function filteredArticles() {
   const items=articles.filter(item => (category === 'All' || item.category === category) &&
-    (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm)));
+    (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm) || (item.abstract||'').toLowerCase().includes(searchTerm)));
   if(category !== 'All' || searchTerm) return items;
   const grouped=['Immigration','UK News','Rule Changes','Entertainment','Traffic'];
   const groups=grouped.map(c=>items.filter(x=>x.category===c));
@@ -103,13 +108,14 @@ function renderCard(item, i) {
   card.append(make('span', String(i + 1).padStart(2,'0'), 'story-card__index'));
   const h3 = make('h3');
   const link = make('a', item.title);
-  link.href = item.url; link.target='_blank'; link.rel='noopener noreferrer';
+  link.href = localArticle(item) || item.url;
+  if(!localArticle(item)){link.target='_blank';link.rel='noopener noreferrer';}
   h3.append(link); card.append(h3);
-  const note = make('p', item.note || 'Check the original publisher for the full context.');
+  const note = make('p', item.abstract || item.brief || item.note || 'Open the article for the source-linked report.');
   card.append(note);
   const foot = make('div',undefined,'story-card__foot');
   foot.append(make('span', item.source));
-  addSourceLink(foot,item,item.source==='Film-News.co.uk'?'READ FULL ARTICLE AT FILM-NEWS.CO.UK':'READ SOURCE');
+  addSourceLink(foot,item,'READ FULL STORY');
   card.append(foot);
   return card;
 }
@@ -151,8 +157,9 @@ function renderLead() {
   byId('lead-title').textContent = first.title;
   byId('lead-date').textContent = 'SOURCE PUBLISHED ' + readableDate(first.published_at).toUpperCase();
   byId('lead-kind').textContent = first.kind || 'GOV.UK UPDATE';
-  byId('lead-summary').textContent = first.note || 'The original publication contains the full details.';
-  const leadLink = byId('lead-link'); leadLink.href = first.url;
+  byId('lead-summary').textContent = first.abstract || first.brief || first.note || 'Open our story to see the original source and supporting details.';
+  const leadLink = byId('lead-link'); leadLink.href = localArticle(first) || first.url;
+  if(localArticle(first)){leadLink.removeAttribute('target');leadLink.removeAttribute('rel');leadLink.firstChild.textContent='READ UK LIVE BRIEF ARTICLE ';}
   const parent=byId('top-headlines'); parent.replaceChildren();
   const rest=articles.filter(x=>x.url!==first.url&&x.category!=='Traffic').slice(0,4);
   if (!rest.length) {parent.append(make('p','More source-linked headlines will appear after the next update.','headline-placeholder'));return;}
@@ -161,7 +168,7 @@ function renderLead() {
     box.append(make('span',String(i+1).padStart(2,'0'),'top-headline__number'));
     const inner=make('div');
     inner.append(make('span',item.category.toUpperCase()+'  /  '+readableDate(item.published_at),'top-headline__meta'));
-    const title=make('h3'),a=make('a',item.title);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';title.append(a);inner.append(title);
+    const title=make('h3'),a=make('a',item.title);a.href=localArticle(item)||item.url;if(!localArticle(item)){a.target='_blank';a.rel='noopener noreferrer';}title.append(a);inner.append(title);
     box.append(inner,make('span','↗','top-headline__arrow'));parent.append(box);
   });
 }
