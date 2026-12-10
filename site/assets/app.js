@@ -31,6 +31,55 @@ function addSourceLink(container, item, label = 'READ ORIGINAL SOURCE') {
   container.append(link);
   return link;
 }
+
+const PHOTO_HOSTS=new Set(['upload.wikimedia.org']);
+const RULE_HOSTS=new Set(['www.gov.uk','gov.uk','www.legislation.gov.uk','legislation.gov.uk','assets.publishing.service.gov.uk']);
+function validPhoto(story){
+  try{
+    const u=new URL(story.image_url),s=new URL(story.image_source);
+    return u.protocol==='https:'&&PHOTO_HOSTS.has(u.hostname)&&
+       s.protocol==='https:'&&s.hostname==='commons.wikimedia.org'&&
+       typeof story.image_license==='string'&&typeof story.image_credit==='string';
+  }catch{return false}
+}
+function safeRuleUrl(url){
+  try{const u=new URL(url);return u.protocol==='https:'&&RULE_HOSTS.has(u.hostname)}catch{return false}
+}
+function storyPhotograph(story){
+  if(!validPhoto(story)) return null;
+  const figure=make('figure',undefined,'story-photo');
+  const image=make('img');
+  image.src=story.image_url;
+  image.alt=story.image_alt||'Illustrative photograph; not a depiction of this exact story.';
+  image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
+  image.onerror=()=>{figure.replaceChildren(make('span','No verified photograph available','story-photo__unavailable'))};
+  const caption=make('figcaption',undefined,'story-photo__credit');
+  caption.append(make('span','Illustrative photo · '+story.image_credit+' · '+story.image_license+' · '));
+  const a=make('a','Credits & licence ↗');a.href=story.image_source;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);
+  figure.append(image,caption);
+  return figure;
+}
+function renderTodayRules(feed){
+  const container=byId('today-rule-cards');
+  const empty=byId('today-rule-empty');
+  const label=byId('today-rule-date');
+  if(!container||!empty||!label)return;
+  container.replaceChildren();
+  const today=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/London'}).format(new Date());
+  const items=feed.today_rule_date===today&&Array.isArray(feed.today_rule_changes)?feed.today_rule_changes:[];
+  label.textContent=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'}).format(new Date()).toUpperCase();
+  for(const rule of items.slice(0,8)){
+    if(!rule||!safeRuleUrl(rule.url))continue;
+    const article=make('article',undefined,'today-rule');
+    const status=make('span',rule.status||'Newly published · check commencement','today-rule__status');
+    article.append(status,make('h3',rule.title||'Official rule update'),make('p',rule.detail||'Read the official publication for dates and territorial extent.'));
+    const source=make('a','READ OFFICIAL DOCUMENT ↗','today-rule__link');
+    source.href=rule.url;source.target='_blank';source.rel='noopener noreferrer';
+    article.append(source);container.append(article);
+  }
+  empty.hidden=container.children.length>0;
+}
+
 function filteredArticles() {
   const items=articles.filter(item => (category === 'All' || item.category === category) &&
     (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm)));
@@ -47,6 +96,9 @@ function renderCard(item, i) {
   meta.append(make('span', item.category.toUpperCase(), 'story-card__category'),
               make('span', readableDate(item.published_at), 'story-card__date'));
   card.append(meta);
+  const photo=storyPhotograph(item);
+  if(photo)card.append(photo);
+  else card.append(make('div','SOURCE PHOTOGRAPH UNAVAILABLE','story-photo__fallback'));
   card.append(make('span', String(i + 1).padStart(2,'0'), 'story-card__index'));
   const h3 = make('h3');
   const link = make('a', item.title);
@@ -73,6 +125,28 @@ function renderList() {
 function renderLead() {
   const first = articles.find(x=>x.category!=='Traffic') || articles[0];
   if (!first) { byId('top-headlines').replaceChildren(make('p','Updates are temporarily unavailable. Check the official links below.','headline-placeholder')); return; }
+  const heroArt=byId('lead-story-art');
+  const heroCredit=byId('lead-photo-credit');
+  const heroPanel=byId('lead-story');
+  if(heroArt&&heroCredit&&heroPanel){
+    const old=heroArt.querySelector('img');
+    if(old)old.remove();
+    heroCredit.replaceChildren();
+    heroPanel.classList.remove('lead-story--photo');
+    if(validPhoto(first)){
+      const img=make('img');
+      img.src=first.image_url;
+      img.alt=first.image_alt||'Illustrative photo related to the news category';
+      img.decoding='async';
+      img.referrerPolicy='no-referrer';
+      img.onerror=()=>{img.remove();heroPanel.classList.remove('lead-story--photo');heroCredit.replaceChildren()};
+      heroArt.prepend(img);
+      heroPanel.classList.add('lead-story--photo');
+      heroCredit.append(make('span','Illustrative · '+first.image_credit+' · '+first.image_license+' · '));
+      const a=make('a','Photo credits ↗');
+      a.href=first.image_source;a.target='_blank';a.rel='noopener noreferrer';heroCredit.append(a);
+    }
+  }
   byId('lead-title').textContent = first.title;
   byId('lead-date').textContent = 'SOURCE PUBLISHED ' + readableDate(first.published_at).toUpperCase();
   byId('lead-kind').textContent = first.kind || 'GOV.UK UPDATE';
@@ -126,7 +200,8 @@ function setup(){
     const stamp=feed.generated_at?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London',hour12:false}).format(new Date(feed.generated_at)):null;
     byId('feed-status').textContent=stamp?'Last source check: '+stamp+(feed.sources_warning?' · Some sources unavailable':''):'Source feed awaiting first update';
     if(feed.entertainment_enabled) byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines are updating automatically.';
+    renderTodayRules(feed);
     refreshCounts();renderLead();renderList();
-  }).catch(()=>{byId('feed-status').textContent='Feed temporarily unavailable · Use official sources below';byId('top-headlines').replaceChildren(make('p','We could not load the feed. Use the official government guides below.','headline-placeholder'));byId('news-grid').replaceChildren();byId('news-empty').hidden=false;byId('news-empty').textContent='The source-linked news feed is temporarily unavailable.';});
+  }).catch(()=>{byId('feed-status').textContent='Feed temporarily unavailable · Use official sources below';renderTodayRules({});byId('top-headlines').replaceChildren(make('p','We could not load the feed. Use the official government guides below.','headline-placeholder'));byId('news-grid').replaceChildren();byId('news-empty').hidden=false;byId('news-empty').textContent='The source-linked news feed is temporarily unavailable.';});
 }
 document.addEventListener('DOMContentLoaded',setup);
