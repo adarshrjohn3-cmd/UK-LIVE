@@ -1,0 +1,33 @@
+name: General or personal (public) enquiry
+description: Send a public non-confidential message to the UK Live Brief operator. Do not use for sensitive information.
+title: "[General enquiry] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "This message will be visible to everyone on GitHub. Do not include passport or visa reference numbers, contact details, private documents, health records, payment information or confidential personal matters. This website cannot offer immigration legal advice."
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Type of enquiry
+      options:
+        - General question
+        - Personal non-confidential message
+        - Website feedback
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your message
+      description: Please keep your message suitable for public viewing.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public submission acknowledgement
+      options:
+        - label: I understand anyone can read this message, and I have not included sensitive personal details.
+          required: true
