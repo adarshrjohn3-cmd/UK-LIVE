@@ -178,7 +178,7 @@ def article(e):
     elif category=="Entertainment":
         content.append('<p class="article-license">Film-News.co.uk reporting remains copyrighted. This page is a summary, not the full publisher article.</p>')
     content.append('<a href="../contact.html" class="article-correct">Found an error? Contact us ↗</a></div></aside></div>')
-    body='<div class="article-shell container">"+"'.join([]) if False else '<div class="article-shell container">'+''.join(content)+'</div>'
+    body='<div class="article-shell container">'+''.join(content)+'</div>'
     return template(title,desc,body,canonical=BASE+"stories/"+slug(e)+".html")
 def category_page(category,rows):
     title=TITLES[category]
