@@ -58,7 +58,7 @@ def entertainment():
         if e:
             # Film-News only permits the title and first complete sentence with direct attribution.
             raw=core.tidy(n.findtext('description') or '')
-            match=re.search(r'^(.{12,350}?[.!?])(?:\\s|$)',raw)
+            match=re.search(r'^(.{12,350}?[.!?])(?:\s|$)',raw)
             if match:e['brief']=match.group(1)
             out.append(e)
     return out
