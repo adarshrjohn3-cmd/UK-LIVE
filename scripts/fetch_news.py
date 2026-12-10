@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 DEST=Path(__file__).resolve().parents[1]/'site'/'data'/'news.json'
 UTC=dt.timezone.utc
-KEYWORDS=('immigration','visa','visas','ukvi','settlement','indefinite leave','skilled worker','sponsor','sponsorship','dependant','dependent','evisa','asylum','right to work','entry clearance')
+KEYWORDS=('immigration','visa','visas','ukvi','settlement','indefinite leave','skilled worker','sponsor','sponsorship','dependant','dependent','evisa','asylum','right to work','entry clearance','student visa','graduate visa','graduate route','post-study','study visa','student sponsor','international student')
 ALLOWED=('www.gov.uk','gov.uk','filmoria.co.uk','www.filmoria.co.uk')
 def fetch(url):
     req=urllib.request.Request(url,headers={'User-Agent':'UK-Live-Brief/1.0 source-linked website','Accept':'application/json,application/atom+xml,application/rss+xml'})
@@ -75,6 +75,8 @@ def main():
         ('Visas',lambda:gov('visa sponsorship')),
         ('eVisas',lambda:gov('eVisa')),
         ('Skilled Workers',lambda:gov('Skilled Worker visa')),
+        ('Student Visa',lambda:gov('Student visa')),
+        ('Graduate Route',lambda:gov('Graduate visa')),
         ('Home Office',lambda:atom('https://www.gov.uk/government/organisations/home-office.atom')),
         ('UKVI',lambda:atom('https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom')),
         ('Licensed films',entertainment)]

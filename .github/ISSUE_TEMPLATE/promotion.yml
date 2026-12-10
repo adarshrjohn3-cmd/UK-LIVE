@@ -1,0 +1,46 @@
+name: Promotion or collaboration enquiry
+description: Public enquiry for sponsorship, advertising, press coverage or partnership. Do not submit confidential details.
+title: "[Promotion] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "PUBLIC issue: visible to anyone. Do not include confidential campaign information, personal emails, phone numbers, payment details or contracts. Sponsored content must be labelled."
+  - type: dropdown
+    id: enquiry
+    attributes:
+      label: Enquiry type
+      options:
+        - Sponsored placement
+        - Press release
+        - Media collaboration
+        - Advertising enquiry
+        - Other business enquiry
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation or project name
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Public website or campaign link
+      placeholder: https://...
+    validations:
+      required: false
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Brief proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public submission acknowledgement
+      options:
+        - label: I understand this submission will be public and contains no confidential information.
+          required: true

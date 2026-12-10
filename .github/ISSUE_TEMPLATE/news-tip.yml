@@ -1,0 +1,42 @@
+name: News tip or correction
+description: Submit a public news tip, original source or factual correction. Do not include personal data.
+title: "[News tip] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "This form creates a PUBLIC issue visible to anyone. Do not share immigration case numbers, private documents, addresses, phone numbers or personal records. Please link to an original source."
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Student visa / Graduate Route (PSW)
+        - Other immigration
+        - Entertainment
+        - Correction
+        - General news
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official or original source link
+      description: A link to the primary source makes verification easier.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should we know?
+      placeholder: Summarise the lead or correction and the relevant dates.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public submission acknowledgement
+      options:
+        - label: I understand this submission will be public and I have not included sensitive personal information.
+          required: true
