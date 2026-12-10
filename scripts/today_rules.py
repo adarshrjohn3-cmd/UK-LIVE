@@ -3,9 +3,10 @@
 import datetime as dt
 import json
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 PATH=Path(__file__).resolve().parents[1]/"site"/"data"/"news.json"
-LONDON=dt.timezone.utc
+LONDON=ZoneInfo('Europe/London')
 def main():
     now=dt.datetime.now(LONDON)
     date=now.strftime("%Y-%m-%d")
