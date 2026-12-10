@@ -22,11 +22,11 @@ ROOT=Path(__file__).resolve().parents[1]
 FEED=ROOT/"site"/"data"/"news.json"
 OUT=ROOT/"site"/"stories"
 CATS=ROOT/"site"/"categories"
-BASE="https://adarshrjohn3-cmd.github.io/UK-LIVE/"
+BASE="https://www.uklivebrief.co.uk/"
 OGL="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 TOPICS={"Immigration":"immigration","UK News":"uk-news","Rule Changes":"rule-changes","Entertainment":"entertainment","Traffic":"traffic"}
 TITLES={"Immigration":"Immigration & visas","UK News":"UK daily news","Rule Changes":"Rule changes & new legislation","Entertainment":"Entertainment news","Traffic":"Traffic & travel"}
-HEADERS={"User-Agent":"UKLiveBrief/2.1 (https://adarshrjohn3-cmd.github.io/UK-LIVE/; government content under OGL)",
+HEADERS={"User-Agent":"UKLiveBrief/2.1 (https://www.uklivebrief.co.uk/; government content under OGL)",
          "Accept":"application/json"}
 class Paragraphs(HTMLParser):
     def __init__(self):

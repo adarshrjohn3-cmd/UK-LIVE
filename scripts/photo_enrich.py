@@ -38,7 +38,7 @@ def fetch_photos(cat,term):
       "formatversion":"2"}
     url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
     req=urllib.request.Request(url,headers={
-     "User-Agent":"UKLiveBrief/1.0 (https://adarshrjohn3-cmd.github.io/UK-LIVE/; licensed news images)",
+     "User-Agent":"UKLiveBrief/1.0 (https://www.uklivebrief.co.uk/; licensed news images)",
      "Accept":"application/json"})
     with urllib.request.urlopen(req,timeout=18) as res:
         payload=json.loads(res.read(1_500_000))

@@ -1,6 +1,6 @@
 # UK Live Brief — independent source-linked UK news
 
-Website: https://adarshrjohn3-cmd.github.io/UK-LIVE/
+Website: https://www.uklivebrief.co.uk/
 
 ## What is automated
 
@@ -42,3 +42,9 @@ Static files: `site/index.html`, `site/assets/app.js`, `site/assets/styles.css`,
 - Copyrighted entertainment photos and full articles aren't copied.
 - For commercial monetisation, review all relevant supplier licence conditions, advertising and privacy rules.
 - Contact pages currently direct non-confidential submissions to **public GitHub issues**. There is **no private inbox yet**.
+
+## Custom domain migration: `www.uklivebrief.co.uk`
+
+The domain was purchased at IONOS. Configure `www.uklivebrief.co.uk` under GitHub repository Settings → Pages → Custom domain; this is an Actions-based site so a `CNAME` file in the code is ignored. At IONOS, create CNAME host `www` to `adarshrjohn3-cmd.github.io`, and four A records at `@` for `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Remove only conflicting root/www web-routing records, not MX/TXT mail records. Once DNS resolves and GitHub issues its certificate, enable Enforce HTTPS. The main canonical address is https://www.uklivebrief.co.uk/ and the apex should redirect there.
+
+Current status of the DNS and GitHub Pages settings must be confirmed; code changes alone do not connect it.
