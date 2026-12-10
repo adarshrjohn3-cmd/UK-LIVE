@@ -1,6 +1,6 @@
 'use strict';
 
-const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'filmoria.co.uk', 'www.filmoria.co.uk']);
+const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'filmoria.co.uk', 'www.filmoria.co.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'film-news.co.uk', 'www.film-news.co.uk', 'tfl.gov.uk', 'www.tfl.gov.uk']);
 const MAX_PER_PAGE = 9;
 let articles = [];
 let category = 'All';
@@ -32,8 +32,14 @@ function addSourceLink(container, item, label = 'READ ORIGINAL SOURCE') {
   return link;
 }
 function filteredArticles() {
-  return articles.filter(item => (category === 'All' || item.category === category) &&
+  const items=articles.filter(item => (category === 'All' || item.category === category) &&
     (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm)));
+  if(category !== 'All' || searchTerm) return items;
+  const grouped=['Immigration','UK News','Rule Changes','Entertainment','Traffic'];
+  const groups=grouped.map(c=>items.filter(x=>x.category===c));
+  const out=[];let more=true;
+  while(more){more=false;for(const group of groups){if(group.length){out.push(group.shift());more=true;}}}
+  return out;
 }
 function renderCard(item, i) {
   const card = make('article', undefined, 'story-card');
@@ -50,7 +56,7 @@ function renderCard(item, i) {
   card.append(note);
   const foot = make('div',undefined,'story-card__foot');
   foot.append(make('span', item.source));
-  addSourceLink(foot,item,'READ SOURCE');
+  addSourceLink(foot,item,item.source==='Film-News.co.uk'?'READ FULL ARTICLE AT FILM-NEWS.CO.UK':'READ SOURCE');
   card.append(foot);
   return card;
 }
@@ -65,7 +71,7 @@ function renderList() {
   more.textContent = 'LOAD MORE STORIES ↓';
 }
 function renderLead() {
-  const first = articles.find(x=>x.category==='Immigration') || articles[0];
+  const first = articles.find(x=>x.category!=='Traffic') || articles[0];
   if (!first) { byId('top-headlines').replaceChildren(make('p','Updates are temporarily unavailable. Check the official links below.','headline-placeholder')); return; }
   byId('lead-title').textContent = first.title;
   byId('lead-date').textContent = 'SOURCE PUBLISHED ' + readableDate(first.published_at).toUpperCase();
@@ -73,7 +79,7 @@ function renderLead() {
   byId('lead-summary').textContent = first.note || 'The original publication contains the full details.';
   const leadLink = byId('lead-link'); leadLink.href = first.url;
   const parent=byId('top-headlines'); parent.replaceChildren();
-  const rest=articles.filter(x=>x.url!==first.url).slice(0,4);
+  const rest=articles.filter(x=>x.url!==first.url&&x.category!=='Traffic').slice(0,4);
   if (!rest.length) {parent.append(make('p','More source-linked headlines will appear after the next update.','headline-placeholder'));return;}
   rest.forEach((item,i)=>{
     const box=make('article',undefined,'top-headline');
@@ -89,6 +95,9 @@ function refreshCounts(){
   byId('count-all').textContent=articles.length;
   byId('count-immigration').textContent=articles.filter(x=>x.category==='Immigration').length;
   byId('count-entertainment').textContent=articles.filter(x=>x.category==='Entertainment').length;
+  byId('count-uknews').textContent=articles.filter(x=>x.category==='UK News').length;
+  byId('count-rules').textContent=articles.filter(x=>x.category==='Rule Changes').length;
+  byId('count-traffic').textContent=articles.filter(x=>x.category==='Traffic').length;
 }
 function setup(){
   const now=new Date();
@@ -100,6 +109,11 @@ function setup(){
     document.querySelectorAll('.filter').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
     renderList();
   }));
+  document.querySelectorAll('[data-jump-category]').forEach(link=>link.addEventListener('click',()=>{
+    const next=link.dataset.jumpCategory;
+    const button=Array.from(document.querySelectorAll('.filter')).find(x=>x.dataset.category===next);
+    if(button)button.click();
+  }));
   byId('news-search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();visibleLimit=MAX_PER_PAGE;renderList();});
   byId('load-more').addEventListener('click',()=>{visibleLimit+=MAX_PER_PAGE;renderList();});
   fetch('data/news.json',{cache:'no-store'}).then(response=>{
@@ -107,11 +121,11 @@ function setup(){
     return response.json();
   }).then(feed=>{
     articles=(Array.isArray(feed.items)?feed.items:[])
-      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','Entertainment'].includes(x.category))
+      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic'].includes(x.category))
       .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
-    const stamp=feed.generated_at?readableDate(feed.generated_at,true):null;
+    const stamp=feed.generated_at?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London',hour12:false}).format(new Date(feed.generated_at)):null;
     byId('feed-status').textContent=stamp?'Last source check: '+stamp+(feed.sources_warning?' · Some sources unavailable':''):'Source feed awaiting first update';
-    if(feed.entertainment_enabled) byId('entertainment-status').textContent='Approved source-connected entertainment feed is active.';
+    if(feed.entertainment_enabled) byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines are updating automatically.';
     refreshCounts();renderLead();renderList();
   }).catch(()=>{byId('feed-status').textContent='Feed temporarily unavailable · Use official sources below';byId('top-headlines').replaceChildren(make('p','We could not load the feed. Use the official government guides below.','headline-placeholder'));byId('news-grid').replaceChildren();byId('news-empty').hidden=false;byId('news-empty').textContent='The source-linked news feed is temporarily unavailable.';});
 }
