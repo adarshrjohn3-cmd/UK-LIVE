@@ -2,6 +2,7 @@
 """Additional source-linked UK news, law, entertainment and TfL feeds."""
 import datetime as dt
 import json
+import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 import fetch_news as core
@@ -54,7 +55,12 @@ def entertainment():
         e=entry(n.findtext('title'),(n.findtext('link') or '').strip(),
                 'Film-News.co.uk','Entertainment',n.findtext('pubDate'),
                 'Film news headline','Film-News.co.uk: follow the source for the full article; text and photos not reproduced.')
-        if e:out.append(e)
+        if e:
+            # Film-News only permits the title and first complete sentence with direct attribution.
+            raw=core.tidy(n.findtext('description') or '')
+            match=re.search(r'^(.{12,350}?[.!?])(?:\\s|$)',raw)
+            if match:e['brief']=match.group(1)
+            out.append(e)
     return out
 def london():
     out=[];timestamp=now.strftime('%Y-%m-%dT%H:%M:%SZ')
