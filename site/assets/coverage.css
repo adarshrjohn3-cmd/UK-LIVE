@@ -1,0 +1,19 @@
+/* UK Live Brief - additional newsroom coverage (mobile-first) */
+.coverage-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 32px}
+.coverage-areas>a{display:flex;flex-direction:column;gap:10px;padding:23px 25px;border:1px solid #dee5ea;background:#f7f9fa;transition:background .18s,border-color .18s}
+.coverage-areas>a:hover{background:#fff0ec;border-color:#e74736}
+.coverage-areas span{color:#b93e31;font-size:10px;font-weight:800;letter-spacing:.11em}
+.coverage-areas strong{font:500 25px/1.14 Newsreader,Georgia,serif;color:#142033;letter-spacing:-.025em}
+.coverage-areas small{font-size:10px;font-weight:800;color:#607383;margin-top:auto}
+.source-travel{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;margin-bottom:75px;margin-top:15px;padding:35px;background:#eff3f5;border-left:4px solid #142033}
+.source-travel h2{font:500 35px/1.12 Newsreader,Georgia,serif;letter-spacing:-.03em;color:#142033;margin:14px 0}
+.source-travel p{font-size:13px;color:#5e6b78;line-height:1.8;max-width:660px}
+.travel-links{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.travel-links a{display:block;background:white;border:1px solid #dce4e8;padding:15px 17px;color:#142033;font-size:10px;line-height:1.6;font-weight:800;letter-spacing:.04em}
+.travel-links a:hover{background:#142033;color:white}
+.filterbar__tabs{flex-wrap:wrap;gap:6px 20px}
+.filter{white-space:nowrap}
+.story-card__foot{gap:12px}
+.story-card__foot a{max-width:70%;text-align:right;line-height:1.4}
+@media(max-width:850px){.coverage-areas{grid-template-columns:repeat(2,1fr)}.source-travel{grid-template-columns:1fr}}
+@media(max-width:620px){.coverage-areas{grid-template-columns:1fr}.source-travel{margin-bottom:45px;padding:23px}.source-travel h2{font-size:31px}.filterbar__tabs{flex-wrap:nowrap;gap:20px}.filter{font-size:9px}}
