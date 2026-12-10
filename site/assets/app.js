@@ -65,7 +65,8 @@ function renderTodayRules(feed){
   const label=byId('today-rule-date');
   if(!container||!empty||!label)return;
   container.replaceChildren();
-  const today=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/London'}).format(new Date());
+  const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/London'}).formatToParts(new Date()).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+  const today=dateParts.year+'-'+dateParts.month+'-'+dateParts.day;
   const items=feed.today_rule_date===today&&Array.isArray(feed.today_rule_changes)?feed.today_rule_changes:[];
   label.textContent=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'}).format(new Date()).toUpperCase();
   for(const rule of items.slice(0,8)){
