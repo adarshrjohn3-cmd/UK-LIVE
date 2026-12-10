@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Additional source-linked UK news, law, entertainment and TfL feeds."""
+import datetime as dt
+import json
+import urllib.parse
+import xml.etree.ElementTree as ET
+import fetch_news as core
+
+UTC=dt.timezone.utc
+extra_hosts=('www.legislation.gov.uk','legislation.gov.uk','www.film-news.co.uk',
+             'film-news.co.uk','tfl.gov.uk','www.tfl.gov.uk')
+core.ALLOWED=tuple(set(core.ALLOWED+extra_hosts))
+now=dt.datetime.now(UTC)
+def entry(title,link,source,category,when,kind,note):
+    title=core.tidy(title)
+    timestamp=core.date(when)
+    if title and timestamp and core.safe(link):
+        return dict(title=title,url=link,source=source,category=category,
+                    published_at=timestamp,kind=kind,note=note)
+def gov_all():
+    url='https://www.gov.uk/api/search.json?'+urllib.parse.urlencode({
+      'q':'','count':95,'order':'-public_timestamp',
+      'fields':['title','description','link','public_timestamp']},doseq=True)
+    data=json.loads(core.fetch(url));out=[]
+    for row in data.get('results',[]):
+        link=row.get('link') or ''
+        if link.startswith('/'):link='https://www.gov.uk'+link
+        title=row.get('title') or ''
+        text=(title+' '+(row.get('description') or '')).lower()
+        cat='Immigration' if any(word in text for word in core.KEYWORDS) else 'UK News'
+        e=entry(title,link,'GOV.UK',cat,row.get('public_timestamp'),
+                'Official government publication',
+                'Read the government source for details and dates; not every announcement is a new law.')
+        if e:out.append(e)
+    return out
+def laws():
+    root=ET.fromstring(core.fetch('https://www.legislation.gov.uk/new/data.feed'))
+    ns={'a':'http://www.w3.org/2005/Atom'};out=[]
+    for n in root.findall('a:entry',ns)[:100]:
+        link=''
+        for a in n.findall('a:link',ns):
+            candidate=(a.get('href') or '').replace('http://www.legislation.gov.uk','https://www.legislation.gov.uk')
+            if core.safe(candidate) and (not link or a.get('rel')=='alternate'):link=candidate
+        e=entry(n.findtext('a:title',namespaces=ns),link,'legislation.gov.uk','Rule Changes',
+                n.findtext('a:published',namespaces=ns) or n.findtext('a:updated',namespaces=ns),
+                'Newly published legislation',
+                'Newly published legislation is not necessarily in force. Check start dates and territorial extent.')
+        if e:out.append(e)
+    return out
+def entertainment():
+    root=ET.fromstring(core.fetch('https://www.film-news.co.uk/rss/UK/news'))
+    out=[]
+    for n in root.findall('./channel/item')[:60]:
+        e=entry(n.findtext('title'),(n.findtext('link') or '').strip(),
+                'Film-News.co.uk','Entertainment',n.findtext('pubDate'),
+                'Film news headline','Film-News.co.uk: follow the source for the full article; text and photos not reproduced.')
+        if e:out.append(e)
+    return out
+def london():
+    out=[];timestamp=now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    roads=json.loads(core.fetch('https://api.tfl.gov.uk/Road/all/Disruption'))
+    for row in roads[:65]:
+        if not isinstance(row,dict):continue
+        if str(row.get('status','active')).lower() not in ('active','active long term','ongoing','scheduled'):continue
+        loc=core.tidy(row.get('location') or 'London road')
+        description=core.tidy(row.get('category') or 'disruption')
+        e=entry('London traffic: '+loc+' — '+description,'https://tfl.gov.uk/traffic/status/',
+                'Transport for London','Traffic',timestamp,'London road disruption',
+                'Official TfL incident snapshot. London area only. Verify current status before travelling.')
+        if e:out.append(e)
+    return out
+def london_lines():
+    out=[];timestamp=now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    lines=json.loads(core.fetch('https://api.tfl.gov.uk/Line/Mode/tube,dlr,overground,elizabeth-line/Status'))
+    for line in lines:
+        if not isinstance(line,dict):continue
+        for status in line.get('lineStatuses',[]):
+            severity=core.tidy(status.get('statusSeverityDescription'))
+            if not severity or severity.lower()=='good service':continue
+            e=entry((line.get('name') or 'TfL line')+' — '+severity,
+                    'https://tfl.gov.uk/tube-dlr-overground/status/',
+                    'Transport for London','Traffic',timestamp,'London transit status',
+                    core.tidy(status.get('reason') or severity))
+            if e:out.append(e)
+            break
+    return out
+def main():
+    core.main()
+    saved=json.loads(core.DEST.read_text())
+    seen={};logs={};errors=[]
+    jobs=[('UK government news',gov_all),('New laws',laws),
+          ('Entertainment news',entertainment),('London road traffic',london),('London transport',london_lines)]
+    data=[x for x in saved.get('items',[]) if x.get('category')!='Traffic']
+    for name,fn in jobs:
+        try:
+            rows=fn();data.extend(rows);logs[name]=len(rows);print(name,len(rows))
+        except Exception as exc:
+            errors.append(name);print('Source error',name,type(exc).__name__,str(exc)[:150])
+    expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,'Traffic':0.10}
+    count={category:0 for category in expiry};limits={'Immigration':80,'UK News':70,'Rule Changes':85,'Entertainment':55,'Traffic':60}
+    for x in sorted(data,key=lambda p:p.get('published_at',''),reverse=True):
+        category=x.get('category')
+        if category not in expiry or not core.safe(x.get('url','')):continue
+        d=core.date(x.get('published_at'))
+        if not d:continue
+        age=(now-dt.datetime.fromisoformat(d.replace('Z','+00:00'))).total_seconds()/86400
+        if age<-1 or age>expiry[category] or count[category]>=limits[category]:continue
+        key=(x['url'].rstrip('/'),x.get('title','').lower()[:150])
+        if key in seen:continue
+        seen[key]=x;count[category]+=1
+    saved.update(items=list(seen.values()),generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 source_counts=logs,source_errors=errors,
+                 sources_warning=saved.get('sources_warning',False) or bool(errors),
+                 entertainment_enabled=count['Entertainment']>0,
+                 coverage_note='Live road/transport feed currently covers London (TfL); National Highways for wider England.')
+    core.DEST.write_text(json.dumps(saved,indent=2,ensure_ascii=False)+'\n')
+    print('News categories:',count,'Source failures:',errors)
+if __name__=='__main__':main()
