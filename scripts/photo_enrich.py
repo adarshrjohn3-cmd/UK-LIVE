@@ -18,11 +18,11 @@ ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/"site"/"data"/"news.json"
 CACHE=ROOT/".cache"/"photo-bank.json"
 CATEGORIES={
- "Immigration":"UK passport United Kingdom airport travel photograph",
- "UK News":"London Westminster parliament government building photograph",
- "Rule Changes":"Palace of Westminster Parliament UK photograph",
- "Entertainment":"cinema film theatre interior photograph",
- "Traffic":"London red bus road traffic photograph",
+ "Immigration":"British passport",
+ "UK News":"Houses of Parliament London",
+ "Rule Changes":"Palace Westminster",
+ "Entertainment":"cinema interior",
+ "Traffic":"London traffic bus",
 }
 GOOD_PREFIX=("CC BY ","CC BY-SA ","CC0","Public domain")
 def tidy(s):
