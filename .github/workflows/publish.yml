@@ -24,6 +24,21 @@ jobs:
         env:
           FILMORIA_FEED_KEY: ${{ secrets.FILMORIA_FEED_KEY }}
         run: python scripts/update_all.py
+      - name: Highlight today's rule publications and effective dates
+        run: python scripts/today_rules.py
+      - name: Restore Wikimedia Commons image cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/photo-bank.json
+          key: wikimedia-news-photos-v2-${{ github.run_id }}
+          restore-keys: wikimedia-news-photos-v2-
+      - name: Add licence-checked photographs and attributions
+        run: python scripts/photo_enrich.py
+      - name: Save image cache for later runs
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/photo-bank.json
+          key: wikimedia-news-photos-v2-${{ github.run_id }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
