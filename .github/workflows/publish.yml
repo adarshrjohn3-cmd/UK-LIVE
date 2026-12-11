@@ -43,6 +43,10 @@ jobs:
           key: wikimedia-news-photos-v2-${{ github.run_id }}
       - name: Write standalone news articles and category pages
         run: python scripts/build_articles.py
+      - name: Configure optional analytics
+        env:
+          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
+        run: python scripts/configure_analytics.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
