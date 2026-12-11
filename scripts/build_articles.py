@@ -196,7 +196,8 @@ def seo_browser_title(raw):
     """Short browser title for traffic snapshots; leave full factual H1 intact."""
     full=text(raw,180)
     if not full.lower().startswith("london traffic:"):
-        return full
+        limit=65-len(" | UK Live Brief")
+        return full if len(full)<=limit else full[:limit-1].rsplit(" ",1)[0].rstrip(",:; -")+"…"
     traffic=full.split(":",1)[1].strip()
     subject=traffic.split(" — ",1)[0].strip()
     issue=traffic.rsplit(" — ",1)[-1].strip() if " — " in traffic else "Update"
