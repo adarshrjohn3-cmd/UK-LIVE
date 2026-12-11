@@ -2,8 +2,18 @@
 (() => {
   'use strict';
   function mountClock() {
-    const bar = document.querySelector('.utility__inner');
-    if (!bar || document.getElementById('uk-live-clock')) return;
+    if (document.getElementById('uk-live-clock')) return;
+    let bar = document.querySelector('.utility__inner');
+    if (!bar) {
+      const header = document.querySelector('.site-header');
+      if (!header) return;
+      const utility = document.createElement('div');
+      utility.className = 'utility utility--clock-only';
+      bar = document.createElement('div');
+      bar.className = 'container utility__inner';
+      utility.append(bar);
+      header.parentNode.insertBefore(utility, header);
+    }
     const box = document.createElement('span');
     box.id = 'uk-live-clock';
     box.className = 'uk-live-clock';
