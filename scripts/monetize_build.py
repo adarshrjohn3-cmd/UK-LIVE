@@ -73,7 +73,7 @@ def install_sponsors(active):
         cat=CATS.get(path.stem)
         matches=[ad_html(c) for c in active if c["placement"]=="category" and
                  (not c.get("category") or c["category"]==cat)]
-        if matches:replace_once(path,'<section class="container category-results"',"\\n".join(matches))
+        if matches:replace_once(path,'<section class="container category-results"',"\n".join(matches))
     # Article campaigns are explicitly site-wide. No category targeting is inferred.
     matches=[ad_html(c) for c in active if c["placement"]=="article" and not c.get("category")]
     if matches:
