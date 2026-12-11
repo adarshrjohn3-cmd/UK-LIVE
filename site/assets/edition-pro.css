@@ -312,3 +312,24 @@
   overflow-wrap:anywhere;
   white-space:normal;
 }
+
+
+/* Compact, second-by-second UK time (GMT/BST automatically by Europe/London). */
+.newspaper-edition .utility__inner .uk-live-clock {
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  gap:7px; margin-left:auto; padding:5px 10px; border:1px solid #c8bcaa;
+  border-radius:4px; background:#fcfaf5; color:#24231f;
+  white-space:nowrap; letter-spacing:.06em; line-height:1.2;
+}
+.newspaper-edition .uk-live-clock__label {font:800 8px/1 'DM Sans',Arial,sans-serif;color:#7d5c48}
+.newspaper-edition .uk-live-clock__value {
+  font:800 12px/1 'DM Sans',Arial,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:.035em;min-width:62px;text-align:center
+}
+.newspaper-edition .uk-live-clock__zone {font:800 8px/1 'DM Sans',Arial,sans-serif;color:#806349}
+@media(max-width:620px){
+  .newspaper-edition .utility__inner{gap:8px}
+  .newspaper-edition .utility__inner .uk-live-clock{padding:5px 7px;gap:5px}
+  .newspaper-edition .uk-live-clock__label{display:none}
+  .newspaper-edition .uk-live-clock__value{font-size:11px}
+}
