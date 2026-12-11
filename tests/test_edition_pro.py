@@ -37,6 +37,17 @@ class EditionProTests(unittest.TestCase):
             for label in ("FRONT PAGE","IMMIGRATION","BUSINESS","TRAVEL","CULTURE"):
                 self.assertIn(label,markup)
 
+    def test_social_cards_only_use_licensed_image_paths(self):
+        safe=pages.template("Report","Source verified","<p>Facts</p>",
+                            social_image="https://upload.wikimedia.org/wikipedia/commons/a/a1/source.jpg")
+        self.assertIn('content="summary_large_image"',safe)
+        self.assertIn('property="og:image"',safe)
+        self.assertIn('max-image-preview:large',safe)
+        unsafe=pages.template("Report","Source verified","<p>Facts</p>",
+                              social_image="https://untrusted.example/ad.jpg")
+        self.assertIn('content="summary"',unsafe)
+        self.assertNotIn('property="og:image"',unsafe)
+
     def test_prerender_is_grounded_in_actual_story_records(self):
         original=(ROOT/"site/index.html").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as temp:
