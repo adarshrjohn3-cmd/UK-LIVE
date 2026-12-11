@@ -66,3 +66,17 @@
 .nl-home-promo p{font-size:13px;line-height:1.7;color:#d4dce6;max-width:690px;margin:0}
 .nl-home-promo>a{display:inline-block;background:#e74736;color:#fff;padding:16px 20px;text-align:center;font-size:11px;letter-spacing:.06em;font-weight:800;flex-shrink:0}
 @media(max-width:780px){.nl-home-promo{flex-direction:column;align-items:flex-start;padding:27px}.nl-home-promo>a{width:100%}}
+
+.nl-preview{padding-top:55px;padding-bottom:55px;border-top:1px solid #e1e6e9}
+.nl-preview__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.nl-preview__card{border:1px solid #e0e5e9;background:#fbfbf9;padding:22px;display:flex;flex-direction:column;min-height:205px}
+.nl-preview__eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:#bd4337;text-transform:uppercase}
+.nl-preview__card h3{font:500 24px/1.18 Newsreader,Georgia,serif;margin:11px 0}
+.nl-preview__card a{text-decoration:none}
+.nl-preview__card a:hover{text-decoration:underline;text-underline-offset:3px}
+.nl-preview__card p{font-size:12px;color:#5b6875;line-height:1.75;margin:0 0 14px}
+.nl-preview__meta{margin-top:auto;border-top:1px solid #e4e7e8;padding-top:10px;color:#73808d;font-size:10px}
+.nl-preview__loading{padding:20px;background:#f3f5f7;color:#52606d;font-size:13px}
+.nl-preview__foot{color:#5f6b78;font-size:12px;line-height:1.8;max-width:850px;margin-top:20px}
+.nl-preview__viewall{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.08em;border-bottom:2px solid #bb4336;padding-bottom:5px}
+@media(max-width:650px){.nl-preview__grid{grid-template-columns:1fr}}
