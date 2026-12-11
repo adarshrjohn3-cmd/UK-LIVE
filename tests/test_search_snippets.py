@@ -47,7 +47,7 @@ class SearchSnippets(unittest.TestCase):
 
     def test_homepage_uses_relevant_news_terms_not_bbc_brand_terms(self):
         homepage=(ROOT/"site/index.html").read_text(encoding="utf-8")
-        self.assertIn('Latest UK News &amp; Updates | UK Live Brief',homepage)
+        self.assertIn('UK Live Brief | UK News Today, Weather &amp; Immigration',homepage)
         self.assertIn('>Latest UK news.<',homepage)
         self.assertIn('categories/immigration.html',homepage)
         self.assertIn('categories/business.html',homepage)
