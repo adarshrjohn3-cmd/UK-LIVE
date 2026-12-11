@@ -178,7 +178,7 @@ def template(title,description,body,css="../assets/",canonical=None):
 <link rel="icon" href="{css}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css"><link rel="stylesheet" href="{css}editorial.css"><link rel="stylesheet" href="{css}newsroom.css"><link rel="stylesheet" href="{css}monetization.css"><link rel="stylesheet" href="{css}newspaper.css">
+<link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css"><link rel="stylesheet" href="{css}editorial.css"><link rel="stylesheet" href="{css}newsroom.css"><link rel="stylesheet" href="{css}monetization.css"><link rel="stylesheet" href="{css}newspaper.css"><link rel="stylesheet" href="{css}edition-pro.css">
 <link rel="alternate" type="application/rss+xml" title="UK Live Brief news RSS" href="{css}../feed.xml">
 </head><body class="newspaper-edition"><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
 <header class="site-header"><div class="container masthead">
@@ -223,6 +223,16 @@ def template(title,description,body,css="../assets/",canonical=None):
  <a href="../categories/entertainment.html">ENTERTAINMENT</a>
  <a href="../advertise.html">ADVERTISE</a><a href="../contact.html">CONTACT</a>
  </div></details></div></nav>
+<nav class="edition-quick-nav" aria-label="Quick access to news sections"><div class="container edition-quick-nav__inner">
+<a href="../">FRONT PAGE</a>
+<a href="../categories/uk-news.html">UK NEWS</a>
+<a href="../categories/immigration.html">IMMIGRATION</a>
+<a href="../categories/business.html">BUSINESS</a>
+<a href="../categories/rule-changes.html">UK RULES</a>
+<a href="../categories/traffic.html">TRAVEL</a>
+<a href="../categories/entertainment.html">CULTURE</a>
+<a href="../#latest">LATEST REPORTS</a>
+</div></nav>
 <main id="main">{body}</main>
 <footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../advertise.html">Advertise</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
 </body></html>"""
