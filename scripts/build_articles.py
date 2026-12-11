@@ -339,9 +339,15 @@ def article(e,related=()):
         "tfl.gov.uk","www.tfl.gov.uk","www.ons.gov.uk","ons.gov.uk"
     }
     safeurl=(source_url.startswith("https://") and
-             urllib.parse.urlsplit(source_url).hostname in good_hosts)
+             urllib.parse.urlsplit(source_url).hostname in (good_hosts|{"www.filmoria.co.uk","filmoria.co.uk"}))
+    film_news=(source=="Film-News.co.uk" and urllib.parse.urlsplit(source_url).hostname in ("www.film-news.co.uk","film-news.co.uk"))
+    filmoria=(source=="Filmoria" and urllib.parse.urlsplit(source_url).hostname in ("www.filmoria.co.uk","filmoria.co.uk"))
+    source_cta=("Read the full article at Film-News.co.uk" if film_news else
+                "Read the full story at Filmoria: "+title if filmoria else
+                "View the original publication")
+    # Neither noreferrer nor noopener blocks a followed editorial attribution link.
     source_a=('<a href="'+escape(source_url,quote=True)+
-              '" target="_blank" rel="noopener noreferrer">View the original publication ↗</a>'
+              '" target="_blank" rel="noopener noreferrer">'+escape(source_cta)+' ↗</a>'
               if safeurl else "")
     share_url=BASE+"stories/"+slug(e)+".html"
     share_title=title+" — UK Live Brief"
@@ -440,9 +446,23 @@ def article(e,related=()):
             '<p class="article-license">Contains source material from GOV.UK under the '
             '<a href="'+OGL+'" target="_blank" rel="noopener noreferrer">'
             'Open Government Licence v3.0</a>, except where stated.</p>')
+    elif category=="Rule Changes":
+        sections.append('<p class="article-license">Crown copyright and database right material '
+                        're-used under the <a href="'+OGL+'" target="_blank" rel="noopener noreferrer">'
+                        'Open Government Licence v3.0</a>, where applicable. Check source notices for exceptions.</p>')
+    elif category=="UK News" and source=="Office for National Statistics":
+        sections.append('<p class="article-license">Contains public sector information licensed under the '
+                        '<a href="'+OGL+'" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>, '
+                        'except where otherwise stated.</p>')
+    elif category=="Traffic":
+        sections.append('<p class="article-license"><a href="https://tfl.gov.uk/info-for/open-data-users" '
+                        'target="_blank" rel="noopener noreferrer">Powered by TfL Open Data</a>. '
+                        'Data may change; always check TfL before travelling. No affiliation with TfL.</p>')
     elif category=="Entertainment":
-        sections.append('<p class="article-license">The original entertainment report remains '
-                        'copyrighted by its publisher; no full article is reproduced here.</p>')
+        sections.append('<p class="article-license">Entertainment text remains copyrighted by its publisher. '
+                        'Film-News headlines and first sentences are credited and linked to their source; '
+                        'Filmoria requires an approved feed key and followed source links. '
+                        'No third-party news photographs are reproduced.</p>')
     sections.append('<a href="../contact.html" class="article-correct">Send a correction ↗</a>'
                     '</div></aside></div>')
     body='<div class="article-shell container">'+''.join(sections)+related_reading(e,related)+'</div>'
@@ -476,6 +496,17 @@ def thumbnail_html(e,href):
         visual='<span class="category-thumb__brand">UK LIVE BRIEF</span><strong>'+escape(category)+'</strong>'
     return ('<a class="category-thumb category-thumb--'+classname+'" href="'+escape(href,quote=True)+
             '" aria-label="Read '+escape(text(e.get("title"),100),quote=True)+'">'+visual+'</a>')
+
+def category_image_credit(e):
+    image=str(e.get("image_url",""));origin=str(e.get("image_source",""))
+    if (urllib.parse.urlsplit(image).hostname!="upload.wikimedia.org" or
+        urllib.parse.urlsplit(origin).hostname!="commons.wikimedia.org" or
+        not e.get("image_license") or not e.get("image_credit")):
+        return ""
+    return ('<p class="category-image-credit">Illustrative image: '+
+            escape(text(e["image_credit"],90))+' · '+escape(text(e["image_license"],60))+
+            ' · <a href="'+escape(origin,quote=True)+
+            '" target="_blank" rel="noopener noreferrer">image source and licence ↗</a></p>')
 
 IMMIGRATION_GUIDES = """<section class="immigration-hub container" id="visa-guides" aria-labelledby="visa-guides-heading">
   <div class="immigration-hub__header"><div><span class="section-kicker">IMMIGRATION / GUIDES</span><h2 id="visa-guides-heading">Visa &amp; settlement guides</h2></div><p>Choose your route. Each guide links to official UK government information; check eligibility and effective dates before acting.</p></div>
@@ -522,7 +553,7 @@ def category_page(category,rows):
             '<div class="category-row__copy"><small>'+escape(text(e.get("source"),70))+
             '</small><h3><a href="'+escape(href,quote=True)+'">'+
             escape(text(e.get("title"),210))+'</a></h3><p>'+escape(snippet(e))+
-            '</p><a class="category-read" href="'+escape(href,quote=True)+
+            '</p>'+category_image_credit(e)+'<a class="category-read" href="'+escape(href,quote=True)+
             '">READ THE FULL SOURCED REPORT ↗</a></div></article>')
     cards=[news_card(e) for e in news]
     first="".join(cards[:12])
@@ -542,6 +573,10 @@ def category_page(category,rows):
           guides+
           f'<section class="container category-results"{news_id}><h2 class="category-news-heading">{escape(heading)}</h2>'
           f'<p class="category-count">{len(news)} SOURCE-VERIFIED IN-DEPTH REPORTS</p>{news_markup}</section>')
+    if category=="Traffic":
+        body+=('<p class="container category-source-credit">Traffic and public transport information: '
+               '<a href="https://tfl.gov.uk/info-for/open-data-users" target="_blank" rel="noopener noreferrer">'
+               'Powered by TfL Open Data</a>. Live status may change; check TfL directly.</p>')
     if sources:
         heading=("Publisher headlines & original reports" if category=="Entertainment" else
                  "Current service snapshots" if category=="Traffic" else
@@ -550,6 +585,10 @@ def category_page(category,rows):
         for e in sources:
             link=str(e.get("url",""))
             if not link.startswith("https://"):continue
+            publisher=str(e.get("source",""))
+            cta=("Read the full article at Film-News.co.uk" if publisher=="Film-News.co.uk" else
+                 "Read the full story at Filmoria" if publisher=="Filmoria" else
+                 "ORIGINAL SOURCE")
             docs.append(
                 '<article class="source-index__item"><div><small>'+
                 escape(text(e.get("source"),70))+' · '+escape(date_label(e.get("published_at")))+
@@ -557,7 +596,7 @@ def category_page(category,rows):
                 '" target="_blank" rel="noopener noreferrer">'+
                 escape(text(e.get("title"),200))+
                 '</a></h3></div><a class="source-index__open" href="'+escape(link,quote=True)+
-                '" target="_blank" rel="noopener noreferrer">ORIGINAL SOURCE ↗</a></article>')
+                '" target="_blank" rel="noopener noreferrer">'+escape(cta)+' ↗</a></article>')
         body+=(
            '<section class="container source-index" aria-label="'+escape(heading,quote=True)+'">'
            '<span class="section-kicker">SOURCE DESK / REFERENCE</span><h2>'+escape(heading)+'</h2>'
