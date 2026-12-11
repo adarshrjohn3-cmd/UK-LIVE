@@ -78,7 +78,7 @@ def request(path,key):
 
 def credentials_ready():
     # Verification may read account, Payment Links, price and line items only.
-    key=os.getenv("UKLB_STRIPE_SECRET_KEY","").strip()
+    key=os.getenv("UKLB_STRIPE_VERIFY_KEY","").strip()
     if not key.startswith(("rk_live_","sk_live_")):
         return None
     return key
@@ -89,7 +89,9 @@ def mailer_ready():
 
 def check_merchant(key):
     data=request("/account",key)
-    return data.get("id")==MERCHANT and data.get("charges_enabled") is True
+    return (data.get("id")==MERCHANT and data.get("charges_enabled") is True
+            and data.get("payouts_enabled") is True and data.get("details_submitted") is True
+            and data.get("country")=="GB")
 
 def verify_link(key,link_id,url,amount,recurring):
     if not ID_RE.fullmatch(str(link_id or "")) or not strict_url(url):
