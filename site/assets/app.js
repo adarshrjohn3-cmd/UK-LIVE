@@ -101,7 +101,7 @@ function filteredArticles() {
     (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm) || (item.abstract||'').toLowerCase().includes(searchTerm)));
   if(category==='All') items=removeBusinessDuplicates(items);
   if(category !== 'All' || searchTerm) return items;
-  const grouped=['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business'];
+  const grouped=['UK News','Immigration','Business','Rule Changes','Entertainment','Traffic'];
   const groups=grouped.map(c=>items.filter(x=>x.category===c));
   const out=[];let more=true;
   while(more){more=false;for(const group of groups){if(group.length){out.push(group.shift());more=true;}}}
@@ -115,7 +115,13 @@ function renderCard(item, i) {
   card.append(meta);
   const photo=storyPhotograph(item);
   if(photo)card.append(photo);
-  else card.append(make('div','SOURCE PHOTOGRAPH UNAVAILABLE','story-photo__fallback'));
+  else {
+    const fallback=make('div',undefined,'story-photo__fallback story-photo__fallback--'+item.category.replace(/\s+/g,'-'));
+    fallback.setAttribute('role','img');
+    fallback.setAttribute('aria-label','UK Live Brief '+item.category+' illustration; no event photograph available');
+    fallback.append(make('span','UK LIVE BRIEF'),make('strong',item.category));
+    card.append(fallback);
+  }
   card.append(make('span', String(i + 1).padStart(2,'0'), 'story-card__index'));
   const h3 = make('h3');
   const link = make('a', item.title);
@@ -185,8 +191,9 @@ function renderLead() {
   });
 }
 function refreshCounts(){
-  byId('story-count').textContent=articles.length;
-  byId('count-all').textContent=articles.length;
+  const unique=removeBusinessDuplicates(articles);
+  byId('story-count').textContent=unique.length;
+  byId('count-all').textContent=unique.length;
   byId('count-business').textContent=articles.filter(x=>x.category==='Business').length;
   byId('count-immigration').textContent=articles.filter(x=>x.category==='Immigration').length;
   byId('count-entertainment').textContent=articles.filter(x=>x.category==='Entertainment').length;
