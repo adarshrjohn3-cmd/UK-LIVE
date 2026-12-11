@@ -44,7 +44,7 @@
 7. Use Stripe's own test environment to prove purchase -> receipt -> confirmation -> service delivery -> payment failure/refund or cancellation handling. The live products may exist before launch, but **do not publish live purchase buttons until real fulfilment works**.
 
 **Checkout source configuration:**
-- News: `site/data/newsletter-links.json`. Both plans have the exact one-month price, verified Stripe URL and its `stripe_link_id`. The actual Stripe customer portal login link goes under `portal_url`. Keep `launch_ready`, `email_delivery_ready`, `topic_management_ready` false until fully tested.
+- News: `config/newsletter-payment-links.json` (authoring source). The Stripe verification gate writes only a sanitised `site/data/newsletter-links.json` output on every build. Do not edit the public output to activate checkout. Both plans have the exact one-month price, verified Stripe URL and its `stripe_link_id`. The actual Stripe customer portal login link goes under `portal_url`. Keep `launch_ready`, `email_delivery_ready`, `topic_management_ready` false until fully tested.
 - Advertising: `config/payment-links.json`. Each active entry needs a unique valid `package`, `days`, real Stripe link URL and `stripe_link_id`, with `active:true` only after suitability/availability and fulfilment are ready.
 - Never commit API keys, subscriber emails, card data, private bank details, or sensitive emails to GitHub.
 
