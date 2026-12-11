@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/coverage.css">
   <link rel="stylesheet" href="assets/media.css">
   <link rel="stylesheet" href="assets/editorial.css">
+  <link rel="stylesheet" href="assets/newsroom.css">
   <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -77,18 +78,25 @@
  <a href="./categories/entertainment.html">ENTERTAINMENT</a>
  <a href="./contact.html">CONTACT</a>
  </div></details></div></nav>
+  <section class="news-alert-bar" id="news-alert-bar" aria-label="Recently published headlines" hidden>
+    <div class="container news-alert-bar__inner">
+      <span class="news-alert-bar__label"><span class="news-alert-bar__pulse" aria-hidden="true"></span>LATEST</span>
+      <div class="news-alert-bar__stories" id="news-alert-items" aria-label="Recent stories"></div>
+      <a class="news-alert-bar__more" href="#latest">ALL NEWS <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
   <main id="main">
 
 
     <section class="container lead" aria-labelledby="lead-heading">
-      <div class="section-intro"><div><span class="section-kicker"><span class="kicker-line"></span> THE UK NEWSROOM</span><h1 id="lead-heading">Understand the story.<br><em>Know the source.</em></h1></div><p>Straightforward news briefs with the key facts, relevant context and links to original sources.</p></div>
+      <div class="section-intro"><div><span class="section-kicker"><span class="kicker-line"></span> NEWS / TODAY</span><h1 id="lead-heading">News that matters.<br><em>Explained clearly.</em></h1></div><p>Every headline opens a short article here first, with an image, key facts and the original source.</p></div>
       <div class="lead-layout">
         <article class="lead-story" id="lead-story">
-          <div class="lead-story__top"><span class="source-chip"><span class="live-dot" aria-hidden="true"></span> TOP STORY</span><span class="lead-story__date" id="lead-date">HEADLINES</span></div>
+          <div class="lead-story__top"><span class="source-chip"><span class="live-dot" aria-hidden="true"></span> FEATURED REPORT</span><span class="lead-story__date" id="lead-date">HEADLINES</span></div>
           <div class="lead-story__art" id="lead-story-art" aria-hidden="true"><span class="art__circle"></span><span class="art__ring"></span><span class="art__cross">+</span><span class="art__word">BRIEF</span></div>
           <div class="lead-story__content"><span class="lead-story__tag" id="lead-kind">NEWS BRIEF</span><h2 id="lead-title">Loading the latest headline…</h2><p id="lead-summary">Our news brief explains what has happened and links to the original source.</p><a id="lead-link" href="categories/uk-news.html">READ THE NEWS BRIEF <span aria-hidden="true">↗</span></a><div id="lead-photo-credit" class="lead-photo-credit"></div></div>
         </article>
-        <aside class="headlines" aria-label="More recent headlines"><div class="headlines__heading"><div><span class="section-kicker">IN THE NEWS</span><h2>Other headlines<span>.</span></h2></div><span class="headlines__source">SOURCE-LINKED</span></div><div id="top-headlines" class="top-headlines" aria-live="polite"><div class="headline-placeholder">Loading recent government updates…</div></div><a class="text-link" href="#latest">EXPLORE ALL UPDATES <span aria-hidden="true">↗</span></a></aside>
+        <aside class="headlines" aria-label="More recent headlines"><div class="headlines__heading"><div><span class="section-kicker">NEWS DESK</span><h2>Top headlines<span>.</span></h2></div><span class="headlines__source">SOURCE-LINKED</span></div><div id="top-headlines" class="top-headlines" aria-live="polite"><div class="headline-placeholder">Loading recent government updates…</div></div><a class="text-link" href="#latest">SEE ALL HEADLINES <span aria-hidden="true">↗</span></a></aside>
       </div>
       <div class="lead-footer"><div><span class="live-dot" aria-hidden="true"></span><span id="feed-status" role="status">Connecting to official sources…</span></div><div><span>SOURCE-LED</span><span class="separator">/</span><span>AUTOMATIC CHECKS APPROX. EVERY 30 MINUTES</span></div></div>
     </section>
@@ -105,7 +113,7 @@
       </div>
     </section>
     <section class="container coverage" id="latest" aria-labelledby="latest-heading">
-      <div class="section-header"><div><span class="section-kicker"><span class="kicker-line"></span> ALL NEWS CATEGORIES</span><h2 id="latest-heading">Latest <em>news</em><span class="red-stop">.</span></h2><p>Click any news headline to read our short explanation, then open the original report or official document.</p></div><div class="section-header__aside"><span class="latest-count"><b id="story-count">—</b><span>NEWS<br>BRIEFS</span></span></div></div>
+      <div class="section-header"><div><span class="section-kicker"><span class="kicker-line"></span> MORE FROM UK LIVE BRIEF</span><h2 id="latest-heading">Latest <em>reports</em><span class="red-stop">.</span></h2><p>Click any news headline to read our short explanation, then open the original report or official document.</p></div><div class="section-header__aside"><span class="latest-count"><b id="story-count">—</b><span>NEWS<br>BRIEFS</span></span></div></div>
       <div class="filterbar"><div class="filterbar__tabs" role="group" aria-label="Filter news category"><button type="button" class="filter active" data-category="All" aria-pressed="true">ALL STORIES <span id="count-all">0</span></button><button type="button" class="filter" data-category="Immigration" aria-pressed="false">IMMIGRATION <span id="count-immigration">0</span></button><button type="button" class="filter" data-category="Business" aria-pressed="false">BUSINESS <span id="count-business">0</span></button><button type="button" class="filter" data-category="UK News" aria-pressed="false">UK NEWS <span id="count-uknews">0</span></button><button type="button" class="filter" data-category="Rule Changes" aria-pressed="false">RULE CHANGES <span id="count-rules">0</span></button><button type="button" class="filter" data-category="Entertainment" aria-pressed="false">ENTERTAINMENT <span id="count-entertainment">0</span></button><button type="button" class="filter" data-category="Traffic" aria-pressed="false">TRAFFIC <span id="count-traffic">0</span></button></div><div class="search-wrap"><label class="sr-only" for="news-search">Search news headlines</label><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="10.7" cy="10.7" r="6.4" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><input id="news-search" type="search" placeholder="Search latest stories" autocomplete="off"></div></div>
       <div class="news-grid" id="news-grid" aria-live="polite"></div>
       <p id="news-empty" class="empty-state" hidden>No matching stories. Try another search or category.</p>
