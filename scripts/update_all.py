@@ -9,7 +9,8 @@ import fetch_news as core
 
 UTC=dt.timezone.utc
 extra_hosts=('www.legislation.gov.uk','legislation.gov.uk','www.film-news.co.uk',
-             'film-news.co.uk','tfl.gov.uk','www.tfl.gov.uk')
+             'film-news.co.uk','tfl.gov.uk','www.tfl.gov.uk',
+             'www.ons.gov.uk','ons.gov.uk')
 core.ALLOWED=tuple(set(core.ALLOWED+extra_hosts))
 now=dt.datetime.now(UTC)
 def entry(title,link,source,category,when,kind,note):
@@ -84,6 +85,26 @@ def laws():
                 'Newly published legislation is not necessarily in force. Check start dates and territorial extent.')
         if e:out.append(e)
     return out
+def ons_releases():
+    """Only already published ONS statistics, not upcoming or embargoed releases."""
+    url='https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=30&page=1&release-type=type-published&sort=date-newest'
+    root=ET.fromstring(core.fetch(url))
+    out=[]
+    for node in root.findall('./channel/item')[:35]:
+        title=core.tidy(node.findtext('title') or '')
+        if not title or 'time series' in title.lower():continue
+        link=(node.findtext('link') or '').strip()
+        if not link.startswith('https://www.ons.gov.uk/releases/'):continue
+        item=entry(title,link,'Office for National Statistics','UK News',
+                   node.findtext('pubDate') or node.findtext('dc:date'),
+                   'New official statistical release',
+                   'ONS release calendar: a publication announcement, not a conclusion about the data. Check the source for actual figures, methodology and revisions.')
+        if item:
+            description=core.tidy(node.findtext('description') or '')
+            item['abstract']=description or item['note']
+            out.append(item)
+    return out
+
 def entertainment():
     root=ET.fromstring(core.fetch('https://www.film-news.co.uk/rss/UK/news'))
     out=[]
@@ -137,7 +158,7 @@ def main():
     core.main()
     saved=json.loads(core.DEST.read_text())
     seen={};logs={};errors=[]
-    jobs=[('UK government news',gov_all),('New laws',laws),('UK business news',business),
+    jobs=[('UK government news',gov_all),('UK official statistics',ons_releases),('New laws',laws),('UK business news',business),
           ('Entertainment news',entertainment),('London road traffic',london),('London transport',london_lines)]
     data=[x for x in saved.get('items',[]) if x.get('category')!='Traffic']
     for name,fn in jobs:
