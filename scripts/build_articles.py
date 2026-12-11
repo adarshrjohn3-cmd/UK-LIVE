@@ -128,11 +128,11 @@ def template(title,description,body,css="../assets/",canonical=None):
 <meta property="og:type" content="article"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{meta}">{url}
 <link rel="icon" href="{css}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css">
+<link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css"><link rel="stylesheet" href="{css}editorial.css">
 </head><body><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
 <header class="site-header"><div class="container masthead">
-<a class="wordmark" href="../" aria-label="UK Live Brief"><span class="wordmark__uk">UK<span class="wordmark__slash">/</span></span><span class="wordmark__rest">LIVE<span>BRIEF</span></span><span class="wordmark__period">.</span></a><a class="header-link" href="../contact.html">SEND A STORY TIP ↗</a>
-</div></header><nav class="primary-nav"><div class="container primary-nav__inner"><a href="../">HOME</a><a href="../categories/immigration.html">IMMIGRATION</a><a href="../categories/business.html">BUSINESS</a><a href="../categories/uk-news.html">UK NEWS</a><a href="../categories/rule-changes.html">RULE CHANGES</a><a href="../categories/entertainment.html">ENTERTAINMENT</a><a href="../categories/traffic.html">TRAFFIC</a><a href="../students.html">STUDENT &amp; PSW</a></div></nav>
+<a class="wordmark" href="../" aria-label="UK Live Brief homepage"><span class="wordmark__uk">UK<span class="wordmark__slash">/</span></span><span class="wordmark__rest">LIVE<span>BRIEF</span></span><span class="wordmark__period">.</span></a><a class="header-link" href="../#latest">LATEST NEWS ↗</a>
+</div></header><nav class="primary-nav" aria-label="Main navigation"><div class="container primary-nav__inner"><a href="../" class="primary-nav__home">HOME</a><a href="../#latest">LATEST NEWS</a><a href="../categories/uk-news.html">UK NEWS</a><a href="../categories/immigration.html">IMMIGRATION</a><a href="../categories/business.html">BUSINESS</a><a href="../categories/rule-changes.html">RULE CHANGES</a><a href="../categories/traffic.html">TRAVEL</a><a href="../categories/entertainment.html">ENTERTAINMENT</a><a href="../#guides">VISA GUIDES</a></div></nav>
 <main id="main">{body}</main>
 <footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
 </body></html>"""
@@ -140,7 +140,13 @@ def photo_html(e):
     link=e.get("image_source","");img=e.get("image_url","")
     host=urllib.parse.urlsplit(img).hostname
     origin=urllib.parse.urlsplit(link).hostname
-    if host!="upload.wikimedia.org" or origin!="commons.wikimedia.org":return ""
+    if host!="upload.wikimedia.org" or origin!="commons.wikimedia.org":
+        cat=text(e.get("category","UK News"),55)
+        cssclass=re.sub(r"[^a-zA-Z0-9]+","-",cat).strip("-")
+        return (f'<div class="article-figure article-figure--illustration story-photo__fallback--{cssclass}" role="img" '
+                f'aria-label="Topic illustration for {escape(cat,quote=True)}, not a photograph of the event">'
+                f'<span>UK LIVE BRIEF / VISUAL GUIDE</span><strong>{escape(cat)}</strong>'
+                f'<small>BRANDED ILLUSTRATION · NOT AN EVENT PHOTO</small></div>')
     title=escape(text(e.get("image_alt"),180),quote=True)
     artist=escape(text(e.get("image_credit"),120))
     lic=escape(text(e.get("image_license"),50))
@@ -155,7 +161,7 @@ def article(e):
     label="Read official document" if category in ("Immigration","UK News","Rule Changes","Business") else "Read original report"
     source_a=f'<a href="{escape(source_url,quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>' if safeurl else ""
     content=[f'<nav class="story-breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> <span>›</span> <a href="../categories/{TOPICS[category]}.html">{escape(category)}</a> <span>›</span> Article</nav>',
-      f'<header class="article-header"><div class="article-meta"><span>{escape(category.upper())}</span><span>{escape(published.upper())}</span><span>{escape(source.upper())}</span></div><h1>{escape(title)}</h1><p class="article-deck">A short, easy-to-read explanation grounded in the original source.</p><div class="article-byline">UK Live Brief · Source-linked news brief · <time>{escape(published)}</time></div></header>',
+      f'<header class="article-header"><div class="article-meta"><span>{escape(category.upper())}</span><span>{escape(published.upper())}</span><span>{escape(source.upper())}</span></div><h1>{escape(title)}</h1><p class="article-deck">The key facts, simply explained — with a link to the original source.</p><div class="article-byline">UK Live Brief · Source-linked news brief · <time>{escape(published)}</time></div></header>',
       photo_html(e),
       '<div class="article-layout"><div class="article-body">',
       '<section class="article-summary"><span class="article-eyebrow">THE NEWS IN PLAIN ENGLISH</span><h2>In brief</h2><p>'+escape(desc)+'</p></section>']
@@ -203,9 +209,9 @@ def article(e):
     elif category=="Entertainment":
         permitted=text(e.get("brief"),310)
         content.append('<section><h2>What is confirmed?</h2><p>Film-News.co.uk published this headline on '+escape(published)+'. '+escape('The permitted RSS description says: '+permitted if permitted else 'The publisher provided a headline but no further permitted summary.')+'</p></section>')
-        content.append('<section><h2>What is confirmed?</h2><p>This is a source-attributed entertainment news brief, not a full reproduction of the publisher’s article. Further details have not been independently verified, and UK Live Brief will not invent them.</p><p>We may publish a fuller independently reported article when there is enough verified information and appropriate content rights.</p></section>')
-    content.append('<section class="article-next"><span class="article-eyebrow">GO TO THE ORIGINAL SOURCE</span><h2>Read the full report or official document</h2><p>This brief gives the essentials. The source contains the full details, evidence and any conditions that apply.</p>'+source_a+'</section>')
-    content.append('</div><aside class="article-sidebar"><div class="article-source-box"><small>TRANSPARENCY DESK</small><h3>Original source</h3><p>'+escape(source)+'<br>Published '+escape(published)+'</p>'+source_a)
+        content.append('<section><h2>About this coverage</h2><p>This is a short, attributed brief rather than a reproduction of the publisher’s full article. Details unavailable from the permitted feed have not been invented.</p></section>')
+    content.append('<section class="article-next"><span class="article-eyebrow">THE ORIGINAL PUBLICATION</span><h2>Read the full source</h2><p>Check the source for complete details, dates and any conditions that apply.</p>'+source_a+'</section>')
+    content.append('</div><aside class="article-sidebar"><div class="article-source-box"><small>VERIFY THE INFORMATION</small><h3>Original source</h3><p>'+escape(source)+'<br>Published '+escape(published)+'</p>'+source_a)
     if category in ("Immigration","UK News","Rule Changes","Business"):
         content.append('<p class="article-license">Contains public-sector information licensed under the <a href="'+OGL+'" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>, except where otherwise stated. Edited and presented by UK Live Brief.</p>')
     elif category=="Entertainment":
@@ -213,6 +219,17 @@ def article(e):
     content.append('<a href="../contact.html" class="article-correct">Found an error? Contact us ↗</a></div></aside></div>')
     body='<div class="article-shell container">'+''.join(content)+'</div>'
     return template(title,desc,body,canonical=BASE+"stories/"+slug(e)+".html")
+def thumbnail_html(e,href):
+    category=text(e.get("category","UK News"),55)
+    classname=re.sub(r"[^a-zA-Z0-9]+","-",category).strip("-")
+    img=str(e.get("image_url",""));origin=str(e.get("image_source",""))
+    if urllib.parse.urlsplit(img).hostname=="upload.wikimedia.org" and urllib.parse.urlsplit(origin).hostname=="commons.wikimedia.org" and e.get("image_license"):
+        visual='<img loading="lazy" src="'+escape(img,quote=True)+'" alt="Illustrative photograph accompanying this story">'
+    else:
+        visual='<span class="category-thumb__brand">UK LIVE BRIEF</span><strong>'+escape(category)+'</strong>'
+    return ('<a class="category-thumb category-thumb--'+classname+'" href="'+escape(href,quote=True)+
+            '" aria-label="Read '+escape(text(e.get("title"),100),quote=True)+'">'+visual+'</a>')
+
 BUSINESS_DESK = """<div class="container category-results">
   <article class="category-row" id="founders"><span>Founder spotlight</span><div><small>FOUNDERS &amp; ACHIEVEMENTS</small>
     <h2>Nick Broadbent and Tailfin: a Bristol venture earns two King’s Awards</h2>
@@ -239,10 +256,10 @@ def category_page(category,rows):
     cards=[]
     for e in rows:
         href="../stories/"+slug(e)+".html"
-        cards.append(f'<article class="category-row"><span>{escape(date_label(e.get("published_at")))}</span><div><small>{escape(text(e.get("source"),55))}</small><h2><a href="{escape(href,quote=True)}">{escape(text(e.get("title"),220))}</a></h2><p>{escape(snippet(e))}</p><a class="category-read" href="{escape(href,quote=True)}">READ UK LIVE BRIEF ARTICLE ↗</a></div></article>')
-    body=f'<div class="category-header"><div class="container"><span>UK LIVE BRIEF / THE NEWS DESK</span><h1>{escape(title)}<b>.</b></h1><p>Source-checked updates with summaries and individual articles on our website. Each publication links to its original evidence.</p></div></div><div class="container category-results"><p class="category-count">{len(rows)} RECENT STORIES</p>{"".join(cards) if cards else "<p>No verified stories are currently available for this category.</p>"}</div>'
+        cards.append(f'<article class="category-row category-row--news"><span>{escape(date_label(e.get("published_at")))}</span>{thumbnail_html(e,href)}<div class="category-row__copy"><small>{escape(text(e.get("source"),55))}</small><h2><a href="{escape(href,quote=True)}">{escape(text(e.get("title"),220))}</a></h2><p>{escape(snippet(e))}</p><a class="category-read" href="{escape(href,quote=True)}">READ EASY NEWS BRIEF ↗</a></div></article>')
+    body=f'<div class="category-header"><div class="container"><span>UK LIVE BRIEF / {escape(category.upper())}</span><h1>{escape(title)}<b>.</b></h1><p>Browse the latest {escape(category.lower())} coverage. Open a headline for a clear summary, then follow its original source.</p></div></div><div class="container category-results"><p class="category-count">{len(rows)} RECENT STORIES</p>{"".join(cards) if cards else "<p>No verified stories are currently available for this category.</p>"}</div>'
     if category=="Business":
-        body=body.replace("Each publication links to its original evidence.</p>", "Each publication links to its original evidence.</p><p><a href=\"#founders\">Founder spotlight</a> · <a href=\"#opportunities\">Funding &amp; support</a> · <a href=\"#share-an-idea\">Share an idea</a></p>",1)
+        body=body.replace("</p></div></div><div class=\"container category-results\">","</p><p><a href=\"#founders\">Founder spotlight</a> · <a href=\"#opportunities\">Funding &amp; support</a> · <a href=\"#share-an-idea\">Share an idea</a></p></div></div><div class=\"container category-results\">",1)
         body += BUSINESS_DESK
     return template(title,f"UK Live Brief latest {title.lower()} with summaries and original sources.",body,css="../assets/",canonical=BASE+"categories/"+TOPICS[category]+".html")
 def sitemap(entries):
