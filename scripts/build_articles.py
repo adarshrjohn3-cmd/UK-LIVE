@@ -25,7 +25,31 @@ CATS=ROOT/"site"/"categories"
 BASE="https://www.uklivebrief.co.uk/"
 OGL="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 TOPICS={"Immigration":"immigration","UK News":"uk-news","Rule Changes":"rule-changes","Entertainment":"entertainment","Traffic":"traffic","Business":"business"}
-TITLES={"Immigration":"Immigration & visas","UK News":"UK daily news","Rule Changes":"Rule changes & new legislation","Entertainment":"Entertainment news","Traffic":"Traffic & travel","Business":"UK Business & Founders"}
+TITLES={"Immigration":"UK Immigration & Visa News","UK News":"Latest UK News","Rule Changes":"UK Law & Rule Changes","Entertainment":"UK Entertainment News","Traffic":"London Traffic & Travel Updates","Business":"UK Business News & Founders"}
+CATEGORY_HEADINGS={
+    "Immigration":"Latest UK immigration and visa updates",
+    "UK News":"Latest UK news and official updates",
+    "Rule Changes":"Latest UK legislation and rule changes",
+    "Entertainment":"Recent entertainment and film news",
+    "Traffic":"Latest London traffic and travel reports",
+    "Business":"Latest UK business and founder news"
+}
+CATEGORY_DESCRIPTIONS={
+    "Immigration":"Latest UK immigration and visa news, including official rule changes and Home Office updates. Clear summaries, publication dates and original sources.",
+    "UK News":"Read the latest UK news from official sources, including government updates and national statistics. Plain-English briefs with original links.",
+    "Rule Changes":"Follow UK law and government rule changes, from published legislation to new proposals. Check effective dates, exceptions and original sources.",
+    "Entertainment":"UK entertainment news and film headlines in concise, attributed briefs. Check the publisher's original report for full details.",
+    "Traffic":"Latest London traffic and travel updates from Transport for London, including roadworks and disruptions. Check the source before travelling.",
+    "Business":"UK business news, small-business updates, founder stories and government announcements. Practical context with links to original sources."
+}
+CATEGORY_INTROS={
+    "Immigration":"Read updates on UK immigration, visas, settlement and new Home Office guidance. We link to original publications and distinguish a rule being announced from a rule taking effect. Check the relevant official guidance for eligibility and application decisions.",
+    "UK News":"Browse the latest UK news reported in official announcements and national statistics releases. Each news brief explains the verified headline in plain English, with the source and its publication date so you can check further details.",
+    "Rule Changes":"Find summaries of UK legislation, proposed policy changes and newly published government rules. Publication does not always mean a change has taken effect: look for commencement dates, exceptions and the nations covered.",
+    "Entertainment":"Explore selected UK entertainment and film news from credited publisher feeds. We provide short source-linked summaries, not copies of copyrighted articles. Open the original publisher's report for full information.",
+    "Traffic":"Review recent London traffic and travel updates from Transport for London, including closures, roadworks and incidents. Conditions can change quickly. Confirm the latest information with TfL before setting off.",
+    "Business":"Follow UK business news, government announcements, small-business opportunities and founder stories. We distinguish an official announcement from independent business advice and link to the underlying sources."
+}
 HEADERS={"User-Agent":"UKLiveBrief/2.1 (https://www.uklivebrief.co.uk/; government content under OGL)",
          "Accept":"application/json"}
 class Paragraphs(HTMLParser):
@@ -127,8 +151,8 @@ def seo_browser_title(raw):
     subject=traffic.split(" — ",1)[0].strip()
     issue=traffic.rsplit(" — ",1)[-1].strip() if " — " in traffic else "Update"
     # Postcodes and multiple boroughs belong in the story body, not the browser tab.
-    road=re.sub(r"\\s*\\([^)]*\\)","",subject).strip()
-    road=re.sub(r"\\s+"," ",road).title()
+    road=re.sub(r"\s*\([^)]*\)","",subject).strip()
+    road=re.sub(r"\s+"," ",road).title()
     issue=issue[:20].strip()
     short=f"{road}: {issue}"
     max_length=60-len(" | UK Live Brief")
@@ -335,10 +359,8 @@ def category_page(category,rows):
            " OLDER STORIES <span aria-hidden=\"true\">↓</span></summary><div class=\"archive-more__items\">"+
            "".join(cards[12:])+"</div></details>") if len(cards)>12 else ""
     news_markup=(initial+older) if cards else '<p>No verified stories are currently available for this category.</p>'
-    heading="Latest immigration news" if category=="Immigration" else "Latest "+category.lower()+" news"
-    intro=("Immigration news and visa route guidance, clearly organised in one place."
-           if category=="Immigration" else
-           "Latest source-linked "+category.lower()+" coverage. Open any headline for the brief and original evidence.")
+    heading=CATEGORY_HEADINGS[category]
+    intro=CATEGORY_INTROS[category]
     guides=IMMIGRATION_GUIDES if category=="Immigration" else ""
     news_id=' id="immigration-news"' if category=="Immigration" else ""
     body=(f'<div class="category-header"><div class="container"><span>UK LIVE BRIEF / {escape(category.upper())}</span>'
@@ -350,7 +372,7 @@ def category_page(category,rows):
         links='<p class="business-jump-links"><a href="#founders">Founder spotlight</a> · <a href="#opportunities">Funding &amp; support</a> · <a href="#share-an-idea">Share an idea</a></p>'
         body=body.replace('</p></div></div><section class="container category-results">','</p>'+links+'</div></div><section class="container category-results">',1)
         body += BUSINESS_DESK
-    return template(title,f"UK Live Brief latest {title.lower()} with summaries and original sources.",body,css="../assets/",canonical=BASE+"categories/"+TOPICS[category]+".html")
+    return template(title,CATEGORY_DESCRIPTIONS[category],body,css="../assets/",canonical=BASE+"categories/"+TOPICS[category]+".html")
 def sitemap(entries):
     urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
