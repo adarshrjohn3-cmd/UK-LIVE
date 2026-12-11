@@ -541,8 +541,8 @@ def prerender_front_page(entries):
     if (picture.hostname=="upload.wikimedia.org" and primary_source.hostname=="commons.wikimedia.org"
             and lead.get("image_license")):
         image='<img src="'+escape(lead["image_url"],quote=True)+'" alt="'+escape(
-            text(lead.get("image_alt") or "Illustrative photograph accompanying this report"),145),quote=True
-            )+'" decoding="async" fetchpriority="high">'
+            text(lead.get("image_alt") or "Illustrative photograph accompanying this report",145),quote=True)
+            +'" decoding="async" fetchpriority="high">'
         swap(r'(<div class="lead-story__art" id="lead-story-art" aria-hidden="true">).*?(</div>)',
              '<div class="lead-story__art" id="lead-story-art" aria-hidden="true">'+image+'</div>')
         html=html.replace('<article class="lead-story" id="lead-story">',
