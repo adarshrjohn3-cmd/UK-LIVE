@@ -71,6 +71,63 @@ def business():
     if not result:
         raise RuntimeError('No verified business updates from either publisher')
     return result
+def public_interest_department(organisation, publisher, pattern, limit=25):
+    """Dated official press releases only; never turn SEO phrases into events."""
+    query=urllib.parse.urlencode({
+        'filter_organisations':organisation,
+        'filter_content_store_document_type':['news_story','press_release'],
+        'count':55,'order':'-public_timestamp',
+        'fields':['title','description','link','public_timestamp'],
+    },doseq=True)
+    data=json.loads(core.fetch('https://www.gov.uk/api/search.json?'+query))
+    rows=data.get('results',[])
+    if not isinstance(rows,list):
+        raise ValueError('Invalid official GOV.UK search feed')
+    items=[]
+    for row in rows:
+        if not isinstance(row,dict):continue
+        title=row.get('title') or ''
+        description=row.get('description') or ''
+        if not re.search(pattern,title+' '+description,re.I):continue
+        link=row.get('link') or ''
+        if isinstance(link,str) and link.startswith('/government/news/'):
+            link='https://www.gov.uk'+link
+        if not isinstance(link,str) or not link.startswith('https://www.gov.uk/government/news/'):
+            continue
+        item=entry(title,link,'GOV.UK / '+publisher,'UK News',
+                   row.get('public_timestamp'),'Official departmental announcement',
+                   'This is an attributed UK government announcement, not proof a measure is in force or an independent verification of every claim.')
+        if item:
+            item['abstract']=core.tidy(description)
+            items.append(item)
+            if len(items)>=limit:break
+    return items
+
+def dwp_news():
+    """Official Universal Credit, welfare, employment and State Pension updates."""
+    return public_interest_department(
+        'department-for-work-pensions','Department for Work and Pensions',
+        r'\b(universal credit|benefits?|state pension|pensions?|jobcentres?|'
+        r'disability|winter fuel|cost.of.living|carers?|welfare|employment support|'
+        r'claimants?|child maintenance)\b',22)
+
+def foreign_affairs_news():
+    """UK government foreign-policy notices; not a general world news wire."""
+    return public_interest_department(
+        'foreign-commonwealth-development-office',
+        'Foreign, Commonwealth & Development Office',
+        r'\b(ukraine|russia|iran|middle east|gaza|israel|sudan|'
+        r'foreign secretary|diplomacy|sanctions|humanitarian|'
+        r'foreign policy|war|conflict)\b',22)
+
+def national_transport_news():
+    """Transport ministry notices, NOT real-time flight or train status."""
+    return public_interest_department(
+        'department-for-transport','Department for Transport',
+        r'\b(airport|aviation|flight|airline|passenger|rail|railway|train|'
+        r'bus|transport|road|coach|travel|gatwick|heathrow|stansted|luton|'
+        r'eurostar)\b',20)
+
 def laws():
     root=ET.fromstring(core.fetch('https://www.legislation.gov.uk/new/data.feed'))
     ns={'a':'http://www.w3.org/2005/Atom'};out=[]
@@ -158,8 +215,13 @@ def main():
     core.main()
     saved=json.loads(core.DEST.read_text())
     seen={};logs={};errors=[]
-    jobs=[('UK government news',gov_all),('UK official statistics',ons_releases),('New laws',laws),('UK business news',business),
-          ('Entertainment news',entertainment),('London road traffic',london),('London transport',london_lines)]
+    jobs=[('UK government news',gov_all),('UK official statistics',ons_releases),('New laws',laws),
+          ('UK business news',business),
+          ('DWP benefits and pensions',dwp_news),
+          ('UK official foreign affairs',foreign_affairs_news),
+          ('UK transport department',national_transport_news),
+          ('Entertainment news',entertainment),
+          ('London road traffic',london),('London transport',london_lines)]
     data=[x for x in saved.get('items',[]) if x.get('category')!='Traffic']
     for name,fn in jobs:
         try:
