@@ -1,0 +1,4 @@
+{
+  "instructions": "Use genuine Stripe payment link URLs, only once payment identity, fulfilment email and checkout redirect are configured.",
+  "links": []
+}

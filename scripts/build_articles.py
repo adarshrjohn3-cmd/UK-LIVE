@@ -331,7 +331,7 @@ def category_page(category,rows):
         body += BUSINESS_DESK
     return template(title,f"UK Live Brief latest {title.lower()} with summaries and original sources.",body,css="../assets/",canonical=BASE+"categories/"+TOPICS[category]+".html")
 def sitemap(entries):
-    urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html"]
+    urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"advertiser-next-steps.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
     urls += [BASE+"stories/"+slug(e)+".html" for e in entries]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(u)+'</loc></url>\n' for u in urls)+'</urlset>\n'
