@@ -1,7 +1,12 @@
 """Editorial intake stays private, source-based and separate from advertising."""
 from pathlib import Path
+import tempfile
+import json
+import xml.etree.ElementTree as ET
+from unittest.mock import patch
 import unittest
 from scripts import build_articles as news
+from scripts import monetize_build
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -35,6 +40,29 @@ class OriginalNewsIntakeTests(unittest.TestCase):
         self.assertIn('href="submit-news.html"',about)
         self.assertIn('href="submit-news.html"',contact)
         self.assertIn('rel="canonical" href="https://www.uklivebrief.co.uk/contact.html"',contact)
+
+    def test_rss_contains_only_substantive_news_not_official_notices(self):
+        stories=[
+            {"title":"Verified government announcement","category":"UK News",
+             "article_path":"stories/verified-announcement.html",
+             "published_at":"2026-12-11T12:00:00Z","editorial_ready":True},
+            {"title":"Routine bus operator register","category":"UK News",
+             "article_path":"stories/bus-notices.html",
+             "published_at":"2026-12-11T12:00:00Z","editorial_ready":False},
+            {"title":"Transient traffic snapshot","category":"Traffic",
+             "article_path":"stories/traffic-snapshot.html",
+             "published_at":"2026-12-11T12:00:00Z","editorial_ready":False}
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            site=Path(folder)
+            (site/"data").mkdir(parents=True)
+            (site/"data/news.json").write_text(json.dumps({"items":stories}),encoding="utf-8")
+            with patch.object(monetize_build,"SITE",site):
+                monetize_build.make_rss()
+            rss=ET.parse(site/"feed.xml").getroot()
+            items=rss.findall("./channel/item")
+            self.assertEqual(len(items),1)
+            self.assertEqual(items[0].findtext("title"),"Verified government announcement")
 
     def test_front_page_has_no_duplicate_weather_navigation(self):
         home=(ROOT/"site/index.html").read_text(encoding="utf-8")
