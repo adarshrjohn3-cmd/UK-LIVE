@@ -68,7 +68,10 @@ def fetch_photos(cat,term):
         if u.scheme!="https" or u.hostname!="upload.wikimedia.org":continue
         src=i.get("descriptionurl") or ""
         if not src.startswith("https://commons.wikimedia.org/wiki/File:"):continue
-        artist=tidy(val(meta,"Artist")) or tidy(val(meta,"Credit")) or "Wikimedia Commons contributor"
+        # A vague fallback cannot satisfy attribution where a creator is named.
+        # Omit images without a recoverable credited creator or supplied credit line.
+        artist=tidy(val(meta,"Artist")) or tidy(val(meta,"Credit"))
+        if not artist:continue
         picks.append({
            "image_url":image,
            "image_alt":"Illustrative photograph: "+tidy(title.removeprefix("File:")),
