@@ -203,6 +203,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
  </div></details>
  <a href="../categories/business.html">BUSINESS</a>
  <a href="../categories/rule-changes.html">RULE CHANGES</a>
+ <a href="../weather.html">WEATHER</a>
  <a href="../categories/traffic.html">TRAVEL</a>
  <a href="../categories/entertainment.html">ENTERTAINMENT</a>
  </div></nav>
@@ -223,6 +224,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
  <span class="mobile-site-nav__label">MORE NEWS</span>
  <a href="../categories/business.html">BUSINESS</a>
  <a href="../categories/rule-changes.html">RULE CHANGES</a>
+ <a href="../weather.html">WEATHER &amp; WARNINGS</a>
  <a href="../categories/traffic.html">TRAVEL</a>
  <a href="../categories/entertainment.html">ENTERTAINMENT</a>
  <a href="../advertise.html">ADVERTISE</a><a href="../contact.html">CONTACT</a>
@@ -233,6 +235,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
 <a href="../categories/immigration.html">IMMIGRATION</a>
 <a href="../categories/business.html">BUSINESS</a>
 <a href="../categories/rule-changes.html">UK RULES</a>
+<a href="../weather.html">WEATHER</a>
 <a href="../categories/traffic.html">TRAVEL</a>
 <a href="../categories/entertainment.html">CULTURE</a>
 <a href="../#latest">LATEST REPORTS</a>
@@ -635,7 +638,7 @@ def related_reading(current,entries):
     return '<section class="article-related" aria-labelledby="article-related-heading"><span class="article-related__kicker">CONTINUE READING</span><h2 id="article-related-heading">More from UK Live Brief</h2><ul>'+items+'</ul><a class="article-related__all" href="../categories/'+TOPICS.get(current.get("category"),"uk-news")+'.html">BROWSE THIS NEWS SECTION ↗</a></section>'
 
 def sitemap(entries):
-    urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"media-kit.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
+    urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"weather.html",BASE+"media-kit.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
     urls.append(BASE+"categories/topics.html")
     urls += [BASE+"stories/"+slug(e)+".html" for e in entries]
