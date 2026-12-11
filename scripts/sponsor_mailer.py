@@ -71,10 +71,35 @@ def configured_links():
     return result
 
 def sessions(key, link_id):
-    params=urlencode({"payment_link":link_id,"limit":100})
-    data=api(key,"GET","/v1/checkout/sessions?"+params)
-    # Bounded scan: 100 latest sessions per link. If volume grows, add paging.
-    return data.get("data",[])
+    """Read every available paid-booking page within a bounded safety limit.
+
+    Never silently ignore older completed purchases just because a popular
+    payment link received more than 100 sessions.
+    """
+    seen=set()
+    cursor=None
+    for _ in range(20):
+        params={"payment_link":link_id,"limit":100}
+        if cursor:
+            params["starting_after"]=cursor
+        page=api(key,"GET","/v1/checkout/sessions?"+urlencode(params))
+        rows=page.get("data")
+        if not isinstance(rows,list):
+            raise RuntimeError("Stripe Checkout returned an invalid sessions page")
+        for session in rows:
+            if not isinstance(session,dict):
+                continue
+            ident=session.get("id")
+            if not isinstance(ident,str) or ident in seen:
+                raise RuntimeError("Stripe Checkout returned a duplicate or invalid session")
+            seen.add(ident)
+            yield session
+        if page.get("has_more") is not True:
+            return
+        if not rows or not isinstance(rows[-1].get("id"),str):
+            raise RuntimeError("Stripe Checkout pagination cannot advance")
+        cursor=rows[-1]["id"]
+    raise RuntimeError("Stripe Checkout session scan exceeded 2,000 records per payment link")
 
 def order_id(checkout_id):
     return "booking-"+hashlib.sha256(checkout_id.encode("utf-8")).hexdigest()[:12]
