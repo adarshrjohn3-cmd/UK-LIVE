@@ -628,7 +628,7 @@ def prerender_front_page(entries):
         return
     html=home.read_text(encoding="utf-8")
     ordered=sorted(
-        (e for e in entries if e.get("category") in TOPICS and e.get("published_at")),
+        (e for e in entries if e.get("category") in TOPICS and e.get("published_at") and editorial_ready(e)),
         key=lambda e: str(e.get("published_at")),reverse=True)
     if not ordered:
         return
@@ -729,8 +729,9 @@ def related_reading(current,entries):
     """Useful category-specific links for on-site discovery without traffic claims."""
     if not entries:
         return ""
-    same=[e for e in entries if e is not current and e.get("category")==current.get("category")]
-    others=[e for e in entries if e is not current and e.get("category")!=current.get("category")]
+    published=[e for e in entries if editorial_ready(e)]
+    same=[e for e in published if e is not current and e.get("category")==current.get("category")]
+    others=[e for e in published if e is not current and e.get("category")!=current.get("category")]
     chosen=[]
     seen={current.get("url")}
     for item in same[:4]+others[:3]:
