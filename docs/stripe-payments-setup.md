@@ -3,7 +3,7 @@
 **Business:** UK Live Brief (https://www.uklivebrief.co.uk/)  
 **Required Stripe merchant:** `acct_1UlRVeP0Rdk9gRQx` (UK). Do not use any Stripe merchant associated with another business.  
 **Updated:** 11 December 2026.  
-**Status:** Payment checkout NOT activated. As of this update, the connected Stripe tool is failing internally, and no live products, Payment Links or confirmed paying customers were created by the assistant. The business owner retains all bank-account, payout, transfers and spending decisions.
+**Status (11 December 2026):** Stripe sent a message to the owner's primary Gmail account confirming the **UK LIVE BRIEF** merchant can process live payments. This establishes Stripe's account-approval notice, **not** that website checkout has launched. The connected Stripe account API still fails internally: no verified live price/product catalogue or payment links, production fulfilment, payment receipts or paying customers were established by the assistant. All website checkouts remain disabled. The owner retains all bank-account, payout, transfer, tax and spending decisions.
 
 ## Product catalogue — agreed amounts
 
