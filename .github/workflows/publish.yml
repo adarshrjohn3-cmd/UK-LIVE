@@ -22,7 +22,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate Python generators
-        run: python -m py_compile scripts/fetch_news.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/build_articles.py scripts/monetize_build.py scripts/sponsor_mailer.py
+        run: python -m py_compile scripts/fetch_news.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/build_articles.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py
+      - name: Check browser scripts and subscriber security tests
+        run: |
+          node --check site/assets/app.js
+          node --check site/assets/newsletter.js
+          python -m unittest discover -s tests -p 'test_*.py'
       - name: Collect official news, laws, entertainment and traffic
         env:
           FILMORIA_FEED_KEY: ${{ secrets.FILMORIA_FEED_KEY }}
