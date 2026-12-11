@@ -19,6 +19,7 @@ DEST=ROOT/"site"/"data"/"news.json"
 CACHE=ROOT/".cache"/"photo-bank.json"
 CATEGORIES={
  "Immigration":"British passport",
+ "Business":"small business UK shopfront",
  "UK News":"Houses of Parliament London",
  "Rule Changes":"Palace Westminster",
  "Entertainment":"cinema interior",
