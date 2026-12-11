@@ -159,3 +159,39 @@
   .newspaper-edition .filterbar__tabs{flex-wrap:nowrap;overflow-x:auto}
 }
 @media(prefers-reduced-motion:reduce){.newspaper-edition .story-card{transition:none}}
+
+/* Four real-news sections, reminiscent of a traditional newspaper inside-page grid. */
+.newspaper-edition .newspaper-desks{margin-top:13px;padding-top:29px;padding-bottom:26px;border-top:3px double #2a2722;border-bottom:3px double #2a2722}
+.newspaper-edition .newspaper-desks__heading{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:23px}
+.newspaper-edition .newspaper-desks__heading h2{font:700 clamp(29px,3.2vw,42px)/1.14 'Playfair Display',Georgia,serif;color:#26231f;letter-spacing:-.035em;margin:6px 0 0}
+.newspaper-edition .newspaper-desks__heading h2 em{font-style:normal;color:#a52b26}
+.newspaper-edition .newspaper-desks__heading p{color:#625b50;font-size:12px;line-height:1.65;max-width:380px;margin:0}
+.newspaper-edition .newspaper-desks__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #d8cdbd}
+.newspaper-edition .newspaper-desks__column{display:flex;flex-direction:column;padding:19px 20px 12px 0;min-width:0;border-right:1px solid #d8cdbd}
+.newspaper-edition .newspaper-desks__column:not(:first-child){padding-left:20px}
+.newspaper-edition .newspaper-desks__column:last-child{border-right:0;padding-right:0}
+.newspaper-edition .newspaper-desks__label{font-size:9px;letter-spacing:.15em;font-weight:800;color:#ad3229}
+.newspaper-edition .newspaper-desks__column h3{font:650 clamp(21px,2vw,26px)/1.16 'Newsreader',Georgia,serif;color:#29251f;letter-spacing:-.025em;margin:9px 0 15px}
+.newspaper-edition .newspaper-desks__column h3 a:hover{color:#a52b26}
+.newspaper-edition .newspaper-desks__item{padding:13px 0 15px;border-top:1px solid #d8cdbd}
+.newspaper-edition .newspaper-desks__meta{font-size:9px;font-weight:700;color:#72695f;line-height:1.6;overflow-wrap:anywhere}
+.newspaper-edition .newspaper-desks__item h4{font:600 clamp(17px,1.6vw,20px)/1.23 'Newsreader',Georgia,serif;letter-spacing:-.005em;margin:6px 0 0;color:#29251f}
+.newspaper-edition .newspaper-desks__item h4 a:hover{color:#96291f}
+.newspaper-edition .newspaper-desks__more{margin-top:auto;padding:16px 0 3px;color:#8b2923;font-size:9px;font-weight:800;letter-spacing:.05em}
+.newspaper-edition .newspaper-desks__empty,.newspaper-edition .newspaper-desks__pending{font-size:13px;color:#625b52;line-height:1.65}
+@media(max-width:1050px){
+  .newspaper-edition .newspaper-desks__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .newspaper-edition .newspaper-desks__column{border-bottom:1px solid #d8cdbd;padding-bottom:24px;margin-bottom:4px}
+  .newspaper-edition .newspaper-desks__column:nth-child(2){border-right:0;padding-right:0}
+  .newspaper-edition .newspaper-desks__column:nth-child(3){padding-left:0}
+  .newspaper-edition .newspaper-desks__column:nth-last-child(-n+2){border-bottom:0}
+}
+@media(max-width:620px){
+  .newspaper-edition .newspaper-desks{padding-top:22px;padding-bottom:20px}
+  .newspaper-edition .newspaper-desks__heading{display:block}
+  .newspaper-edition .newspaper-desks__heading p{margin-top:9px;font-size:12px}
+  .newspaper-edition .newspaper-desks__grid{grid-template-columns:1fr}
+  .newspaper-edition .newspaper-desks__column,.newspaper-edition .newspaper-desks__column:not(:first-child),.newspaper-edition .newspaper-desks__column:nth-child(3){padding:18px 0 20px;border-right:0;border-bottom:1px solid #d8cdbd;margin:0}
+  .newspaper-edition .newspaper-desks__column:last-child{border-bottom:0}
+  .newspaper-edition .newspaper-desks__item h4{font-size:20px}
+}
