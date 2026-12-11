@@ -373,9 +373,99 @@ def category_page(category,rows):
         body=body.replace('</p></div></div><section class="container category-results">','</p>'+links+'</div></div><section class="container category-results">',1)
         body += BUSINESS_DESK
     return template(title,CATEGORY_DESCRIPTIONS[category],body,css="../assets/",canonical=BASE+"categories/"+TOPICS[category]+".html")
+def topic_page(entries):
+    """One reader-useful guide to the latest actually sourced news topics.
+
+    Search exports supply topic *ideas*, not events, articles or rights.
+    Never invent content or publish 250 thin keyword-targeted pages.
+    """
+    sections=[
+      ("headlines","UK news today and national headlines",
+       "Read the most recent UK government announcements and statistical releases. These are dated source-linked briefs, not a promise of comprehensive live coverage.",
+       ("UK News",),None),
+      ("benefits","Universal Credit, benefits and pensions",
+       "Official UK Department for Work and Pensions updates on support, employment and pensions. Check the original guidance for your own eligibility.",
+       ("UK News",),"Department for Work and Pensions"),
+      ("statistics","UK statistics, economy and employment",
+       "Recently published Office for National Statistics releases. A publication announcement does not itself state whether a figure has risen or fallen.",
+       ("UK News",),"Office for National Statistics"),
+      ("foreign-affairs","Ukraine, Iran and UK foreign affairs",
+       "Official statements from the UK's Foreign, Commonwealth & Development Office. They show the UK government's position, not independent or complete world reporting.",
+       ("UK News",),"Foreign, Commonwealth & Development Office"),
+      ("uk-transport","Airport, rail and transport policy",
+       "Official transport announcements, not live flight arrivals, train departures or airport disruption forecasts.",
+       ("UK News",),"Department for Transport"),
+      ("immigration","UK immigration, visas and rule changes",
+       "Find new Home Office information on student visas, skilled work, settlement and changes that may affect applicants.",
+       ("Immigration","Rule Changes"),None),
+      ("business","UK business and founder news",
+       "Official business announcements, innovation news and verified founder stories. Check deadlines and eligibility on the original source.",
+       ("Business",),None),
+      ("london-traffic","London traffic and transport disruption",
+       "Transport for London updates and road incident reports. Conditions can change rapidly: recheck before travelling.",
+       ("Traffic",),None),
+      ("entertainment","UK entertainment and film news",
+       "Selected dated headlines from credited film publishers; open their original reports for the full story.",
+       ("Entertainment",),None),
+    ]
+    heading='<div class="category-header"><div class="container"><span>UK LIVE BRIEF / TOPICS</span><h1>UK news topics &amp; updates<b>.</b></h1><p>Browse real, dated UK news briefs by subject. This guide uses the stories we have actually verified from approved publishers; it does not reuse competitor news articles or claim live scores, lottery results or weather forecasts.</p></div></div>'
+    live=[]
+    for key,title,explanation,categories,source in sections:
+        found=[e for e in entries if e.get("category") in categories
+               and e.get("article_path")
+               and (source is None or source in str(e.get("source","")))]
+        # Prefer the latest date and do not show duplicated feed URLs within a topic.
+        seen=set();unique=[]
+        for e in sorted(found,key=lambda x:x.get("published_at",""),reverse=True):
+            link=e.get("url","")
+            identifier=(link,e.get("title","")) if e.get("category")=="Traffic" else link
+            if identifier in seen:continue
+            seen.add(identifier);unique.append(e)
+            if len(unique)>=5:break
+        if unique:live.append((key,title,explanation,unique))
+    nav=('<nav class="news-topic-jump" aria-label="Available UK news subjects"><strong>JUMP TO:</strong> '
+         + ' · '.join('<a href="#'+key+'">'+escape(title)+'</a>' for key,title,_,_ in live)
+         +'</nav>') if live else ''
+    sections_html=[]
+    for key,title,explanation,items in live:
+        cards=[]
+        for e in items:
+            url='../stories/'+slug(e)+'.html'
+            date=date_label(e.get("published_at"))
+            source=text(e.get("source"),76)
+            headline=text(e.get("title"),210)
+            brief=snippet(e)
+            cards.append('<article class="category-row category-row--news">'
+                +'<span>'+escape(date)+'</span><div class="category-row__copy">'
+                +'<small>'+escape(source)+'</small>'
+                +'<h3><a href="'+escape(url,quote=True)+'">'+escape(headline)+'</a></h3>'
+                +'<p>'+escape(brief[:210])+'</p>'
+                +'<a class="category-read" href="'+escape(url,quote=True)+'">READ THE SOURCE-LINKED BRIEF ↗</a>'
+                +'</div></article>')
+        sections_html.append('<section class="news-topic-section" id="'+key+'">'
+            +'<h2>'+escape(title)+'</h2><p>'+escape(explanation)+'</p>'
+            +''.join(cards)+'</section>')
+    category_links='<p class="news-topic-always">Explore every news desk: '+(' · '.join(
+        '<a href="../categories/'+escape(slugname,quote=True)+'.html">'+escape(TITLES[category])+'</a>'
+        for category,slugname in TOPICS.items()))+'.</p>'
+    if not live:
+        sections_html.append('<p>No recent verified articles are available from our connected sources at this moment. Browse the permanent news sections or return later; we will not invent events to fill empty topics.</p>')
+    outro=('<section class="news-topic-about"><h2>What this directory covers</h2>'
+      '<p>These subjects were chosen because readers search for UK headlines, benefits, world events, travel, businesses and entertainment. Inclusion depends on a genuine dated item from a permitted source. '
+      'Publication time is not always the time an event happened or a new rule began.</p>'
+      '<p>We do not currently offer live Premier League scores, lottery draws, weather forecasts or airline flight status. '
+      'Searching for a competitor newspaper or service does not mean its content is available here.</p>'
+      '<p>Read more about <a href="../about.html">our editorial approach</a>.</p></section>')
+    body=(heading+'<div class="container category-results news-topic-directory">'
+          +nav+category_links+''.join(sections_html)+outro+'</div>')
+    return template("UK news topics and latest updates",
+        "Explore latest UK news by topic: benefits, immigration, business, official statistics, foreign affairs, transport and entertainment. Verified source links.",
+        body,css="../assets/",canonical=BASE+"categories/topics.html")
+
 def sitemap(entries):
     urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
+    urls.append(BASE+"categories/topics.html")
     urls += [BASE+"stories/"+slug(e)+".html" for e in entries]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(u)+'</loc></url>\n' for u in urls)+'</urlset>\n'
 def main():
@@ -397,9 +487,12 @@ def main():
         matching["rule_detail"]=rule.get("detail","")
         rule["article_path"]="stories/"+slug(matching)+".html"
     if not entries:
-        print("No verified stories; rendering the Business desk with its permanent resources")
+        print("No verified stories; rendering safe permanent news sections and topics")
         CATS.mkdir(exist_ok=True,parents=True)
-        (CATS/"business.html").write_text(category_page("Business",[]),encoding="utf-8")
+        for category,path in TOPICS.items():
+            (CATS/(path+".html")).write_text(category_page(category,[]),encoding="utf-8")
+        (CATS/"topics.html").write_text(topic_page([]),encoding="utf-8")
+        (ROOT/"site"/"sitemap.xml").write_text(sitemap([]),encoding="utf-8")
         return
     load_evidence(entries)
     for e in entries:
@@ -415,6 +508,7 @@ def main():
     for category,path in TOPICS.items():
         subset=[e for e in entries if e.get("category")==category]
         (CATS/(path+".html")).write_text(category_page(category,subset),encoding="utf-8")
+    (CATS/"topics.html").write_text(topic_page(entries),encoding="utf-8")
     (ROOT/"site"/"sitemap.xml").write_text(sitemap(entries),encoding="utf-8")
     FEED.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Created",len(entries),"standalone on-site news pages,",
