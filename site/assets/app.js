@@ -186,8 +186,25 @@ function renderDeskHighlights(items) {
     title.href=desk.url;
     h3.append(title);
     column.append(h3);
-    const relevant=items.filter(desk.test).filter(isFeatureCandidate)
-      .filter(x=>!selected.has(x.url)).slice(0,2);
+    const candidates=items.filter(desk.test)
+      .filter(x=>x.category==='Traffic'||isFeatureCandidate(x))
+      .filter(x=>!selected.has(x.url));
+    // Give policy, economy and culture/travel each a real mix of subjects
+    // instead of allowing a high-frequency feed to occupy both headlines.
+    const preferred={
+      '02 / POLICY':[x=>x.category==='Immigration',x=>x.category==='Rule Changes'],
+      '03 / BUSINESS':[x=>x.category==='Business',x=>x.source==='Office for National Statistics'],
+      '04 / CULTURE & TRAVEL':[x=>x.category==='Entertainment',x=>x.category==='Traffic']
+    }[desk.label]||[];
+    const relevant=[];
+    for(const match of preferred){
+      const story=candidates.find(x=>match(x)&&!relevant.includes(x));
+      if(story)relevant.push(story);
+    }
+    for(const story of candidates){
+      if(relevant.length>=2)break;
+      if(!relevant.includes(story))relevant.push(story);
+    }
     if(!relevant.length)column.append(make('p','No recent verified reports for this desk.','newspaper-desks__empty'));
     for(const story of relevant){
       selected.add(story.url);
