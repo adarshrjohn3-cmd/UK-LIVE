@@ -118,12 +118,32 @@ def date_label(value):
         when=dt.datetime.fromisoformat(str(value).replace("Z","+00:00"))
         return when.strftime("%-d %B %Y")
     except (TypeError,ValueError):return "Date not provided"
+def seo_browser_title(raw):
+    """Short browser title for traffic snapshots; leave full factual H1 intact."""
+    full=text(raw,180)
+    if not full.lower().startswith("london traffic:"):
+        return full
+    traffic=full.split(":",1)[1].strip()
+    subject=traffic.split(" — ",1)[0].strip()
+    issue=traffic.rsplit(" — ",1)[-1].strip() if " — " in traffic else "Update"
+    # Postcodes and multiple boroughs belong in the story body, not the browser tab.
+    road=re.sub(r"\\s*\\([^)]*\\)","",subject).strip()
+    road=re.sub(r"\\s+"," ",road).title()
+    issue=issue[:20].strip()
+    short=f"{road}: {issue}"
+    max_length=60-len(" | UK Live Brief")
+    if len(short)>max_length:
+        road_max=max(16,max_length-len(issue)-2)
+        road=road[:road_max].rsplit(" ",1)[0] if len(road)>road_max else road
+        short=f"{road}: {issue}"
+    return short[:max_length].strip(" -:")
+
 def template(title,description,body,css="../assets/",canonical=None):
-    meta=escape(text(description,270),quote=True)
+    meta=escape(text(description,155),quote=True)
     url=f'<link rel="canonical" href="{escape(canonical,quote=True)}">' if canonical else ""
     return f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#142033"><title>{escape(title)} | UK Live Brief</title>
+<meta name="theme-color" content="#142033"><title>{escape(seo_browser_title(title))} | UK Live Brief</title>
 <meta name="description" content="{meta}">
 <meta property="og:type" content="article"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{meta}">{url}
