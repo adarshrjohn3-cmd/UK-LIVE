@@ -138,12 +138,20 @@ function renderCard(item, i) {
   foot.append(make('span', item.source));
   const footLinks=make('span',undefined,'story-card__foot-links');
   addSourceLink(footLinks,item,item.editorial_ready===true?'READ REPORT':'VIEW SOURCE UPDATE');
-  const primary=make('a','ORIGINAL SOURCE ↗');
+  const originalLabel=item.source==='Film-News.co.uk'?'Read the full article at Film-News.co.uk ↗':
+    item.source==='Filmoria'?'Read the full story at Filmoria ↗':'ORIGINAL SOURCE ↗';
+  const primary=make('a',originalLabel);
   primary.href=item.url;
   primary.target='_blank';
   primary.rel='noopener noreferrer';
   primary.setAttribute('aria-label','Read the original source: '+item.source);
   footLinks.append(primary);
+  if(item.category==='Traffic'&&item.source==='Transport for London'){
+    const credit=make('a','Powered by TfL Open Data');
+    credit.href='https://tfl.gov.uk/info-for/open-data-users';
+    credit.target='_blank';credit.rel='noopener noreferrer';
+    footLinks.append(credit);
+  }
   foot.append(footLinks);
   card.append(foot);
   return card;
