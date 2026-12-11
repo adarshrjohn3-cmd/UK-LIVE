@@ -261,7 +261,8 @@ function isFeatureCandidate(item) {
 
 function renderLead() {
   const homepage=removeBusinessDuplicates(articles.filter(isFeatureCandidate));
-  const first = homepage.find(x=>validPhoto(x)) || homepage[0];
+  // Lead with the most recent evidence-backed article, not an older story solely because it has a photo.
+  const first = homepage[0];
   if (!first) { byId('top-headlines').replaceChildren(make('p','Updates are temporarily unavailable. Check the official links below.','headline-placeholder')); return; }
   const heroArt=byId('lead-story-art');
   const heroCredit=byId('lead-photo-credit');
