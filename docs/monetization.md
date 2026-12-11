@@ -55,3 +55,6 @@ Cards and the quote form are published at `site/advertise.html`. The browser-sid
 - https://www.cambsnews.co.uk/advertise/ (homepage banner around £120/month)
 - https://www.outlineonline.co.uk/advertise-with-us (from £35/week)
 - https://businessquarter.co.uk/advertising-partnerships-media-kit/ (display banners from £150/month)
+
+## Verified payment → advertiser materials → published link → corrections
+The site now includes /advertiser-next-steps.html, optional verified Stripe checkout buttons, a generated per-campaign review page, and an email workflow that checks paid Stripe sessions every 20 minutes. Details: docs/advertiser-fulfilment.md. With no active Stripe links or secure email credentials, payment and automated emails remain OFF. Publisher review of emailed assets and claims remains essential; never treat the optional customer email as automatic proof of payment or an instruction to publish.

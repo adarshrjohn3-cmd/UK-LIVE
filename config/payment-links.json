@@ -1,4 +1,11 @@
 {
-  "instructions": "Use genuine Stripe payment link URLs, only once payment identity, fulfilment email and checkout redirect are configured.",
+  "note": "Disabled until merchant verified, proper tax treatment, active GBP Payment Links, receipt settings, after-payment redirect, and GitHub email credentials have been checked. A configured entry requires package, days, url, stripe_link_id, active:true. Do not enter Stripe API keys here.",
+  "example_disabled": {
+    "package": "category",
+    "days": 7,
+    "url": "https://buy.stripe.com/EXAMPLE_DO_NOT_USE",
+    "stripe_link_id": "plink_EXAMPLE_DO_NOT_USE",
+    "active": false
+  },
   "links": []
 }
