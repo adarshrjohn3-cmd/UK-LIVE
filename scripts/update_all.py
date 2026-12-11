@@ -239,7 +239,12 @@ def main():
         name=p.get('title','').lower()
         descriptive=not name.startswith(('guidance:', 'policy paper:', 'news story:'))
         speciality={'Business':3,'Immigration':2,'Rule Changes':1}.get(p.get('category'),0)
-        return (p.get('published_at',''),speciality,descriptive)
+        # Prefer an identified GOV.UK department when a general GOV search
+        # returns the exact same official URL. This also lets topic sections
+        # correctly attribute the official DWP, FCDO and DfT publisher.
+        publisher=str(p.get('source',''))
+        detailed_source=publisher.startswith('GOV.UK / ')
+        return (p.get('published_at',''),speciality,detailed_source,descriptive)
     for x in sorted(data,key=story_order,reverse=True):
         category=x.get('category')
         if category not in expiry or not core.safe(x.get('url','')):continue
@@ -254,6 +259,11 @@ def main():
         if key in seen:continue
         seen[key]=x;count[category]+=1
         if category=='UK News' and x.get('source')=='Office for National Statistics':ons_count+=1
+    publisher_counts={}
+    for report in seen.values():
+        publisher=str(report.get('source') or 'Unknown')
+        publisher_counts[publisher]=publisher_counts.get(publisher,0)+1
+    print('Published publisher breakdown:',publisher_counts)
     saved.update(items=list(seen.values()),generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                  source_counts=logs,source_errors=errors,
                  sources_warning=saved.get('sources_warning',False) or bool(errors),
