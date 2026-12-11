@@ -167,9 +167,9 @@ def make_rss():
                 ("description","UK news briefs explained clearly, with original sources."),
                 ("language","en-gb")):ET.SubElement(channel,k).text=v
     limit=0
-    # Syndicate editorial news, not dozens of transient roadworks. Readers can
-    # still find travel updates on the website under Travel.
-    editorial=[row for row in doc.get("items",[]) if row.get("category")!="Traffic"]
+    # Only syndicate evidence-backed articles. Routine public notices, listings,
+    # traffic snapshots and publisher-link briefs should not masquerade as news.
+    editorial=[row for row in doc.get("items",[]) if row.get("editorial_ready") is True]
     editorial.sort(key=lambda row: str(row.get("published_at") or ""),reverse=True)
     for row in editorial:
         path=row.get("article_path","")
