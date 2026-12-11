@@ -1,0 +1,23 @@
+name: UK Live Brief Saturday morning site report
+# One-time check on 12 December 2026, 08:10 UTC (08:10 UK time).
+# Reports public publishing health. It cannot measure actual visits.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 8 * * *'
+permissions:
+  contents: read
+  issues: write
+jobs:
+  report-once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Post one-time public site health check to a GitHub issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/morning_site_check.py
