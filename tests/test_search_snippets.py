@@ -45,6 +45,15 @@ class SearchSnippets(unittest.TestCase):
         self.assertIn('<title>'+short+' | UK Live Brief</title>',doc)
         self.assertIn('<h1>'+full+'</h1>',doc)
 
+    def test_long_similar_news_titles_remain_unique_and_short(self):
+        first="Platform for change: Great Western Railway moves into public ownership"
+        second="Platform for change: Great Western Railway moves into public ownership with a new rail commitment"
+        a,b=pages.seo_browser_title(first),pages.seo_browser_title(second)
+        self.assertNotEqual(a,b)
+        self.assertLessEqual(len(a+" | UK Live Brief"),60)
+        self.assertLessEqual(len(b+" | UK Live Brief"),60)
+        self.assertIn("Railway",a+" "+first)
+
     def test_homepage_uses_relevant_news_terms_not_bbc_brand_terms(self):
         homepage=(ROOT/"site/index.html").read_text(encoding="utf-8")
         self.assertIn('UK Live Brief | UK News Today, Weather &amp; Immigration',homepage)
