@@ -147,14 +147,23 @@ def main():
             errors.append(name);print('Source error',name,type(exc).__name__,str(exc)[:150])
     expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,'Traffic':0.10,'Business':120}
     count={category:0 for category in expiry};limits={'Immigration':80,'UK News':70,'Rule Changes':85,'Entertainment':55,'Traffic':60,'Business':45}
-    for x in sorted(data,key=lambda p:p.get('published_at',''),reverse=True):
+    # Prefer meaningful titles and a dedicated Business listing when one URL appears
+    # more than once in different GOV.UK feeds. Keep separate TfL incidents separate.
+    def story_order(p):
+        name=p.get('title','').lower()
+        descriptive=not name.startswith(('guidance:', 'policy paper:', 'news story:'))
+        speciality={'Business':3,'Immigration':2,'Rule Changes':1}.get(p.get('category'),0)
+        return (p.get('published_at',''),speciality,descriptive)
+    for x in sorted(data,key=story_order,reverse=True):
         category=x.get('category')
         if category not in expiry or not core.safe(x.get('url','')):continue
         d=core.date(x.get('published_at'))
         if not d:continue
         age=(now-dt.datetime.fromisoformat(d.replace('Z','+00:00'))).total_seconds()/86400
         if age<-1 or age>expiry[category] or count[category]>=limits[category]:continue
-        key=(x['url'].rstrip('/'),x.get('title','').lower()[:150], 'Business' if category=='Business' else '')
+        # The same GOV.UK URL may appear as both "Guidance: X" and "X".
+        # For Traffic, different incidents share TfL's status URL, so retain titles.
+        key=(x['url'].rstrip('/'),x.get('title','').lower()[:150]) if category=='Traffic' else x['url'].rstrip('/')
         if key in seen:continue
         seen[key]=x;count[category]+=1
     saved.update(items=list(seen.values()),generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),

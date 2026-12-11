@@ -269,6 +269,17 @@ def thumbnail_html(e,href):
     return ('<a class="category-thumb category-thumb--'+classname+'" href="'+escape(href,quote=True)+
             '" aria-label="Read '+escape(text(e.get("title"),100),quote=True)+'">'+visual+'</a>')
 
+IMMIGRATION_GUIDES = """<section class="immigration-hub container" id="visa-guides" aria-labelledby="visa-guides-heading">
+  <div class="immigration-hub__header"><div><span class="section-kicker">IMMIGRATION / GUIDES</span><h2 id="visa-guides-heading">Visa &amp; settlement guides</h2></div><p>Choose your route. Each guide links to official UK government information; check eligibility and effective dates before acting.</p></div>
+  <div class="immigration-hub__grid">
+    <a href="../students.html"><span>01 / STUDY &amp; GRADUATE</span><h3>Student &amp; Graduate visas</h3><p>Student rules and the Graduate Route (PSW).</p></a>
+    <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener noreferrer"><span>02 / WORK</span><h3>Skilled Worker visa</h3><p>Sponsorship, jobs and pay requirements.</p></a>
+    <a href="https://www.gov.uk/uk-family-visa" target="_blank" rel="noopener noreferrer"><span>03 / FAMILY</span><h3>Family visas</h3><p>Partners, children and qualifying relatives.</p></a>
+    <a href="https://www.gov.uk/indefinite-leave-to-remain" target="_blank" rel="noopener noreferrer"><span>04 / SETTLEMENT</span><h3>ILR &amp; settlement</h3><p>Routes and residence requirements.</p></a>
+    <a href="https://www.gov.uk/guidance/online-immigration-status-evisa" target="_blank" rel="noopener noreferrer"><span>05 / DIGITAL STATUS</span><h3>eVisas &amp; UKVI accounts</h3><p>View and prove immigration status.</p></a>
+    <a href="https://www.gov.uk/government/collections/immigration-rules-statement-of-changes" target="_blank" rel="noopener noreferrer"><span>06 / CHANGING RULES</span><h3>Immigration rule changes</h3><p>Statements of Changes and commencement dates.</p></a>
+  </div></section>"""
+
 BUSINESS_DESK = """<div class="container category-results">
   <article class="category-row" id="founders"><span>Founder spotlight</span><div><small>FOUNDERS &amp; ACHIEVEMENTS</small>
     <h2>Nick Broadbent and Tailfin: a Bristol venture earns two King’s Awards</h2>
@@ -295,16 +306,27 @@ def category_page(category,rows):
     cards=[]
     for e in rows:
         href="../stories/"+slug(e)+".html"
-        cards.append(f'<article class="category-row category-row--news"><span>{escape(date_label(e.get("published_at")))}</span>{thumbnail_html(e,href)}<div class="category-row__copy"><small>{escape(text(e.get("source"),55))}</small><h2><a href="{escape(href,quote=True)}">{escape(text(e.get("title"),220))}</a></h2><p>{escape(snippet(e))}</p><a class="category-read" href="{escape(href,quote=True)}">READ EASY NEWS BRIEF ↗</a></div></article>')
-    # Keep archive pages scannable: show the 12 newest first and collapse older items.
+        cards.append(f'<article class="category-row category-row--news"><span>{escape(date_label(e.get("published_at")))}</span>{thumbnail_html(e,href)}<div class="category-row__copy"><small>{escape(text(e.get("source"),55))}</small><h3><a href="{escape(href,quote=True)}">{escape(text(e.get("title"),220))}</a></h3><p>{escape(snippet(e))}</p><a class="category-read" href="{escape(href,quote=True)}">READ EASY NEWS BRIEF ↗</a></div></article>')
+    # Readers see current headlines first; older items are available on demand.
     initial="".join(cards[:12])
     older=("<details class=\"archive-more\"><summary>SHOW "+str(len(cards)-12)+
            " OLDER STORIES <span aria-hidden=\"true\">↓</span></summary><div class=\"archive-more__items\">"+
            "".join(cards[12:])+"</div></details>") if len(cards)>12 else ""
     news_markup=(initial+older) if cards else '<p>No verified stories are currently available for this category.</p>'
-    body=f'<div class="category-header"><div class="container"><span>UK LIVE BRIEF / {escape(category.upper())}</span><h1>{escape(title)}<b>.</b></h1><p>Browse the latest {escape(category.lower())} coverage. Open a headline for a clear summary, then follow its original source.</p></div></div><div class="container category-results"><p class="category-count">{len(rows)} RECENT STORIES</p>{news_markup}</div>'
+    heading="Latest immigration news" if category=="Immigration" else "Latest "+category.lower()+" news"
+    intro=("Immigration news and visa route guidance, clearly organised in one place."
+           if category=="Immigration" else
+           "Latest source-linked "+category.lower()+" coverage. Open any headline for the brief and original evidence.")
+    guides=IMMIGRATION_GUIDES if category=="Immigration" else ""
+    news_id=' id="immigration-news"' if category=="Immigration" else ""
+    body=(f'<div class="category-header"><div class="container"><span>UK LIVE BRIEF / {escape(category.upper())}</span>'
+          f'<h1>{escape(title)}<b>.</b></h1><p>{escape(intro)}</p></div></div>'
+          +guides+
+          f'<section class="container category-results"{news_id}><h2 class="category-news-heading">{escape(heading)}</h2>'
+          f'<p class="category-count">{len(rows)} RECENT STORIES</p>{news_markup}</section>')
     if category=="Business":
-        body=body.replace("</p></div></div><div class=\"container category-results\">","</p><p><a href=\"#founders\">Founder spotlight</a> · <a href=\"#opportunities\">Funding &amp; support</a> · <a href=\"#share-an-idea\">Share an idea</a></p></div></div><div class=\"container category-results\">",1)
+        links='<p class="business-jump-links"><a href="#founders">Founder spotlight</a> · <a href="#opportunities">Funding &amp; support</a> · <a href="#share-an-idea">Share an idea</a></p>'
+        body=body.replace('</p></div></div><section class="container category-results">','</p>'+links+'</div></div><section class="container category-results">',1)
         body += BUSINESS_DESK
     return template(title,f"UK Live Brief latest {title.lower()} with summaries and original sources.",body,css="../assets/",canonical=BASE+"categories/"+TOPICS[category]+".html")
 def sitemap(entries):
