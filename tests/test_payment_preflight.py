@@ -14,7 +14,7 @@ class PaymentPreflightTests(unittest.TestCase):
         self.assertTrue(rows)
         self.assertFalse(any(r["ok"] for r in rows))
         self.assertEqual(len([r for r in rows if r["check"].startswith("Advertising ")]),6)
-        self.assertEqual(len([r for r in rows if r["check"].startswith("Newsletter ")]),3) # two plans and launch switch
+        self.assertEqual(len([r for r in rows if r["check"].startswith("Newsletter ")]),4) # two plans, launch and delivery switches
         self.assertIn("customer billing portal",[r["check"] for r in rows if "billing portal" in r["check"]][0])
         self.assertFalse(any("sk_live_" in r["detail"] or "rk_live_" in r["detail"] for r in rows))
 
