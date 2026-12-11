@@ -24,8 +24,8 @@ OUT=ROOT/"site"/"stories"
 CATS=ROOT/"site"/"categories"
 BASE="https://www.uklivebrief.co.uk/"
 OGL="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-TOPICS={"Immigration":"immigration","UK News":"uk-news","Rule Changes":"rule-changes","Entertainment":"entertainment","Traffic":"traffic"}
-TITLES={"Immigration":"Immigration & visas","UK News":"UK daily news","Rule Changes":"Rule changes & new legislation","Entertainment":"Entertainment news","Traffic":"Traffic & travel"}
+TOPICS={"Immigration":"immigration","UK News":"uk-news","Rule Changes":"rule-changes","Entertainment":"entertainment","Traffic":"traffic","Business":"business"}
+TITLES={"Immigration":"Immigration & visas","UK News":"UK daily news","Rule Changes":"Rule changes & new legislation","Entertainment":"Entertainment news","Traffic":"Traffic & travel","Business":"UK Business & Founders"}
 HEADERS={"User-Agent":"UKLiveBrief/2.1 (https://www.uklivebrief.co.uk/; government content under OGL)",
          "Accept":"application/json"}
 class Paragraphs(HTMLParser):
@@ -51,7 +51,7 @@ def text(s,limit=1600):
     return re.sub(r"\s+"," ",unescape(raw)).strip()[:limit]
 def slug(entry):
     title=re.sub(r"[^a-z0-9]+","-",text(entry.get("title",""),120).lower()).strip("-")[:74].strip("-")
-    sig=hashlib.sha256((entry.get("url","")+entry.get("title","")).encode()).hexdigest()[:10]
+    sig=hashlib.sha256((entry.get("url","")+entry.get("title","")+("Business" if entry.get("category")=="Business" else "")).encode()).hexdigest()[:10]
     return (title or "update")+"-"+sig
 def source_read(entry):
     """Extract official GOV.UK metadata and short paragraph selection, not third party reporting."""
@@ -128,7 +128,7 @@ def template(title,description,body,css="../assets/",canonical=None):
 </head><body><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
 <header class="site-header"><div class="container masthead">
 <a class="wordmark" href="../" aria-label="UK Live Brief"><span class="wordmark__uk">UK<span class="wordmark__slash">/</span></span><span class="wordmark__rest">LIVE<span>BRIEF</span></span><span class="wordmark__period">.</span></a><a class="header-link" href="../contact.html">SEND A STORY TIP ↗</a>
-</div></header><nav class="primary-nav"><div class="container primary-nav__inner"><a href="../">HOME</a><a href="../categories/immigration.html">IMMIGRATION</a><a href="../categories/uk-news.html">UK NEWS</a><a href="../categories/rule-changes.html">RULE CHANGES</a><a href="../categories/entertainment.html">ENTERTAINMENT</a><a href="../categories/traffic.html">TRAFFIC</a><a href="../students.html">STUDENT &amp; PSW</a></div></nav>
+</div></header><nav class="primary-nav"><div class="container primary-nav__inner"><a href="../">HOME</a><a href="../categories/immigration.html">IMMIGRATION</a><a href="../categories/business.html">BUSINESS</a><a href="../categories/uk-news.html">UK NEWS</a><a href="../categories/rule-changes.html">RULE CHANGES</a><a href="../categories/entertainment.html">ENTERTAINMENT</a><a href="../categories/traffic.html">TRAFFIC</a><a href="../students.html">STUDENT &amp; PSW</a></div></nav>
 <main id="main">{body}</main>
 <footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
 </body></html>"""
@@ -164,6 +164,8 @@ def article(e):
         else:
             content.append('<section><h2>What we can verify</h2><p>'+escape(desc)+'</p><p>The source document did not provide enough automatically verified detail for a fuller summary. We do not invent missing facts.</p></section>')
         content.append('<section><h2>What it means for readers</h2><p>This is the publication date. If a visa, employment or other legal rule is involved, its implementation date and transitional arrangements may be different. Check the source document before acting.</p></section>')
+    elif category=="Business":
+        content.append('<section><h2>Why this is on our radar</h2><p>This update was published by '+escape(source)+'. If it announces money, business support or a new scheme, check official eligibility and whether applications are open before making plans. The announcement is not an award or funding decision for individual readers.</p></section>')
     elif category=="Rule Changes":
         content.append('<section><h2>What has been published?</h2><p>'+escape(title)+' appears in the UK legislation feed dated '+escape(published)+'. This is a publication notice, not confirmation that all provisions have commenced.</p><p>Different provisions of an instrument can come into force at different times, and legal extent can differ between England, Wales, Scotland and Northern Ireland. Verify the commencement and geographical extent in the original legislative text.</p></section>')
     elif category=="Traffic":
@@ -173,13 +175,34 @@ def article(e):
         content.append('<section><h2>The story in brief</h2><p>Film-News.co.uk published this headline on '+escape(published)+'. '+escape(permitted or 'The RSS headline is the only information currently supplied under the publisher’s permitted syndication terms.')+'</p></section>')
         content.append('<section><h2>What is confirmed?</h2><p>This is a source-attributed entertainment news brief, not a full reproduction of the publisher’s article. Further details have not been independently verified, and UK Live Brief will not invent them.</p><p>We may publish a fuller independently reported article when there is enough verified information and appropriate content rights.</p></section>')
     content.append('</div><aside class="article-sidebar"><div class="article-source-box"><small>TRANSPARENCY DESK</small><h3>Original source</h3><p>'+escape(source)+'<br>Published '+escape(published)+'</p>'+source_a)
-    if category in ("Immigration","UK News","Rule Changes"):
+    if category in ("Immigration","UK News","Rule Changes","Business"):
         content.append('<p class="article-license">Contains public-sector information licensed under the <a href="'+OGL+'" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>, except where otherwise stated. Edited and presented by UK Live Brief.</p>')
     elif category=="Entertainment":
         content.append('<p class="article-license">Film-News.co.uk reporting remains copyrighted. This page is a summary, not the full publisher article.</p>')
     content.append('<a href="../contact.html" class="article-correct">Found an error? Contact us ↗</a></div></aside></div>')
     body='<div class="article-shell container">'+''.join(content)+'</div>'
     return template(title,desc,body,canonical=BASE+"stories/"+slug(e)+".html")
+BUSINESS_DESK = """<div class="container category-results">
+  <article class="category-row" id="founders"><span>Founder spotlight</span><div><small>FOUNDERS &amp; ACHIEVEMENTS</small>
+    <h2>Nick Broadbent and Tailfin: a Bristol venture earns two King’s Awards</h2>
+    <p>Engineer and product designer Nick Broadbent founded Bristol cycling-equipment company Tailfin. In May 2026, the Department for Business and Trade named it as the company recognised with two King’s Awards for Enterprise that year: Innovation and International Trade.</p>
+    <h3>A lesson for a first launch</h3>
+    <p>Start with a problem you can watch customers struggle with. Test a small version with the people who face it, then ask what they would actually pay for. That’s our takeaway, not a quote from Broadbent or a promise of similar results.</p>
+    <p><a href="https://www.gov.uk/government/news/british-businesses-celebrated-as-the-kings-awards-for-enterprise-mark-their-60th-anniversary">DBT announcement</a> · <a href="https://www.thegazette.co.uk/sites/public/document/kings-award-enterprise-2026-official-press-book-v2.pdf">Official award citations</a> · <a href="https://www.mvcgroup.com/en/mvc-group-acquires-tailfin-entering-the-premium-bikepacking-sector">MVC Group on the founder and company</a></p>
+  </div></article>
+  <article class="category-row" id="opportunities"><span>New ventures</span><div><small>FUNDING &amp; SUPPORT</small>
+    <h2>Find support for your next step</h2>
+    <p>Use the official directories to look for grants, loans and local business support. An award recognises a particular achievement; a directory listing is not a recommendation or regulatory approval. Check deadlines, eligibility and costs with the provider.</p>
+    <p><a href="https://www.gov.uk/business-finance-support">Find business finance and support</a> · <a href="https://www.gov.uk/kings-awards-for-enterprise">King’s Awards official guidance</a></p>
+  </div></article>
+  <article class="category-row" id="share-an-idea"><span>Reader ideas</span><div><small>SHARE A VENTURE OR LESSON</small>
+    <h2>Pitch a business idea or founder story</h2>
+    <p>Tell us the problem, who it affects, what you've tried and what another founder could learn. For an award, launch or other milestone, include a link we can check. We review pitches before deciding what to feature; nothing is automatically published on UK Live Brief.</p>
+    <p><strong>The pitch form posts to a public GitHub issue immediately.</strong> Only share information you have permission to make public. Do not include confidential ideas, contact details or financial records.</p>
+    <p><a class="category-read" href="https://github.com/adarshrjohn3-cmd/UK-LIVE/issues/new?template=business-story.yml">OPEN PUBLIC BUSINESS PITCH FORM ↗</a></p>
+  </div></article>
+</div>"""
+
 def category_page(category,rows):
     title=TITLES[category]
     cards=[]
@@ -187,6 +210,9 @@ def category_page(category,rows):
         href="../stories/"+slug(e)+".html"
         cards.append(f'<article class="category-row"><span>{escape(date_label(e.get("published_at")))}</span><div><small>{escape(text(e.get("source"),55))}</small><h2><a href="{escape(href,quote=True)}">{escape(text(e.get("title"),220))}</a></h2><p>{escape(snippet(e))}</p><a class="category-read" href="{escape(href,quote=True)}">READ UK LIVE BRIEF ARTICLE ↗</a></div></article>')
     body=f'<div class="category-header"><div class="container"><span>UK LIVE BRIEF / THE NEWS DESK</span><h1>{escape(title)}<b>.</b></h1><p>Source-checked updates with summaries and individual articles on our website. Each publication links to its original evidence.</p></div></div><div class="container category-results"><p class="category-count">{len(rows)} RECENT STORIES</p>{"".join(cards) if cards else "<p>No verified stories are currently available for this category.</p>"}</div>'
+    if category=="Business":
+        body=body.replace("Each publication links to its original evidence.</p>", "Each publication links to its original evidence.</p><p><a href=\"#founders\">Founder spotlight</a> · <a href=\"#opportunities\">Funding &amp; support</a> · <a href=\"#share-an-idea\">Share an idea</a></p>",1)
+        body += BUSINESS_DESK
     return template(title,f"UK Live Brief latest {title.lower()} with summaries and original sources.",body,css="../assets/",canonical=BASE+"categories/"+TOPICS[category]+".html")
 def sitemap(entries):
     urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html"]
@@ -197,7 +223,9 @@ def main():
     data=json.loads(FEED.read_text())
     entries=[e for e in data.get("items",[]) if e.get("category") in TOPICS and e.get("url") and e.get("title")]
     if not entries:
-        print("No stories, leaving previously generated pages intact")
+        print("No verified stories; rendering the Business desk with its permanent resources")
+        CATS.mkdir(exist_ok=True,parents=True)
+        (CATS/"business.html").write_text(category_page("Business",[]),encoding="utf-8")
         return
     load_evidence(entries)
     for e in entries:
