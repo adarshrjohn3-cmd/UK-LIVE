@@ -1,0 +1,29 @@
+name: UK Live Brief verified paid morning newsletter
+on:
+  workflow_dispatch:
+  schedule:
+    # 07:07 UK in both GMT and BST; the script verifies Europe/London time.
+    - cron: '7 6,7 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: uk-live-brief-paid-newsletters
+  cancel-in-progress: false
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and send due paid UK news newsletters
+        env:
+          UKLB_STRIPE_SECRET_KEY: ${{ secrets.UKLB_STRIPE_SECRET_KEY }}
+          UKLB_NEWS_PERSONALISED_PRICE_ID: ${{ secrets.UKLB_NEWS_PERSONALISED_PRICE_ID }}
+          UKLB_NEWS_COMPLETE_PRICE_ID: ${{ secrets.UKLB_NEWS_COMPLETE_PRICE_ID }}
+          UKLB_SMTP_HOST: ${{ secrets.UKLB_SMTP_HOST }}
+          UKLB_SMTP_USER: ${{ secrets.UKLB_SMTP_USER }}
+          UKLB_SMTP_PASSWORD: ${{ secrets.UKLB_SMTP_PASSWORD }}
+        run: python scripts/daily_newsletter.py
