@@ -33,7 +33,7 @@ class OfficialDepartmentFeeds(unittest.TestCase):
         self.assertEqual(rows[0]["category"],"UK News")
         self.assertEqual(rows[0]["source"],"GOV.UK / Department for Work and Pensions")
         self.assertEqual(rows[0]["url"],"https://www.gov.uk/government/news/universal-credit-support")
-        self.assertIn("original",rows[0]["note"].lower())
+        self.assertIn("not proof",rows[0]["note"].lower())
 
     def test_fcdos_only_official_foreign_affairs(self):
         data={"results":[
