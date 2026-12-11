@@ -1,0 +1,24 @@
+/* Clear ads, no third-party trackers or externally supplied creative. */
+.ad-head{background:#142033;color:white;padding:65px 0}
+.ad-head h1{font:600 clamp(39px,5vw,65px)/1.07 Newsreader,Georgia,serif;letter-spacing:-.04em;max-width:900px;margin:17px 0}
+.ad-head p{font-size:15px;line-height:1.8;max-width:750px;color:#d4dce5;margin-bottom:25px}
+.ad-head .section-kicker{color:#f9b0a3}
+.ad-info{padding-top:49px;padding-bottom:75px}
+.ad-info>h2,.ad-columns h2{font:600 35px/1.15 Newsreader,Georgia,serif;color:#142033;margin:0 0 14px}
+.ad-info p{line-height:1.75;color:#576775;font-size:14px}
+.ad-formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:27px 0 43px}
+.ad-formats article{border:1px solid #e0e5e9;background:#f6f8fa;padding:25px}
+.ad-formats span{font-size:10px;color:#bb3930;font-weight:800;letter-spacing:.1em}
+.ad-formats h3{font:600 26px/1.15 Newsreader,Georgia,serif;margin:14px 0 10px;color:#142033}
+.ad-formats p{font-size:13px;margin:0}
+.ad-columns{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:2px solid #142033;padding-top:35px}
+.ad-fine{font-size:12px;border-top:1px solid #e0e5e9;margin-top:39px;padding-top:16px}
+.ad-fine a{text-decoration:underline;color:#bb3930}
+.ad-placement{background:#f5f7f8;border-left:3px solid #be4034;border-top:1px solid #dce4e9;border-bottom:1px solid #dce4e9;padding:19px 22px;margin:30px auto;max-width:1250px}
+.ad-placement__label{font-size:10px;font-weight:800;letter-spacing:.11em;color:#ae352e}
+.ad-placement h2{font:600 26px/1.17 Newsreader,Georgia,serif;margin:7px 0;color:#142033}
+.ad-placement p{font-size:13px;line-height:1.65;color:#586777;margin:5px 0}
+.ad-placement a{font-size:11px;font-weight:800;color:#b93d32;text-decoration:underline;text-underline-offset:3px}
+.ad-placement--house{display:flex;justify-content:space-between;align-items:center;gap:20px;border-left-color:#142033}
+.ad-placement--house p{margin:4px 0 0}
+@media(max-width:760px){.ad-formats,.ad-columns{grid-template-columns:1fr}.ad-head{padding:45px 0}.ad-placement--house{display:block}.ad-placement--house>a{display:inline-block;margin-top:15px}.ad-info{padding-top:35px}}
