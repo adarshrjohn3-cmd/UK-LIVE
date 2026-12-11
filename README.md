@@ -11,6 +11,7 @@ GitHub Actions runs `scripts/update_all.py` twice per hour (at minute 13 and 43 
 | Website category | Source | Limitations |
 |---|---|---|
 | Immigration | GOV.UK Home Office, UKVI and Student/Graduate search | Search and feeds don't guarantee every change. Always verify effective dates. |
+| Business | Department for Business and Trade and Innovate UK via GOV.UK; editor-curated founder spotlight, opportunities and reader pitches | Not a comprehensive commercial-news or grant listing. Submissions are public on GitHub and require editorial review before any UK Live Brief article. |
 | UK News | Cross-department GOV.UK official publications | Government announcements, not a comprehensive general-newspaper service. |
 | Rule Changes | legislation.gov.uk new legislation Atom feed | Publication is not commencement. UK, England, Wales, Scotland and Northern Ireland legislation can differ. |
 | Entertainment | Film-News.co.uk RSS headline feed | Headlines and direct links only, no photos, full text or copied articles. Subject to publisher feed terms and availability. |
