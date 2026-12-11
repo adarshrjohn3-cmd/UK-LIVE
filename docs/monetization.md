@@ -41,3 +41,17 @@ The on-site form at `advertise.html#request-quote` creates a prefilled email add
 
 ## Syndication
 RSS at `feed.xml` now prioritises up to 60 recent non-traffic articles, reducing routine roadworks in public news syndication. Traffic remains available in the Travel section on the website. The advertising page is included in `sitemap.xml`.
+
+## Public introductory rate card (11 December 2026)
+- **Category section banner:** £19 per 7 consecutive days; £49 per 28 consecutive days.
+- **Homepage mid-page banner:** £29 per 7 days; £79 per 28 days.
+- **Article-page site-wide banner:** £39 per 7 days; £99 per 28 days.
+
+These are launch prices chosen for a growing website with no independently verified visitor totals. They are not CPM-based or guarantees of impressions, leads or clicks. Any legally applicable VAT is confirmed before charging. Custom projects require an individual quotation. No unapproved paid article/advertorial package is offered.
+
+Cards and the quote form are published at `site/advertise.html`. The browser-side `site/assets/advertise.js` reads the current rates from the card elements and includes an indicative figure in the private email enquiry. **No checkout or payment is triggered**; financial terms and advertiser suitability require confirmation. Category ads are positioned before the news listings by `scripts/monetize_build.py`, and paid display banners remain clearly labelled ADVERTISEMENT and separated from news editorial.
+
+2026 comparable public UK publisher examples for background (not audience-equivalent benchmarks):
+- https://www.cambsnews.co.uk/advertise/ (homepage banner around £120/month)
+- https://www.outlineonline.co.uk/advertise-with-us (from £35/week)
+- https://businessquarter.co.uk/advertising-partnerships-media-kit/ (display banners from £150/month)

@@ -6,6 +6,30 @@ document.addEventListener('DOMContentLoaded',()=>{
   const form=document.getElementById('sponsor-enquiry');
   if(!form)return;
   const status=document.getElementById('enquiry-status');
+  const estimate=document.getElementById('advertising-estimate');
+  const placement=form.elements.namedItem('placement');
+  const duration=form.elements.namedItem('duration');
+  const selectedRate=()=>{
+    const option=Array.from(document.querySelectorAll('.ad-rate-card')).find(card=>card.dataset.package===placement.value);
+    const days=duration.value;
+    if(!option||!['7','28'].includes(days)) return null;
+    const amount=days==='7'?Number(option.dataset.price7):Number(option.dataset.price28);
+    if(!Number.isInteger(amount)||amount<=0)return null;
+    return {amount,days};
+  };
+  const updateEstimate=()=>{
+    const rate=selectedRate();
+    if(estimate)estimate.textContent=rate
+      ? 'Published introductory price: £'+rate.amount+' for '+rate.days+' consecutive days. Subject to suitability, availability and any legally applicable VAT.'
+      : 'Custom package: enquire for a quotation. No payment is taken here.';
+  };
+  for(const control of [placement,duration])control.addEventListener('change',updateEstimate);
+  document.querySelectorAll('[data-select-placement]').forEach(link=>link.addEventListener('click',()=>{
+    placement.value=link.dataset.selectPlacement;
+    duration.value='28';
+    updateEstimate();
+  }));
+  updateEstimate();
   form.addEventListener('submit',event=>{
     event.preventDefault();
     if(!form.reportValidity())return;
@@ -20,14 +44,16 @@ document.addEventListener('DOMContentLoaded',()=>{
       'Organisation: '+value('organisation'),
       'Contact email: '+value('email'),
       'Organisation website: '+(value('website')||'Not supplied'),
-      'Preferred placement: '+value('placement'),
-      'Campaign duration: '+value('duration'),
+      'Preferred placement: '+(placement.selectedOptions[0]?.textContent||value('placement')),
+      'Campaign duration: '+(duration.selectedOptions[0]?.textContent||value('duration')),
+      'Preferred category: '+(value('category')||'Not applicable'),
+      'Published indicative placement price: '+(selectedRate()?'£'+selectedRate().amount+' for '+selectedRate().days+' days':'Custom quotation required'),
       'Business sector: '+(value('sector')||'Not supplied'),
       '',
       'What I would like to promote:',
       value('summary')||'Please contact me to discuss.',
       '',
-      'Please confirm suitability, availability, your quotation and payment terms.',
+      'Please confirm suitability, placement availability, any VAT, your final quotation and payment terms.',
       '',
       'I understand this is an enquiry, not an advertisement booking or payment.'
     ].join('\n');

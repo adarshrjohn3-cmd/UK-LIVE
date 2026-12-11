@@ -14,12 +14,32 @@
 <main id="main">
 <section class="ad-head"><div class="container"><span class="section-kicker">PARTNER WITH UK LIVE BRIEF</span><h1>Advertise with an independent UK news briefing site.</h1><p>Reach readers interested in UK news, immigration, business, legislation, entertainment and travel. We offer clear commercial disclosures and simple sponsorship placements.</p><a class="inside-button" href="#request-quote">REQUEST ADVERTISING INFORMATION ↗</a></div></section>
 <section class="container ad-info">
-<h2>Available sponsorship formats</h2><p>Advertising options are subject to availability, audience suitability, written terms, and verification of payment. We don't advertise unverified readership figures or promise clicks or sales.</p>
-<div class="ad-formats">
-<article><span>01 / HOMEPAGE</span><h3>Homepage sponsor</h3><p>A separated, labelled advertisement among UK Live Brief's news coverage.</p></article>
-<article><span>02 / CATEGORY</span><h3>Topic sponsorship</h3><p>A relevant advertisement on a category page, for example Business or Immigration.</p></article>
-<article><span>03 / ARTICLE</span><h3>News brief placement</h3><p>An advertisement below an article, clearly separate from the journalistically presented brief.</p></article>
+<div class="ad-rate-intro">
+<span class="section-kicker">INTRODUCTORY UK ADVERTISING RATE CARD</span>
+<h2>Simple, fixed advertising prices.</h2>
+<p>Choose where your business appears and how long the advertisement runs. These are <strong>launch rates for placements</strong>, not promises of traffic, clicks, enquiries or sales. Our readership is still developing.</p>
 </div>
+<div class="ad-formats ad-rate-grid" aria-label="Advertising placement price packages">
+<article class="ad-rate-card" data-package="category" data-price-7="19" data-price-28="49">
+<span>01 / TARGETED ADVERTISING</span><h3>Category page banner</h3>
+<p>One relevant news section of your choice, such as Immigration, Business, UK News, Travel, Rule Changes or Entertainment. Displayed above that section's story listings.</p>
+<div class="ad-rate-card__prices"><div><small>7 days</small><strong>£19</strong></div><div><small>28 days</small><strong>£49</strong></div></div>
+<a class="ad-rate-card__cta" href="#request-quote" data-select-placement="category">CHOOSE CATEGORY AD ↗</a>
+</article>
+<article class="ad-rate-card ad-rate-card--featured" data-package="home" data-price-7="29" data-price-28="79">
+<span>02 / HOMEPAGE ADVERTISING</span><h3>Homepage display banner</h3>
+<p>A clearly labelled advertisement on the UK Live Brief homepage, placed after the latest news section. The homepage slot is not a top-of-page takeover.</p>
+<div class="ad-rate-card__prices"><div><small>7 days</small><strong>£29</strong></div><div><small>28 days</small><strong>£79</strong></div></div>
+<a class="ad-rate-card__cta" href="#request-quote" data-select-placement="home">CHOOSE HOMEPAGE AD ↗</a>
+</article>
+<article class="ad-rate-card" data-package="articles" data-price-7="39" data-price-28="99">
+<span>03 / WIDER WEBSITE COVERAGE</span><h3>Article-page banner</h3>
+<p>One clearly separated advertisement displayed below news briefs across the site's generated article pages. This is <strong>not</strong> a sponsored editorial article.</p>
+<div class="ad-rate-card__prices"><div><small>7 days</small><strong>£39</strong></div><div><small>28 days</small><strong>£99</strong></div></div>
+<a class="ad-rate-card__cta" href="#request-quote" data-select-placement="articles">CHOOSE ARTICLE BANNER ↗</a>
+</article>
+</div>
+<p class="ad-rate-notice">All prices are in GBP for the stated number of consecutive calendar days. Any legally applicable VAT will be explained before payment. Creative assets, dates and advertising claims require approval. Placement may be shared with other advertisers; no exclusivity or minimum views are included. Custom campaigns are quoted individually.</p>
 <div class="ad-columns"><div><section class="ad-enquiry" id="request-quote" aria-labelledby="enquiry-heading">
 <h2 id="enquiry-heading">Request an advertising quote</h2>
 <p>Tell us what you want to advertise. We will open a prepared email in your email app; nothing is sent or stored by this website until you choose to send it.</p>
@@ -28,13 +48,15 @@
 <label>Business or organisation name <span aria-hidden="true">*</span><input type="text" name="organisation" maxlength="100" autocomplete="organization" required placeholder="Your organisation"></label>
 <label>Contact email <span aria-hidden="true">*</span><input type="email" name="email" maxlength="140" autocomplete="email" required placeholder="name@example.com"></label>
 <label>Business website <input type="url" name="website" maxlength="200" placeholder="https://example.com" inputmode="url"></label>
-<label>Preferred placement <select name="placement" required><option value="">Choose a placement</option><option value="Homepage sponsor">Homepage sponsor</option><option value="Business section">Business section</option><option value="Immigration section">Immigration section</option><option value="Other category">Other news category</option><option value="Article sponsorship">Article sponsorship</option><option value="Not sure">Recommend a placement</option></select></label>
-<label>Campaign duration <select name="duration"><option value="Not sure">Not sure yet</option><option value="One week">One week</option><option value="Two weeks">Two weeks</option><option value="Four weeks">Four weeks</option><option value="Ongoing enquiry">Ongoing enquiry</option></select></label>
+<label>Preferred placement <span aria-hidden="true">*</span><select name="placement" required><option value="">Choose a placement</option><option value="category">Category page banner</option><option value="home">Homepage display banner</option><option value="articles">Article-page banner</option><option value="custom">Custom campaign / recommend a placement</option></select></label>
+<label>Campaign duration <span aria-hidden="true">*</span><select name="duration" required><option value="28">28 days</option><option value="7">7 days</option><option value="custom">Custom duration - request quote</option></select></label>
+<label>Preferred category (category banners only) <select name="category"><option value="">Choose later / not applicable</option><option value="Immigration">Immigration &amp; visas</option><option value="Business">Business</option><option value="UK News">UK News</option><option value="Rule Changes">Rule Changes</option><option value="Traffic">Travel &amp; traffic</option><option value="Entertainment">Entertainment</option></select></label>
 <label>Business sector <input type="text" name="sector" maxlength="100" placeholder="e.g. education, local services"></label>
 </div>
+<p class="ad-enquiry__estimate" id="advertising-estimate" role="status" aria-live="polite">Choose a placement to see the published launch price.</p>
 <label class="ad-enquiry__message">What would you like to promote? <textarea name="summary" maxlength="450" rows="3" placeholder="A short description of the service or campaign, without personal or sensitive information."></textarea></label>
 <button class="inside-button" type="submit">PREPARE PRIVATE EMAIL ENQUIRY ↗</button>
-<p class="ad-enquiry__note" id="enquiry-status" role="status" aria-live="polite">No account is needed. No card payment is requested at this stage. A quote and suitability review come first.</p>
+<p class="ad-enquiry__note" id="enquiry-status" role="status" aria-live="polite">The form prepares a private email. No card payment is taken or booking made at this stage. We confirm availability, suitability and final invoicing before payment.</p>
 </form>
 </section>
 <section class="ad-booking-process" aria-labelledby="booking-process-heading"><h2 id="booking-process-heading">How sponsorship booking works</h2>
