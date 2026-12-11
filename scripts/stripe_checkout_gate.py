@@ -19,6 +19,7 @@ import re
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/"site"
 NEWS=SITE/"data/newsletter-links.json"
+NEWS_SOURCE=ROOT/"config/newsletter-payment-links.json"
 ADS=SITE/"data/payment-links.json"
 AD_SOURCE=ROOT/"config/payment-links.json"
 MERCHANT="acct_1UlRVeP0Rdk9gRQx"
@@ -128,7 +129,8 @@ def main():
         print("Merchant not verified: public payment buttons remain disabled.")
 
     # Source config must never make checkout live on its own.
-    source=read(NEWS)
+    # Read the authoring configuration; never reuse sanitised last-build output.
+    source=read(NEWS_SOURCE)
     plans=source.get("plans",{})
     if not isinstance(plans,dict):
         plans={}
