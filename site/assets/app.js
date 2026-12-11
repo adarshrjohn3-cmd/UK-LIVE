@@ -78,9 +78,15 @@ function renderTodayRules(feed){
     if(!rule||!safeRuleUrl(rule.url))continue;
     const article=make('article',undefined,'today-rule');
     const status=make('span',rule.status||'Newly published · check commencement','today-rule__status');
-    article.append(status,make('h3',rule.title||'Official rule update'),make('p',rule.detail||'Read the official publication for dates and territorial extent.'));
-    const source=make('a','READ OFFICIAL DOCUMENT ↗','today-rule__link');
-    source.href=rule.url;source.target='_blank';source.rel='noopener noreferrer';
+    const local=localArticle(rule);
+    const heading=make('h3');
+    const headlink=make('a',rule.title||'Official rule update');headlink.href=local||rule.url;
+    if(!local){headlink.target='_blank';headlink.rel='noopener noreferrer';}
+    heading.append(headlink);
+    article.append(status,heading,make('p',rule.detail||'Read the summary for the key facts and source document.'));
+    const source=make('a',local?'READ SIMPLE NEWS BRIEF ↗':'READ OFFICIAL DOCUMENT ↗','today-rule__link');
+    source.href=local||rule.url;
+    if(!local){source.target='_blank';source.rel='noopener noreferrer';}
     article.append(source);container.append(article);
   }
   empty.hidden=container.children.length>0;
@@ -115,7 +121,7 @@ function renderCard(item, i) {
   card.append(note);
   const foot = make('div',undefined,'story-card__foot');
   foot.append(make('span', item.source));
-  addSourceLink(foot,item,'READ FULL STORY');
+  addSourceLink(foot,item,'READ EASY SUMMARY');
   card.append(foot);
   return card;
 }
@@ -159,7 +165,7 @@ function renderLead() {
   byId('lead-kind').textContent = first.kind || 'GOV.UK UPDATE';
   byId('lead-summary').textContent = first.abstract || first.brief || first.note || 'Open our story to see the original source and supporting details.';
   const leadLink = byId('lead-link'); leadLink.href = localArticle(first) || first.url;
-  if(localArticle(first)){leadLink.removeAttribute('target');leadLink.removeAttribute('rel');leadLink.firstChild.textContent='READ UK LIVE BRIEF ARTICLE ';}
+  if(localArticle(first)){leadLink.removeAttribute('target');leadLink.removeAttribute('rel');leadLink.firstChild.textContent='READ EASY NEWS BRIEF ';}
   const parent=byId('top-headlines'); parent.replaceChildren();
   const rest=articles.filter(x=>x.url!==first.url&&x.category!=='Traffic').slice(0,4);
   if (!rest.length) {parent.append(make('p','More source-linked headlines will appear after the next update.','headline-placeholder'));return;}

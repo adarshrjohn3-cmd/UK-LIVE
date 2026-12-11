@@ -97,18 +97,14 @@ def load_evidence(entries):
             entry["source_last_updated"]=metadata.get("updated_at")
 def snippet(entry):
     category=entry.get("category","UK News")
-    title=text(entry.get("title"),170)
     abstract=text(entry.get("abstract"),460)
     note=text(entry.get("note"),370)
+    if entry.get("rule_detail"):return text(entry.get("rule_detail"),460)
+    if category=="Traffic":return text(entry.get("traffic_detail"),460) or note or "TfL has listed a disruption; check live travel status."
+    if category=="Entertainment":return text(entry.get("brief"),350) or "The publisher has listed this story. Read its original report for the full details."
     if abstract:return abstract
-    if category=="Entertainment":
-        first=text(entry.get("brief"),240)
-        return first or "Film-News.co.uk published this entertainment headline. Further reporting details have not been independently verified by UK Live Brief."
-    if category=="Traffic":
-        return note or "Transport for London has listed this road or transport disruption. Its status may change during the day."
-    if category=="Rule Changes":
-        return "This item is listed in the UK legislation publication feed. Check the original instrument for when its provisions take effect."
-    return note or "This update is listed in an official UK government feed. Read the evidence and reference below."
+    if category=="Rule Changes":return "A legislative document has been published. Its publication date is not necessarily when its rules take effect."
+    return note or "This news item appears in an official feed. The original source is linked below."
 def date_label(value):
     try:
         when=dt.datetime.fromisoformat(str(value).replace("Z","+00:00"))
@@ -146,32 +142,38 @@ def article(e):
     source=text(e.get("source"),80);published=date_label(e.get("published_at"))
     source_url=e.get("url","")
     safeurl=source_url.startswith("https://") and urllib.parse.urlsplit(source_url).hostname in (
-      "www.gov.uk","gov.uk","www.legislation.gov.uk","legislation.gov.uk",
+      "www.gov.uk","gov.uk","assets.publishing.service.gov.uk","www.legislation.gov.uk","legislation.gov.uk",
       "www.film-news.co.uk","film-news.co.uk","tfl.gov.uk","www.tfl.gov.uk")
-    source_a=f'<a href="{escape(source_url,quote=True)}" target="_blank" rel="noopener noreferrer">View original source ↗</a>' if safeurl else ""
+    label="Read official document" if category in ("Immigration","UK News","Rule Changes") else "Read original report"
+    source_a=f'<a href="{escape(source_url,quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>' if safeurl else ""
     content=[f'<nav class="story-breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> <span>›</span> <a href="../categories/{TOPICS[category]}.html">{escape(category)}</a> <span>›</span> Article</nav>',
-      f'<header class="article-header"><div class="article-meta"><span>{escape(category.upper())}</span><span>{escape(published.upper())}</span><span>{escape(source.upper())}</span></div><h1>{escape(title)}</h1><p class="article-deck">{escape(desc)}</p><div class="article-byline">UK Live Brief · Source-linked summary · <time>{escape(published)}</time></div></header>',
+      f'<header class="article-header"><div class="article-meta"><span>{escape(category.upper())}</span><span>{escape(published.upper())}</span><span>{escape(source.upper())}</span></div><h1>{escape(title)}</h1><p class="article-deck">A short, easy-to-read explanation grounded in the original source.</p><div class="article-byline">UK Live Brief · Source-linked news brief · <time>{escape(published)}</time></div></header>',
       photo_html(e),
       '<div class="article-layout"><div class="article-body">',
-      '<section><h2>At a glance</h2><p>'+escape(desc)+'</p></section>']
+      '<section class="article-summary"><span class="article-eyebrow">THE NEWS IN PLAIN ENGLISH</span><h2>In brief</h2><p>'+escape(desc)+'</p></section>']
     if category in ("Immigration","UK News"):
-        content.append('<section><h2>What happened?</h2><p>On '+escape(published)+', '+escape(source)+' published an update titled '+escape(title)+'. The details below are drawn from the official government publication and are not independent legal advice.</p></section>')
+        content.append('<section><h2>What is confirmed?</h2><p>'+escape(source)+' published this update on '+escape(published)+'. The supporting details below come directly from its official publication.</p></section>')
         excerpts=e.get("official_extracts") or []
         if excerpts:
-            content.append('<section><h2>What the official document says</h2><p class="official-label">Official text extracts · GOV.UK · reused under the Open Government Licence v3.0</p>')
-            for para in excerpts[:6]:content.append('<p>'+escape(text(para,850))+'</p>')
-            content.append('</section>')
+            content.append('<section><h2>Key details from the source</h2><p class="official-label">Short attributed GOV.UK extracts, sometimes shortened · Open Government Licence v3.0</p><ul class="article-points">')
+            for para in excerpts[:3]:
+                point=text(para,420)
+                if len(point)>350:point=point[:347].rsplit(" ",1)[0]+"…"
+                content.append('<li>'+escape(point)+'</li>')
+            content.append('</ul></section>')
         else:
-            content.append('<section><h2>What we can verify</h2><p>'+escape(desc)+'</p><p>The source document did not provide enough automatically verified detail for a fuller summary. We do not invent missing facts.</p></section>')
+            content.append('<section><h2>What is still unclear?</h2><p>Only the official headline and description are available for this update. More details cannot be reliably verified automatically, so we do not guess. Read the source for the full information.</p></section>')
         content.append('<section><h2>What it means for readers</h2><p>This is the publication date. If a visa, employment or other legal rule is involved, its implementation date and transitional arrangements may be different. Check the source document before acting.</p></section>')
     elif category=="Rule Changes":
-        content.append('<section><h2>What has been published?</h2><p>'+escape(title)+' appears in the UK legislation feed dated '+escape(published)+'. This is a publication notice, not confirmation that all provisions have commenced.</p><p>Different provisions of an instrument can come into force at different times, and legal extent can differ between England, Wales, Scotland and Northern Ireland. Verify the commencement and geographical extent in the original legislative text.</p></section>')
+        status=text(e.get("rule_status"),210)
+        content.append('<section><h2>Has the rule started?</h2>'+('<p><strong>Reported status:</strong> '+escape(status)+'</p>' if status else '')+'<p>Publication does not automatically mean a law is in force. Check its start date, exceptions and geographical coverage in the official document.</p></section>')
     elif category=="Traffic":
-        content.append('<section><h2>What exactly is reported?</h2><p>'+escape(title)+' was listed in TfL’s London roads or transport data. '+escape(text(e.get("traffic_detail") or e.get("note"),1100))+'</p></section><section><h2>Before you travel</h2><p>Traffic incidents change rapidly. Check the current TfL link for closures, delays, affected routes and clearance times. This listing is limited to London; National Highways provides information on England’s strategic road network.</p></section>')
+        content.append('<section><h2>Before you travel</h2><p>This is a Transport for London snapshot and may change throughout the day. Check TfL for the latest delay, closure or diversion. The feed covers London only.</p></section>')
     elif category=="Entertainment":
         permitted=text(e.get("brief"),310)
-        content.append('<section><h2>The story in brief</h2><p>Film-News.co.uk published this headline on '+escape(published)+'. '+escape(permitted or 'The RSS headline is the only information currently supplied under the publisher’s permitted syndication terms.')+'</p></section>')
+        content.append('<section><h2>What is confirmed?</h2><p>Film-News.co.uk published this headline on '+escape(published)+'. '+escape('The permitted RSS description says: '+permitted if permitted else 'The publisher provided a headline but no further permitted summary.')+'</p></section>')
         content.append('<section><h2>What is confirmed?</h2><p>This is a source-attributed entertainment news brief, not a full reproduction of the publisher’s article. Further details have not been independently verified, and UK Live Brief will not invent them.</p><p>We may publish a fuller independently reported article when there is enough verified information and appropriate content rights.</p></section>')
+    content.append('<section class="article-next"><span class="article-eyebrow">GO TO THE ORIGINAL SOURCE</span><h2>Read the full report or official document</h2><p>This brief gives the essentials. The source contains the full details, evidence and any conditions that apply.</p>'+source_a+'</section>')
     content.append('</div><aside class="article-sidebar"><div class="article-source-box"><small>TRANSPARENCY DESK</small><h3>Original source</h3><p>'+escape(source)+'<br>Published '+escape(published)+'</p>'+source_a)
     if category in ("Immigration","UK News","Rule Changes"):
         content.append('<p class="article-license">Contains public-sector information licensed under the <a href="'+OGL+'" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>, except where otherwise stated. Edited and presented by UK Live Brief.</p>')
@@ -196,6 +198,21 @@ def sitemap(entries):
 def main():
     data=json.loads(FEED.read_text())
     entries=[e for e in data.get("items",[]) if e.get("category") in TOPICS and e.get("url") and e.get("title")]
+    # Give featured rule changes their own on-site short brief before the original document.
+    for rule in data.get("today_rule_changes",[]):
+        if not isinstance(rule,dict) or not rule.get("title") or not rule.get("url"):continue
+        category=rule.get("category") if rule.get("category") in TOPICS else "Rule Changes"
+        matching=next((e for e in entries if e.get("url")==rule["url"] and e.get("title")==rule["title"]),None)
+        if matching is None:
+            day=data.get("today_rule_date") or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+            host=urllib.parse.urlsplit(rule["url"]).hostname or ""
+            source="GOV.UK" if host.endswith("gov.uk") else "Official publication"
+            matching=dict(title=rule["title"],url=rule["url"],source=source,category=category,
+                          published_at=day+"T12:00:00Z",kind="Featured rule briefing")
+            entries.append(matching)
+        matching["rule_status"]=rule.get("status","")
+        matching["rule_detail"]=rule.get("detail","")
+        rule["article_path"]="stories/"+slug(matching)+".html"
     if not entries:
         print("No stories, leaving previously generated pages intact")
         return
