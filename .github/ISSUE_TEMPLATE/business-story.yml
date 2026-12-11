@@ -1,0 +1,26 @@
+name: Business story or idea
+description: Public pitch for a UK venture, founder achievement or practical lesson
+title: "[Business pitch] "
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public as soon as you submit it. Do not post private contacts, unpublished inventions, financial records or other confidential details."
+  - type: textarea
+    id: pitch
+    attributes:
+      label: Your business story or idea
+      description: "What problem does it solve, for whom, and what have you tried? Tell us one practical lesson other founders can use."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence
+      description: "Include relevant public links, especially for claims about an award, a launch or a milestone. Disclose any relationship to the business."
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public submission
+      options:
+        - label: "I have permission to share this material publicly and have not included private or confidential information."
+          required: true
