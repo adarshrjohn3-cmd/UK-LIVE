@@ -173,8 +173,8 @@ function renderDeskHighlights(items) {
       test:x=>x.category==='Immigration'||x.category==='Rule Changes'},
     {label:'03 / BUSINESS',heading:'Enterprise & economy',url:'categories/business.html',
       test:x=>x.category==='Business'||x.source==='Office for National Statistics'},
-    {label:'04 / CULTURE & TRAVEL',heading:'Culture & travel',url:'categories/entertainment.html',
-      test:x=>x.category==='Entertainment'||x.category==='Traffic'}
+    {label:'04 / MORE NEWS',heading:'More verified reports',url:'categories/topics.html',
+      test:x=>isFeatureCandidate(x)}
   ];
   const selected=new Set();
   root.replaceChildren();
@@ -189,15 +189,14 @@ function renderDeskHighlights(items) {
     column.append(h3);
     const candidates=items.filter(desk.test)
       .filter(x=>isFeatureCandidate(x) ||
-                 ((desk.label==='04 / CULTURE & TRAVEL'||desk.label==='02 / POLICY') &&
-                  ['Traffic','Entertainment','Rule Changes'].includes(x.category)))
+                 (desk.label==='02 / POLICY'&&x.category==='Rule Changes'))
       .filter(x=>!selected.has(x.url));
     // Give policy, economy and culture/travel each a real mix of subjects
     // instead of allowing a high-frequency feed to occupy both headlines.
     const preferred={
       '02 / POLICY':[x=>x.category==='Immigration',x=>x.category==='Rule Changes'],
       '03 / BUSINESS':[x=>x.category==='Business',x=>x.source==='Office for National Statistics'],
-      '04 / CULTURE & TRAVEL':[x=>x.category==='Entertainment',x=>x.category==='Traffic']
+      '04 / MORE NEWS':[isFeatureCandidate]
     }[desk.label]||[];
     const relevant=[];
     for(const match of preferred){
