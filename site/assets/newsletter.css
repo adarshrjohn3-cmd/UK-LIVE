@@ -58,3 +58,11 @@
 .nl-small a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:850px){.nl-hero__grid{grid-template-columns:1fr;gap:30px}.nl-edition{width:min(430px,90%);margin:0 auto;transform:rotate(1deg)}.nl-plan ul{min-height:auto}.nl-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:630px){.nl-hero{padding:40px 0 50px}.nl-hero h1{font-size:48px}.nl-plans,.nl-topic-grid,.nl-how__grid,.nl-faq__grid{grid-template-columns:1fr}.nl-plan{padding:25px}.nl-main,.nl-topics,.nl-how,.nl-faq{padding-top:50px;padding-bottom:50px}.nl-edition{transform:none}.nl-section-intro h2{font-size:40px}}
+
+.nl-home-promo{background:#142033;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:35px;padding:34px 40px;margin-top:49px;margin-bottom:64px}
+.nl-home-promo .section-kicker{color:#f1a89b}
+.nl-home-promo h2{font:500 clamp(31px,4vw,47px)/1.06 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+.nl-home-promo h2 em{color:#f1a89b}
+.nl-home-promo p{font-size:13px;line-height:1.7;color:#d4dce6;max-width:690px;margin:0}
+.nl-home-promo>a{display:inline-block;background:#e74736;color:#fff;padding:16px 20px;text-align:center;font-size:11px;letter-spacing:.06em;font-weight:800;flex-shrink:0}
+@media(max-width:780px){.nl-home-promo{flex-direction:column;align-items:flex-start;padding:27px}.nl-home-promo>a{width:100%}}
