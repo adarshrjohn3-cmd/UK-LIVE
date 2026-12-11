@@ -49,6 +49,10 @@ class ContentRightsTests(unittest.TestCase):
     def test_commons_attribution_on_thumbnail_and_article(self):
         e=row("UK News","GOV.UK",
               "https://www.gov.uk/government/news/example")
+        # This must qualify as a full reported article to create a thumbnail.
+        e["abstract"]="An official government department has released a detailed public announcement with substantive background and verified dates."
+        e["official_extracts"]=["The department published a substantive statement explaining the specific policy and the timetable for its implementation after its consultation."]
+        self.assertTrue(pages.editorial_ready(e))
         e.update({"image_url":"https://upload.wikimedia.org/wikipedia/commons/a/a1/image.jpg",
                   "image_source":"https://commons.wikimedia.org/wiki/File:Image.jpg",
                   "image_credit":"Example Photographer",
