@@ -1,0 +1,60 @@
+/* UK Live Brief – editorial newsletter landing page */
+.nl-hero{background:#142033;color:#fff;padding:64px 0 70px;overflow:hidden}
+.nl-hero__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr);align-items:center;gap:70px}
+.nl-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;color:#b9392c;text-transform:uppercase}
+.nl-hero .nl-kicker{color:#ffb0a4}
+.nl-dot{display:inline-block;width:7px;height:7px;background:#ea4b3a;border-radius:50%;vertical-align:2px;margin-right:8px}
+.nl-hero h1{font:500 clamp(44px,5.8vw,80px)/1.07 Newsreader,Georgia,serif;letter-spacing:-.046em;margin:23px 0}
+.nl-hero h1 em{color:#f59588}
+.nl-hero p{font-size:16px;line-height:1.85;color:#d5dce6;max-width:590px}
+.nl-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px}
+.nl-tags span{padding:7px 12px;border:1px solid #49576b;color:#dce4ec;font-size:11px;letter-spacing:.02em}
+.nl-edition{background:#f8f5ed;color:#142033;min-height:336px;padding:22px 25px;transform:rotate(3deg);box-shadow:16px 17px 0 #ffffff12}
+.nl-edition__bar{border-bottom:3px solid #172438;padding-bottom:11px;font-weight:800;letter-spacing:.08em;font-size:12px;display:flex;justify-content:space-between;gap:10px}
+.nl-edition__bar span{color:#9f3e34;font-size:9px}
+.nl-edition__label{margin-top:23px;color:#a84a3e;font-size:10px;letter-spacing:.15em;font-weight:800}
+.nl-edition__headline{font:500 37px/1.04 Newsreader,Georgia,serif;letter-spacing:-.04em;margin-top:9px}
+.nl-edition__line{height:1px;background:#c9d0ce;margin:23px 0}
+.nl-edition__small{font-size:10px;line-height:2.3;font-weight:800;letter-spacing:.075em}
+.nl-edition__bottom{border-top:1px solid #c9d0ce;margin-top:17px;padding-top:10px;font-size:9px;font-weight:800;color:#a24135}
+.nl-main{padding-top:73px;padding-bottom:70px}
+.nl-section-intro{max-width:780px;margin-bottom:27px}
+.nl-section-intro h2{font:500 clamp(37px,4.5vw,57px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+.nl-section-intro h2 em{color:#bc4136}
+.nl-section-intro p{color:#5a6775;line-height:1.8;font-size:14px}
+.nl-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.nl-plan{padding:32px;border:1px solid #d9dfe4;background:#fbfbf9}
+.nl-plan--premium{background:#f0f3f6;border-top:5px solid #e74736}
+.nl-plan__eyebrow{font-size:10px;letter-spacing:.14em;font-weight:800;color:#a43b32}
+.nl-plan h3{font:500 clamp(29px,3vw,40px)/1.2 Newsreader,Georgia,serif;margin:11px 0 8px}
+.nl-plan__subtitle{margin:0;min-height:50px;color:#5e6975;font-size:13px;max-width:390px;line-height:1.7}
+.nl-price{margin:18px 0 20px;font-weight:800;font-size:42px;letter-spacing:-.05em;color:#142033}
+.nl-price span{font-weight:500;font-size:13px;letter-spacing:0;color:#606d78}
+.nl-plan ul{padding:17px 0;margin:0 0 22px;list-style:none;border-top:1px solid #d9dfe4;min-height:244px}
+.nl-plan li{position:relative;padding:6px 0 6px 22px;font-size:13px;line-height:1.6}
+.nl-plan li:before{content:'✓';position:absolute;left:0;color:#a83e34;font-weight:900}
+.nl-awaiting{display:block;text-align:center;padding:15px 13px;font-size:11px;letter-spacing:.08em;font-weight:800;background:#dfe4e8;color:#4b5867}
+.nl-plan__action a{display:block;text-align:center;padding:15px 13px;font-size:11px;letter-spacing:.08em;font-weight:800;background:#142033;color:#fff}
+.nl-plan__action a:hover{background:#ac4137}
+.nl-status{background:#f5f2e7;border-left:3px solid #b18437;padding:15px 19px;margin-top:23px;color:#49505a;font-size:13px;line-height:1.7}
+.nl-topics{background:#f4f6f7;padding:70px 0}
+.nl-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.nl-topic-grid label{display:flex;align-items:center;gap:13px;border:1px solid #d8dfe3;background:#fff;padding:17px 19px;cursor:pointer;font-weight:700;font-size:13px;min-height:65px}
+.nl-topic-grid label:has(input:checked){background:#e9f0f3;border-color:#8293a3}
+.nl-topic-grid input{width:18px;height:18px;accent-color:#c94436;cursor:pointer;flex:0 0 auto}
+.nl-topic-summary{font-size:12px;color:#626e7b;margin:18px 0 0}
+.nl-how{padding-top:78px;padding-bottom:76px}
+.nl-how__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.nl-how__grid>div{border-top:2px solid #142033;padding-top:19px}
+.nl-how__grid span{font-size:10px;color:#b33b2f;font-weight:800;letter-spacing:.1em}
+.nl-how__grid h3{font:500 25px/1.2 Newsreader,Georgia,serif;margin:10px 0}
+.nl-how__grid p{color:#586675;font-size:13px;line-height:1.8}
+.nl-faq{background:#f5f6f4;padding:65px 0}
+.nl-faq__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.nl-faq__grid>div{border-top:1px solid #d7dee3;padding-top:15px}
+.nl-faq__grid h3{font:600 22px/1.2 Newsreader,Georgia,serif;margin:6px 0 8px}
+.nl-faq__grid p{font-size:13px;line-height:1.85;color:#596676}
+.nl-small{border-top:1px solid #d4dbe1;padding-top:20px;margin-top:29px;color:#596676;font-size:12px;line-height:1.8}
+.nl-small a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.nl-hero__grid{grid-template-columns:1fr;gap:30px}.nl-edition{width:min(430px,90%);margin:0 auto;transform:rotate(1deg)}.nl-plan ul{min-height:auto}.nl-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){.nl-hero{padding:40px 0 50px}.nl-hero h1{font-size:48px}.nl-plans,.nl-topic-grid,.nl-how__grid,.nl-faq__grid{grid-template-columns:1fr}.nl-plan{padding:25px}.nl-main,.nl-topics,.nl-how,.nl-faq{padding-top:50px;padding-bottom:50px}.nl-edition{transform:none}.nl-section-intro h2{font-size:40px}}
