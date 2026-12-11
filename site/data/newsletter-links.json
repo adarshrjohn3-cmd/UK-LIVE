@@ -3,6 +3,7 @@
   "launch_ready": false,
   "email_delivery_ready": false,
   "topic_management_ready": false,
+  "portal_url": null,
   "plans": {
     "personalised": {"currency":"GBP","amount_pence":299,"interval":"month","active":false,"url":null,"stripe_link_id":null},
     "complete": {"currency":"GBP","amount_pence":399,"interval":"month","active":false,"url":null,"stripe_link_id":null}
