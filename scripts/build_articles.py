@@ -241,7 +241,7 @@ def photo_html(e):
     artist=escape(text(e.get("image_credit"),120))
     lic=escape(text(e.get("image_license"),50))
     return f'<figure class="article-figure"><img src="{escape(img,quote=True)}" alt="{title}" loading="lazy" referrerpolicy="no-referrer"><figcaption>Illustrative photograph — not necessarily the event. {artist} · {lic}. <a href="{escape(link,quote=True)}" rel="noopener noreferrer" target="_blank">View licence and original image ↗</a></figcaption></figure>'
-def article(e):
+def article(e,related=()):
     title=text(e.get("title"),180);desc=snippet(e);category=e.get("category")
     source=text(e.get("source"),80);published=date_label(e.get("published_at"))
     source_url=e.get("url","")
@@ -323,7 +323,7 @@ def article(e):
     elif category=="Entertainment":
         content.append('<p class="article-license">Film-News.co.uk reporting remains copyrighted. This page is a summary, not the full publisher article.</p>')
     content.append('<a href="../contact.html" class="article-correct">Found an error? Contact us ↗</a></div></aside></div>')
-    body='<div class="article-shell container">'+''.join(content)+'</div>'
+    body='<div class="article-shell container">'+''.join(content)+related_reading(e,related)+'</div>'
     return template(title,desc,body,canonical=BASE+"stories/"+slug(e)+".html")
 def thumbnail_html(e,href):
     category=text(e.get("category","UK News"),55)
@@ -483,6 +483,139 @@ def topic_page(entries):
         "Explore latest UK news by topic: benefits, immigration, business, official statistics, foreign affairs, transport and entertainment. Verified source links.",
         body,css="../assets/",canonical=BASE+"categories/topics.html")
 
+
+def prerender_front_page(entries):
+    """Write a truthful, crawlable first edition directly into static HTML.
+
+    The client-side feed will refresh these blocks, but new visitors, slow
+    connections, screen readers and search crawlers see real article links
+    before JavaScript runs. This never invents news or uses external HTML.
+    """
+    home=ROOT/"site"/"index.html"
+    if not home.exists() or not entries:
+        return
+    html=home.read_text(encoding="utf-8")
+    ordered=sorted(
+        (e for e in entries if e.get("category") in TOPICS and e.get("published_at")),
+        key=lambda e: str(e.get("published_at")),reverse=True)
+    if not ordered:
+        return
+    def href(e):
+        return "stories/"+slug(e)+".html"
+    def title_html(e,limit=170):
+        return escape(text(e.get("title"),limit))
+    def short(e,limit=190):
+        description=text(e.get("abstract") or snippet(e),limit)
+        return escape(description)
+    def dateline(e):
+        return escape(date_label(e.get("published_at")))
+    lead=next((e for e in ordered if e.get("category") not in ("Traffic","Rule Changes") and
+               not re.match(r"^(Guidance:|Form:|Collection:)",text(e.get("title")),re.I)),ordered[0])
+    def swap(pattern,replacement):
+        nonlocal html
+        html,count=re.subn(pattern,lambda _:replacement,html,count=1,flags=re.S)
+        if count != 1:
+            raise RuntimeError("Missing expected homepage prerender marker: "+pattern[:85])
+    swap(r'(<h2 id="lead-title">).*?(</h2>)',
+         '<h2 id="lead-title">'+title_html(lead,180)+'</h2>')
+    swap(r'(<p id="lead-summary">).*?(</p>)',
+         '<p id="lead-summary">'+short(lead,270)+'</p>')
+    swap(r'(<span class="lead-story__date" id="lead-date">).*?(</span>)',
+         '<span class="lead-story__date" id="lead-date">SOURCE PUBLISHED '+dateline(lead).upper()+'</span>')
+    swap(r'(<span class="lead-story__tag" id="lead-kind">).*?(</span>)',
+         '<span class="lead-story__tag" id="lead-kind">'+escape(text(lead.get("category"),50).upper())+'</span>')
+    swap(r'(<a id="lead-link" href=")[^"]+(")',
+         '<a id="lead-link" href="'+escape(href(lead),quote=True)+'"')
+    primary_source=urllib.parse.urlsplit(str(lead.get("image_source","")))
+    picture=urllib.parse.urlsplit(str(lead.get("image_url","")))
+    if (picture.hostname=="upload.wikimedia.org" and primary_source.hostname=="commons.wikimedia.org"
+            and lead.get("image_license")):
+        image='<img src="'+escape(lead["image_url"],quote=True)+'" alt="'+escape(
+            text(lead.get("image_alt") or "Illustrative photograph accompanying this report"),145),quote=True
+            )+'" decoding="async" fetchpriority="high">'
+        swap(r'(<div class="lead-story__art" id="lead-story-art" aria-hidden="true">).*?(</div>)',
+             '<div class="lead-story__art" id="lead-story-art" aria-hidden="true">'+image+'</div>')
+        html=html.replace('<article class="lead-story" id="lead-story">',
+                          '<article class="lead-story lead-story--photo" id="lead-story">',1)
+        credit='Illustrative photograph · '+escape(text(lead.get("image_credit","Credit supplied by source"),100))
+        html=html.replace('<div id="lead-photo-credit" class="lead-photo-credit"></div>',
+                          '<div id="lead-photo-credit" class="lead-photo-credit">'+credit+'</div>',1)
+    rest=[e for e in ordered if e.get("url") != lead.get("url") and e.get("category")!="Traffic"]
+    top=[]
+    for item in rest[:4]:
+        top.append('<article class="top-headline">'
+                   '<span class="top-headline__thumb" aria-hidden="true"></span>'
+                   '<div><span class="top-headline__meta">'+escape(text(item.get("category"),55).upper())+
+                   ' / '+dateline(item)+'</span><h3><a href="'+escape(href(item),quote=True)+'">'+
+                   title_html(item,155)+'</a></h3></div></article>')
+    swap(r'(<div id="top-headlines" class="top-headlines" aria-live="polite">).*?(</div>)',
+         '<div id="top-headlines" class="top-headlines" aria-live="polite">'+''.join(top)+'</div>')
+    desks=[
+        ("01 / UK NEWS","National headlines","categories/uk-news.html",("UK News",)),
+        ("02 / POLICY","Immigration &amp; rules","categories/immigration.html",("Immigration","Rule Changes")),
+        ("03 / BUSINESS","Enterprise &amp; economy","categories/business.html",("Business",)),
+        ("04 / CULTURE &amp; TRAVEL","Culture &amp; travel","categories/entertainment.html",("Entertainment","Traffic")),
+    ]
+    picked=set()
+    desk_html=[]
+    for label,heading,link,categories in desks:
+        candidates=[e for e in ordered if e.get("category") in categories and
+                    e.get("url") not in picked][:2]
+        cards=[]
+        for item in candidates:
+            picked.add(item.get("url"))
+            cards.append('<article class="newspaper-desks__item"><span class="newspaper-desks__meta">'+
+                         dateline(item)+' · '+escape(text(item.get("source"),60))+'</span>'
+                         '<h4><a href="'+escape(href(item),quote=True)+'">'+title_html(item,150)+
+                         '</a></h4></article>')
+        desk_html.append('<section class="newspaper-desks__column">'
+                         '<span class="newspaper-desks__label">'+label+'</span>'
+                         '<h3><a href="'+link+'">'+heading+'</a></h3>'+
+                         ''.join(cards)+
+                         '<a class="newspaper-desks__more" href="'+link+'">MORE FROM THIS DESK ↗</a></section>')
+    swap(r'(<div class="newspaper-desks__grid" id="desk-highlights" aria-live="polite">).*?(</div>)',
+         '<div class="newspaper-desks__grid" id="desk-highlights" aria-live="polite">'+
+         ''.join(desk_html)+'</div>')
+    cards=[]
+    for item in ordered[:12]:
+        cards.append('<article class="story-card story-card--static"><div class="story-card__meta">'
+                     '<span class="story-card__category">'+escape(text(item.get("category"),40).upper())+
+                     '</span><span class="story-card__date">'+dateline(item)+'</span></div>'
+                     '<h3><a href="'+escape(href(item),quote=True)+'">'+title_html(item,165)+
+                     '</a></h3><p>'+short(item,200)+'</p>'
+                     '<div class="story-card__foot"><span>'+escape(text(item.get("source"),75))+
+                     '</span><span><a href="'+escape(href(item),quote=True)+
+                     '">READ REPORT ↗</a></span></div></article>')
+    swap(r'<div class="news-grid" id="news-grid" aria-live="polite"></div>',
+         '<div class="news-grid" id="news-grid" aria-live="polite">'+''.join(cards)+'</div>')
+    # CSS/JavaScript are unchanged: JS will hydrate using the newest feed.
+    home.write_text(html,encoding="utf-8")
+    print("Static front page populated from",len(ordered),"verified story records")
+
+
+def related_reading(current,entries):
+    """Useful category-specific links for on-site discovery without traffic claims."""
+    if not entries:
+        return ""
+    same=[e for e in entries if e is not current and e.get("category")==current.get("category")]
+    others=[e for e in entries if e is not current and e.get("category")!=current.get("category")]
+    chosen=[]
+    seen={current.get("url")}
+    for item in same[:4]+others[:3]:
+        if item.get("url") in seen:
+            continue
+        seen.add(item.get("url"))
+        chosen.append(item)
+        if len(chosen)==5:
+            break
+    if not chosen:
+        return ""
+    items=''.join('<li><span>'+escape(text(e.get("category"),35)).upper()+
+                  ' · '+escape(date_label(e.get("published_at")))+'</span>'
+                  '<a href="../stories/'+slug(e)+'.html">'+escape(text(e.get("title"),155))+
+                  '</a></li>' for e in chosen)
+    return '<section class="article-related" aria-labelledby="article-related-heading"><span class="article-related__kicker">CONTINUE READING</span><h2 id="article-related-heading">More from UK Live Brief</h2><ul>'+items+'</ul><a class="article-related__all" href="../categories/'+TOPICS.get(current.get("category"),"uk-news")+'.html">BROWSE THIS NEWS SECTION ↗</a></section>'
+
 def sitemap(entries):
     urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"media-kit.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
@@ -523,7 +656,7 @@ def main():
     expected=set()
     for e in entries:
         name=slug(e)+".html";expected.add(name)
-        (OUT/name).write_text(article(e),encoding="utf-8")
+        (OUT/name).write_text(article(e,entries),encoding="utf-8")
     for old in OUT.glob("*.html"):
         if old.name not in expected:old.unlink()
     for category,path in TOPICS.items():
@@ -531,6 +664,7 @@ def main():
         (CATS/(path+".html")).write_text(category_page(category,subset),encoding="utf-8")
     (CATS/"topics.html").write_text(topic_page(entries),encoding="utf-8")
     (ROOT/"site"/"sitemap.xml").write_text(sitemap(entries),encoding="utf-8")
+    prerender_front_page(entries)
     FEED.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Created",len(entries),"standalone on-site news pages,",
           len(TOPICS),"category pages and sitemap")
