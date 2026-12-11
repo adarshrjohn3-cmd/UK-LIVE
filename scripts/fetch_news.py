@@ -44,7 +44,7 @@ def gov(query):
         published=date(x.get('public_timestamp'))
         if not title or not safe(url) or not published:continue
         if not any(word in (title+' '+description).lower() for word in KEYWORDS):continue
-        out.append(dict(title=title,url=url,source='GOV.UK / Home Office',category='Immigration',published_at=published,kind='Official government page',note='The page publication date is not necessarily a change commencement date. Check the source.'))
+        out.append(dict(title=title,url=url,source='GOV.UK / Home Office',category='Immigration',published_at=published,kind='Official government page',abstract=description[:450],note='The page publication date is not necessarily a change commencement date. Check the source.'))
     return out
 def atom(url):
     root=ET.fromstring(fetch(url))

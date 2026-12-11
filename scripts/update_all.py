@@ -32,7 +32,9 @@ def gov_all():
         e=entry(title,link,'GOV.UK',cat,row.get('public_timestamp'),
                 'Official government publication',
                 'Read the government source for details and dates; not every announcement is a new law.')
-        if e:out.append(e)
+        if e:
+            e['abstract']=core.tidy(row.get('description') or '')[:450]
+            out.append(e)
     return out
 def laws():
     root=ET.fromstring(core.fetch('https://www.legislation.gov.uk/new/data.feed'))
@@ -73,7 +75,10 @@ def london():
         e=entry('London traffic: '+loc+' — '+description,'https://tfl.gov.uk/traffic/status/',
                 'Transport for London','Traffic',timestamp,'London road disruption',
                 'Official TfL incident snapshot. London area only. Verify current status before travelling.')
-        if e:out.append(e)
+        if e:
+            detail=core.tidy(row.get('comments') or row.get('currentUpdate') or row.get('remark') or '')
+            e['traffic_detail']='TfL reports '+description.lower()+' near '+loc+'.'+(' '+detail[:400] if detail else ' Check TfL for the latest details.')
+            out.append(e)
     return out
 def london_lines():
     out=[];timestamp=now.strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -87,7 +92,11 @@ def london_lines():
                     'https://tfl.gov.uk/tube-dlr-overground/status/',
                     'Transport for London','Traffic',timestamp,'London transit status',
                     core.tidy(status.get('reason') or severity))
-            if e:out.append(e)
+            if e:
+                line_name=core.tidy(line.get('name') or 'London transport')
+                reason=core.tidy(status.get('reason') or '')
+                e['traffic_detail']='TfL lists '+line_name+' as '+severity.lower()+'.'+(' '+reason[:400] if reason else '')
+                out.append(e)
             break
     return out
 def main():
