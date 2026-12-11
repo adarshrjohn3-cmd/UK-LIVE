@@ -5,7 +5,7 @@ _Last reviewed: 11 December 2026. Owner working plan; not a promise of sales or 
 
 Target £2,000 gross per week = £104,000/year = approximately £8,666.67/month, **before** Stripe fees, VAT if applicable, refunds, editorial costs, email costs, churn and tax.
 
-- All £3.99/month subscribers: about **2,172 active paying subscriptions** needed for the monthly target (£8,666.67 / £3.99 rounds up to 2,172). Allow extra subscribers for processing fees, churn, refunds and tax.
+- All £3.99/month subscribers: about **2,173 active paying subscriptions** needed for the monthly target (£8,666.67 / £3.99 rounds up to 2,173). Allow extra subscribers for processing fees, churn, refunds and tax.
 - All £2.99/month subscribers: **2,899 active paying subscriptions** needed.
 - More realistic future mix: subscribers + clearly disclosed advertising + limited bespoke sponsorship packages priced from measured traffic, not invented reach.
 - Paid ads at current introductory weekly rates alone would require many simultaneous placements, and available advertising inventory is limited. Do not imply unlimited inventory or advertise guaranteed clicks.
