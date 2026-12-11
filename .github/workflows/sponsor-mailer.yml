@@ -1,0 +1,29 @@
+name: Verified sponsor payments and advertiser emails
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,27,47 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: uklb-sponsor-followups
+  cancel-in-progress: false
+jobs:
+  sponsor-emails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate sponsor mailer
+        run: python -m py_compile scripts/sponsor_mailer.py
+      - name: Verify Stripe payments and send allowed follow-ups
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.UKLB_STRIPE_SECRET_KEY }}
+          SPONSOR_SMTP_HOST: ${{ secrets.UKLB_SMTP_HOST }}
+          SPONSOR_SMTP_PORT: '465'
+          SPONSOR_SMTP_USER: ${{ secrets.UKLB_SMTP_USER }}
+          SPONSOR_SMTP_PASSWORD: ${{ secrets.UKLB_SMTP_PASSWORD }}
+        run: python scripts/sponsor_mailer.py
