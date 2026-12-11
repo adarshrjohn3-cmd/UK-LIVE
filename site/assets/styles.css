@@ -276,3 +276,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #
   .footer__bottom span { display:block; margin-top:19px; }
 }
 @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto} .story-card,.guide{transition:none} }
+/* Keep both original-source provenance and on-site summaries visible in cards. */
+.story-card__foot .story-card__foot-links{display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:64%;font-size:10px;color:var(--red-dark)}
+.story-card__foot .story-card__foot-links a{color:var(--red-dark);text-decoration:underline;text-underline-offset:3px;text-align:right}
+.story-card__foot .story-card__foot-links a:last-child{color:var(--ink);font-weight:700}
+.story-card__foot > span:first-child{max-width:36%}
