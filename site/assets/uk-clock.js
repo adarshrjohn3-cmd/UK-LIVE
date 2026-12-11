@@ -34,10 +34,12 @@
       display.textContent = clockFormatter.format(now);
       zone.textContent = zoneFormatter.formatToParts(now)
         .find(part => part.type === 'timeZoneName')?.value || 'UK';
-      display.dateTime = [
-        new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'}).format(now),
-        display.textContent
-      ].join('T');
+      const dateParts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(now).filter(part => part.type !== 'literal')
+        .map(part => [part.type, part.value]));
+      display.dateTime = dateParts.year + '-' + dateParts.month + '-' +
+        dateParts.day + 'T' + display.textContent;
     }
     update();
     setInterval(update, 1000);
