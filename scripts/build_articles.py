@@ -162,7 +162,7 @@ def seo_browser_title(raw):
         short=f"{road}: {issue}"
     return short[:max_length].strip(" -:")
 
-def template(title,description,body,css="../assets/",canonical=None,social_image=None):
+def template(title,description,body,css="../assets/",canonical=None,social_image=None,article_schema=None):
     meta=escape(text(description,155),quote=True)
     url=f'<link rel="canonical" href="{escape(canonical,quote=True)}">' if canonical else ""
     og_url=f'<meta property="og:url" content="{escape(canonical,quote=True)}">' if canonical else ""
@@ -171,6 +171,11 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
     if isinstance(social_image,str) and urllib.parse.urlsplit(social_image).hostname=="upload.wikimedia.org" and social_image.startswith("https://"):
         image_meta='<meta property="og:image" content="'+escape(social_image,quote=True)+'"><meta name="twitter:image" content="'+escape(social_image,quote=True)+'">'
     card="summary_large_image" if image_meta else "summary"
+    schema_html=""
+    if isinstance(article_schema,dict) and canonical and "/stories/" in canonical:
+        # Encode untrusted source metadata as JSON, not injected markup or script.
+        safe_json=json.dumps(article_schema,ensure_ascii=True,separators=(",",":")).replace("<","\\u003c")
+        schema_html='<script type="application/ld+json">'+safe_json+'</script>'
     return f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#29251f"><meta name="robots" content="index,follow,max-image-preview:large"><title>{escape(seo_browser_title(title))} | UK Live Brief</title>
@@ -178,7 +183,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{meta}">{og_url}{image_meta}
 <meta name="twitter:card" content="{card}"><meta name="twitter:title" content="{escape(title,quote=True)}">
-<meta name="twitter:description" content="{meta}">{url}
+<meta name="twitter:description" content="{meta}">{url}{schema_html}
 <link rel="icon" href="{css}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
@@ -345,7 +350,19 @@ def article(e,related=()):
            urllib.parse.urlsplit(str(e.get("image_url",""))).hostname=="upload.wikimedia.org" and
            urllib.parse.urlsplit(str(e.get("image_source",""))).hostname=="commons.wikimedia.org" and
            e.get("image_license") else None)
-    return template(title,desc,body,canonical=BASE+"stories/"+slug(e)+".html",social_image=cover)
+    structured={
+        "@context":"https://schema.org","@type":"Article",
+        "headline":title,"description":text(desc,155),
+        "mainEntityOfPage":BASE+"stories/"+slug(e)+".html",
+        "url":BASE+"stories/"+slug(e)+".html",
+        "isBasedOn":source_url if safeurl else BASE+"categories/"+TOPICS[category]+".html",
+        "author":{"@type":"Organization","name":"UK Live Brief","url":BASE},
+        "publisher":{"@type":"Organization","name":"UK Live Brief","url":BASE},
+        "articleSection":category,"inLanguage":"en-GB",
+        "isAccessibleForFree":True
+    }
+    if cover:structured["image"]=[cover]
+    return template(title,desc,body,canonical=BASE+"stories/"+slug(e)+".html",social_image=cover,article_schema=structured)
 def thumbnail_html(e,href):
     category=text(e.get("category","UK News"),55)
     classname=re.sub(r"[^a-zA-Z0-9]+","-",category).strip("-")
