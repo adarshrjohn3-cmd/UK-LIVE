@@ -280,3 +280,35 @@
 @media(max-width:620px){
   .newspaper-edition .footer .footer-masthead-plate{padding:14px 12px}
 }
+
+/* Legible publisher, transport and Wikimedia attribution across all breakpoints. */
+.newspaper-edition .category-row--news .category-image-credit{
+  margin:4px 0 13px;
+  font:500 10px/1.5 'DM Sans',Arial,sans-serif;
+  color:#70665b;
+}
+.newspaper-edition .category-image-credit a,
+.newspaper-edition .category-source-credit a,
+.newspaper-edition .top-headline__image-credit a{
+  color:#a52b26;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.newspaper-edition .category-source-credit{
+  margin:14px auto 23px;
+  padding:13px 0;
+  border-top:1px solid #d8d0c2;
+  border-bottom:1px solid #d8d0c2;
+  font:600 11px/1.65 'DM Sans',Arial,sans-serif;
+  color:#575047;
+}
+.newspaper-edition .top-headline__image-credit{
+  display:block;
+  margin-top:6px;
+  font:500 9px/1.35 'DM Sans',Arial,sans-serif;
+  color:#756c60;
+}
+.newspaper-edition .source-index__open{
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
