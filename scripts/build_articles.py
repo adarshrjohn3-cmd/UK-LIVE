@@ -501,31 +501,69 @@ BUSINESS_DESK = """<div class="container category-results">
 </div>"""
 
 def category_page(category,rows):
+    """Separate actual reporting from notices and third-party source listings."""
     title=TITLES[category]
-    cards=[]
-    for e in rows:
+    news=[e for e in rows if editorial_ready(e)]
+    sources=[e for e in rows if not editorial_ready(e)]
+    def news_card(e):
         href="../stories/"+slug(e)+".html"
-        cards.append(f'<article class="category-row category-row--news"><span>{escape(date_label(e.get("published_at")))}</span>{thumbnail_html(e,href)}<div class="category-row__copy"><small>{escape(text(e.get("source"),55))}</small><h3><a href="{escape(href,quote=True)}">{escape(text(e.get("title"),220))}</a></h3><p>{escape(snippet(e))}</p><a class="category-read" href="{escape(href,quote=True)}">READ EASY NEWS BRIEF ↗</a></div></article>')
-    # Readers see current headlines first; older items are available on demand.
-    initial="".join(cards[:12])
-    older=("<details class=\"archive-more\"><summary>SHOW "+str(len(cards)-12)+
-           " OLDER STORIES <span aria-hidden=\"true\">↓</span></summary><div class=\"archive-more__items\">"+
-           "".join(cards[12:])+"</div></details>") if len(cards)>12 else ""
-    news_markup=(initial+older) if cards else '<p>No verified stories are currently available for this category.</p>'
+        return (
+            '<article class="category-row category-row--news"><span>'+escape(date_label(e.get("published_at")))+
+            '</span>'+thumbnail_html(e,href)+
+            '<div class="category-row__copy"><small>'+escape(text(e.get("source"),70))+
+            '</small><h3><a href="'+escape(href,quote=True)+'">'+
+            escape(text(e.get("title"),210))+'</a></h3><p>'+escape(snippet(e))+
+            '</p><a class="category-read" href="'+escape(href,quote=True)+
+            '">READ THE FULL SOURCED REPORT ↗</a></div></article>')
+    cards=[news_card(e) for e in news]
+    first="".join(cards[:12])
+    older=('<details class="archive-more"><summary>SHOW '+str(len(cards)-12)+
+           ' MORE REPORTS ↓</summary><div class="archive-more__items">'+
+           ''.join(cards[12:])+'</div></details>') if len(cards)>12 else ""
+    news_markup=(first+older) if cards else (
+        '<p class="category-empty">No new independently written article has yet met our '
+        'source-detail standard in this section. You can still browse the verified '
+        'original-source updates below.</p>')
     heading=CATEGORY_HEADINGS[category]
     intro=CATEGORY_INTROS[category]
     guides=IMMIGRATION_GUIDES if category=="Immigration" else ""
     news_id=' id="immigration-news"' if category=="Immigration" else ""
     body=(f'<div class="category-header"><div class="container"><span>UK LIVE BRIEF / {escape(category.upper())}</span>'
-          f'<h1>{escape(title)}<b>.</b></h1><p>{escape(intro)}</p></div></div>'
-          +guides+
+          f'<h1>{escape(title)}<b>.</b></h1><p>{escape(intro)}</p></div></div>'+
+          guides+
           f'<section class="container category-results"{news_id}><h2 class="category-news-heading">{escape(heading)}</h2>'
-          f'<p class="category-count">{len(rows)} RECENT STORIES</p>{news_markup}</section>')
+          f'<p class="category-count">{len(news)} SOURCE-VERIFIED IN-DEPTH REPORTS</p>{news_markup}</section>')
+    if sources:
+        heading=("Publisher headlines & original reports" if category=="Entertainment" else
+                 "Current service snapshots" if category=="Traffic" else
+                 "Official publications, notices & source updates")
+        docs=[]
+        for e in sources:
+            link=str(e.get("url",""))
+            if not link.startswith("https://"):continue
+            docs.append(
+                '<article class="source-index__item"><div><small>'+
+                escape(text(e.get("source"),70))+' · '+escape(date_label(e.get("published_at")))+
+                '</small><h3><a href="'+escape(link,quote=True)+
+                '" target="_blank" rel="noopener noreferrer">'+
+                escape(text(e.get("title"),200))+
+                '</a></h3></div><a class="source-index__open" href="'+escape(link,quote=True)+
+                '" target="_blank" rel="noopener noreferrer">ORIGINAL SOURCE ↗</a></article>')
+        body+=(
+           '<section class="container source-index" aria-label="'+escape(heading,quote=True)+'">'
+           '<span class="section-kicker">SOURCE DESK / REFERENCE</span><h2>'+escape(heading)+'</h2>'
+           '<p>These are notices, official documents, transport status reports or '
+           'credited publisher headlines. We link to the original rather than '
+           'presenting a short source listing as an independently reported news article.</p>'+
+           "".join(docs[:12])+
+           ('<details class="archive-more"><summary>SHOW '+str(len(docs)-12)+
+            ' MORE SOURCE UPDATES ↓</summary><div class="archive-more__items">'+
+            ''.join(docs[12:])+'</div></details>' if len(docs)>12 else "")+
+           '</section>')
     if category=="Business":
-        links='<p class="business-jump-links"><a href="#founders">Founder spotlight</a> · <a href="#opportunities">Funding &amp; support</a> · <a href="#share-an-idea">Share an idea</a></p>'
-        body=body.replace('</p></div></div><section class="container category-results">','</p>'+links+'</div></div><section class="container category-results">',1)
-        body += BUSINESS_DESK
-    return template(title,CATEGORY_DESCRIPTIONS[category],body,css="../assets/",canonical=BASE+"categories/"+TOPICS[category]+".html")
+        body+=BUSINESS_DESK
+    return template(title,CATEGORY_DESCRIPTIONS[category],body,css="../assets/",
+                    canonical=BASE+"categories/"+TOPICS[category]+".html")
 def topic_page(entries):
     """One reader-useful guide to the latest actually sourced news topics.
 
