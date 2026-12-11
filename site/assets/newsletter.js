@@ -30,6 +30,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     if(['personalised','complete'].every(x=>document.getElementById('checkout-'+x)?.querySelector('a'))){
       document.getElementById('launch-status').textContent='Secure monthly checkout is available. Topic selection and daily email delivery are linked to the subscriber system; review your plan and billing terms in Stripe Checkout before paying.';
+      try{
+        const customerPortal=new URL(data.portal_url);
+        if(customerPortal.protocol==='https:' && customerPortal.hostname==='billing.stripe.com' && customerPortal.pathname.startsWith('/p/login/') && !customerPortal.search && !customerPortal.hash){
+          const container=document.getElementById('billing-portal-container');
+          const link=document.getElementById('billing-portal-link');
+          if(container && link){ link.href=customerPortal.href; container.hidden=false; }
+        }
+      }catch{}
     }
   }catch{ /* Stay in safe prelaunch state. */ }
 });
