@@ -19,7 +19,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         now=datetime(2026,12,11,18,0,tzinfo=timezone.utc)
         fresh=(now-timedelta(hours=1)).isoformat()
         ancient=(now-timedelta(days=10)).isoformat()
-        article={"category":"Immigration","article_path":"stories/new-policy-123.html","published_at":fresh}
+        article={"category":"Immigration","article_path":"stories/new-policy-123.html","published_at":fresh,"editorial_ready":True}
         data={"items":[article,article,
            {"category":"Business","article_path":"stories/old-story-122.html","published_at":ancient},
            {"category":"UK News","article_path":"https://attacker.example/steal.html","published_at":fresh},
