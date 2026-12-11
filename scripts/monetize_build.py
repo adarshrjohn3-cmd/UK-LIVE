@@ -88,7 +88,11 @@ def make_rss():
                 ("description","UK news briefs explained clearly, with original sources."),
                 ("language","en-gb")):ET.SubElement(channel,k).text=v
     limit=0
-    for row in doc.get("items",[]):
+    # Syndicate editorial news, not dozens of transient roadworks. Readers can
+    # still find travel updates on the website under Travel.
+    editorial=[row for row in doc.get("items",[]) if row.get("category")!="Traffic"]
+    editorial.sort(key=lambda row: str(row.get("published_at") or ""),reverse=True)
+    for row in editorial:
         path=row.get("article_path","")
         if not isinstance(path,str) or not re.fullmatch(r"stories/[a-z0-9-]+\.html",path):continue
         url=HOST+path
@@ -103,7 +107,7 @@ def make_rss():
             ET.SubElement(item,"pubDate").text=format_datetime(date)
         except (KeyError,TypeError,ValueError):pass
         limit+=1
-        if limit>=80:break
+        if limit>=60:break
     (SITE/"feed.xml").write_bytes(ET.tostring(root,encoding="utf-8",xml_declaration=True))
 
 def adsense_verification():

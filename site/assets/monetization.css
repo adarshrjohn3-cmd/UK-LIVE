@@ -22,3 +22,26 @@
 .ad-placement--house{display:flex;justify-content:space-between;align-items:center;gap:20px;border-left-color:#142033}
 .ad-placement--house p{margin:4px 0 0}
 @media(max-width:760px){.ad-formats,.ad-columns{grid-template-columns:1fr}.ad-head{padding:45px 0}.ad-placement--house{display:block}.ad-placement--house>a{display:inline-block;margin-top:15px}.ad-info{padding-top:35px}}
+
+
+/* Consent-first enquiry workflow: the form is local to the browser until email opens. */
+.ad-enquiry{background:#f5f7f9;border:1px solid #e0e6ec;padding:25px;margin-bottom:30px}
+.ad-enquiry h2{font-size:31px}
+.ad-enquiry>p{font-size:13px;margin:0 0 20px}
+.ad-enquiry__fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.ad-enquiry label{display:flex;flex-direction:column;font-size:12px;font-weight:800;color:#263c50;gap:7px}
+.ad-enquiry label span{color:#a9342c}
+.ad-enquiry input,.ad-enquiry select,.ad-enquiry textarea{width:100%;font:500 13px/1.45 'DM Sans',Arial,sans-serif;background:#fff;color:#172b42;border:1px solid #c7d3dd;border-radius:3px;padding:12px 11px;min-width:0}
+.ad-enquiry input:focus-visible,.ad-enquiry select:focus-visible,.ad-enquiry textarea:focus-visible{outline:2px solid #d94535;outline-offset:2px}
+.ad-enquiry__message{margin-bottom:19px}
+.ad-enquiry .inside-button{border:0;cursor:pointer}
+.ad-enquiry__note{font-size:11px!important;margin:15px 0 0!important;color:#586777!important}
+.ad-booking-process{border-top:1px solid #dbe3eb;padding-top:26px}
+.ad-booking-process h2{font-size:29px}
+.ad-booking-process ol{padding:0;margin:17px 0 0;list-style:none;display:grid;gap:12px;counter-reset:book}
+.ad-booking-process li{display:grid;gap:3px;position:relative;padding-left:42px;counter-increment:book}
+.ad-booking-process li:before{content:counter(book,decimal-leading-zero);position:absolute;left:0;top:2px;color:#b93b30;font-size:11px;font-weight:800}
+.ad-booking-process strong{font:700 14px/1.35 'DM Sans',Arial,sans-serif}
+.ad-booking-process span{color:#5c6a7a;font-size:12px;line-height:1.6}
+@media(max-width:1100px){.ad-enquiry__fields{grid-template-columns:1fr}}
+@media(max-width:760px){.ad-enquiry{padding:19px}.ad-enquiry__fields{grid-template-columns:1fr}}

@@ -35,3 +35,9 @@ The repo includes optional consent-first GA4 support; it is off without `GA4_MEA
 
 ## Work that cannot happen on its own
 Account registration, commercial agreements, advertiser claim approval, bank/identity verification, providing genuine affiliate referral links, and accepting payments. Do not invent affiliate IDs or send automated unsolicited advertising emails. The Stripe app can be connected when the owner is ready to accept payments.
+
+## Advertiser quote workflow (no server required)
+The on-site form at `advertise.html#request-quote` creates a prefilled email addressed to the newsroom. The advertiser must explicitly send the email in their own email application. Nothing is transmitted by a website backend, and no payment is requested from the form. This is suitable for the current static site without pretending to have a CRM or a checkout.
+
+## Syndication
+RSS at `feed.xml` now prioritises up to 60 recent non-traffic articles, reducing routine roadworks in public news syndication. Traffic remains available in the Travel section on the website. The advertising page is included in `sitemap.xml`.
