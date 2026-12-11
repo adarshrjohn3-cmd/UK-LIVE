@@ -165,12 +165,16 @@ def seo_browser_title(raw):
 def template(title,description,body,css="../assets/",canonical=None):
     meta=escape(text(description,155),quote=True)
     url=f'<link rel="canonical" href="{escape(canonical,quote=True)}">' if canonical else ""
+    og_url=f'<meta property="og:url" content="{escape(canonical,quote=True)}">' if canonical else ""
+    og_type="article" if canonical and "/stories/" in canonical else "website"
     return f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#142033"><title>{escape(seo_browser_title(title))} | UK Live Brief</title>
 <meta name="description" content="{meta}">
-<meta property="og:type" content="article"><meta property="og:title" content="{escape(title,quote=True)}">
-<meta property="og:description" content="{meta}">{url}
+<meta property="og:type" content="{og_type}"><meta property="og:title" content="{escape(title,quote=True)}">
+<meta property="og:description" content="{meta}">{og_url}
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{escape(title,quote=True)}">
+<meta name="twitter:description" content="{meta}">{url}
 <link rel="icon" href="{css}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
@@ -247,9 +251,24 @@ def article(e):
        "www.ons.gov.uk","ons.gov.uk")
     label="Read official document" if category in ("Immigration","UK News","Rule Changes","Business") else "Read original report"
     source_a=f'<a href="{escape(source_url,quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>' if safeurl else ""
+    # Share only the locally written source-linked brief; no third-party widgets or tracking pixels.
+    share_url=BASE+"stories/"+slug(e)+".html"
+    share_title=title+" — UK Live Brief"
+    twitter="https://twitter.com/intent/tweet?"+urllib.parse.urlencode({"text":share_title,"url":share_url})
+    whatsapp="https://api.whatsapp.com/send?"+urllib.parse.urlencode({"text":share_title+" "+share_url})
+    linkedin="https://www.linkedin.com/sharing/share-offsite/?"+urllib.parse.urlencode({"url":share_url})
+    email="mailto:?"+urllib.parse.urlencode({"subject":share_title,"body":"Read the source-linked report: "+share_url},quote_via=urllib.parse.quote)
+    share_html=(
+        '<nav class="article-share" aria-label="Share this UK Live Brief report">'
+        '<strong>SHARE THIS REPORT</strong>'
+        '<a href="'+escape(whatsapp,quote=True)+'" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>'
+        '<a href="'+escape(linkedin,quote=True)+'" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>'
+        '<a href="'+escape(twitter,quote=True)+'" target="_blank" rel="noopener noreferrer">X ↗</a>'
+        '<a href="'+escape(email,quote=True)+'">Email ↗</a>'
+        '</nav>')
     content=[f'<nav class="story-breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> <span>›</span> <a href="../categories/{TOPICS[category]}.html">{escape(category)}</a> <span>›</span> Article</nav>',
       f'<header class="article-header"><div class="article-meta"><span>{escape(category.upper())}</span><span>{escape(published.upper())}</span><span>{escape(source.upper())}</span></div><h1>{escape(title)}</h1><p class="article-deck">The key facts, simply explained — with a link to the original source.</p><div class="article-byline">UK Live Brief · Source-linked news brief · <time>{escape(published)}</time></div></header>',
-      photo_html(e),
+      photo_html(e),share_html,
       '<div class="article-layout"><div class="article-body">',
       '<section class="article-summary"><span class="article-eyebrow">THE NEWS IN PLAIN ENGLISH</span><h2>In brief</h2><p>'+escape(desc)+'</p></section>']
     if category in ("Immigration","UK News"):
