@@ -33,3 +33,46 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }catch{ /* Stay in safe prelaunch state. */ }
 });
+
+document.addEventListener('DOMContentLoaded',async()=>{
+  const holder=document.getElementById('sample-briefs');
+  if(!holder)return;
+  try{
+    const resp=await fetch('data/news.json',{cache:'no-store'});
+    if(!resp.ok)throw Error('News feed unavailable');
+    const data=await resp.json();
+    if(!data || !Array.isArray(data.items))throw Error('Invalid news feed');
+    const preferred=['UK News','Immigration','Business','Rule Changes','Entertainment','Traffic'];
+    const records=data.items.filter(x=>x && typeof x.title==='string' && typeof x.category==='string' && preferred.includes(x.category) && typeof x.article_path==='string' && /^stories\/[a-z0-9-]+\.html$/.test(x.article_path));
+    const selected=[];
+    for(const kind of preferred){
+      const candidate=records.find(x=>x.category===kind);
+      if(candidate)selected.push(candidate);
+      if(selected.length===4)break;
+    }
+    if(!selected.length)throw Error('No verified news stories');
+    holder.replaceChildren();
+    for(const story of selected){
+      const card=document.createElement('article');card.className='nl-preview__card';
+      const eyebrow=document.createElement('span');eyebrow.className='nl-preview__eyebrow';eyebrow.textContent=story.category;
+      const title=document.createElement('h3');
+      const link=document.createElement('a');link.href=story.article_path;link.textContent=story.title.slice(0,190);
+      title.append(link);
+      const excerpt=document.createElement('p');excerpt.textContent=(story.abstract||story.official_description||story.note||'Read the verified summary and follow the original source.').slice(0,215);
+      const meta=document.createElement('div');meta.className='nl-preview__meta';
+      let stamp='Publication date unavailable';
+      if(typeof story.published_at==='string'){
+        const dt=new Date(story.published_at);
+        if(Number.isFinite(dt.valueOf()))stamp=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'}).format(dt);
+      }
+      meta.textContent=stamp+' · '+(typeof story.source==='string'?story.source.slice(0,56):'Source-linked');
+      card.append(eyebrow,title,excerpt,meta);
+      holder.append(card);
+    }
+  }catch{
+    holder.replaceChildren();
+    const note=document.createElement('p');note.className='nl-preview__loading';
+    note.textContent='The latest sample is temporarily unavailable. You can still browse the news directly on the homepage.';
+    holder.append(note);
+  }
+});
