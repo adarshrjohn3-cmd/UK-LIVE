@@ -27,7 +27,7 @@ class SearchSnippets(unittest.TestCase):
         for category in pages.TOPICS:
             with self.subTest(category=category):
                 page=pages.category_page(category,[])
-                self.assertIn(pages.CATEGORY_DESCRIPTIONS[category],page)
+                self.assertIn(escape(pages.CATEGORY_DESCRIPTIONS[category]),page)
                 self.assertIn(pages.CATEGORY_HEADINGS[category],page)
                 self.assertIn(escape(pages.CATEGORY_INTROS[category]),page)
                 self.assertIn('<link rel="canonical"',page)
