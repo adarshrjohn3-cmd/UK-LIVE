@@ -161,6 +161,54 @@ function renderList() {
 
 // Static, screen-reader-friendly headline strip. No automatically moving marquee
 // and no "breaking" label unless independently verified.
+// Newspaper desk grid: the latest real source-linked reports, not invented news.
+function renderDeskHighlights(items) {
+  const root=byId('desk-highlights');
+  if (!root) return;
+  const desks=[
+    {label:'01 / UK NEWS',heading:'National headlines',url:'categories/uk-news.html',
+      test:x=>x.category==='UK News'},
+    {label:'02 / POLICY',heading:'Immigration & rules',url:'categories/immigration.html',
+      test:x=>x.category==='Immigration'||x.category==='Rule Changes'},
+    {label:'03 / BUSINESS',heading:'Enterprise & economy',url:'categories/business.html',
+      test:x=>x.category==='Business'||x.source==='Office for National Statistics'},
+    {label:'04 / CULTURE & TRAVEL',heading:'Culture & travel',url:'categories/entertainment.html',
+      test:x=>x.category==='Entertainment'||x.category==='Traffic'}
+  ];
+  const selected=new Set();
+  root.replaceChildren();
+  desks.forEach(desk=>{
+    const column=make('section',undefined,'newspaper-desks__column');
+    const label=make('span',desk.label,'newspaper-desks__label');
+    column.append(label);
+    const h3=make('h3');
+    const title=make('a',desk.heading);
+    title.href=desk.url;
+    h3.append(title);
+    column.append(h3);
+    const relevant=items.filter(desk.test).filter(isFeatureCandidate)
+      .filter(x=>!selected.has(x.url)).slice(0,2);
+    if(!relevant.length)column.append(make('p','No recent verified reports for this desk.','newspaper-desks__empty'));
+    for(const story of relevant){
+      selected.add(story.url);
+      const piece=make('article',undefined,'newspaper-desks__item');
+      piece.append(make('span',readableDate(story.published_at)+' · '+story.source,'newspaper-desks__meta'));
+      const headline=make('h4');
+      const a=make('a',story.title);
+      const local=localArticle(story);
+      a.href=local||story.url;
+      if(!local){a.target='_blank';a.rel='noopener noreferrer';}
+      headline.append(a);
+      piece.append(headline);
+      column.append(piece);
+    }
+    const more=make('a','MORE FROM THIS DESK ↗','newspaper-desks__more');
+    more.href=desk.url;
+    column.append(more);
+    root.append(column);
+  });
+}
+
 function renderHeadlineStrip(items) {
   const bar=byId('news-alert-bar'), region=byId('news-alert-items');
   if(!bar||!region)return;
@@ -299,7 +347,8 @@ function loadLatestNews(){
       : 'Source feed awaiting a dated update';
     if(feed.entertainment_enabled && byId('entertainment-status'))byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines update automatically.';
     renderTodayRules(feed);
-    refreshCounts();renderHeadlineStrip(removeBusinessDuplicates(articles));renderLead();renderList();
+    const editionItems=removeBusinessDuplicates(articles);
+    refreshCounts();renderHeadlineStrip(editionItems);renderDeskHighlights(editionItems);renderLead();renderList();
   }).catch(()=>{
     // Keep last known good news on a temporary network failure.
     if(feedLoaded){
@@ -307,6 +356,8 @@ function loadLatestNews(){
       return;
     }
     byId('feed-status').textContent='Feed temporarily unavailable · Use official sources below';
+    const desks=byId('desk-highlights');
+    if(desks)desks.replaceChildren(make('p','News updates are temporarily unavailable. Browse our sourced sections below.','newspaper-desks__pending'));
     renderTodayRules({});
     byId('top-headlines').replaceChildren(make('p','We could not load the feed. Use the official government guides below.','headline-placeholder'));
     byId('news-grid').replaceChildren();
