@@ -90,7 +90,7 @@ function filteredArticles() {
   const items=articles.filter(item => (category === 'All' || item.category === category) &&
     (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm) || (item.abstract||'').toLowerCase().includes(searchTerm)));
   if(category !== 'All' || searchTerm) return items;
-  const grouped=['Immigration','UK News','Rule Changes','Entertainment','Traffic'];
+  const grouped=['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business'];
   const groups=grouped.map(c=>items.filter(x=>x.category===c));
   const out=[];let more=true;
   while(more){more=false;for(const group of groups){if(group.length){out.push(group.shift());more=true;}}}
@@ -175,6 +175,7 @@ function renderLead() {
 function refreshCounts(){
   byId('story-count').textContent=articles.length;
   byId('count-all').textContent=articles.length;
+  byId('count-business').textContent=articles.filter(x=>x.category==='Business').length;
   byId('count-immigration').textContent=articles.filter(x=>x.category==='Immigration').length;
   byId('count-entertainment').textContent=articles.filter(x=>x.category==='Entertainment').length;
   byId('count-uknews').textContent=articles.filter(x=>x.category==='UK News').length;
@@ -203,7 +204,7 @@ function setup(){
     return response.json();
   }).then(feed=>{
     articles=(Array.isArray(feed.items)?feed.items:[])
-      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic'].includes(x.category))
+      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business'].includes(x.category))
       .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
     const stamp=feed.generated_at?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London',hour12:false}).format(new Date(feed.generated_at)):null;
     byId('feed-status').textContent=stamp?'Last source check: '+stamp+(feed.sources_warning?' · Some sources unavailable':''):'Source feed awaiting first update';
