@@ -38,6 +38,7 @@ def changed_urls(data, now):
         if not isinstance(path,str) or not re.fullmatch(r"stories/[a-z0-9-]+\.html",path):
             continue
         if row.get("category") not in CATEGORIES:continue
+        if row.get("editorial_ready") is not True:continue
         try:
             t=datetime.fromisoformat(str(row.get("published_at","")).replace("Z","+00:00"))
         except ValueError:continue
