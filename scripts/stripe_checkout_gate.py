@@ -52,6 +52,19 @@ def strict_url(url):
     except ValueError:
         return False
 
+def valid_portal(url):
+    """Stripe-hosted, merchant-specific customer portal login URL only."""
+    if not isinstance(url,str):
+        return False
+    try:
+        u=urlsplit(url)
+        return (u.scheme=="https" and u.hostname=="billing.stripe.com" and
+                u.path.startswith("/p/login/") and len(u.path)>18 and
+                not u.username and not u.password and not u.query and
+                not u.fragment and u.port is None)
+    except ValueError:
+        return False
+
 def envflag(name):
     return os.getenv(name,"").strip().lower()=="true"
 
@@ -122,6 +135,7 @@ def main():
         "launch_ready":False,
         "email_delivery_ready":False,
         "topic_management_ready":False,
+        "portal_url":None,
         "plans":{}
     }
     for name,amount in PRICE_BY_PLAN.items():
@@ -135,7 +149,7 @@ def main():
 
     newsletter_possible=(
         merchant and mailer_ready() and envflag("UKLB_NEWS_FULFILMENT_READY") and
-        envflag("UKLB_CUSTOMER_PORTAL_READY") and envflag("UKLB_TAX_AND_TERMS_REVIEWED") and
+        envflag("UKLB_CUSTOMER_PORTAL_READY") and valid_portal(source.get("portal_url")) and envflag("UKLB_TAX_AND_TERMS_REVIEWED") and
         source.get("launch_ready") is True and
         source.get("email_delivery_ready") is True and
         source.get("topic_management_ready") is True
@@ -158,6 +172,7 @@ def main():
             safe["launch_ready"]=True
             safe["email_delivery_ready"]=True
             safe["topic_management_ready"]=True
+            safe["portal_url"]=source["portal_url"]
             for name,url in validated.items():
                 safe["plans"][name].update(active=True,url=url)
     save(NEWS,safe)
