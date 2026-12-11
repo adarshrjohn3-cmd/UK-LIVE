@@ -46,7 +46,8 @@ class PaymentActivationTests(unittest.TestCase):
             root=Path(tmp)
             for name in ("site/data","config"):
                 (root/name).mkdir(parents=True)
-            (root/"site/data/newsletter-links.json").write_text(json.dumps(source_config()))
+            (root/"config/newsletter-payment-links.json").write_text(json.dumps(source_config()))
+            (root/"site/data/newsletter-links.json").write_text('{"launch_ready":true,"plans":{}}')
             (root/"config/payment-links.json").write_text(json.dumps({"links":[{
                 "package":"category","days":7,"active":True,
                 "url":"https://buy.stripe.com/demoAdvertising",
@@ -54,6 +55,7 @@ class PaymentActivationTests(unittest.TestCase):
             }]}))
             (root/"site/data/payment-links.json").write_text('{"links":[{"active":true}]}')
             with (patch.object(gate,"NEWS",root/"site/data/newsletter-links.json"),
+                  patch.object(gate,"NEWS_SOURCE",root/"config/newsletter-payment-links.json"),
                   patch.object(gate,"ADS",root/"site/data/payment-links.json"),
                   patch.object(gate,"AD_SOURCE",root/"config/payment-links.json"),
                   patch.dict(os.environ,{},clear=True)):
@@ -66,6 +68,10 @@ class PaymentActivationTests(unittest.TestCase):
             self.assertFalse(n["plans"]["complete"]["active"])
             self.assertIsNone(n["plans"]["complete"]["url"])
             self.assertEqual(a,{"links":[]})
+            unchanged=json.loads((root/"config/newsletter-payment-links.json").read_text())
+            self.assertTrue(unchanged["launch_ready"],"A sanitized public build must not reset configuration")
+            self.assertTrue(unchanged["plans"]["complete"]["active"])
+            self.assertNotEqual(unchanged,n,"Public output must be sanitized separately")
 
     def test_monthly_price_requires_one_correct_recurring_price_and_merchant_url(self):
         merchant_link={
