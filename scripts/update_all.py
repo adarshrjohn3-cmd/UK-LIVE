@@ -168,6 +168,9 @@ def main():
             errors.append(name);print('Source error',name,type(exc).__name__,str(exc)[:150])
     expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,'Traffic':0.10,'Business':120}
     count={category:0 for category in expiry};limits={'Immigration':80,'UK News':70,'Rule Changes':85,'Entertainment':55,'Traffic':60,'Business':45}
+    # Reserve a modest portion of the UK News slots for newly published official ONS statistics.
+    # Otherwise high-volume GOV.UK publications can crowd out all verified economic releases.
+    ons_count=0
     # Prefer meaningful titles and a dedicated Business listing when one URL appears
     # more than once in different GOV.UK feeds. Keep separate TfL incidents separate.
     def story_order(p):
@@ -182,11 +185,13 @@ def main():
         if not d:continue
         age=(now-dt.datetime.fromisoformat(d.replace('Z','+00:00'))).total_seconds()/86400
         if age<-1 or age>expiry[category] or count[category]>=limits[category]:continue
+        if category=='UK News' and x.get('source')!='Office for National Statistics' and count[category]-ons_count>=limits[category]-10:continue
         # The same GOV.UK URL may appear as both "Guidance: X" and "X".
         # For Traffic, different incidents share TfL's status URL, so retain titles.
         key=(x['url'].rstrip('/'),x.get('title','').lower()[:150]) if category=='Traffic' else x['url'].rstrip('/')
         if key in seen:continue
         seen[key]=x;count[category]+=1
+        if category=='UK News' and x.get('source')=='Office for National Statistics':ons_count+=1
     saved.update(items=list(seen.values()),generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                  source_counts=logs,source_errors=errors,
                  sources_warning=saved.get('sources_warning',False) or bool(errors),
