@@ -1,9 +1,12 @@
 """News-topic expansions are sourced from official publishers, never SEO exports."""
 import datetime as dt
 import json
+from pathlib import Path
+import sys
 from unittest.mock import patch
 import unittest
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from scripts import build_articles as pages
 from scripts import update_all as feed
 
@@ -30,7 +33,7 @@ class OfficialDepartmentFeeds(unittest.TestCase):
         self.assertEqual(rows[0]["category"],"UK News")
         self.assertEqual(rows[0]["source"],"GOV.UK / Department for Work and Pensions")
         self.assertEqual(rows[0]["url"],"https://www.gov.uk/government/news/universal-credit-support")
-        self.assertIn("eligibility",rows[0]["note"].lower() if "eligibility" in rows[0]["note"].lower() else "eligibility checked separately")
+        self.assertIn("original",rows[0]["note"].lower())
 
     def test_fcdos_only_official_foreign_affairs(self):
         data={"results":[
