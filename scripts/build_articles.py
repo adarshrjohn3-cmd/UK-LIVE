@@ -128,7 +128,8 @@ def template(title,description,body,css="../assets/",canonical=None):
 <meta property="og:type" content="article"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{meta}">{url}
 <link rel="icon" href="{css}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css"><link rel="stylesheet" href="{css}editorial.css"><link rel="stylesheet" href="{css}newsroom.css">
+<link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css"><link rel="stylesheet" href="{css}editorial.css"><link rel="stylesheet" href="{css}newsroom.css"><link rel="stylesheet" href="{css}monetization.css">
+<link rel="alternate" type="application/rss+xml" title="UK Live Brief news RSS" href="{css}../feed.xml">
 </head><body><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
 <header class="site-header"><div class="container masthead">
 <a class="wordmark" href="../" aria-label="UK Live Brief homepage"><span class="wordmark__uk">UK<span class="wordmark__slash">/</span></span><span class="wordmark__rest">LIVE<span>BRIEF</span></span><span class="wordmark__period">.</span></a><a class="header-link" href="../contact.html">CONTACT THE NEWSROOM ↗</a>
@@ -170,10 +171,10 @@ def template(title,description,body,css="../assets/",canonical=None):
  <a href="../categories/rule-changes.html">RULE CHANGES</a>
  <a href="../categories/traffic.html">TRAVEL</a>
  <a href="../categories/entertainment.html">ENTERTAINMENT</a>
- <a href="../contact.html">CONTACT</a>
+ <a href="../advertise.html">ADVERTISE</a><a href="../contact.html">CONTACT</a>
  </div></details></div></nav>
 <main id="main">{body}</main>
-<footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
+<footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../advertise.html">Advertise</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
 </body></html>"""
 def photo_html(e):
     link=e.get("image_source","");img=e.get("image_url","")
