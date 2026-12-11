@@ -1,0 +1,98 @@
+"""Pure local tests for payment activation safety: never contact Stripe or customers."""
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import stripe_checkout_gate as gate
+
+
+def source_config(active=True):
+    return {
+        "launch_ready":active,
+        "email_delivery_ready":active,
+        "topic_management_ready":active,
+        "plans":{
+            "personalised":{
+                "active":active,"url":"https://buy.stripe.com/demoPersonal",
+                "stripe_link_id":"plink_aaaaaaaaa"
+            },
+            "complete":{
+                "active":active,"url":"https://buy.stripe.com/demoComplete",
+                "stripe_link_id":"plink_bbbbbbbbb"
+            }
+        }
+    }
+
+
+class PaymentActivationTests(unittest.TestCase):
+    def test_secure_url_validation(self):
+        self.assertTrue(gate.strict_url("https://buy.stripe.com/test1234567"))
+        for u in (
+            "https://not-stripe.com/pay/123456789",
+            "http://buy.stripe.com/test1234567",
+            "https://buy.stripe.com.evil.test/pay/abcdefghi",
+            "https://malicious@buy.stripe.com/test1234567",
+            "https://buy.stripe.com/test1234567?ref=impersonated",
+            "https://buy.stripe.com/",
+            "",
+        ):
+            self.assertFalse(gate.strict_url(u),u)
+
+    def test_inactive_without_secrets_even_if_link_config_claims_ready(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in ("site/data","config"):
+                (root/name).mkdir(parents=True)
+            (root/"site/data/newsletter-links.json").write_text(json.dumps(source_config()))
+            (root/"config/payment-links.json").write_text(json.dumps({"links":[{
+                "package":"category","days":7,"active":True,
+                "url":"https://buy.stripe.com/demoAdvertising",
+                "stripe_link_id":"plink_ccccccccc"
+            }]}))
+            (root/"site/data/payment-links.json").write_text('{"links":[{"active":true}]}')
+            with (patch.object(gate,"NEWS",root/"site/data/newsletter-links.json"),
+                  patch.object(gate,"ADS",root/"site/data/payment-links.json"),
+                  patch.object(gate,"AD_SOURCE",root/"config/payment-links.json"),
+                  patch.dict(os.environ,{},clear=True)):
+                gate.main()
+            n=json.loads((root/"site/data/newsletter-links.json").read_text())
+            a=json.loads((root/"site/data/payment-links.json").read_text())
+            self.assertFalse(n["launch_ready"])
+            self.assertFalse(n["email_delivery_ready"])
+            self.assertFalse(n["topic_management_ready"])
+            self.assertFalse(n["plans"]["complete"]["active"])
+            self.assertIsNone(n["plans"]["complete"]["url"])
+            self.assertEqual(a,{"links":[]})
+
+    def test_monthly_price_requires_one_correct_recurring_price_and_merchant_url(self):
+        merchant_link={
+            "id":"plink_aaaaaaaaa","active":True,"url":"https://buy.stripe.com/test1234567"
+        }
+        month_item={
+            "data":[{"quantity":1,"price":{"active":True,"currency":"gbp","unit_amount":299,
+                                           "recurring":{"interval":"month","interval_count":1}}}],
+            "has_more":False
+        }
+        with patch.object(gate,"request",side_effect=[merchant_link,month_item]):
+            self.assertTrue(gate.verify_link("key","plink_aaaaaaaaa",
+                                            "https://buy.stripe.com/test1234567",299,True))
+        with patch.object(gate,"request",side_effect=[merchant_link,month_item]):
+            self.assertFalse(gate.verify_link("key","plink_aaaaaaaaa",
+                                             "https://buy.stripe.com/test1234567",399,True))
+        with patch.object(gate,"request",side_effect=[merchant_link,month_item]):
+            self.assertFalse(gate.verify_link("key","plink_aaaaaaaaa",
+                                             "https://buy.stripe.com/test1234567",299,False))
+
+    def test_oneoff_price_rejects_recurring_charge(self):
+        m={"id":"plink_aaaaaaaaa","active":True,"url":"https://buy.stripe.com/test1234567"}
+        p={"data":[{"quantity":1,"price":{"active":True,"currency":"gbp","unit_amount":900,
+                                            "recurring":{"interval":"month"}}}],"has_more":False}
+        with patch.object(gate,"request",side_effect=[m,p]):
+            self.assertFalse(gate.verify_link("key","plink_aaaaaaaaa",
+                                             "https://buy.stripe.com/test1234567",900,False))
+
+if __name__=="__main__":
+    unittest.main()
