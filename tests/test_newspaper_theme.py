@@ -39,6 +39,18 @@ class NewspaperTheme(unittest.TestCase):
             self.assertIn('newspaper-wordmark__name',page)
             self.assertIn('rel="canonical"',page) if page is category else None
 
+    def test_dynamic_desks_use_verifiable_news_and_work_on_mobile(self):
+        app=(ROOT/"site/assets/app.js").read_text(encoding="utf-8")
+        self.assertIn('id="news-desks"',self.html)
+        self.assertIn('id="desk-highlights"',self.html)
+        self.assertIn('function renderDeskHighlights(items)',app)
+        self.assertIn('renderDeskHighlights(editionItems)',app)
+        self.assertIn('localArticle(story)',app)
+        self.assertIn('readableDate(story.published_at)',app)
+        self.assertIn('story.source',app)
+        self.assertIn('.newspaper-desks__grid',self.css)
+        self.assertIn('repeat(4,minmax(0,1fr))',self.css)
+
     def test_mobile_readability_and_reduced_motion(self):
         self.assertIn('@media(max-width:850px)',self.css)
         self.assertIn('@media(max-width:620px)',self.css)
