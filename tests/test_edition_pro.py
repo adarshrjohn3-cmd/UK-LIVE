@@ -12,7 +12,8 @@ def story(category,title,day,slug):
     return {
         "title":title,"url":"https://www.gov.uk/government/news/"+slug,
         "category":category,"published_at":day+"T10:00:00Z","source":"GOV.UK",
-        "abstract":"Verified report about "+title+". See the original source.",
+        "abstract":"Verified official news report describing details about "+title+". See the original government announcement for full information.",
+        "official_extracts":["The department issued a detailed, verifiable announcement about the development and outlined who is affected by the new decision."],
     }
 
 class EditionProTests(unittest.TestCase):
@@ -67,7 +68,7 @@ class EditionProTests(unittest.TestCase):
             self.assertNotIn("Loading the latest headline",rendered)
             self.assertIn("Official UK visa announcement",rendered)
             self.assertIn("Verified UK business announcement",rendered)
-            self.assertIn("Verified cinema release update",rendered)
+            self.assertNotIn("Verified cinema release update",rendered)
             self.assertIn("stories/verified-uk-source-headline",rendered)
             self.assertIn('class="story-card story-card--static"',rendered)
             self.assertIn('id="desk-highlights"',rendered)
