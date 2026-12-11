@@ -45,7 +45,7 @@ def business():
             'filter_organisations':organisation,
             'filter_content_store_document_type':['news_story','press_release'],
             'count':45,'order':'-public_timestamp',
-            'fields':['title','link','public_timestamp'],
+            'fields':['title','description','link','public_timestamp'],
         },doseq=True)
         try:
             rows=json.loads(core.fetch('https://www.gov.uk/api/search.json?'+query))['results']
@@ -63,6 +63,7 @@ def business():
             item=entry(title,link,'GOV.UK / '+publisher,'Business',row.get('public_timestamp'),kind,
                        'An official business announcement. Check the original source for who it applies to, dates and terms. A mention here is not an endorsement.')
             if item:
+                item['official_description']=core.tidy(row.get('description'))
                 result.append(item)
     if not result:
         raise RuntimeError('No verified business updates from either publisher')
@@ -135,8 +136,6 @@ def main():
             rows=fn();data.extend(rows);logs[name]=len(rows);print(name,len(rows))
         except Exception as exc:
             errors.append(name);print('Source error',name,type(exc).__name__,str(exc)[:150])
-    business_links={x['url'].rstrip('/') for x in data if x.get('category')=='Business'}
-    data=[x for x in data if x.get('category')!='UK News' or x.get('url','').rstrip('/') not in business_links]
     expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,'Traffic':0.10,'Business':120}
     count={category:0 for category in expiry};limits={'Immigration':80,'UK News':70,'Rule Changes':85,'Entertainment':55,'Traffic':60,'Business':45}
     for x in sorted(data,key=lambda p:p.get('published_at',''),reverse=True):
