@@ -465,7 +465,7 @@ def topic_page(entries):
         body,css="../assets/",canonical=BASE+"categories/topics.html")
 
 def sitemap(entries):
-    urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
+    urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"media-kit.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
     urls.append(BASE+"categories/topics.html")
     urls += [BASE+"stories/"+slug(e)+".html" for e in entries]
