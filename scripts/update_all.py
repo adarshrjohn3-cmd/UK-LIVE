@@ -96,7 +96,7 @@ def ons_releases():
         link=(node.findtext('link') or '').strip()
         if not link.startswith('https://www.ons.gov.uk/releases/'):continue
         item=entry(title,link,'Office for National Statistics','UK News',
-                   node.findtext('pubDate') or node.findtext('dc:date'),
+                   node.findtext('pubDate'),
                    'New official statistical release',
                    'ONS release calendar: a publication announcement, not a conclusion about the data. Check the source for actual figures, methodology and revisions.')
         if item:
