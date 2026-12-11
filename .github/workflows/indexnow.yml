@@ -1,0 +1,23 @@
+name: Notify search engines about new UK Live Brief articles
+# IndexNow is for participating engines such as Bing; not Google.
+# Run on a modest schedule to avoid re-submitting unchanged news.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2 0,6,12,18 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: uk-live-brief-indexnow
+  cancel-in-progress: false
+jobs:
+  submit-new-articles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify deployed site key and submit only fresh source-linked URLs
+        run: python scripts/indexnow_submit.py
