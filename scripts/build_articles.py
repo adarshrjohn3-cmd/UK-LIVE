@@ -251,6 +251,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css"><link rel="stylesheet" href="{css}editorial.css"><link rel="stylesheet" href="{css}newsroom.css"><link rel="stylesheet" href="{css}monetization.css"><link rel="stylesheet" href="{css}newspaper.css"><link rel="stylesheet" href="{css}edition-pro.css">
+<script defer src="{css}uk-clock.js"></script>
 <link rel="alternate" type="application/rss+xml" title="UK Live Brief news RSS" href="{css}../feed.xml">
 </head><body class="newspaper-edition"><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
 <header class="site-header"><div class="container masthead">
