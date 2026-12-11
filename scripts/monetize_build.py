@@ -50,8 +50,18 @@ def campaigns():
 def ad_html(c):
     text=lambda k,n:escape(" ".join(c[k].split())[:n])
     url=escape(c["url"],quote=True)
+    local_image=""
+    supplied=c.get("image_path","")
+    if supplied:
+        if not isinstance(supplied,str) or not re.fullmatch(r"assets/sponsor-creatives/[a-z0-9-]+\\.(?:png|jpg|jpeg|webp)", supplied):
+            raise ValueError("Sponsor image must be a local, reviewed image file")
+        file=SITE/supplied
+        if not file.is_file() or file.stat().st_size>2_000_000:
+            raise ValueError("Sponsor image must be a published file under 2 MB")
+        local_image='<img class="ad-placement__image" src="/'+escape(supplied,quote=True)+'" alt="'+text("name",90)+' advertisement image" loading="lazy" decoding="async">'
     return ('<aside class="ad-placement container" aria-label="Advertisement">'
         '<span class="ad-placement__label">ADVERTISEMENT · PAID SPONSORSHIP</span>'
+        +local_image+
         '<h2>'+text("headline",130)+'</h2><p>'+text("description",290)+'</p>'
         '<p>Advertiser: '+text("name",90)+'</p>'
         '<a href="'+url+'" rel="sponsored noopener noreferrer" target="_blank">VISIT ADVERTISER ↗</a></aside>')
@@ -110,6 +120,7 @@ def build_review_pages(active):
     """Generate non-indexed public review links for actual approved paid campaigns."""
     folder=SITE/"advertiser-reviews"
     folder.mkdir(exist_ok=True)
+    reviews=[]
     for entry in active:
         identifier=entry["id"]
         if not re.fullmatch("[a-z0-9-]{3,55}",identifier):continue
@@ -140,7 +151,13 @@ def build_review_pages(active):
             'Substantial changes may need a further suitability review.</p>'
             '</main></body></html>')
         (folder/(identifier+".html")).write_text(review,encoding="utf-8")
-    return len(active)
+        rev=entry.get("creative_revision",1)
+        if type(rev) is not int or rev<1 or rev>999:
+            raise ValueError("Creative revision must be a positive integer")
+        reviews.append({"id":identifier,"url":live_url,"revision":rev})
+    (SITE/"data/sponsor-reviews.json").write_text(
+        json.dumps({"campaigns":reviews},indent=2)+"\\n",encoding="utf-8")
+    return len(reviews)
 
 def make_rss():
     doc=json.loads((SITE/"data/news.json").read_text())
