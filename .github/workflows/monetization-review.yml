@@ -1,8 +1,8 @@
-name: Weekly UK Live Brief monetization review
+name: Daily UK Live Brief site and monetization review
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 8 * * 1'
+    - cron: '17 8 * * *'
 permissions:
   contents: read
 jobs:
@@ -13,11 +13,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Review published website and advertising readiness
+      - name: Review published site, source health and commercial readiness
         run: python scripts/monetization_audit.py
       - name: Save report
         uses: actions/upload-artifact@v4
         with:
-          name: uk-live-brief-monetization
+          name: uk-live-brief-daily-review
           path: monetization-report.md
           retention-days: 30
