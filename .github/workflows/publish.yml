@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate Python generators
-        run: python -m py_compile scripts/fetch_news.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/build_articles.py
+        run: python -m py_compile scripts/fetch_news.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/build_articles.py scripts/monetize_build.py
       - name: Collect official news, laws, entertainment and traffic
         env:
           FILMORIA_FEED_KEY: ${{ secrets.FILMORIA_FEED_KEY }}
@@ -43,6 +43,10 @@ jobs:
           key: wikimedia-news-photos-v2-${{ github.run_id }}
       - name: Write standalone news articles and category pages
         run: python scripts/build_articles.py
+      - name: Refresh sponsor placements and RSS feed
+        env:
+          ADSENSE_PUBLISHER_ID: ${{ vars.ADSENSE_PUBLISHER_ID }}
+        run: python scripts/monetize_build.py
       - name: Configure optional analytics
         env:
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
