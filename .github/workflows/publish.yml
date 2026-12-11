@@ -4,7 +4,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '13,43 * * * *'
+    # Frequent best-effort refresh; GitHub can delay/skip scheduled runs.
+    - cron: '4,14,24,34,44,54 * * * *'
 permissions:
   contents: read
   pages: write
