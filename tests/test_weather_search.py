@@ -26,7 +26,8 @@ class WeatherAndSearchTests(unittest.TestCase):
         article={
             "title":"Official immigration update","url":"https://www.gov.uk/government/news/test",
             "source":"GOV.UK","category":"Immigration","published_at":"2026-12-11T09:00:00Z",
-            "abstract":"A short attributed source-linked summary."
+            "abstract":"The Home Office published a significant immigration update with enough verified supporting information for readers.",
+            "official_extracts":["The announcement identifies the groups affected by the policy and outlines the new process for applications and future guidance."]
         }
         page=news.article(article)
         self.assertIn('type="application/ld+json"',page)
