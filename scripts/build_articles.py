@@ -371,7 +371,7 @@ def article(e,related=()):
        '<h1>'+escape(title)+'</h1>'
        '<p class="article-deck">'+escape(lead)+'</p>'
        '<div class="article-byline">UK Live Brief editorial desk · Source: '+escape(source)+
-       ' · Source published <time>'+escape(published)+'</time></div></header>',
+       ' · Source listing <time>'+escape(published)+'</time></div></header>',
        photo_html(e),share_html,
        '<div class="article-layout"><div class="article-body">',
     ]
@@ -379,7 +379,6 @@ def article(e,related=()):
         extracts=[text(p,680) for p in (e.get("official_extracts") or [])
                   if _informative_source_paragraph(p,lead)]
         sections.append('<div class="article-narrative">')
-        sections.append('<p class="article-lede">'+escape(lead)+'</p>')
         if extracts:
             # GOV.UK is open-licensed. Paragraphs are short attributed factual
             # source details; never fabricate quotations or unsupported consequences.
@@ -398,7 +397,6 @@ def article(e,related=()):
                         if category=="Immigration" and status else "")
     else:
         sections.append('<div class="article-narrative article-narrative--notice">')
-        sections.append('<p class="article-lede">'+escape(lead)+'</p>')
         if is_gov and "/guidance/" in source_url and "notice" in title.lower():
             sections.append('<p>This is an official, regularly updated notices and decisions '
                             'register, not a report that a specific operator has received a new licence. '
