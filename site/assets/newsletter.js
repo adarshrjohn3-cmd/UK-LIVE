@@ -67,6 +67,17 @@ document.addEventListener('DOMContentLoaded',async()=>{
       }
       meta.textContent=stamp+' · '+(typeof story.source==='string'?story.source.slice(0,56):'Source-linked');
       card.append(eyebrow,title,excerpt,meta);
+      try{
+        const u=new URL(story.url);
+        const allowed=['www.gov.uk','gov.uk','www.legislation.gov.uk','legislation.gov.uk','tfl.gov.uk','www.tfl.gov.uk','www.film-news.co.uk','film-news.co.uk','www.filmoria.co.uk','filmoria.co.uk'];
+        if(u.protocol==='https:' && allowed.includes(u.hostname)){
+          const source=document.createElement('a');
+          source.className='nl-preview__source';source.href=u.toString();
+          source.target='_blank';source.rel='noopener noreferrer';
+          source.textContent='VIEW ORIGINAL SOURCE ↗';
+          card.append(source);
+        }
+      }catch{}
       holder.append(card);
     }
   }catch{
