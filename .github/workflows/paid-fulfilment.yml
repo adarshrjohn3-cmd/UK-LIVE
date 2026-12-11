@@ -1,0 +1,52 @@
+name: UK Live Brief paid fulfilment (activation gated)
+# Sends nothing unless the owner has completed live Stripe, tax, email and
+# customer-management checks and explicitly enabled the associated repository
+# variables. Jobs remain skipped until fully configured; no personal subscriber
+# information or payment credentials are committed to GitHub.
+on:
+  workflow_dispatch:
+  schedule:
+    # Once per hour. Daily digest code has a local UK 07:00 hour guard and
+    # Stripe subscription metadata prevents normal repeat sends per day.
+    # GitHub Actions may delay or skip scheduled jobs: not an SLA.
+    - cron: '7 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: uk-live-brief-fulfilment
+  cancel-in-progress: false
+jobs:
+  paid-advertiser-follow-up:
+    if: ${{ vars.UKLB_AD_FULFILMENT_READY == 'true' && vars.UKLB_TAX_AND_TERMS_REVIEWED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify live paid sessions and send booking-material instructions
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.UKLB_STRIPE_SECRET_KEY }}
+          SPONSOR_SMTP_HOST: ${{ secrets.UKLB_SMTP_HOST }}
+          SPONSOR_SMTP_USER: ${{ secrets.UKLB_SMTP_USER }}
+          SPONSOR_SMTP_PASSWORD: ${{ secrets.UKLB_SMTP_PASSWORD }}
+        run: python scripts/sponsor_mailer.py
+  paid-daily-news-digest:
+    if: ${{ vars.UKLB_NEWS_FULFILMENT_READY == 'true' && vars.UKLB_CUSTOMER_PORTAL_READY == 'true' && vars.UKLB_TOPICS_TESTED == 'true' && vars.UKLB_EMAIL_TESTED == 'true' && vars.UKLB_TAX_AND_TERMS_REVIEWED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Deliver 07:00 UK paid daily news digest after verified Stripe entitlements
+        env:
+          UKLB_STRIPE_SECRET_KEY: ${{ secrets.UKLB_STRIPE_SECRET_KEY }}
+          UKLB_NEWS_PERSONALISED_PRICE_ID: ${{ secrets.UKLB_NEWS_PERSONALISED_PRICE_ID }}
+          UKLB_NEWS_COMPLETE_PRICE_ID: ${{ secrets.UKLB_NEWS_COMPLETE_PRICE_ID }}
+          UKLB_SMTP_HOST: ${{ secrets.UKLB_SMTP_HOST }}
+          UKLB_SMTP_USER: ${{ secrets.UKLB_SMTP_USER }}
+          UKLB_SMTP_PASSWORD: ${{ secrets.UKLB_SMTP_PASSWORD }}
+        run: python scripts/daily_newsletter.py
