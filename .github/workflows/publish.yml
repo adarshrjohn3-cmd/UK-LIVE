@@ -55,13 +55,15 @@ jobs:
         run: python scripts/monetize_build.py
       - name: Verify Stripe merchant and actual prices before publishing payment links
         env:
-          UKLB_STRIPE_SECRET_KEY: ${{ secrets.UKLB_STRIPE_SECRET_KEY }}
+          UKLB_STRIPE_VERIFY_KEY: ${{ secrets.UKLB_STRIPE_VERIFY_KEY }}
           UKLB_SMTP_HOST: ${{ secrets.UKLB_SMTP_HOST }}
           UKLB_SMTP_USER: ${{ secrets.UKLB_SMTP_USER }}
           UKLB_SMTP_PASSWORD: ${{ secrets.UKLB_SMTP_PASSWORD }}
           UKLB_NEWS_FULFILMENT_READY: ${{ vars.UKLB_NEWS_FULFILMENT_READY }}
           UKLB_AD_FULFILMENT_READY: ${{ vars.UKLB_AD_FULFILMENT_READY }}
           UKLB_CUSTOMER_PORTAL_READY: ${{ vars.UKLB_CUSTOMER_PORTAL_READY }}
+          UKLB_TOPICS_TESTED: ${{ vars.UKLB_TOPICS_TESTED }}
+          UKLB_EMAIL_TESTED: ${{ vars.UKLB_EMAIL_TESTED }}
           UKLB_TAX_AND_TERMS_REVIEWED: ${{ vars.UKLB_TAX_AND_TERMS_REVIEWED }}
         run: python scripts/stripe_checkout_gate.py
       - name: Configure optional analytics
