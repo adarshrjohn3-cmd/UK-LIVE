@@ -1,0 +1,10 @@
+{
+  "note": "Pre-launch only. Do not mark ready until UK Live Brief has verified live GBP recurring Stripe links, tax and billing settings, email sending service, double-check of consent terms, paid subscriber entitlements, user topic preference storage/editing, cancellation processing and daily delivery. Never commit Stripe secret API keys, user emails or sensitive subscriber records to GitHub.",
+  "launch_ready": false,
+  "email_delivery_ready": false,
+  "topic_management_ready": false,
+  "plans": {
+    "personalised": {"currency":"GBP","amount_pence":299,"interval":"month","active":false,"url":null},
+    "complete": {"currency":"GBP","amount_pence":399,"interval":"month","active":false,"url":null}
+  }
+}
