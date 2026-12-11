@@ -23,7 +23,7 @@ TOPICS = ("UK News", "Immigration", "Business", "Rule Changes", "Entertainment",
 HOSTS = {
     "www.gov.uk", "gov.uk", "www.legislation.gov.uk", "legislation.gov.uk",
     "tfl.gov.uk", "www.tfl.gov.uk", "film-news.co.uk", "www.film-news.co.uk",
-    "filmoria.co.uk", "www.filmoria.co.uk",
+    "filmoria.co.uk", "www.filmoria.co.uk", "www.ons.gov.uk", "ons.gov.uk",
 }
 PRICE_RE = re.compile(r"price_[A-Za-z0-9]+")
 SUB_RE = re.compile(r"sub_[A-Za-z0-9]+")
