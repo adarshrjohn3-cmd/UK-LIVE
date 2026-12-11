@@ -1,0 +1,29 @@
+{
+  "note": "The following UK Live Brief Stripe payment links were supplied by the publisher on 11 December 2026. Product, price, billing type, and advertising duration could not be independently verified from the public checkout pages. They must remain inactive and must not be labelled, shown as payment buttons, or associated with a package until verified. Never guess mappings based on link creation order.",
+  "links": [
+    {
+      "reference": "stripe-link-02",
+      "url": "https://buy.stripe.com/9B66oJbXZ7ZTavK50geIw02",
+      "package": null,
+      "days": null,
+      "active": false,
+      "verified": false
+    },
+    {
+      "reference": "stripe-link-01",
+      "url": "https://buy.stripe.com/4gMcN71jlfsl7jy1O4eIw01",
+      "package": null,
+      "days": null,
+      "active": false,
+      "verified": false
+    },
+    {
+      "reference": "stripe-link-00",
+      "url": "https://buy.stripe.com/7sY00l3rtbc5avK1O4eIw00",
+      "package": null,
+      "days": null,
+      "active": false,
+      "verified": false
+    }
+  ]
+}
