@@ -3,6 +3,7 @@
 No external calls, competitor copying, or claims about ranking/revenue.
 """
 from pathlib import Path
+from html import escape
 import re
 import unittest
 from scripts import build_articles as pages
@@ -28,7 +29,7 @@ class SearchSnippets(unittest.TestCase):
                 page=pages.category_page(category,[])
                 self.assertIn(pages.CATEGORY_DESCRIPTIONS[category],page)
                 self.assertIn(pages.CATEGORY_HEADINGS[category],page)
-                self.assertIn(pages.CATEGORY_INTROS[category],page)
+                self.assertIn(escape(pages.CATEGORY_INTROS[category]),page)
                 self.assertIn('<link rel="canonical"',page)
                 self.assertIn('<h1>',page)
                 self.assertNotIn('latest uk daily news news',page.lower())
