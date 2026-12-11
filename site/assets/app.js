@@ -6,6 +6,9 @@ let articles = [];
 let category = 'All';
 let searchTerm = '';
 let visibleLimit = MAX_PER_PAGE;
+let mostRecentFeed = null;
+let feedLoading = false;
+let feedLoaded = false;
 
 const byId = id => document.getElementById(id);
 function safeSource(url) {
@@ -255,18 +258,52 @@ function setup(){
   }));
   byId('news-search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();visibleLimit=MAX_PER_PAGE;renderList();});
   byId('load-more').addEventListener('click',()=>{visibleLimit+=MAX_PER_PAGE;renderList();});
-  fetch('data/news.json',{cache:'no-store'}).then(response=>{
+  loadLatestNews();
+  // Check the published JSON periodically without reloading the visitor's page.
+  // Source collection and deployment run separately and are best effort.
+  setInterval(() => {
+    if (document.visibilityState === 'visible') loadLatestNews();
+  }, 120000);
+}
+function loadLatestNews(){
+  if(feedLoading)return;
+  feedLoading=true;
+  // Fresh query avoids keeping a stale CDN/browser JSON object in a long-lived tab.
+  fetch('data/news.json?edition='+Date.now(),{cache:'no-store'}).then(response=>{
     if (!response.ok) throw Error('Unable to retrieve news feed');
     return response.json();
   }).then(feed=>{
-    articles=(Array.isArray(feed.items)?feed.items:[])
+    if(!feed || !Array.isArray(feed.items))throw Error('Invalid feed');
+    const generation=(typeof feed.generated_at==='string' && !Number.isNaN(Date.parse(feed.generated_at)))
+      ? feed.generated_at : null;
+    // Do not replace the working feed with undated or older published content.
+    if(feedLoaded && (!generation || (mostRecentFeed && Date.parse(generation)<=Date.parse(mostRecentFeed))))return;
+    const filtered=feed.items
       .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business'].includes(x.category))
       .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
-    const stamp=feed.generated_at?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London',hour12:false}).format(new Date(feed.generated_at)):null;
-    byId('feed-status').textContent=stamp?'Last source check: '+stamp+(feed.sources_warning?' · Some sources unavailable':''):'Source feed awaiting first update';
-    if(feed.entertainment_enabled && byId('entertainment-status')) byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines are updating automatically.';
+    if(!filtered.length && feedLoaded)return;
+    articles=filtered;
+    feedLoaded=true;
+    mostRecentFeed=generation;
+    const stamp=generation?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London',hour12:false}).format(new Date(generation)):null;
+    byId('feed-status').textContent=stamp
+      ? 'Last source check: '+stamp+' UK'+(feed.sources_warning?' · Some sources unavailable':'')+' · Auto-refresh on this page'
+      : 'Source feed awaiting a dated update';
+    if(feed.entertainment_enabled && byId('entertainment-status'))byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines update automatically.';
     renderTodayRules(feed);
     refreshCounts();renderHeadlineStrip(removeBusinessDuplicates(articles));renderLead();renderList();
-  }).catch(()=>{byId('feed-status').textContent='Feed temporarily unavailable · Use official sources below';renderTodayRules({});byId('top-headlines').replaceChildren(make('p','We could not load the feed. Use the official government guides below.','headline-placeholder'));byId('news-grid').replaceChildren();byId('news-empty').hidden=false;byId('news-empty').textContent='The source-linked news feed is temporarily unavailable.';});
+  }).catch(()=>{
+    // Keep last known good news on a temporary network failure.
+    if(feedLoaded){
+      byId('feed-status').textContent='Showing last verified source check · Refresh temporarily unavailable';
+      return;
+    }
+    byId('feed-status').textContent='Feed temporarily unavailable · Use official sources below';
+    renderTodayRules({});
+    byId('top-headlines').replaceChildren(make('p','We could not load the feed. Use the official government guides below.','headline-placeholder'));
+    byId('news-grid').replaceChildren();
+    byId('news-empty').hidden=false;
+    byId('news-empty').textContent='The source-linked news feed is temporarily unavailable.';
+  }).finally(()=>{feedLoading=false;});
 }
 document.addEventListener('DOMContentLoaded',setup);
