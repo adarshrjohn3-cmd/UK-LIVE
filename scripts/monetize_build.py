@@ -53,7 +53,7 @@ def ad_html(c):
     local_image=""
     supplied=c.get("image_path","")
     if supplied:
-        if not isinstance(supplied,str) or not re.fullmatch(r"assets/sponsor-creatives/[a-z0-9-]+\\.(?:png|jpg|jpeg|webp)", supplied):
+        if not isinstance(supplied,str) or not re.fullmatch(r"assets/sponsor-creatives/[a-z0-9-]+\.(?:png|jpg|jpeg|webp)", supplied):
             raise ValueError("Sponsor image must be a local, reviewed image file")
         file=SITE/supplied
         if not file.is_file() or file.stat().st_size>2_000_000:
@@ -156,7 +156,7 @@ def build_review_pages(active):
             raise ValueError("Creative revision must be a positive integer")
         reviews.append({"id":identifier,"url":live_url,"revision":rev})
     (SITE/"data/sponsor-reviews.json").write_text(
-        json.dumps({"campaigns":reviews},indent=2)+"\\n",encoding="utf-8")
+        json.dumps({"campaigns":reviews},indent=2)+"\n",encoding="utf-8")
     return len(reviews)
 
 def make_rss():
