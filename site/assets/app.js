@@ -92,11 +92,16 @@ function renderTodayRules(feed){
   empty.hidden=container.children.length>0;
 }
 
+function removeBusinessDuplicates(items) {
+  const businessUrls=new Set(items.filter(x=>x.category==='Business').map(x=>x.url.replace(/\/$/,'')));
+  return items.filter(x=>x.category!=='UK News' || !businessUrls.has(x.url.replace(/\/$/,'')));
+}
 function filteredArticles() {
-  const items=articles.filter(item => (category === 'All' || item.category === category) &&
+  let items=articles.filter(item => (category === 'All' || item.category === category) &&
     (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm) || (item.abstract||'').toLowerCase().includes(searchTerm)));
+  if(category==='All') items=removeBusinessDuplicates(items);
   if(category !== 'All' || searchTerm) return items;
-  const grouped=['Immigration','UK News','Rule Changes','Entertainment','Traffic'];
+  const grouped=['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business'];
   const groups=grouped.map(c=>items.filter(x=>x.category===c));
   const out=[];let more=true;
   while(more){more=false;for(const group of groups){if(group.length){out.push(group.shift());more=true;}}}
@@ -136,7 +141,8 @@ function renderList() {
   more.textContent = 'LOAD MORE STORIES ↓';
 }
 function renderLead() {
-  const first = articles.find(x=>x.category!=='Traffic') || articles[0];
+  const homepage=removeBusinessDuplicates(articles);
+  const first = homepage.find(x=>x.category!=='Traffic') || homepage[0];
   if (!first) { byId('top-headlines').replaceChildren(make('p','Updates are temporarily unavailable. Check the official links below.','headline-placeholder')); return; }
   const heroArt=byId('lead-story-art');
   const heroCredit=byId('lead-photo-credit');
@@ -167,7 +173,7 @@ function renderLead() {
   const leadLink = byId('lead-link'); leadLink.href = localArticle(first) || first.url;
   if(localArticle(first)){leadLink.removeAttribute('target');leadLink.removeAttribute('rel');leadLink.firstChild.textContent='READ EASY NEWS BRIEF ';}
   const parent=byId('top-headlines'); parent.replaceChildren();
-  const rest=articles.filter(x=>x.url!==first.url&&x.category!=='Traffic').slice(0,4);
+  const rest=homepage.filter(x=>x.url!==first.url&&x.category!=='Traffic').slice(0,4);
   if (!rest.length) {parent.append(make('p','More source-linked headlines will appear after the next update.','headline-placeholder'));return;}
   rest.forEach((item,i)=>{
     const box=make('article',undefined,'top-headline');
@@ -181,6 +187,7 @@ function renderLead() {
 function refreshCounts(){
   byId('story-count').textContent=articles.length;
   byId('count-all').textContent=articles.length;
+  byId('count-business').textContent=articles.filter(x=>x.category==='Business').length;
   byId('count-immigration').textContent=articles.filter(x=>x.category==='Immigration').length;
   byId('count-entertainment').textContent=articles.filter(x=>x.category==='Entertainment').length;
   byId('count-uknews').textContent=articles.filter(x=>x.category==='UK News').length;
@@ -209,7 +216,7 @@ function setup(){
     return response.json();
   }).then(feed=>{
     articles=(Array.isArray(feed.items)?feed.items:[])
-      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic'].includes(x.category))
+      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business'].includes(x.category))
       .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
     const stamp=feed.generated_at?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London',hour12:false}).format(new Date(feed.generated_at)):null;
     byId('feed-status').textContent=stamp?'Last source check: '+stamp+(feed.sources_warning?' · Some sources unavailable':''):'Source feed awaiting first update';
