@@ -143,7 +143,7 @@ def photo(row):
         u, o, l = urlparse(image), urlparse(orig), urlparse(url)
         if (u.scheme == "https" and u.hostname == "upload.wikimedia.org" and
                 o.scheme == "https" and o.hostname == "commons.wikimedia.org" and
-                l.scheme == "https" and l.hostname == "creativecommons.org" and
+                l.scheme in ("http", "https") and l.hostname == "creativecommons.org" and
                 any(licence.startswith(prefix) for prefix in ("CC BY ", "CC BY-SA ", "CC0")) and
                 isinstance(credit, str) and credit):
             # Original Commons image, author and licence links are retained in HTML email.
@@ -151,7 +151,7 @@ def photo(row):
                     '" style="display:block;width:100%;max-width:480px;height:auto;border-radius:3px;margin:10px 0">'
                     '<p style="font-size:11px;color:#6b7684;margin:0 0 12px">Illustrative photo: ' +
                     escape(credit[:80]) + ' · <a href="' + escape(orig, quote=True) + '">Original photo</a>' +
-                    ' · <a href="' + escape(url, quote=True) + '">' + escape(licence) + '</a></p>')
+                    ' · <a href="' + escape(url.replace('http://creativecommons.org/', 'https://creativecommons.org/'), quote=True) + '">' + escape(licence) + '</a></p>')
     except (KeyError, TypeError, ValueError):
         pass
     return ""
@@ -218,7 +218,6 @@ def send(smtp, sender, to, heading, plain, html):
     msg["From"] = sender
     msg["To"] = to
     msg["Subject"] = heading
-    msg["List-Unsubscribe"] = "<mailto:" + sender + "?subject=Unsubscribe%20news%20emails>"
     msg.set_content(plain)
     msg.add_alternative(html, subtype="html")
     smtp.send_message(msg)
