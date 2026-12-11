@@ -164,6 +164,17 @@ def brief_text(row):
             return " ".join(item.split())[:700]
     return "See the linked UK Live Brief report and the original source for further information."
 
+def licensed_details(row):
+    """Only reuse detailed snippets when the publisher's stated reuse licence permits it."""
+    source = row.get("source", "")
+    if not isinstance(source, str) or not source.startswith("GOV.UK"):
+        return []
+    excerpts = row.get("official_extracts") or []
+    if not isinstance(excerpts, list):
+        return []
+    return [" ".join(s.split())[:370] for s in excerpts[:3]
+            if isinstance(s, str) and s.strip()]
+
 def edition(rows, plan, selected_topics, day):
     if plan == "personalised":
         permitted = set(selected_topics)
@@ -199,6 +210,12 @@ def edition(rows, plan, selected_topics, day):
             escape(row["url"], quote=True) + '">Original publication / reference</a></p>',
             '</section>'
         ])
+        if plan == "complete":
+            details = licensed_details(row)
+            if details:
+                html_parts.append('<p style="font-size:12px;font-weight:bold;color:#485563">Additional detail from GOV.UK (Open Government Licence v3.0)</p>')
+                html_parts.append('<ul>' + ''.join('<li>' + escape(point) + '</li>' for point in details) + '</ul>')
+                plain.extend(["Additional official detail:", *["- " + point for point in details]])
         plain.extend([row["category"] + ": " + row["title"], brief, "Report: " + url,
                       "Original source: " + row["url"], ""])
     html_parts.append('<p style="border-top:1px solid #d8dde3;padding-top:15px;font-size:12px;color:#5a6875">'
