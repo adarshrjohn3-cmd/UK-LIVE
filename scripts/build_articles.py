@@ -304,13 +304,9 @@ def photo_html(e):
     link=e.get("image_source","");img=e.get("image_url","")
     host=urllib.parse.urlsplit(img).hostname
     origin=urllib.parse.urlsplit(link).hostname
-    if host!="upload.wikimedia.org" or origin!="commons.wikimedia.org":
-        cat=text(e.get("category","UK News"),55)
-        cssclass=re.sub(r"[^a-zA-Z0-9]+","-",cat).strip("-")
-        return (f'<div class="article-figure article-figure--illustration story-photo__fallback--{cssclass}" role="img" '
-                f'aria-label="Topic illustration for {escape(cat,quote=True)}, not a photograph of the event">'
-                f'<span>UK LIVE BRIEF / VISUAL GUIDE</span><strong>{escape(cat)}</strong>'
-                f'<small>BRANDED ILLUSTRATION · NOT AN EVENT PHOTO</small></div>')
+    if host!="upload.wikimedia.org" or origin!="commons.wikimedia.org" or not e.get("image_license"):
+        # A traditional text-led article is better than a fake event photograph.
+        return ""
     title=escape(text(e.get("image_alt"),180),quote=True)
     artist=escape(text(e.get("image_credit"),120))
     lic=escape(text(e.get("image_license"),50))
