@@ -132,17 +132,46 @@ def template(title,description,body,css="../assets/",canonical=None):
 </head><body><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
 <header class="site-header"><div class="container masthead">
 <a class="wordmark" href="../" aria-label="UK Live Brief homepage"><span class="wordmark__uk">UK<span class="wordmark__slash">/</span></span><span class="wordmark__rest">LIVE<span>BRIEF</span></span><span class="wordmark__period">.</span></a><a class="header-link" href="../#latest">LATEST NEWS ↗</a>
-</div></header><nav class="primary-nav" aria-label="Main navigation"><div class="container primary-nav__inner"><a href="../" class="primary-nav__home">HOME</a><a href="../#latest">LATEST NEWS</a><a href="../categories/uk-news.html">UK NEWS</a><a href="../categories/immigration.html">IMMIGRATION</a><a href="../categories/business.html">BUSINESS</a><a href="../categories/rule-changes.html">RULE CHANGES</a><a href="../categories/traffic.html">TRAVEL</a><a href="../categories/entertainment.html">ENTERTAINMENT</a><a href="../#guides">VISA GUIDES</a></div></nav>
+</div></header><nav class="primary-nav" aria-label="Main navigation"><div class="container primary-nav__inner">
+ <a class="primary-nav__home" href="../">HOME</a>
+ <a href="../#latest">LATEST NEWS</a>
+ <a href="../categories/uk-news.html">UK NEWS</a>
+ <details class="nav-dropdown"><summary>IMMIGRATION <span aria-hidden="true">⌄</span></summary>
+ <div class="nav-dropdown__menu">
+ <a href="../categories/immigration.html#immigration-news">Immigration news</a>
+ <span class="nav-dropdown__label">VISA &amp; SETTLEMENT GUIDES</span>
+ <a href="../students.html">Student &amp; Graduate visas</a>
+ <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener noreferrer">Skilled Worker visa</a>
+ <a href="https://www.gov.uk/uk-family-visa" target="_blank" rel="noopener noreferrer">Family visas</a>
+ <a href="https://www.gov.uk/indefinite-leave-to-remain" target="_blank" rel="noopener noreferrer">ILR &amp; settlement</a>
+ <a href="https://www.gov.uk/guidance/online-immigration-status-evisa" target="_blank" rel="noopener noreferrer">eVisas &amp; UKVI accounts</a>
+ </div></details>
+ <a href="../categories/business.html">BUSINESS</a>
+ <a href="../categories/rule-changes.html">RULE CHANGES</a>
+ <a href="../categories/traffic.html">TRAVEL</a>
+ <a href="../categories/entertainment.html">ENTERTAINMENT</a>
+ </div></nav>
 <nav class="mobile-site-nav" aria-label="Mobile site navigation"><div class="container mobile-site-nav__inner">
-<a class="mobile-site-nav__latest" href="../#latest">LATEST NEWS</a>
-<details><summary>BROWSE SECTIONS <span aria-hidden="true">☰</span></summary>
-<div class="mobile-site-nav__links">
-<a href="../">HOME</a><a href="../categories/uk-news.html">UK NEWS</a>
-<a href="../categories/immigration.html">IMMIGRATION</a><a href="../categories/business.html">BUSINESS</a>
-<a href="../categories/rule-changes.html">RULE CHANGES</a><a href="../categories/traffic.html">TRAVEL</a>
-<a href="../categories/entertainment.html">ENTERTAINMENT</a><a href="../#guides">VISA GUIDES</a>
-<a href="../students.html">STUDENT &amp; PSW</a><a href="../contact.html">CONTACT</a>
-</div></details></div></nav>
+ <a class="mobile-site-nav__latest" href="../#latest">LATEST NEWS</a>
+ <details><summary>BROWSE SECTIONS <span aria-hidden="true">☰</span></summary>
+ <div class="mobile-site-nav__links">
+ <a href="../">HOME</a>
+ <a href="../categories/uk-news.html">UK NEWS</a>
+ <span class="mobile-site-nav__label">IMMIGRATION &amp; VISAS</span>
+ <a class="mobile-site-nav__sub" href="../categories/immigration.html#immigration-news">Immigration news</a>
+ <a class="mobile-site-nav__sub" href="../categories/immigration.html#visa-guides">Visa &amp; settlement guides</a>
+ <a class="mobile-site-nav__sub" href="../students.html">Student &amp; Graduate</a>
+ <a class="mobile-site-nav__sub" href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener noreferrer">Skilled Worker</a>
+ <a class="mobile-site-nav__sub" href="https://www.gov.uk/uk-family-visa" target="_blank" rel="noopener noreferrer">Family visa</a>
+ <a class="mobile-site-nav__sub" href="https://www.gov.uk/indefinite-leave-to-remain" target="_blank" rel="noopener noreferrer">ILR / settlement</a>
+ <a class="mobile-site-nav__sub" href="https://www.gov.uk/guidance/online-immigration-status-evisa" target="_blank" rel="noopener noreferrer">eVisa / UKVI</a>
+ <span class="mobile-site-nav__label">MORE NEWS</span>
+ <a href="../categories/business.html">BUSINESS</a>
+ <a href="../categories/rule-changes.html">RULE CHANGES</a>
+ <a href="../categories/traffic.html">TRAVEL</a>
+ <a href="../categories/entertainment.html">ENTERTAINMENT</a>
+ <a href="../contact.html">CONTACT</a>
+ </div></details></div></nav>
 <main id="main">{body}</main>
 <footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
 </body></html>"""

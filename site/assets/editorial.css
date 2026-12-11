@@ -172,3 +172,25 @@
 .mobile-site-nav__inner details[open] summary{height:49px}
 .mobile-site-nav__links{position:absolute;left:0;right:0;top:100%;z-index:50;box-shadow:0 16px 26px rgba(15,30,45,.15)}
 }
+
+/* Navigation hierarchy: Immigration is one primary topic, visa routes are its children. */
+.primary-nav{position:relative;z-index:60}
+.primary-nav__inner{justify-content:flex-start}
+.nav-dropdown{position:relative;flex:0 0 auto}
+.nav-dropdown summary{list-style:none;cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.015em;white-space:nowrap;padding:17px 0;color:#142033}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.nav-dropdown summary span{color:#c84232;margin-left:5px}
+.nav-dropdown[open] summary{color:#c84232}
+.nav-dropdown__menu{position:absolute;z-index:90;left:-22px;top:100%;min-width:265px;max-height:min(75vh,590px);overflow-y:auto;display:flex;flex-direction:column;padding:13px;background:#fff;border:1px solid #dce2e7;box-shadow:0 16px 28px rgba(12,28,44,.16)}
+.nav-dropdown__menu a{display:block;padding:9px 12px;white-space:normal;font-size:11px;font-weight:700;line-height:1.4;letter-spacing:0}
+.nav-dropdown__menu a:hover,.nav-dropdown__menu a:focus-visible{background:#f4f6f7}
+.nav-dropdown__label{font-size:9px;letter-spacing:.09em;color:#aa4235;font-weight:800;padding:13px 12px 4px;border-top:1px solid #e6e9ec;margin-top:5px}
+.primary-nav__inner>.nav-dropdown{align-self:center}
+.mobile-site-nav__links{max-height:min(72vh,640px);overflow-y:auto}
+.mobile-site-nav__label{grid-column:1/-1;color:#a43c31;font-size:10px;letter-spacing:.07em;font-weight:800;margin:5px 2px 0;border-bottom:1px solid #e2e7eb;padding:6px 2px}
+.mobile-site-nav__links .mobile-site-nav__sub{background:#f0f4f6;font-weight:600;text-transform:none;letter-spacing:0}
+.footer-verified-links{display:flex;flex-wrap:wrap;align-items:center;gap:15px;margin-top:20px;padding:18px 0;border-top:1px solid #e0e4e8;font-size:11px}
+.footer-verified-links span{font-weight:800;letter-spacing:.06em;color:#8d98a4}
+.footer-verified-links a{color:#a9b6c2;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.primary-nav__inner{overflow:visible;gap:16px}.nav-dropdown__menu{left:-65px}}
+@media(max-width:760px){.primary-nav{display:none}.mobile-site-nav__inner details[open] summary{position:relative;z-index:60}}

@@ -227,7 +227,7 @@ function setup(){
       .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
     const stamp=feed.generated_at?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London',hour12:false}).format(new Date(feed.generated_at)):null;
     byId('feed-status').textContent=stamp?'Last source check: '+stamp+(feed.sources_warning?' · Some sources unavailable':''):'Source feed awaiting first update';
-    if(feed.entertainment_enabled) byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines are updating automatically.';
+    if(feed.entertainment_enabled && byId('entertainment-status')) byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines are updating automatically.';
     renderTodayRules(feed);
     refreshCounts();renderLead();renderList();
   }).catch(()=>{byId('feed-status').textContent='Feed temporarily unavailable · Use official sources below';renderTodayRules({});byId('top-headlines').replaceChildren(make('p','We could not load the feed. Use the official government guides below.','headline-placeholder'));byId('news-grid').replaceChildren();byId('news-empty').hidden=false;byId('news-empty').textContent='The source-linked news feed is temporarily unavailable.';});
