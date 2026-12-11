@@ -274,6 +274,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
  <a href="../weather.html">WEATHER</a>
  <a href="../categories/traffic.html">TRAVEL</a>
  <a href="../categories/entertainment.html">ENTERTAINMENT</a>
+ <a href="../submit-news.html">SEND A STORY</a>
  </div></nav>
 <nav class="mobile-site-nav" aria-label="Mobile site navigation"><div class="container mobile-site-nav__inner">
  <a class="mobile-site-nav__latest" href="../#latest">ALL STORIES</a>
@@ -295,7 +296,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
  <a href="../weather.html">WEATHER &amp; WARNINGS</a>
  <a href="../categories/traffic.html">TRAVEL</a>
  <a href="../categories/entertainment.html">ENTERTAINMENT</a>
- <a href="../advertise.html">ADVERTISE</a><a href="../contact.html">CONTACT</a>
+ <a href="../advertise.html">ADVERTISE</a><a href="../submit-news.html">SEND A STORY</a><a href="../contact.html">CONTACT</a>
  </div></details></div></nav>
 <nav class="edition-quick-nav" aria-label="Quick access to news sections"><div class="container edition-quick-nav__inner">
 <a href="../">FRONT PAGE</a>
@@ -309,7 +310,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
 <a href="../#latest">LATEST REPORTS</a>
 </div></nav>
 <main id="main">{body}</main>
-<footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../advertise.html">Advertise</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
+<footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../advertise.html">Advertise</a><a href="../submit-news.html">Send news</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
 </body></html>"""
 def photo_html(e):
     link=e.get("image_source","");img=e.get("image_url","")
@@ -503,8 +504,8 @@ BUSINESS_DESK = """<div class="container category-results">
   <article class="category-row" id="share-an-idea"><span>Reader ideas</span><div><small>SHARE A VENTURE OR LESSON</small>
     <h2>Pitch a business idea or founder story</h2>
     <p>Tell us the problem, who it affects, what you've tried and what another founder could learn. For an award, launch or other milestone, include a link we can check. We review pitches before deciding what to feature; nothing is automatically published on UK Live Brief.</p>
-    <p><strong>The pitch form posts to a public GitHub issue immediately.</strong> Only share information you have permission to make public. Do not include confidential ideas, contact details or financial records.</p>
-    <p><a class="category-read" href="https://github.com/adarshrjohn3-cmd/UK-LIVE/issues/new?template=business-story.yml">OPEN PUBLIC BUSINESS PITCH FORM ↗</a></p>
+    <p>Send submissions privately by email, including permission-cleared information and links we can verify. We decide what qualifies as independent editorial coverage; a pitch does not guarantee publication.</p>
+    <p><a class="category-read" href="../submit-news.html">READ OUR STORY SUBMISSION GUIDELINES ↗</a></p>
   </div></article>
 </div>"""
 
@@ -796,7 +797,7 @@ def related_reading(current,entries):
     return '<section class="article-related" aria-labelledby="article-related-heading"><span class="article-related__kicker">CONTINUE READING</span><h2 id="article-related-heading">More from UK Live Brief</h2><ul>'+items+'</ul><a class="article-related__all" href="../categories/'+TOPICS.get(current.get("category"),"uk-news")+'.html">BROWSE THIS NEWS SECTION ↗</a></section>'
 
 def sitemap(entries):
-    urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"weather.html",BASE+"media-kit.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
+    urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"submit-news.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"weather.html",BASE+"media-kit.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
     urls.append(BASE+"categories/topics.html")
     urls += [BASE+"stories/"+slug(e)+".html" for e in entries if editorial_ready(e)]
