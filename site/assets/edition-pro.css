@@ -333,3 +333,37 @@
   .newspaper-edition .uk-live-clock__label{display:none}
   .newspaper-edition .uk-live-clock__value{font-size:11px}
 }
+
+/* Clear, always-visible UK clock in the slim utility masthead. */
+.newspaper-edition .utility__inner .uk-live-clock{
+  background:#24231f;
+  color:#fff9ea;
+  border:1px solid #a52b26;
+  box-shadow:0 0 0 1px rgba(165,43,38,.12);
+  padding:7px 11px;
+  min-height:29px;
+  margin:2px 0;
+  order:0;
+}
+.newspaper-edition .utility__inner .uk-live-clock__value{
+  color:#fff9ea;
+  font-size:14px;
+  letter-spacing:.035em;
+  font-variant-numeric:tabular-nums;
+  min-width:77px;
+}
+.newspaper-edition .utility__inner .uk-live-clock__label,
+.newspaper-edition .utility__inner .uk-live-clock__zone{
+  color:#f2c484;
+}
+@media(max-width:760px){
+  .newspaper-edition .utility__inner .utility__date,
+  .newspaper-edition .utility__inner .utility__tag{display:none}
+  .newspaper-edition .utility__inner{justify-content:space-between;flex-wrap:nowrap;gap:8px}
+  .newspaper-edition .utility__inner .uk-live-clock{margin-left:auto}
+  .newspaper-edition .utility__inner .uk-live-clock__value{font-size:13px;min-width:71px}
+}
+@media(max-width:385px){
+  .newspaper-edition .utility__inner .utility__editorial{font-size:7px;letter-spacing:.05em}
+  .newspaper-edition .utility__inner .uk-live-clock{gap:4px;padding:6px 7px}
+}
