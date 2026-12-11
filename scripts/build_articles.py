@@ -196,8 +196,19 @@ def seo_browser_title(raw):
     """Short browser title for traffic snapshots; leave full factual H1 intact."""
     full=text(raw,180)
     if not full.lower().startswith("london traffic:"):
-        limit=65-len(" | UK Live Brief")
-        return full if len(full)<=limit else full[:limit-1].rsplit(" ",1)[0].rstrip(",:; -")+"…"
+        limit=60-len(" | UK Live Brief")
+        if len(full)<=limit:
+            return full
+        # Keep the beginning and the distinguishing end of long headlines.
+        # Two official stories may share their first 45 characters but report
+        # different developments; cutting only the start creates duplicate SEO titles.
+        words=full.split()
+        tail=" ".join(words[-3:])
+        if len(tail)>limit//2:tail=" ".join(words[-2:])
+        if len(tail)>limit//2:tail=words[-1][-min(len(words[-1]),limit//2):]
+        space=max(12,limit-len(tail)-2)
+        beginning=full[:space].rsplit(" ",1)[0].rstrip(",:; -")
+        return (beginning+"… "+tail)[:limit]
     traffic=full.split(":",1)[1].strip()
     subject=traffic.split(" — ",1)[0].strip()
     issue=traffic.rsplit(" — ",1)[-1].strip() if " — " in traffic else "Update"
