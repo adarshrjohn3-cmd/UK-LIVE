@@ -2,7 +2,7 @@
 
 **Owner goal:** grow UK Live Brief to **£2,000 per week gross receipts**, equivalent to **£8,000 per 28-day period** (about £8,667 per average calendar month), **not** a claim of current revenue or an earnings guarantee.
 
-**As of 11 December 2026:** The homepage has been indexed by Google, but no verified paying advertiser, active paid subscriber, visitor count, Stripe payment link or live online checkout has been confirmed. The connected Stripe account API has not been accessible in this session. Do not send payment links from the site until merchant verification and fulfilment checks pass.
+**As of 11 December 2026:** The homepage has been indexed by Google, but no verified paying advertiser, active paid subscriber, visitor count, Stripe payment link or live online checkout has been confirmed. Stripe has emailed the owner confirming UK LIVE BRIEF can process live payments, but the connected Stripe API has been unavailable and no valid product/payment links or delivery workflow have been verified. Do not send payment links from the site until merchant, price, tax/terms and fulfilment checks pass.
 
 ## Revenue arithmetic at existing published prices
 
