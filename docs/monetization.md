@@ -1,0 +1,37 @@
+# UK Live Brief — automated monetization
+
+UK Live Brief publishes news every 30 minutes with GitHub Actions. The monetization additions are deliberately **rules-based** and run inside the existing build; they do not require a paid AI service.
+
+## Live without extra accounts
+- Advertising media kit: https://www.uklivebrief.co.uk/advertise.html
+- A public homepage link invites commercial enquiries via private email, not GitHub Issues.
+- RSS: https://www.uklivebrief.co.uk/feed.xml generated automatically on each news refresh.
+- Sponsor placements publish only when reviewed, payment-confirmed, and inside their scheduled dates. Expired campaigns vanish on the next build.
+- Weekly Actions workflow generates a private-to-repository-Actions audit artifact and a job summary. It does not pretend to measure income or visitors.
+
+## Add an agreed paid sponsor
+Edit `config/campaigns.json`. Example structure (DO NOT enable without a real agreement):
+```json
+{"campaigns":[{
+  "id":"example-campaign",
+  "name":"Approved advertiser",
+  "headline":"Accurate advertising headline",
+  "description":"Verified advertising message",
+  "url":"https://example.com/",
+  "placement":"home",
+  "start_date":"2027-01-01",
+  "end_date":"2027-01-31",
+  "approved":false,
+  "payment_confirmed":false
+}]}
+```
+Both flags must be set to true after genuine approval and payment verification, and the start date must have arrived. All published links use `rel="sponsored"`. Available placements are `home`, `category` (optional `category` filter), and `article` (site-wide only). Do not include invoice numbers, personal advertiser contacts or bank details in public GitHub JSON.
+
+## Optional AdSense verification
+Set the genuine `ADSENSE_PUBLISHER_ID` as a repository Actions **Variable** only after registering with AdSense. The build creates the Google ownership meta tag and `ads.txt` for verification. It does **not** insert Google ad code or begin monetized ad requests. The owner must obtain approval, complete any identity/payment requirements, and implement a suitable certified consent solution before ad delivery; see Google's UK CMP rules. This avoids placing unconsented ad tracking on a UK-facing site.
+
+## Analytics
+The repo includes optional consent-first GA4 support; it is off without `GA4_MEASUREMENT_ID`. Details: `docs/analytics.md`. Analytics count measured visitors, not everyone who visits. Article counts are not traffic counts.
+
+## Work that cannot happen on its own
+Account registration, commercial agreements, advertiser claim approval, bank/identity verification, providing genuine affiliate referral links, and accepting payments. Do not invent affiliate IDs or send automated unsolicited advertising emails. The Stripe app can be connected when the owner is ready to accept payments.
