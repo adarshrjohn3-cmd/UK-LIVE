@@ -133,6 +133,16 @@ def template(title,description,body,css="../assets/",canonical=None):
 <header class="site-header"><div class="container masthead">
 <a class="wordmark" href="../" aria-label="UK Live Brief homepage"><span class="wordmark__uk">UK<span class="wordmark__slash">/</span></span><span class="wordmark__rest">LIVE<span>BRIEF</span></span><span class="wordmark__period">.</span></a><a class="header-link" href="../#latest">LATEST NEWS ↗</a>
 </div></header><nav class="primary-nav" aria-label="Main navigation"><div class="container primary-nav__inner"><a href="../" class="primary-nav__home">HOME</a><a href="../#latest">LATEST NEWS</a><a href="../categories/uk-news.html">UK NEWS</a><a href="../categories/immigration.html">IMMIGRATION</a><a href="../categories/business.html">BUSINESS</a><a href="../categories/rule-changes.html">RULE CHANGES</a><a href="../categories/traffic.html">TRAVEL</a><a href="../categories/entertainment.html">ENTERTAINMENT</a><a href="../#guides">VISA GUIDES</a></div></nav>
+<nav class="mobile-site-nav" aria-label="Mobile site navigation"><div class="container mobile-site-nav__inner">
+<a class="mobile-site-nav__latest" href="../#latest">LATEST NEWS</a>
+<details><summary>BROWSE SECTIONS <span aria-hidden="true">☰</span></summary>
+<div class="mobile-site-nav__links">
+<a href="../">HOME</a><a href="../categories/uk-news.html">UK NEWS</a>
+<a href="../categories/immigration.html">IMMIGRATION</a><a href="../categories/business.html">BUSINESS</a>
+<a href="../categories/rule-changes.html">RULE CHANGES</a><a href="../categories/traffic.html">TRAVEL</a>
+<a href="../categories/entertainment.html">ENTERTAINMENT</a><a href="../#guides">VISA GUIDES</a>
+<a href="../students.html">STUDENT &amp; PSW</a><a href="../contact.html">CONTACT</a>
+</div></details></div></nav>
 <main id="main">{body}</main>
 <footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
 </body></html>"""
