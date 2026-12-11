@@ -162,18 +162,22 @@ def seo_browser_title(raw):
         short=f"{road}: {issue}"
     return short[:max_length].strip(" -:")
 
-def template(title,description,body,css="../assets/",canonical=None):
+def template(title,description,body,css="../assets/",canonical=None,social_image=None):
     meta=escape(text(description,155),quote=True)
     url=f'<link rel="canonical" href="{escape(canonical,quote=True)}">' if canonical else ""
     og_url=f'<meta property="og:url" content="{escape(canonical,quote=True)}">' if canonical else ""
     og_type="article" if canonical and "/stories/" in canonical else "website"
+    image_meta=""
+    if isinstance(social_image,str) and urllib.parse.urlsplit(social_image).hostname=="upload.wikimedia.org" and social_image.startswith("https://"):
+        image_meta='<meta property="og:image" content="'+escape(social_image,quote=True)+'"><meta name="twitter:image" content="'+escape(social_image,quote=True)+'">'
+    card="summary_large_image" if image_meta else "summary"
     return f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#142033"><title>{escape(seo_browser_title(title))} | UK Live Brief</title>
+<meta name="theme-color" content="#29251f"><meta name="robots" content="index,follow,max-image-preview:large"><title>{escape(seo_browser_title(title))} | UK Live Brief</title>
 <meta name="description" content="{meta}">
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{escape(title,quote=True)}">
-<meta property="og:description" content="{meta}">{og_url}
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{escape(title,quote=True)}">
+<meta property="og:description" content="{meta}">{og_url}{image_meta}
+<meta name="twitter:card" content="{card}"><meta name="twitter:title" content="{escape(title,quote=True)}">
 <meta name="twitter:description" content="{meta}">{url}
 <link rel="icon" href="{css}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,7 +338,11 @@ def article(e,related=()):
         content.append('<p class="article-license">Film-News.co.uk reporting remains copyrighted. This page is a summary, not the full publisher article.</p>')
     content.append('<a href="../contact.html" class="article-correct">Found an error? Contact us ↗</a></div></aside></div>')
     body='<div class="article-shell container">'+''.join(content)+related_reading(e,related)+'</div>'
-    return template(title,desc,body,canonical=BASE+"stories/"+slug(e)+".html")
+    cover=(str(e.get("image_url")) if
+           urllib.parse.urlsplit(str(e.get("image_url",""))).hostname=="upload.wikimedia.org" and
+           urllib.parse.urlsplit(str(e.get("image_source",""))).hostname=="commons.wikimedia.org" and
+           e.get("image_license") else None)
+    return template(title,desc,body,canonical=BASE+"stories/"+slug(e)+".html",social_image=cover)
 def thumbnail_html(e,href):
     category=text(e.get("category","UK News"),55)
     classname=re.sub(r"[^a-zA-Z0-9]+","-",category).strip("-")
