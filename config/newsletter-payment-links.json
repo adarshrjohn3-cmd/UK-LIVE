@@ -1,0 +1,25 @@
+{
+  "note": "PRIVATE-BUILD SOURCE CONFIGURATION (public repository, never store customer/Stripe secrets). Keep flags false until the correct Stripe account, hosted link prices, email delivery, topic management, cancellation and UK terms are verified. The GitHub build writes only a sanitised version to site/data/newsletter-links.json. Do not edit the output file to enable checkout.",
+  "launch_ready": false,
+  "email_delivery_ready": false,
+  "topic_management_ready": false,
+  "portal_url": null,
+  "plans": {
+    "personalised": {
+      "currency": "GBP",
+      "amount_pence": 299,
+      "interval": "month",
+      "active": false,
+      "url": null,
+      "stripe_link_id": null
+    },
+    "complete": {
+      "currency": "GBP",
+      "amount_pence": 399,
+      "interval": "month",
+      "active": false,
+      "url": null,
+      "stripe_link_id": null
+    }
+  }
+}
