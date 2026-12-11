@@ -131,10 +131,10 @@ def template(title,description,body,css="../assets/",canonical=None):
 <link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css"><link rel="stylesheet" href="{css}editorial.css">
 </head><body><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
 <header class="site-header"><div class="container masthead">
-<a class="wordmark" href="../" aria-label="UK Live Brief homepage"><span class="wordmark__uk">UK<span class="wordmark__slash">/</span></span><span class="wordmark__rest">LIVE<span>BRIEF</span></span><span class="wordmark__period">.</span></a><a class="header-link" href="../#latest">LATEST NEWS ↗</a>
+<a class="wordmark" href="../" aria-label="UK Live Brief homepage"><span class="wordmark__uk">UK<span class="wordmark__slash">/</span></span><span class="wordmark__rest">LIVE<span>BRIEF</span></span><span class="wordmark__period">.</span></a><a class="header-link" href="../#latest">ALL STORIES ↗</a>
 </div></header><nav class="primary-nav" aria-label="Main navigation"><div class="container primary-nav__inner">
  <a class="primary-nav__home" href="../">HOME</a>
- <a href="../#latest">LATEST NEWS</a>
+ <a href="../#latest">ALL STORIES</a>
  <a href="../categories/uk-news.html">UK NEWS</a>
  <details class="nav-dropdown"><summary>IMMIGRATION <span aria-hidden="true">⌄</span></summary>
  <div class="nav-dropdown__menu">
@@ -152,7 +152,7 @@ def template(title,description,body,css="../assets/",canonical=None):
  <a href="../categories/entertainment.html">ENTERTAINMENT</a>
  </div></nav>
 <nav class="mobile-site-nav" aria-label="Mobile site navigation"><div class="container mobile-site-nav__inner">
- <a class="mobile-site-nav__latest" href="../#latest">LATEST NEWS</a>
+ <a class="mobile-site-nav__latest" href="../#latest">ALL STORIES</a>
  <details><summary>BROWSE SECTIONS <span aria-hidden="true">☰</span></summary>
  <div class="mobile-site-nav__links">
  <a href="../">HOME</a>
