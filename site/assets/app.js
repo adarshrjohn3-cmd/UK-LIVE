@@ -136,7 +136,15 @@ function renderCard(item, i) {
   card.append(note);
   const foot = make('div',undefined,'story-card__foot');
   foot.append(make('span', item.source));
-  addSourceLink(foot,item,'READ EASY SUMMARY');
+  const footLinks=make('span',undefined,'story-card__foot-links');
+  addSourceLink(footLinks,item,'READ BRIEF');
+  const primary=make('a','ORIGINAL SOURCE ↗');
+  primary.href=item.url;
+  primary.target='_blank';
+  primary.rel='noopener noreferrer';
+  primary.setAttribute('aria-label','Read the original source: '+item.source);
+  footLinks.append(primary);
+  foot.append(footLinks);
   card.append(foot);
   return card;
 }
