@@ -1,0 +1,29 @@
+name: UK Live Brief — payment readiness (no charges)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    name: Inspect Stripe and email readiness without taking payments
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run read-only UK Live Brief payment checks
+        env:
+          UKLB_STRIPE_VERIFY_KEY: ${{ secrets.UKLB_STRIPE_VERIFY_KEY }}
+          UKLB_STRIPE_SECRET_KEY: ${{ secrets.UKLB_STRIPE_SECRET_KEY }}
+          UKLB_SMTP_HOST: ${{ secrets.UKLB_SMTP_HOST }}
+          UKLB_SMTP_USER: ${{ secrets.UKLB_SMTP_USER }}
+          UKLB_SMTP_PASSWORD: ${{ secrets.UKLB_SMTP_PASSWORD }}
+          UKLB_AD_FULFILMENT_READY: ${{ vars.UKLB_AD_FULFILMENT_READY }}
+          UKLB_NEWS_FULFILMENT_READY: ${{ vars.UKLB_NEWS_FULFILMENT_READY }}
+          UKLB_CUSTOMER_PORTAL_READY: ${{ vars.UKLB_CUSTOMER_PORTAL_READY }}
+          UKLB_TOPICS_TESTED: ${{ vars.UKLB_TOPICS_TESTED }}
+          UKLB_EMAIL_TESTED: ${{ vars.UKLB_EMAIL_TESTED }}
+          UKLB_TAX_AND_TERMS_REVIEWED: ${{ vars.UKLB_TAX_AND_TERMS_REVIEWED }}
+        run: python -m scripts.payment_preflight
