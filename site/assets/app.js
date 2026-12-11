@@ -301,6 +301,11 @@ function renderLead() {
     const inner=make('div');
     inner.append(make('span',item.category.toUpperCase()+'  /  '+readableDate(item.published_at),'top-headline__meta'));
     const title=make('h3'),a=make('a',item.title);a.href=localArticle(item)||item.url;if(!localArticle(item)){a.target='_blank';a.rel='noopener noreferrer';}title.append(a);inner.append(title);
+    if(validPhoto(item)){
+      const credit=make('small','Illustrative photo: '+item.image_credit+' · '+item.image_license+' · ','top-headline__image-credit');
+      const source=make('a','Image licence ↗');source.href=item.image_source;
+      source.target='_blank';source.rel='noopener noreferrer';credit.append(source);inner.append(credit);
+    }
     box.append(inner);parent.append(box);
   });
 }
