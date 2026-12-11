@@ -752,7 +752,7 @@ def sitemap(entries):
     urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"weather.html",BASE+"media-kit.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
     urls.append(BASE+"categories/topics.html")
-    urls += [BASE+"stories/"+slug(e)+".html" for e in entries]
+    urls += [BASE+"stories/"+slug(e)+".html" for e in entries if editorial_ready(e)]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(u)+'</loc></url>\n' for u in urls)+'</urlset>\n'
 def main():
     data=json.loads(FEED.read_text())
@@ -783,6 +783,7 @@ def main():
     load_evidence(entries)
     for e in entries:
         e["article_path"]="stories/"+slug(e)+".html"
+        e["editorial_ready"]=editorial_ready(e)
         e["abstract"]=snippet(e)
     OUT.mkdir(exist_ok=True,parents=True);CATS.mkdir(exist_ok=True,parents=True)
     expected=set()
@@ -798,6 +799,7 @@ def main():
     (ROOT/"site"/"sitemap.xml").write_text(sitemap(entries),encoding="utf-8")
     prerender_front_page(entries)
     FEED.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Created",len(entries),"standalone on-site news pages,",
-          len(TOPICS),"category pages and sitemap")
+    print("Created",len(entries),"source-linked pages;",
+          sum(1 for e in entries if e["editorial_ready"]),"evidence-backed indexable news articles;",
+          len(TOPICS),"category pages and quality-filtered sitemap")
 if __name__=="__main__":main()
