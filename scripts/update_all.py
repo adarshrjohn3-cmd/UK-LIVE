@@ -34,6 +34,39 @@ def gov_all():
                 'Read the government source for details and dates; not every announcement is a new law.')
         if e:out.append(e)
     return out
+def business():
+    """Department and innovation agency news, not a full market or funding-deadline feed."""
+    result=[]
+    for organisation, publisher in (
+        ('department-for-business-and-trade', 'Department for Business and Trade'),
+        ('innovate-uk', 'Innovate UK'),
+    ):
+        query=urllib.parse.urlencode({
+            'filter_organisations':organisation,
+            'filter_content_store_document_type':['news_story','press_release'],
+            'count':45,'order':'-public_timestamp',
+            'fields':['title','link','public_timestamp'],
+        },doseq=True)
+        try:
+            rows=json.loads(core.fetch('https://www.gov.uk/api/search.json?'+query))['results']
+        except Exception as exc:
+            print('Business source error',organisation,type(exc).__name__)
+            continue
+        for row in rows:
+            link=row.get('link') or ''
+            if link.startswith('/government/news/'):
+                link='https://www.gov.uk'+link
+            elif not link.startswith('https://www.gov.uk/government/news/'):
+                continue
+            title=row.get('title') or ''
+            kind='Funding & support' if re.search(r'\b(funding|grants?|loans?|investment|finance)\b',title,re.I) else 'Business & enterprise'
+            item=entry(title,link,'GOV.UK / '+publisher,'Business',row.get('public_timestamp'),kind,
+                       'An official business announcement. Check the original source for who it applies to, dates and terms. A mention here is not an endorsement.')
+            if item:
+                result.append(item)
+    if not result:
+        raise RuntimeError('No verified business updates from either publisher')
+    return result
 def laws():
     root=ET.fromstring(core.fetch('https://www.legislation.gov.uk/new/data.feed'))
     ns={'a':'http://www.w3.org/2005/Atom'};out=[]
@@ -94,7 +127,7 @@ def main():
     core.main()
     saved=json.loads(core.DEST.read_text())
     seen={};logs={};errors=[]
-    jobs=[('UK government news',gov_all),('New laws',laws),
+    jobs=[('UK government news',gov_all),('New laws',laws),('UK business news',business),
           ('Entertainment news',entertainment),('London road traffic',london),('London transport',london_lines)]
     data=[x for x in saved.get('items',[]) if x.get('category')!='Traffic']
     for name,fn in jobs:
@@ -102,8 +135,10 @@ def main():
             rows=fn();data.extend(rows);logs[name]=len(rows);print(name,len(rows))
         except Exception as exc:
             errors.append(name);print('Source error',name,type(exc).__name__,str(exc)[:150])
-    expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,'Traffic':0.10}
-    count={category:0 for category in expiry};limits={'Immigration':80,'UK News':70,'Rule Changes':85,'Entertainment':55,'Traffic':60}
+    business_links={x['url'].rstrip('/') for x in data if x.get('category')=='Business'}
+    data=[x for x in data if x.get('category')!='UK News' or x.get('url','').rstrip('/') not in business_links]
+    expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,'Traffic':0.10,'Business':120}
+    count={category:0 for category in expiry};limits={'Immigration':80,'UK News':70,'Rule Changes':85,'Entertainment':55,'Traffic':60,'Business':45}
     for x in sorted(data,key=lambda p:p.get('published_at',''),reverse=True):
         category=x.get('category')
         if category not in expiry or not core.safe(x.get('url','')):continue
@@ -111,7 +146,7 @@ def main():
         if not d:continue
         age=(now-dt.datetime.fromisoformat(d.replace('Z','+00:00'))).total_seconds()/86400
         if age<-1 or age>expiry[category] or count[category]>=limits[category]:continue
-        key=(x['url'].rstrip('/'),x.get('title','').lower()[:150])
+        key=(x['url'].rstrip('/'),x.get('title','').lower()[:150], 'Business' if category=='Business' else '')
         if key in seen:continue
         seen[key]=x;count[category]+=1
     saved.update(items=list(seen.values()),generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
