@@ -77,8 +77,30 @@ def slug(entry):
     title=re.sub(r"[^a-z0-9]+","-",text(entry.get("title",""),120).lower()).strip("-")[:74].strip("-")
     sig=hashlib.sha256((entry.get("url","")+entry.get("title","")+("Business" if entry.get("category")=="Business" else "")).encode()).hexdigest()[:10]
     return (title or "update")+"-"+sig
+def _informative_source_paragraph(value, lead=""):
+    """Choose useful facts, not navigation, geographic indexes or editor boilerplate."""
+    value=text(value,680)
+    low=value.lower()
+    if len(value)<78 or (lead and low==text(lead,680).lower()):
+        return False
+    if low.startswith(("the metropolitan boroughs within","the counties of ","the districts of ",
+                       "the administrative counties of ","the unitary authorities of ",
+                       "the traffic area includes ","find out more about ","sign up for ",
+                       "print this page","the following areas ","this guidance applies to")):
+        return False
+    if any(x in low for x in ("cookie policy","click here to","share this page",
+                              "all content is available under","you can change your cookie settings",
+                              "press office contact","notes to editors","media enquiries only",
+                              "follow us on social media")):
+        return False
+    # A long comma-separated list of localities is not a news event.
+    if value.count(",")>=5 and len(re.findall(r"\b(will|has|have|said|announced|received|agreed|confirmed|increased|reduced|published|must|are|is)\b",low))==0:
+        return False
+    return True
+
+
 def source_read(entry):
-    """Extract official GOV.UK metadata and short paragraph selection, not third party reporting."""
+    """Enrich factual reporting with substantive GOV.UK body text, where available."""
     url=str(entry.get("url",""))
     parts=urllib.parse.urlsplit(url)
     if parts.hostname not in ("www.gov.uk","gov.uk") or not parts.path:return {}
@@ -86,44 +108,72 @@ def source_read(entry):
     try:
         req=urllib.request.Request(url,headers=HEADERS)
         with urllib.request.urlopen(req,timeout=9) as f:
-            data=json.loads(f.read(210000))
+            data=json.loads(f.read(320000))
         if not isinstance(data,dict):return {}
         details=data.get("details") or {}
         if not isinstance(details,dict):details={}
-        desc=text(data.get("description") or entry.get("abstract"),450)
+        desc=text(data.get("description") or entry.get("abstract"),460)
         body=details.get("body") or ""
         if not body and isinstance(details.get("parts"),list):
             body="".join(str(x.get("body","")) for x in details["parts"] if isinstance(x,dict))
         parser=Paragraphs()
-        parser.feed(body[:110000])
+        parser.feed(body[:135000])
         unique=[];seen=set()
-        for p in parser.blocks:
-            p=text(p,730)
-            if p.lower() in seen or not p:continue
-            seen.add(p.lower());unique.append(p)
-            if len(unique)>=8:break
-        # Official source extracts clearly marked as source material, not bylined original reporting.
-        return {"abstract":desc,"official_extracts":unique[:6],"gov_content_type":data.get("document_type",""),
+        for para in parser.blocks:
+            para=text(para,680)
+            if not _informative_source_paragraph(para,desc):continue
+            key=para.lower()
+            if key in seen:continue
+            seen.add(key)
+            unique.append(para)
+            if len(unique)>=9:break
+        return {"abstract":desc,"official_extracts":unique[:7],
+                "gov_content_type":data.get("document_type",""),
                 "updated_at":data.get("public_updated_at")}
     except Exception as exc:
         print("Source content unavailable:",parts.path[:85],type(exc).__name__)
         return {}
+
+
 def load_evidence(entries):
-    selected=[x for x in entries if x.get("source","").startswith("GOV.UK") and x.get("url","").startswith("https://www.gov.uk/")]
-    selected=selected[:125]
+    """Enrich actual news first so high-volume guidance feeds cannot crowd it out."""
+    eligible=[x for x in entries if x.get("source","").startswith("GOV.UK")
+              and x.get("url","").startswith("https://www.gov.uk/")]
+    first=[x for x in eligible if urllib.parse.urlsplit(x["url"]).path.startswith("/government/news/")]
+    other=[x for x in eligible if x not in first]
+    selected=(first+other)[:125]
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
         result=list(pool.map(source_read,selected))
     for entry,metadata in zip(selected,result):
-        if metadata and entry.get("category")=="Business":
-            if not entry.get("official_description"):
-                entry["official_description"]=text(metadata.get("abstract"),190)
-            entry["source_last_updated"]=metadata.get("updated_at")
-            entry["gov_content_type"]=metadata.get("gov_content_type")
-        elif metadata:
-            entry["abstract"]=metadata.get("abstract") or entry.get("abstract")
-            entry["official_extracts"]=metadata.get("official_extracts") or []
-            entry["gov_content_type"]=metadata.get("gov_content_type")
-            entry["source_last_updated"]=metadata.get("updated_at")
+        if not metadata:continue
+        if metadata.get("abstract") and entry.get("category")!="Business":
+            entry["abstract"]=metadata["abstract"]
+        if entry.get("category")=="Business" and metadata.get("abstract"):
+            entry["official_description"]=text(metadata["abstract"],390)
+        entry["official_extracts"]=metadata.get("official_extracts") or []
+        entry["gov_content_type"]=metadata.get("gov_content_type") or ""
+        entry["source_last_updated"]=metadata.get("updated_at")
+
+
+def editorial_ready(e):
+    """Only full GOV.UK news releases with substantive evidence become indexed articles.
+
+    Guidance, registers, recurring notices, legislation listings, transport
+    snapshots and third-party single-sentence feeds stay useful source notices,
+    not synthetic reporting designed to rank in Google.
+    """
+    if e.get("category") not in ("UK News","Immigration","Business"):
+        return False
+    url=str(e.get("url",""))
+    path=urllib.parse.urlsplit(url).path
+    if not path.startswith("/government/news/") or urllib.parse.urlsplit(url).hostname not in ("www.gov.uk","gov.uk"):
+        return False
+    abstract=text(e.get("official_description") or e.get("abstract"),480)
+    paragraphs=e.get("official_extracts") or []
+    return bool(len(abstract)>=65 and
+                any(_informative_source_paragraph(para,abstract) for para in paragraphs))
+
+
 def snippet(entry):
     category=entry.get("category","UK News")
     abstract=text(entry.get("abstract"),460)
