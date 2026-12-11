@@ -29,7 +29,9 @@
     const zone = document.createElement('span');
     zone.className = 'uk-live-clock__zone';
     box.append(label, display, zone);
-    bar.append(box);
+    const date = bar.querySelector('.utility__date');
+    if (date) bar.insertBefore(box, date);
+    else bar.append(box);
 
     const clockFormatter = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/London',
