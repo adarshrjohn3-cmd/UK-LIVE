@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, quote
 from xml.etree import ElementTree as ET
 from email.utils import format_datetime
 
@@ -80,6 +80,68 @@ def install_sponsors(active):
         for path in (SITE/"stories").glob("*.html"):
             replace_once(path,"</main>","\n".join(matches))
 
+
+def generate_payment_links():
+    """Make Stripe-hosted checkout links visible only after explicit configuration."""
+    raw=json.loads((ROOT/"config/payment-links.json").read_text(encoding="utf-8"))
+    rows=raw.get("links",[])
+    if not isinstance(rows,list):raise ValueError("Invalid payment links configuration")
+    entries=[];seen=set()
+    for row in rows:
+        if not isinstance(row,dict):raise ValueError("Invalid payment link")
+        package=row.get("package")
+        days=row.get("days")
+        url=row.get("url","")
+        if package not in ("category","home","articles") or days not in (7,28):
+            raise ValueError("Unknown payment package")
+        if (package,days) in seen:raise ValueError("Duplicate payment package")
+        seen.add((package,days))
+        if not isinstance(url,str):raise ValueError("Invalid payment URL")
+        parsed=urlsplit(url)
+        if (parsed.scheme!="https" or parsed.hostname!="buy.stripe.com" or
+            parsed.username or parsed.password or parsed.query or parsed.fragment or not parsed.path.strip("/")):
+            raise ValueError("Only a plain buy.stripe.com Stripe Payment Link is allowed")
+        if row.get("active") is True:
+            entries.append({"package":package,"days":days,"url":url,"active":True})
+    (SITE/"data/payment-links.json").write_text(json.dumps({"links":entries},indent=2)+"\n",encoding="utf-8")
+    return len(entries)
+
+def build_review_pages(active):
+    """Generate non-indexed public review links for actual approved paid campaigns."""
+    folder=SITE/"advertiser-reviews"
+    folder.mkdir(exist_ok=True)
+    for entry in active:
+        identifier=entry["id"]
+        if not re.fullmatch("[a-z0-9-]{3,55}",identifier):continue
+        live_url=HOST+"advertiser-reviews/"+identifier+".html"
+        approval_subject=quote("UK Live Brief - advert approved - "+identifier)
+        revision_subject=quote("UK Live Brief - correction requested - "+identifier)
+        approval_body=quote("I approve the advertisement currently published at "+live_url+"\n\nMy name: ")
+        revision_body=quote("Please make these changes to my advertisement at "+live_url+"\n\nCorrections: ")
+        review=(
+            '<!doctype html><html lang="en-GB"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex,nofollow">'
+            '<title>Review your advertisement | UK Live Brief</title>'
+            '<link rel="stylesheet" href="../assets/styles.css">'
+            '<link rel="stylesheet" href="../assets/monetization.css"></head>'
+            '<body><main class="container ad-review-block">'
+            '<p><a href="../advertise.html">UK LIVE BRIEF · ADVERTISER REVIEW</a></p>'
+            '<h1>Review your advertisement</h1>'
+            '<p>Please check your brand name, wording, logo and destination URL. '
+            'Reply to approve or request corrections. This page contains no private account information.</p>'
+            +ad_html(entry)+
+            '<div class="ad-review-actions">'
+            '<a href="mailto:adarshrjohn3@gmail.com?subject='+approval_subject+'&body='+approval_body+'">'
+            'APPROVE THIS ADVERTISEMENT ↗</a>'
+            '<a href="mailto:adarshrjohn3@gmail.com?subject='+revision_subject+'&body='+revision_body+'">'
+            'REQUEST AN EDIT ↗</a></div>'
+            '<p>Reasonable corrections are included during your agreed booking. '
+            'Substantial changes may need a further suitability review.</p>'
+            '</main></body></html>')
+        (folder/(identifier+".html")).write_text(review,encoding="utf-8")
+    return len(active)
+
 def make_rss():
     doc=json.loads((SITE/"data/news.json").read_text())
     root=ET.Element("rss",version="2.0")
@@ -126,9 +188,12 @@ def adsense_verification():
 def main():
     active,total=campaigns()
     install_sponsors(active)
+    checkout_count=generate_payment_links()
+    review_count=build_review_pages(active)
     make_rss()
     verified=adsense_verification()
     print("Sponsor campaigns configured:",total,"live:",len(active),
-          "| RSS ready | AdSense verification:",verified,"| ad scripts: zero")
+          "| RSS ready | hosted checkouts:",checkout_count,"| advertiser review pages:",review_count,
+          "| AdSense verification:",verified,"| ad scripts: zero")
 if __name__=="__main__":
     main()
