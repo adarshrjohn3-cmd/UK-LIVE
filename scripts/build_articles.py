@@ -548,7 +548,7 @@ def prerender_front_page(entries):
                    '<div><span class="top-headline__meta">'+escape(text(item.get("category"),55).upper())+
                    ' / '+dateline(item)+'</span><h3><a href="'+escape(href(item),quote=True)+'">'+
                    title_html(item,155)+'</a></h3></div></article>')
-    swap(r'(<div id="top-headlines" class="top-headlines" aria-live="polite">).*?(</div>)',
+    swap(r'<div id="top-headlines" class="top-headlines" aria-live="polite"><div class="headline-placeholder">.*?</div></div>',
          '<div id="top-headlines" class="top-headlines" aria-live="polite">'+''.join(top)+'</div>')
     desks=[
         ("01 / UK NEWS","National headlines","categories/uk-news.html",("UK News",)),
