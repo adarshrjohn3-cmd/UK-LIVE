@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       card.append(eyebrow,title,excerpt,meta);
       try{
         const u=new URL(story.url);
-        const allowed=['www.gov.uk','gov.uk','www.legislation.gov.uk','legislation.gov.uk','tfl.gov.uk','www.tfl.gov.uk','www.film-news.co.uk','film-news.co.uk','www.filmoria.co.uk','filmoria.co.uk'];
+        const allowed=['www.gov.uk','gov.uk','www.legislation.gov.uk','legislation.gov.uk','tfl.gov.uk','www.tfl.gov.uk','www.film-news.co.uk','film-news.co.uk','www.filmoria.co.uk','filmoria.co.uk','www.ons.gov.uk','ons.gov.uk'];
         if(u.protocol==='https:' && allowed.includes(u.hostname)){
           const source=document.createElement('a');
           source.className='nl-preview__source';source.href=u.toString();
