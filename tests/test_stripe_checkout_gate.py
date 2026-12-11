@@ -86,6 +86,21 @@ class PaymentActivationTests(unittest.TestCase):
             self.assertFalse(gate.verify_link("key","plink_aaaaaaaaa",
                                              "https://buy.stripe.com/test1234567",299,False))
 
+    def test_payouts_must_be_enabled_on_gb_merchant(self):
+        good={"id":gate.MERCHANT,"charges_enabled":True,
+              "payouts_enabled":True,"details_submitted":True,"country":"GB"}
+        with patch.object(gate,"request",return_value=good):
+            self.assertTrue(gate.check_merchant("read_only_key"))
+        with patch.object(gate,"request",return_value={**good,"payouts_enabled":False}):
+            self.assertFalse(gate.check_merchant("read_only_key"))
+        with patch.object(gate,"request",return_value={**good,"id":"acct_wrong"}):
+            self.assertFalse(gate.check_merchant("read_only_key"))
+
+    def test_portal_login_must_be_real_stripe_host(self):
+        self.assertTrue(gate.valid_portal("https://billing.stripe.com/p/login/test1234567"))
+        self.assertFalse(gate.valid_portal("https://stripe-billing.test/p/login/test1234567"))
+        self.assertFalse(gate.valid_portal("https://billing.stripe.com.evil.test/p/login/test1234567"))
+
     def test_oneoff_price_rejects_recurring_charge(self):
         m={"id":"plink_aaaaaaaaa","active":True,"url":"https://buy.stripe.com/test1234567"}
         p={"data":[{"quantity":1,"price":{"active":True,"currency":"gbp","unit_amount":900,
