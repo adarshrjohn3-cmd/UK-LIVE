@@ -90,7 +90,12 @@ def load_evidence(entries):
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
         result=list(pool.map(source_read,selected))
     for entry,metadata in zip(selected,result):
-        if metadata:
+        if metadata and entry.get("category")=="Business":
+            if not entry.get("official_description"):
+                entry["official_description"]=text(metadata.get("abstract"),190)
+            entry["source_last_updated"]=metadata.get("updated_at")
+            entry["gov_content_type"]=metadata.get("gov_content_type")
+        elif metadata:
             entry["abstract"]=metadata.get("abstract") or entry.get("abstract")
             entry["official_extracts"]=metadata.get("official_extracts") or []
             entry["gov_content_type"]=metadata.get("gov_content_type")
@@ -100,6 +105,8 @@ def snippet(entry):
     title=text(entry.get("title"),170)
     abstract=text(entry.get("abstract"),460)
     note=text(entry.get("note"),370)
+    if category=="Business":
+        return note or "An official UK business announcement. Check the publisher’s source for the full details."
     if abstract:return abstract
     if category=="Entertainment":
         first=text(entry.get("brief"),240)
@@ -165,7 +172,28 @@ def article(e):
             content.append('<section><h2>What we can verify</h2><p>'+escape(desc)+'</p><p>The source document did not provide enough automatically verified detail for a fuller summary. We do not invent missing facts.</p></section>')
         content.append('<section><h2>What it means for readers</h2><p>This is the publication date. If a visa, employment or other legal rule is involved, its implementation date and transitional arrangements may be different. Check the source document before acting.</p></section>')
     elif category=="Business":
-        content.append('<section><h2>Why this is on our radar</h2><p>This update was published by '+escape(source)+'. If it announces money, business support or a new scheme, check official eligibility and whether applications are open before making plans. The announcement is not an award or funding decision for individual readers.</p></section>')
+        official=text(e.get("official_description"),190)
+        source_type={"press_release":"Press release","news_story":"News story"}.get(e.get("gov_content_type"))
+        updated=date_label(e.get("source_last_updated"))
+        facts=[escape(source)+" listed this update on "+escape(published)+"."]
+        if source_type: facts.append("The publisher classifies it as a "+escape(source_type.lower())+".")
+        if updated not in (published,"Date not provided"): facts.append("The publisher last updated the source on "+escape(updated)+".")
+        content.append('<section><h2>What the source says</h2><p>'+" ".join(facts)+'</p>')
+        if official:
+            content.append('<p class="official-label">GOV.UK source description · Open Government Licence v3.0</p><p>'+escape(official)+'</p>')
+        else:
+            content.append('<p>The official listing includes the headline but did not supply a description we could verify. The full announcement is linked below.</p>')
+        content.append('</section>')
+        headline=title.lower()
+        if re.search(r'\b(grants?|loans?|funding|finance)\b',headline):
+            check="Check whether this is an announcement about future funding or an open application. Read the eligibility rules, deadline and funding terms before acting."
+        elif re.search(r"\b(awards?|winners?|prizes?)\b",headline):
+            check="Check the specific award category and organiser. An award recognises an achievement; it is not regulatory approval or an endorsement of every product."
+        elif re.search(r"\b(trade|exports?|deals?|tariffs?)\b",headline):
+            check="Check which markets and sectors are covered, and distinguish a proposed change from a measure already in effect."
+        else:
+            check="Look at who and what the announcement covers. A headline may not specify applicable dates, regions or next steps."
+        content.append('<section><h2>What to check next</h2><p>'+escape(check)+'</p></section>')
     elif category=="Rule Changes":
         content.append('<section><h2>What has been published?</h2><p>'+escape(title)+' appears in the UK legislation feed dated '+escape(published)+'. This is a publication notice, not confirmation that all provisions have commenced.</p><p>Different provisions of an instrument can come into force at different times, and legal extent can differ between England, Wales, Scotland and Northern Ireland. Verify the commencement and geographical extent in the original legislative text.</p></section>')
     elif category=="Traffic":
