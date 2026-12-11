@@ -197,7 +197,8 @@ def article(e):
     source_url=e.get("url","")
     safeurl=source_url.startswith("https://") and urllib.parse.urlsplit(source_url).hostname in (
       "www.gov.uk","gov.uk","assets.publishing.service.gov.uk","www.legislation.gov.uk","legislation.gov.uk",
-      "www.film-news.co.uk","film-news.co.uk","tfl.gov.uk","www.tfl.gov.uk")
+      "www.film-news.co.uk","film-news.co.uk","tfl.gov.uk","www.tfl.gov.uk",
+       "www.ons.gov.uk","ons.gov.uk")
     label="Read official document" if category in ("Immigration","UK News","Rule Changes","Business") else "Read original report"
     source_a=f'<a href="{escape(source_url,quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>' if safeurl else ""
     content=[f'<nav class="story-breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> <span>›</span> <a href="../categories/{TOPICS[category]}.html">{escape(category)}</a> <span>›</span> Article</nav>',
