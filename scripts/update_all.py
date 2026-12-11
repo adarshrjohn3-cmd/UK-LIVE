@@ -229,42 +229,62 @@ def main():
         except Exception as exc:
             errors.append(name);print('Source error',name,type(exc).__name__,str(exc)[:150])
     expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,'Traffic':0.10,'Business':120}
-    count={category:0 for category in expiry};limits={'Immigration':80,'UK News':70,'Rule Changes':85,'Entertainment':55,'Traffic':60,'Business':45}
-    # Reserve a modest portion of the UK News slots for newly published official ONS statistics.
-    # Otherwise high-volume GOV.UK publications can crowd out all verified economic releases.
-    ons_count=0
-    # Prefer meaningful titles and a dedicated Business listing when one URL appears
-    # more than once in different GOV.UK feeds. Keep separate TfL incidents separate.
+    count={category:0 for category in expiry}
+    limits={'Immigration':80,'UK News':100,'Rule Changes':85,'Entertainment':55,'Traffic':60,'Business':45}
+    # Fixed source diversity: one busy general GOV.UK feed must not crowd out
+    # real DWP, FCDO, DfT or official statistics news. Only eligible, dated
+    # and actually sourced articles can occupy these slots.
+    source_reservations={
+        'Office for National Statistics':12,
+        'GOV.UK / Department for Work and Pensions':12,
+        'GOV.UK / Foreign, Commonwealth & Development Office':12,
+        'GOV.UK / Department for Transport':12,
+    }
+    selected_ons=0
     def story_order(p):
         name=p.get('title','').lower()
         descriptive=not name.startswith(('guidance:', 'policy paper:', 'news story:'))
         speciality={'Business':3,'Immigration':2,'Rule Changes':1}.get(p.get('category'),0)
-        # Prefer an identified GOV.UK department when a general GOV search
-        # returns the exact same official URL. This also lets topic sections
-        # correctly attribute the official DWP, FCDO and DfT publisher.
-        publisher=str(p.get('source',''))
-        detailed_source=publisher.startswith('GOV.UK / ')
-        return (p.get('published_at',''),speciality,detailed_source,descriptive)
-    for x in sorted(data,key=story_order,reverse=True):
+        # A known specialist publisher gives better attribution than general
+        # GOV.UK when their copies refer to the same source URL and date.
+        detailed=str(p.get('source','')).startswith('GOV.UK / ')
+        return (p.get('published_at',''),speciality,detailed,descriptive)
+    ordered=sorted(data,key=story_order,reverse=True)
+    def add_if_eligible(x):
+        nonlocal selected_ons
         category=x.get('category')
-        if category not in expiry or not core.safe(x.get('url','')):continue
-        d=core.date(x.get('published_at'))
-        if not d:continue
-        age=(now-dt.datetime.fromisoformat(d.replace('Z','+00:00'))).total_seconds()/86400
-        if age<-1 or age>expiry[category] or count[category]>=limits[category]:continue
-        if category=='UK News' and x.get('source')!='Office for National Statistics' and count[category]-ons_count>=limits[category]-10:continue
-        # The same GOV.UK URL may appear as both "Guidance: X" and "X".
-        # For Traffic, different incidents share TfL's status URL, so retain titles.
+        if category not in expiry or not core.safe(x.get('url','')):return False
+        date=core.date(x.get('published_at'))
+        if not date:return False
+        age=(now-dt.datetime.fromisoformat(date.replace('Z','+00:00'))).total_seconds()/86400
+        if age<-1 or age>expiry[category] or count[category]>=limits[category]:
+            return False
+        if (category=='UK News' and x.get('source')!='Office for National Statistics'
+                and count[category]-selected_ons>=limits[category]-source_reservations['Office for National Statistics']):
+            return False
+        # For Traffic, different incidents share TfL status URLs.
         key=(x['url'].rstrip('/'),x.get('title','').lower()[:150]) if category=='Traffic' else x['url'].rstrip('/')
-        if key in seen:continue
-        seen[key]=x;count[category]+=1
-        if category=='UK News' and x.get('source')=='Office for National Statistics':ons_count+=1
+        if key in seen:return False
+        seen[key]=x
+        count[category]+=1
+        if category=='UK News' and x.get('source')=='Office for National Statistics':
+            selected_ons+=1
+        return True
+    for publisher,max_items in source_reservations.items():
+        chosen=0
+        for report in ordered:
+            if report.get('category')=='UK News' and report.get('source')==publisher:
+                if add_if_eligible(report):chosen+=1
+                if chosen>=max_items:break
+        print('Reserved source selected:',publisher,chosen)
+    for report in ordered:
+        add_if_eligible(report)
     publisher_counts={}
     for report in seen.values():
         publisher=str(report.get('source') or 'Unknown')
         publisher_counts[publisher]=publisher_counts.get(publisher,0)+1
     print('Published publisher breakdown:',publisher_counts)
-    saved.update(items=list(seen.values()),generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+    saved.update(items=sorted(seen.values(),key=story_order,reverse=True),generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                  source_counts=logs,source_errors=errors,
                  sources_warning=saved.get('sources_warning',False) or bool(errors),
                  entertainment_enabled=count['Entertainment']>0,
