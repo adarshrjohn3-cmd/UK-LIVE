@@ -106,9 +106,13 @@ def main():
         pictures=bank.get(cat) or []
         if not pictures:continue
         key=hashlib.sha256((entry.get("title") or "").encode()).hexdigest()
-        photo=pictures[int(key[:8],16)%len(pictures)]
+        # Reserve most covers for original, clearly labelled editorial artwork.
+        # Only one in four receives a licensed Commons photograph; every
+        # remaining story has a topic-matched local illustration fallback.
+        if int(key[:2],16)%4 != 0:continue
+        photo=pictures[int(key[2:10],16)%len(pictures)]
         entry.update(photo)
-    feed["images_note"]="All display photos are labelled illustrative; photograph author, licence and original Commons page are linked."
+    feed["images_note"]="Most stories use clearly labelled AI-created conceptual illustrations. Where a licensed Commons photo is used, its creator, licence and original page are linked."
     feed["image_warnings"]=warnings
     DEST.write_text(json.dumps(feed,ensure_ascii=False,indent=2)+"\n")
     if bank:
