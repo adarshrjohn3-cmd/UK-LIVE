@@ -40,7 +40,7 @@ function addSourceLink(container, item, label = 'READ ARTICLE ON UK LIVE BRIEF')
   return link;
 }
 
-const PHOTO_HOSTS=new Set(['upload.wikimedia.org']);
+const PHOTO_HOSTS=new Set(['upload.wikimedia.org','thumb.wikimedia.org']);
 const RULE_HOSTS=new Set(['www.gov.uk','gov.uk','www.legislation.gov.uk','legislation.gov.uk','assets.publishing.service.gov.uk']);
 function validPhoto(story){
   try{
@@ -93,7 +93,7 @@ function storyPhotograph(story){
   image.src=story.image_url;
   image.alt=story.image_alt||'Illustrative photograph; not a depiction of this exact story.';
   image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
-  image.onerror=()=>{figure.replaceWith(storyFallback(story));};
+  image.onerror=()=>{const fallback=editorialImage(story);fallback.onerror=()=>fallback.remove();image.replaceWith(fallback);};
   const caption=make('figcaption',undefined,'story-photo__credit');
   caption.append(make('span','Illustrative photo · '+story.image_credit+' · '+story.image_license+' · '));
   const a=make('a','Credits & licence ↗');a.href=story.image_source;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);
