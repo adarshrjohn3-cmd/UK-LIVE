@@ -96,19 +96,19 @@ def fetch_photos(cat,term):
 # Match visual subjects to the *specific headline*, not an unrelated photo bank.
 # Names and recognisable public figures are never inferred from AI imagery.
 SEARCH_RULES=[
- (r"\\b(great western railway|gwr|passenger rail|railway|train|station)\\b","Great Western Railway train"),
- (r"\\b(nhs|hospital|health service|patient|nurse|doctor)\\b","NHS hospital United Kingdom"),
- (r"\\b(court|judge|sentenc|prison|fraud|criminal|convict|police)\\b","Royal Courts of Justice London"),
- (r"\\b(visa|ukvi|immigration|passport|border|asylum|settlement)\\b","British passport immigration"),
- (r"\\b(school|teacher|education|university|student)\\b","school classroom United Kingdom"),
- (r"\\b(farm|farming|agriculture|farmer|food security)\\b","British farmland agriculture"),
- (r"\\b(energy|electricity|gas|power|renewable)\\b","electricity power station United Kingdom"),
- (r"\\b(airport|flight|aviation|airline)\\b","UK airport aircraft runway"),
- (r"\\b(bus|road|traffic|motorway|vehicle)\\b","London traffic red bus"),
- (r"\\b(housing|rent|homes|property)\\b","British residential housing street"),
- (r"\\b(economy|business|startup|enterprise|trade|investment|tax)\\b","City of London financial district"),
- (r"\\b(cinema|film|movie|actor|theatre|music)\\b","British cinema theatre exterior"),
- (r"\\b(election|parliament|government|minister|policy|law|legislation)\\b","Palace of Westminster London"),
+ (r"\b(great western railway|gwr|passenger rail|railways?|trains?|stations?)\b","Great Western Railway train"),
+ (r"\b(nhs|hospital|health service|patient|nurse|doctor)\b","NHS hospital United Kingdom"),
+ (r"\b(courts?|judg|sentenc|prison|fraud|criminal|convict|police|jailed)\b","Royal Courts of Justice London"),
+ (r"\b(visa|ukvi|immigration|passport|border|asylum|settlement)\b","British passport immigration"),
+ (r"\b(school|teacher|education|university|student)\b","school classroom United Kingdom"),
+ (r"\b(farms?|farming|agriculture|farmers?|food security)\b","British farmland agriculture"),
+ (r"\b(energy|electricity|gas|power|renewable)\b","electricity power station United Kingdom"),
+ (r"\b(airport|flight|aviation|airline)\b","UK airport aircraft runway"),
+ (r"\b(bus|road|traffic|motorway|vehicle)\b","London traffic red bus"),
+ (r"\b(housing|rent|homes|property)\b","British residential housing street"),
+ (r"\b(economy|business|startup|enterprise|trade|investment|tax)\b","City of London financial district"),
+ (r"\b(cinema|film|movie|actor|theatre|music)\b","British cinema theatre exterior"),
+ (r"\b(election|parliament|government|minister|policy|law|legislation)\b","Palace of Westminster London"),
 ]
 STOPWORDS={"the","with","from","that","have","will","over","about","into","after","more","than","under","this","their","today","years","united","kingdom","government","british","announces","announced","statement","update"}
 def query_for(entry):
