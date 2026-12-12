@@ -356,6 +356,14 @@ def display_photo(e):
     return {**e,**FALLBACK_PHOTOS.get(e.get("category"),FALLBACK_PHOTOS["UK News"])}
 
 
+def photo_src(e,prefix="../"):
+    """Prefer the actual cached photograph, retaining Commons credit provenance."""
+    local=str(e.get("image_local") or "")
+    if re.fullmatch(r"assets/news-photos/[a-f0-9]{16}\\.webp",local):
+        return prefix+local
+    return str(e.get("image_url") or "")
+
+
 def photo_html(e):
     e=display_photo(e)
     link=e.get("image_source","");img=e.get("image_url","")
@@ -366,7 +374,7 @@ def photo_html(e):
     title=escape(text(e.get("image_alt"),180),quote=True)
     artist=escape(text(e.get("image_credit"),120))
     lic=escape(text(e.get("image_license"),50))
-    return f'<figure class="article-figure"><img src="{escape(img,quote=True)}" alt="{title}" loading="lazy" referrerpolicy="no-referrer"><figcaption>Illustrative photograph — not necessarily the event. {artist} · {lic}. <a href="{escape(link,quote=True)}" rel="noopener noreferrer" target="_blank">View licence and original image ↗</a></figcaption></figure>'
+    return f'<figure class="article-figure"><img src="{escape(photo_src(e),quote=True)}" alt="{title}" loading="lazy"><figcaption>Illustrative photograph — not necessarily the event. {artist} · {lic}. <a href="{escape(link,quote=True)}" rel="noopener noreferrer" target="_blank">View licence and original image ↗</a></figcaption></figure>'
 def article(e,related=()):
     """Readable, source-backed news narrative — never a templated assignment."""
     title=text(e.get("title"),180)
@@ -537,7 +545,7 @@ def thumbnail_html(e,href):
     classname=re.sub(r"[^a-zA-Z0-9]+","-",category).strip("-")
     img=str(e.get("image_url",""));origin=str(e.get("image_source",""))
     if urllib.parse.urlsplit(img).hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and urllib.parse.urlsplit(origin).hostname=="commons.wikimedia.org" and e.get("image_license"):
-        visual='<img loading="lazy" src="'+escape(img,quote=True)+'" alt="Illustrative photograph accompanying this story">'
+        visual='<img loading="lazy" src="'+escape(photo_src(e),quote=True)+'" alt="Real illustrative photograph accompanying this story">'
     else:
         visual=('<img loading="lazy" src="../assets/editorial/'+
                 editorial_illustration(e)+'.svg" '
@@ -799,7 +807,7 @@ def prerender_front_page(entries):
     picture=urllib.parse.urlsplit(str(lead.get("image_url","")))
     if (picture.hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and primary_source.hostname=="commons.wikimedia.org"
             and lead.get("image_license")):
-        image=('<img src="'+escape(lead["image_url"],quote=True)+'" alt="'+
+        image=('<img src="'+escape(photo_src(lead,prefix=""),quote=True)+'" alt="'+
                escape(text(lead.get("image_alt") or "Illustrative photograph accompanying this report",145),quote=True)+
                '" decoding="async" fetchpriority="high">')
         swap(r'(<div class="lead-story__art" id="lead-story-art" aria-hidden="true">).*?(</div>)',
