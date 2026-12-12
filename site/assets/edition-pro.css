@@ -432,3 +432,47 @@
   }
   .newspaper-edition .world-clock-strip__time{font-size:12px;min-width:70px}
 }
+
+/* Full photographic news desk: source-only items also get genuine photo crops. */
+.newspaper-edition .source-index__item--photo{
+  display:grid;
+  grid-template-columns:132px minmax(0,1fr) auto;
+  align-items:start;
+  column-gap:18px;
+}
+.newspaper-edition .source-index__item--photo .category-thumb{
+  display:block;
+  min-width:0;
+  width:132px;
+  height:92px;
+  min-height:92px;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border-radius:3px;
+}
+.newspaper-edition .source-index__item--photo .category-thumb img{
+  display:block;
+  width:100%;height:100%;object-fit:cover;
+}
+.newspaper-edition .source-index__item--photo .source-index__story{
+  min-width:0;
+}
+.newspaper-edition .source-index__item--photo .category-image-credit{
+  margin:7px 0 0;
+  color:#6b645b;
+  font:500 10px/1.4 'DM Sans',Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+@media(max-width:840px){
+ .newspaper-edition .source-index__item--photo{
+   grid-template-columns:104px minmax(0,1fr);
+   column-gap:12px;
+ }
+ .newspaper-edition .source-index__item--photo .category-thumb{
+   width:104px;height:89px;min-height:89px;
+ }
+ .newspaper-edition .source-index__item--photo .source-index__open{
+   grid-column:2;
+ }
+}
