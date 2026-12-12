@@ -313,13 +313,41 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
 <main id="main">{body}</main>
 <footer class="footer"><div class="container"><p>UK Live Brief · Independent source-linked news and information. No immigration legal advice. Not affiliated with the UK Government, TfL or publishers.</p><div class="story-footer-links"><a href="../">Homepage</a><a href="../advertise.html">Advertise</a><a href="../submit-news.html">Send news</a><a href="../contact.html">Corrections / contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
 </body></html>"""
+def editorial_illustration(e):
+    """Original symbolic art; never treat it as documentary footage or event evidence."""
+    title=text(e.get("title",""),220).lower()
+    category=e.get("category","UK News")
+    if re.search(r"\b(rail|railway|train|station|transport|traffic|flight|road|bus|airport)\b",title):
+        return "traffic"
+    if re.search(r"\b(visa|immigration|asylum|migrant|passport|border|settlement)\b",title):
+        return "immigration"
+    if re.search(r"\b(court|criminal|fraud|convict|jail|prison|sentence|judg|legislation|law|rule)\b",title):
+        return "rule-changes"
+    if category=="Entertainment":return "entertainment"
+    if category=="Business" or re.search(r"\b(economy|funding|enterprise|business|investment)\b",title):
+        return "business"
+    return {"Immigration":"immigration","Rule Changes":"rule-changes",
+            "Traffic":"traffic","UK News":"uk-news"}.get(category,"uk-news")
+
+
+def illustration_figure(e):
+    art=editorial_illustration(e)
+    return ('<figure class="article-figure article-figure--ai">'
+            '<img src="../assets/editorial/'+art+'.svg" '
+            'alt="AI-generated symbolic editorial illustration of the news topic, '
+            'not an image of the reported event" loading="lazy">'
+            '<figcaption>AI-generated editorial illustration — conceptual artwork only, '
+            'not a photograph or evidence of the event.</figcaption></figure>')
+
+
 def photo_html(e):
     link=e.get("image_source","");img=e.get("image_url","")
     host=urllib.parse.urlsplit(img).hostname
     origin=urllib.parse.urlsplit(link).hostname
     if host!="upload.wikimedia.org" or origin!="commons.wikimedia.org" or not e.get("image_license"):
-        # A traditional text-led article is better than a fake event photograph.
-        return ""
+        # Publish clearly labelled, original conceptual artwork rather than a false
+        # photographic depiction or an unlicensed third-party photograph.
+        return illustration_figure(e)
     title=escape(text(e.get("image_alt"),180),quote=True)
     artist=escape(text(e.get("image_credit"),120))
     lic=escape(text(e.get("image_license"),50))
@@ -494,7 +522,9 @@ def thumbnail_html(e,href):
     if urllib.parse.urlsplit(img).hostname=="upload.wikimedia.org" and urllib.parse.urlsplit(origin).hostname=="commons.wikimedia.org" and e.get("image_license"):
         visual='<img loading="lazy" src="'+escape(img,quote=True)+'" alt="Illustrative photograph accompanying this story">'
     else:
-        visual='<span class="category-thumb__brand">UK LIVE BRIEF</span><strong>'+escape(category)+'</strong>'
+        visual=('<img loading="lazy" src="../assets/editorial/'+
+                editorial_illustration(e)+'.svg" '
+                'alt="AI-generated illustration of the news topic, not the event">')
     return ('<a class="category-thumb category-thumb--'+classname+'" href="'+escape(href,quote=True)+
             '" aria-label="Read '+escape(text(e.get("title"),100),quote=True)+'">'+visual+'</a>')
 
@@ -503,7 +533,7 @@ def category_image_credit(e):
     if (urllib.parse.urlsplit(image).hostname!="upload.wikimedia.org" or
         urllib.parse.urlsplit(origin).hostname!="commons.wikimedia.org" or
         not e.get("image_license") or not e.get("image_credit")):
-        return ""
+        return '<p class="category-image-credit">AI-generated editorial illustration · Not an event photograph</p>'
     return ('<p class="category-image-credit">Illustrative image: '+
             escape(text(e["image_credit"],90))+' · '+escape(text(e["image_license"],60))+
             ' · <a href="'+escape(origin,quote=True)+
@@ -760,6 +790,18 @@ def prerender_front_page(entries):
         credit='Illustrative photograph · '+escape(text(lead.get("image_credit","Credit supplied by source"),100))
         html=html.replace('<div id="lead-photo-credit" class="lead-photo-credit"></div>',
                           '<div id="lead-photo-credit" class="lead-photo-credit">'+credit+'</div>',1)
+    else:
+        # A visible, labelled illustration is available even before JavaScript runs.
+        img='<img src="assets/editorial/'+editorial_illustration(lead)+'.svg" '+\
+            'alt="AI-generated symbolic illustration, not event photography" '+\
+            'decoding="async" fetchpriority="high">'
+        swap(r'(<div class="lead-story__art" id="lead-story-art" aria-hidden="true">).*?(</div>)',
+             '<div class="lead-story__art" id="lead-story-art" aria-hidden="true">'+img+'</div>')
+        html=html.replace('<article class="lead-story" id="lead-story">',
+                          '<article class="lead-story lead-story--photo" id="lead-story">',1)
+        html=html.replace('<div id="lead-photo-credit" class="lead-photo-credit"></div>',
+                          '<div id="lead-photo-credit" class="lead-photo-credit">'
+                          'AI-generated editorial illustration · Not a real event photograph</div>',1)
     rest=[e for e in ordered if e.get("url") != lead.get("url") and e.get("category")!="Traffic"]
     top=[]
     for item in rest[:4]:
