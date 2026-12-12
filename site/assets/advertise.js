@@ -23,6 +23,18 @@ document.addEventListener('DOMContentLoaded',()=>{
       ? 'Published introductory price: £'+rate.amount+' for '+rate.days+' consecutive days. Subject to suitability, availability and any legally applicable VAT.'
       : 'Custom package: enquire for a quotation. No payment is taken here.';
   };
+  // Allow a reader to choose the exact ad location straight from a news page.
+  // Only public package names are accepted; nothing is submitted automatically.
+  const params=new URLSearchParams(window.location.search);
+  const selectedPlacement=params.get('placement');
+  const selectedDuration=params.get('duration');
+  const selectedCategory=params.get('category');
+  if(['category','home','articles'].includes(selectedPlacement))placement.value=selectedPlacement;
+  if(['7','28'].includes(selectedDuration))duration.value=selectedDuration;
+  const categoryField=form.elements.namedItem('category');
+  if(categoryField&&['Immigration','Business','UK News','Rule Changes','Traffic','Entertainment'].includes(selectedCategory)){
+    categoryField.value=selectedCategory;
+  }
   for(const control of [placement,duration])control.addEventListener('change',updateEstimate);
   document.querySelectorAll('[data-select-placement]').forEach(link=>link.addEventListener('click',()=>{
     placement.value=link.dataset.selectPlacement;
