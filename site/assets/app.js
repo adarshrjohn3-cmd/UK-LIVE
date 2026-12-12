@@ -294,7 +294,11 @@ function renderLead() {
       a.href=first.image_source;a.target='_blank';a.rel='noopener noreferrer';heroCredit.append(a);
     }
   }
-  byId('lead-title').textContent = first.title;
+  const leadTitle=byId('lead-title');
+  const leadHeadline=make('a',first.title);
+  leadHeadline.href=localArticle(first)||first.url;
+  if(!localArticle(first)){leadHeadline.target='_blank';leadHeadline.rel='noopener noreferrer';}
+  leadTitle.replaceChildren(leadHeadline);
   byId('lead-date').textContent = 'SOURCE PUBLISHED ' + readableDate(first.published_at).toUpperCase();
   byId('lead-kind').textContent = first.kind || 'GOV.UK UPDATE';
   byId('lead-summary').textContent = first.abstract || first.brief || first.note || 'Open our story to see the original source and supporting details.';
