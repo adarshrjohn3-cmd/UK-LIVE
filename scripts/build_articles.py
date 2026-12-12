@@ -230,7 +230,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
     og_url=f'<meta property="og:url" content="{escape(canonical,quote=True)}">' if canonical else ""
     og_type="article" if canonical and "/stories/" in canonical else "website"
     image_meta=""
-    if isinstance(social_image,str) and urllib.parse.urlsplit(social_image).hostname=="upload.wikimedia.org" and social_image.startswith("https://"):
+    if isinstance(social_image,str) and urllib.parse.urlsplit(social_image).hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and social_image.startswith("https://"):
         image_meta='<meta property="og:image" content="'+escape(social_image,quote=True)+'"><meta name="twitter:image" content="'+escape(social_image,quote=True)+'">'
     card="summary_large_image" if image_meta else "summary"
     robots="index,follow,max-image-preview:large" if indexable else "noindex,follow"
@@ -344,7 +344,7 @@ def photo_html(e):
     link=e.get("image_source","");img=e.get("image_url","")
     host=urllib.parse.urlsplit(img).hostname
     origin=urllib.parse.urlsplit(link).hostname
-    if host!="upload.wikimedia.org" or origin!="commons.wikimedia.org" or not e.get("image_license"):
+    if host not in ("upload.wikimedia.org","thumb.wikimedia.org") or origin!="commons.wikimedia.org" or not e.get("image_license"):
         # Publish clearly labelled, original conceptual artwork rather than a false
         # photographic depiction or an unlicensed third-party photograph.
         return illustration_figure(e)
@@ -496,7 +496,7 @@ def article(e,related=()):
                     '</div></aside></div>')
     body='<div class="article-shell container">'+''.join(sections)+related_reading(e,related)+'</div>'
     cover=(str(e.get("image_url")) if
-           urllib.parse.urlsplit(str(e.get("image_url",""))).hostname=="upload.wikimedia.org" and
+           urllib.parse.urlsplit(str(e.get("image_url",""))).hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and
            urllib.parse.urlsplit(str(e.get("image_source",""))).hostname=="commons.wikimedia.org" and
            e.get("image_license") else None)
     structured=None
@@ -519,7 +519,7 @@ def thumbnail_html(e,href):
     category=text(e.get("category","UK News"),55)
     classname=re.sub(r"[^a-zA-Z0-9]+","-",category).strip("-")
     img=str(e.get("image_url",""));origin=str(e.get("image_source",""))
-    if urllib.parse.urlsplit(img).hostname=="upload.wikimedia.org" and urllib.parse.urlsplit(origin).hostname=="commons.wikimedia.org" and e.get("image_license"):
+    if urllib.parse.urlsplit(img).hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and urllib.parse.urlsplit(origin).hostname=="commons.wikimedia.org" and e.get("image_license"):
         visual='<img loading="lazy" src="'+escape(img,quote=True)+'" alt="Illustrative photograph accompanying this story">'
     else:
         visual=('<img loading="lazy" src="../assets/editorial/'+
@@ -530,7 +530,7 @@ def thumbnail_html(e,href):
 
 def category_image_credit(e):
     image=str(e.get("image_url",""));origin=str(e.get("image_source",""))
-    if (urllib.parse.urlsplit(image).hostname!="upload.wikimedia.org" or
+    if (urllib.parse.urlsplit(image).hostname not in ("upload.wikimedia.org","thumb.wikimedia.org") or
         urllib.parse.urlsplit(origin).hostname!="commons.wikimedia.org" or
         not e.get("image_license") or not e.get("image_credit")):
         return '<p class="category-image-credit">AI-generated editorial illustration · Not an event photograph</p>'
@@ -778,7 +778,7 @@ def prerender_front_page(entries):
          '<a id="lead-link" href="'+escape(href(lead),quote=True)+'"')
     primary_source=urllib.parse.urlsplit(str(lead.get("image_source","")))
     picture=urllib.parse.urlsplit(str(lead.get("image_url","")))
-    if (picture.hostname=="upload.wikimedia.org" and primary_source.hostname=="commons.wikimedia.org"
+    if (picture.hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and primary_source.hostname=="commons.wikimedia.org"
             and lead.get("image_license")):
         image=('<img src="'+escape(lead["image_url"],quote=True)+'" alt="'+
                escape(text(lead.get("image_alt") or "Illustrative photograph accompanying this report",145),quote=True)+
