@@ -7,6 +7,22 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class WorldClockAiImagesTests(unittest.TestCase):
+    def test_headline_photo_search_is_related_to_actual_news(self):
+        from scripts import photo_enrich
+        cases=[
+            ("Platform for change: Great Western Railway moves into public ownership",
+             "Great Western Railway train"),
+            ("Nearly £400 million paid to future-proof farms, nature and food security",
+             "British farmland agriculture"),
+            ("Fraudster jailed for more than ten years in pub fraud",
+             "Royal Courts of Justice London"),
+            ("New immigration visa and settlement rules",
+             "British passport immigration"),
+        ]
+        for headline,wanted in cases:
+            with self.subTest(headline=headline):
+                self.assertEqual(photo_enrich.query_for(
+                    {"title":headline,"category":"UK News"}),wanted)
     def test_four_time_zones_refresh_each_second(self):
         js=(ROOT/"site/assets/uk-clock.js").read_text(encoding="utf-8")
         for zone in ("Europe/London","Asia/Dubai","Asia/Kolkata","America/New_York"):
