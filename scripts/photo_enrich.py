@@ -163,11 +163,11 @@ def main():
         count+=1
     feed["images_note"]="Photographic news covers use openly licensed photographs selected by headline subject and credited to their actual creators. Illustrative locations are not claimed as photographs of specific events."
     feed["image_warnings"]=warnings
-    DEST.write_text(json.dumps(feed,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    DEST.write_text(json.dumps(feed,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if bank:
         CACHE.parent.mkdir(parents=True,exist_ok=True)
         CACHE.write_text(json.dumps({"checked_at":dt.datetime.now(dt.timezone.utc).isoformat(),
-            "photos":bank},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            "photos":bank},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Verified licensed photographic covers:",count,"/",len(items))
     print("Image warning count:",len(warnings))
 
