@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate Python generators
-        run: python -m py_compile scripts/fetch_news.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/build_articles.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py scripts/stripe_checkout_gate.py
+        run: python -m py_compile scripts/fetch_news.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/cache_news_photos.py scripts/build_articles.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py scripts/stripe_checkout_gate.py
       - name: Check browser scripts and subscriber security tests
         run: |
           node --check site/assets/app.js
@@ -42,6 +42,10 @@ jobs:
           restore-keys: wikimedia-news-photos-v2-
       - name: Add licence-checked photographs and attributions
         run: python scripts/photo_enrich.py
+      - name: Install image processing dependency
+        run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Cache genuine news photographs on our own website
+        run: python scripts/cache_news_photos.py
       - name: Save image cache for later runs
         uses: actions/cache/save@v4
         with:
