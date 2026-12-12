@@ -258,7 +258,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
 <div class="masthead__edition"><strong>UNITED KINGDOM EDITION</strong><small>Independent digital newspaper<br>Established 2026</small></div><a class="wordmark wordmark--newspaper" href="../" aria-label="UK Live Brief homepage"><span class="newspaper-wordmark__name">UK LIVE BRIEF</span><span class="newspaper-wordmark__strap">THE NEWS. THE FACTS. THE SOURCE.</span></a><a class="header-link" href="../contact.html">CONTACT THE NEWSROOM ↗</a>
 </div></header><nav class="primary-nav" aria-label="Main navigation"><div class="container primary-nav__inner">
  <a class="primary-nav__home" href="../">HOME</a>
- <a href="../#latest">ALL STORIES</a>
+ <a href="../#headlines">HEADLINES</a><a href="../#latest">ALL STORIES</a>
  <a href="../categories/uk-news.html">UK NEWS</a>
  <details class="nav-dropdown"><summary>IMMIGRATION <span aria-hidden="true">⌄</span></summary>
  <div class="nav-dropdown__menu">
@@ -736,7 +736,8 @@ def prerender_front_page(entries):
         if count != 1:
             raise RuntimeError("Missing expected homepage prerender marker: "+pattern[:85])
     swap(r'(<h2 id="lead-title">).*?(</h2>)',
-         '<h2 id="lead-title">'+title_html(lead,180)+'</h2>')
+         '<h2 id="lead-title"><a href="'+escape(href(lead),quote=True)+'">'+
+         title_html(lead,180)+'</a></h2>')
     swap(r'(<p id="lead-summary">).*?(</p>)',
          '<p id="lead-summary">'+short(lead,270)+'</p>')
     swap(r'(<span class="lead-story__date" id="lead-date">).*?(</span>)',
