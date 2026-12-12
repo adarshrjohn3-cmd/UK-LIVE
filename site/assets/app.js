@@ -53,50 +53,34 @@ function validPhoto(story){
 function safeRuleUrl(url){
   try{const u=new URL(url);return u.protocol==='https:'&&RULE_HOSTS.has(u.hostname)}catch{return false}
 }
-function editorialIllustration(story){
-  // These drawings are topic symbols, never photos or evidence of an event.
-  const title=String(story.title||'').toLowerCase();
-  const category=String(story.category||'');
-  if(/\b(rail|railway|train|station|transport|traffic|flight|road|bus|airport)\b/.test(title))return 'traffic';
-  if(/\b(visa|immigration|asylum|migrant|passport|border|settlement)\b/.test(title))return 'immigration';
-  if(/\b(court|criminal|fraud|convict|jail|prison|sentence|judg|legislation|law|rule)\b/.test(title))return 'rule-changes';
-  if(category==='Entertainment')return 'entertainment';
-  if(category==='Business'||/\b(economy|funding|enterprise|business|investment)\b/.test(title))return 'business';
-  return {'Immigration':'immigration','Rule Changes':'rule-changes','Traffic':'traffic','UK News':'uk-news'}[category]||'uk-news';
+// Genuine photographs are included in the feed with Commons attribution.
+// Prefer our own optimized copies; retry the identical credited original if needed.
+function photoLocal(path){
+  return typeof path==='string' && /^assets\/news-photos\/[0-9a-f]{16}\.webp$/.test(path) ? path : '';
 }
-function editorialImage(story) {
-  const img=make('img');
-  img.src='assets/editorial/'+editorialIllustration(story)+'.svg';
-  img.alt='AI-generated editorial illustration — a symbolic topic image, not a photograph of the reported event.';
-  img.loading='lazy';
-  img.decoding='async';
-  return img;
+function photoUrl(story){
+  return photoLocal(story.image_local) || (validPhoto(story) ? story.image_url : '');
 }
-function editorialCaption() {
-  return make('figcaption','AI-generated editorial illustration · Not a photograph of the event','story-photo__credit story-photo__credit--ai');
-}
-function storyFallback(story) {
-  const fallback=make('div',undefined,'story-photo__fallback story-photo__fallback--'+story.category.replace(/\s+/g,'-'));
-  fallback.setAttribute('role','img');
-  fallback.setAttribute('aria-label','UK Live Brief topic illustration, not a photograph of this event');
-  fallback.append(make('span','UK LIVE BRIEF'),make('strong',story.category));
-  return fallback;
+function attachPhoto(img,story){
+  const local=photoLocal(story.image_local);
+  const source=validPhoto(story)?story.image_url:'';
+  img.src=local||source;
+  if(local&&source&&local!==source){
+    img.addEventListener('error',()=>{
+      if(img.src.endsWith(local)){img.src=source;}
+    });
+  }
 }
 function storyPhotograph(story){
-  if(!validPhoto(story)){
-    const figure=make('figure',undefined,'story-photo story-photo--ai');
-    figure.append(editorialImage(story), editorialCaption());
-    return figure;
-  }
+  if(!validPhoto(story))return null;
   const figure=make('figure',undefined,'story-photo');
   const image=make('img');
-  image.src=story.image_url;
-  image.alt=story.image_alt||'Illustrative photograph; not a depiction of this exact story.';
-  image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
-  image.onerror=()=>{const fallback=editorialImage(story);fallback.onerror=()=>fallback.remove();image.replaceWith(fallback);};
+  attachPhoto(image,story);
+  image.alt=story.image_alt||'Relevant licensed photograph illustrating this news topic, not necessarily the event.';
+  image.loading='lazy';image.decoding='async';
   const caption=make('figcaption',undefined,'story-photo__credit');
-  caption.append(make('span','Illustrative photo · '+story.image_credit+' · '+story.image_license+' · '));
-  const a=make('a','Credits & licence ↗');a.href=story.image_source;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);
+  caption.append(make('span','Illustrative photograph · '+story.image_credit+' · '+story.image_license+' · '));
+  const a=make('a','Photographer & licence ↗');a.href=story.image_source;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);
   figure.append(image,caption);
   return figure;
 }
@@ -151,7 +135,7 @@ function renderCard(item, i) {
   card.append(meta);
   const photo=storyPhotograph(item);
   if(photo)card.append(photo);
-  else card.append(storyFallback(item));
+  // Story cards never substitute unrelated symbols for unavailable photographs.
   card.append(make('span', String(i + 1).padStart(2,'0'), 'story-card__index'));
   const h3 = make('h3');
   const link = make('a', item.title);
@@ -281,14 +265,9 @@ function headlineThumb(item){
   const thumb=make('span',undefined,'top-headline__thumb top-headline__thumb--'+item.category.replace(/\s+/g,'-'));
   if(validPhoto(item)){
     const img=make('img');
-    img.src=item.image_url;img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-    img.onerror=()=>img.remove();
+    attachPhoto(img,item);
+    img.alt='';img.loading='lazy';img.decoding='async';
     thumb.append(img);
-  } else {
-    const img=editorialImage(item);
-    img.alt=''; // The linked headline immediately alongside describes this image.
-    thumb.append(img);
-    thumb.classList.add('top-headline__thumb--ai');
   }
   return thumb;
 }
@@ -312,22 +291,14 @@ function renderLead() {
     heroPanel.classList.remove('lead-story--photo');
     if(validPhoto(first)){
       const img=make('img');
-      img.src=first.image_url;
-      img.alt=first.image_alt||'Illustrative photo related to the news category';
+      attachPhoto(img,first);
+      img.alt=first.image_alt||'Authentic photograph related to the news topic';
       img.decoding='async';
-      img.referrerPolicy='no-referrer';
-      img.onerror=()=>{img.remove();heroPanel.classList.remove('lead-story--photo');heroCredit.replaceChildren()};
       heroArt.prepend(img);
       heroPanel.classList.add('lead-story--photo');
       heroCredit.append(make('span','Illustrative · '+first.image_credit+' · '+first.image_license+' · '));
       const a=make('a','Photo credits ↗');
       a.href=first.image_source;a.target='_blank';a.rel='noopener noreferrer';heroCredit.append(a);
-    } else {
-      const img=editorialImage(first);
-      img.loading='eager';
-      heroArt.prepend(img);
-      heroPanel.classList.add('lead-story--photo');
-      heroCredit.append(make('span','AI-generated editorial illustration · Not an event photograph'));
     }
   }
   const leadTitle=byId('lead-title');
@@ -353,8 +324,6 @@ function renderLead() {
       const credit=make('small','Illustrative photo: '+item.image_credit+' · '+item.image_license+' · ','top-headline__image-credit');
       const source=make('a','Image licence ↗');source.href=item.image_source;
       source.target='_blank';source.rel='noopener noreferrer';credit.append(source);inner.append(credit);
-    } else {
-      inner.append(make('small','AI-generated illustration · Not an event photograph','top-headline__image-credit'));
     }
     box.append(inner);parent.append(box);
   });
