@@ -71,24 +71,55 @@ def replace_once(path,needle,addition):
     if needle not in doc:raise ValueError("Cannot locate sponsor position on "+str(path))
     path.write_text(doc.replace(needle,addition+"\n"+needle,1),encoding="utf-8")
 
+def house_ad_html(placement,category=None):
+    """A genuine price-led enquiry slot; does not imply a paid advert or promise traffic."""
+    packages={
+        "home":("Homepage display","£15","£39","home"),
+        "category":("Targeted category banner","£9","£25","category"),
+        "article":("Article-page banner","£19","£49","articles")
+    }
+    title,week,month,key=packages[placement]
+    params="placement="+key+"&duration=7"
+    if category:
+        params+="&category="+quote(category)
+    link=("advertise.html" if placement=="home" else "../advertise.html")
+    if placement=="article":
+        link="../advertise.html"
+    href=escape(link+"?"+params+"#request-quote",quote=True)
+    description=("Reach readers browsing "+category+" updates." if category else
+        "Introduce your business alongside independent, source-linked UK news.")
+    return ('<aside class="ad-placement ad-placement--house container" '
+            'aria-label="Advertising space available">'
+            '<div><span class="ad-placement__label">ADVERTISING SPACE AVAILABLE · UK LIVE BRIEF</span>'
+            '<h2>'+title+' · from '+week+' for 7 days</h2>'
+            '<p>'+escape(description)+' 28 days: '+month+
+            '. No guaranteed views or sales. All ads require editorial separation and review.</p>'
+            '</div><a href="'+href+'">ENQUIRE ABOUT THIS SPACE ↗</a></aside>')
+
+
 def install_sponsors(active):
     home=[ad_html(c) for c in active if c["placement"]=="home"]
     if not home:
-        home=['<aside class="ad-placement ad-placement--house container" aria-label="Advertising enquiries">'
-              '<div><span class="ad-placement__label">ADVERTISE WITH UK LIVE BRIEF</span>'
-              '<p>Promote a relevant organisation with a clearly labelled sponsorship.</p></div>'
-              '<a href="advertise.html">ENQUIRE ABOUT ADVERTISING ↗</a></aside>']
-    replace_once(SITE/"index.html",'<section class="today-rules-section"','\n'.join(home))
+        home=[house_ad_html("home")]
+    replace_once(SITE/"index.html",'<section class="today-rules-section"',"\n".join(home))
+
     for path in (SITE/"categories").glob("*.html"):
         cat=CATS.get(path.stem)
+        if not cat:
+            continue
         matches=[ad_html(c) for c in active if c["placement"]=="category" and
                  (not c.get("category") or c["category"]==cat)]
-        if matches:replace_once(path,'<section class="container category-results"',"\n".join(matches))
-    # Article campaigns are explicitly site-wide. No category targeting is inferred.
+        if not matches:
+            matches=[house_ad_html("category",cat)]
+        replace_once(path,'<section class="container category-results"',"\n".join(matches))
+
+    # A booked article banner runs site-wide; otherwise show one house enquiry slot
+    # below the article. Never mix house and paid article campaigns in the same slot.
     matches=[ad_html(c) for c in active if c["placement"]=="article" and not c.get("category")]
-    if matches:
-        for path in (SITE/"stories").glob("*.html"):
-            replace_once(path,"</main>","\n".join(matches))
+    if not matches:
+        matches=[house_ad_html("article")]
+    for path in (SITE/"stories").glob("*.html"):
+        replace_once(path,"</main>","\n".join(matches))
 
 
 def generate_payment_links():
