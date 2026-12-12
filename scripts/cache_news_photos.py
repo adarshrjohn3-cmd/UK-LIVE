@@ -95,6 +95,10 @@ def main():
                 cached[url]=local
             except (OSError,ValueError,UnidentifiedImageError) as exc:
                 errors.append((url,type(exc).__name__))
+    backup_paths={
+        cat:cached.get(photo["image_url"],"")
+        for cat,photo in FALLBACK_PHOTOS.items()
+    }
     count=0
     for entry in entries:
         chosen=cached.get(entry.get("image_url",""))
@@ -103,6 +107,9 @@ def main():
             chosen=cached.get(fallback["image_url"])
             if chosen:
                 entry.update(fallback)
+        backup=backup_paths.get(entry.get("category")) or backup_paths.get("UK News")
+        if backup and LOCAL_RE.fullmatch(backup):
+            entry["image_backup_local"]=backup
         if chosen and LOCAL_RE.fullmatch(chosen):
             entry["image_local"]=chosen
             count+=1
