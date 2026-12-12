@@ -65,7 +65,7 @@ def fetch_photos(cat,term):
         if any(word in title.lower() for word in ("logo","vector","map","diagram","icon","screenshot","poster","drawing")):continue
         image=i.get("thumburl") or i.get("url") or ""
         u=urllib.parse.urlparse(image)
-        if u.scheme!="https" or u.hostname!="upload.wikimedia.org":continue
+        if u.scheme!="https" or u.hostname not in ("upload.wikimedia.org","thumb.wikimedia.org"):continue
         src=i.get("descriptionurl") or ""
         if not src.startswith("https://commons.wikimedia.org/wiki/File:"):continue
         # A vague fallback cannot satisfy attribution where a creator is named.
@@ -82,43 +82,79 @@ def fetch_photos(cat,term):
            "image_label":"Illustrative image — not a photograph of this specific news event"})
         if len(picks)>=4:break
     return picks
+# Match visual subjects to the *specific headline*, not an unrelated photo bank.
+# Names and recognisable public figures are never inferred from AI imagery.
+SEARCH_RULES=[
+ (r"\\b(great western railway|gwr|passenger rail|railway|train|station)\\b","Great Western Railway train"),
+ (r"\\b(nhs|hospital|health service|patient|nurse|doctor)\\b","NHS hospital United Kingdom"),
+ (r"\\b(court|judge|sentenc|prison|fraud|criminal|convict|police)\\b","Royal Courts of Justice London"),
+ (r"\\b(visa|ukvi|immigration|passport|border|asylum|settlement)\\b","British passport immigration"),
+ (r"\\b(school|teacher|education|university|student)\\b","school classroom United Kingdom"),
+ (r"\\b(farm|farming|agriculture|farmer|food security)\\b","British farmland agriculture"),
+ (r"\\b(energy|electricity|gas|power|renewable)\\b","electricity power station United Kingdom"),
+ (r"\\b(airport|flight|aviation|airline)\\b","UK airport aircraft runway"),
+ (r"\\b(bus|road|traffic|motorway|vehicle)\\b","London traffic red bus"),
+ (r"\\b(housing|rent|homes|property)\\b","British residential housing street"),
+ (r"\\b(economy|business|startup|enterprise|trade|investment|tax)\\b","City of London financial district"),
+ (r"\\b(cinema|film|movie|actor|theatre|music)\\b","British cinema theatre exterior"),
+ (r"\\b(election|parliament|government|minister|policy|law|legislation)\\b","Palace of Westminster London"),
+]
+STOPWORDS={"the","with","from","that","have","will","over","about","into","after","more","than","under","this","their","today","years","united","kingdom","government","british","announces","announced","statement","update"}
+def query_for(entry):
+    title=str(entry.get("title") or "").lower()
+    for pattern,query in SEARCH_RULES:
+        if re.search(pattern,title):return query
+    return CATEGORIES.get(entry.get("category"),"UK news")
+
 def main():
-    feed=json.loads(DEST.read_text())
+    feed=json.loads(DEST.read_text(encoding="utf-8"))
     old={}
     if CACHE.exists():
         try:
-            old=json.loads(CACHE.read_text())
+            old=json.loads(CACHE.read_text(encoding="utf-8"))
             stamp=dt.datetime.fromisoformat(old.get("checked_at","").replace("Z","+00:00"))
             if (dt.datetime.now(dt.timezone.utc)-stamp).total_seconds()>86400:old={}
         except (ValueError,TypeError):old={}
     bank=old.get("photos",{}) if isinstance(old,dict) else {}
     warnings=[]
-    for category,term in CATEGORIES.items():
-        if bank.get(category):continue
+    items=feed.get("items",[])
+    # Keep image API usage bounded. The default category banks guarantee a
+    # suitable general SUBJECT photograph if a narrower topic cannot be found.
+    needed={}
+    for entry in items:
+        query=query_for(entry)
+        needed[query]=needed.get(query,0)+1
+    queries=list(dict.fromkeys(list(CATEGORIES.values())+
+        sorted(needed,key=lambda q:(-needed[q],q))[:24]))
+    for query in queries:
+        if bank.get(query):continue
         try:
-            pictures=fetch_photos(category,term)
-            if pictures:bank[category]=pictures
-            else:warnings.append(category+": no licence-verified image available")
+            pictures=fetch_photos(query,query)
+            if pictures:bank[query]=pictures
+            else:warnings.append(query+": no licence-verified photograph")
         except Exception as e:
-            warnings.append(category+": image provider unavailable ("+type(e).__name__+")")
-    for entry in feed.get("items",[]):
+            warnings.append(query+": provider unavailable ("+type(e).__name__+")")
+    count=0
+    for entry in items:
         cat=entry.get("category")
-        pictures=bank.get(cat) or []
+        query=query_for(entry)
+        pictures=bank.get(query) or bank.get(CATEGORIES.get(cat,"")) or []
         if not pictures:continue
+        # Prefer genuine Commons photos, matched by visual subject, rather than
+        # the same SVG being recycled across unrelated headlines.
         key=hashlib.sha256((entry.get("title") or "").encode()).hexdigest()
-        # Reserve most covers for original, clearly labelled editorial artwork.
-        # Only one in four receives a licensed Commons photograph; every
-        # remaining story has a topic-matched local illustration fallback.
-        if int(key[:2],16)%4 != 0:continue
-        photo=pictures[int(key[2:10],16)%len(pictures)]
+        photo=pictures[int(key[:8],16)%len(pictures)]
         entry.update(photo)
-    feed["images_note"]="Most stories use clearly labelled AI-created conceptual illustrations. Where a licensed Commons photo is used, its creator, licence and original page are linked."
+        entry["image_query_used"]=query if bank.get(query) else CATEGORIES.get(cat,"")
+        count+=1
+    feed["images_note"]="Photographic news covers use openly licensed photographs selected by headline subject and credited to their actual creators. Illustrative locations are not claimed as photographs of specific events."
     feed["image_warnings"]=warnings
-    DEST.write_text(json.dumps(feed,ensure_ascii=False,indent=2)+"\n")
+    DEST.write_text(json.dumps(feed,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     if bank:
         CACHE.parent.mkdir(parents=True,exist_ok=True)
         CACHE.write_text(json.dumps({"checked_at":dt.datetime.now(dt.timezone.utc).isoformat(),
-            "photos":bank},ensure_ascii=False,indent=2)+"\n")
-    print("Verified Wikimedia photograph categories:",list(bank))
-    print("Image warnings:",warnings)
+            "photos":bank},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    print("Verified licensed photographic covers:",count,"/",len(items))
+    print("Image warning count:",len(warnings))
+
 if __name__=="__main__":main()
