@@ -314,60 +314,6 @@
 }
 
 
-/* Compact, second-by-second UK time (GMT/BST automatically by Europe/London). */
-.newspaper-edition .utility__inner .uk-live-clock {
-  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
-  gap:7px; margin-left:auto; padding:5px 10px; border:1px solid #c8bcaa;
-  border-radius:4px; background:#fcfaf5; color:#24231f;
-  white-space:nowrap; letter-spacing:.06em; line-height:1.2;
-}
-.newspaper-edition .uk-live-clock__label {font:800 8px/1 'DM Sans',Arial,sans-serif;color:#7d5c48}
-.newspaper-edition .uk-live-clock__value {
-  font:800 12px/1 'DM Sans',Arial,sans-serif;
-  font-variant-numeric:tabular-nums;letter-spacing:.035em;min-width:62px;text-align:center
-}
-.newspaper-edition .uk-live-clock__zone {font:800 8px/1 'DM Sans',Arial,sans-serif;color:#806349}
-@media(max-width:620px){
-  .newspaper-edition .utility__inner{gap:8px}
-  .newspaper-edition .utility__inner .uk-live-clock{padding:5px 7px;gap:5px}
-  .newspaper-edition .uk-live-clock__label{display:none}
-  .newspaper-edition .uk-live-clock__value{font-size:11px}
-}
-
-/* Clear, always-visible UK clock in the slim utility masthead. */
-.newspaper-edition .utility__inner .uk-live-clock{
-  background:#24231f;
-  color:#fff9ea;
-  border:1px solid #a52b26;
-  box-shadow:0 0 0 1px rgba(165,43,38,.12);
-  padding:7px 11px;
-  min-height:29px;
-  margin:2px 0;
-  order:0;
-}
-.newspaper-edition .utility__inner .uk-live-clock__value{
-  color:#fff9ea;
-  font-size:14px;
-  letter-spacing:.035em;
-  font-variant-numeric:tabular-nums;
-  min-width:77px;
-}
-.newspaper-edition .utility__inner .uk-live-clock__label,
-.newspaper-edition .utility__inner .uk-live-clock__zone{
-  color:#f2c484;
-}
-@media(max-width:760px){
-  .newspaper-edition .utility__inner .utility__date,
-  .newspaper-edition .utility__inner .utility__tag{display:none}
-  .newspaper-edition .utility__inner{justify-content:space-between;flex-wrap:nowrap;gap:8px}
-  .newspaper-edition .utility__inner .uk-live-clock{margin-left:auto}
-  .newspaper-edition .utility__inner .uk-live-clock__value{font-size:13px;min-width:71px}
-}
-@media(max-width:385px){
-  .newspaper-edition .utility__inner .utility__editorial{font-size:7px;letter-spacing:.05em}
-  .newspaper-edition .utility__inner .uk-live-clock{gap:4px;padding:6px 7px}
-}
-
 /* News-reader affordance: headlines open the full source-linked article. */
 .newspaper-edition #headlines {scroll-margin-top:24px}
 .newspaper-edition .nav-headlines-link {color:#a52b26!important}
