@@ -11,11 +11,17 @@ class WorldClockAiImagesTests(unittest.TestCase):
         from scripts import photo_enrich
         cases=[
             ("Platform for change: Great Western Railway moves into public ownership",
-             "Great Western Railway train"),
+             "GWR class 800 train station"),
             ("Nearly £400 million paid to future-proof farms, nature and food security",
              "British farmland agriculture"),
             ("Fraudster jailed for more than ten years in pub fraud",
              "Royal Courts of Justice London"),
+            ("National rollout of Youth Hubs to help young people into work",
+             "Jobcentre Plus building"),
+            ("Britain's quantum pioneers receive major science support",
+             "UK science research laboratory"),
+            ("UK commits humanitarian aid for Palestinian refugees in Gaza",
+             "Gaza humanitarian aid trucks"),
             ("New immigration visa and settlement rules",
              "British passport immigration"),
         ]
