@@ -17,6 +17,11 @@ from pathlib import Path
 import re
 import urllib.parse
 import urllib.request
+try:
+    from .photo_enrich import FALLBACK_PHOTOS
+except ImportError:
+    from photo_enrich import FALLBACK_PHOTOS
+
 
 ROOT=Path(__file__).resolve().parents[1]
 FEED=ROOT/"site"/"data"/"news.json"
@@ -340,14 +345,24 @@ def illustration_figure(e):
             'not a photograph or evidence of the event.</figcaption></figure>')
 
 
+def display_photo(e):
+    """Real source photo where valid, otherwise a licence-checked category photograph."""
+    image=str(e.get("image_url") or "")
+    source=str(e.get("image_source") or "")
+    if (urllib.parse.urlsplit(image).hostname in ("upload.wikimedia.org","thumb.wikimedia.org")
+            and urllib.parse.urlsplit(source).hostname=="commons.wikimedia.org"
+            and e.get("image_license") and e.get("image_credit")):
+        return e
+    return {**e,**FALLBACK_PHOTOS.get(e.get("category"),FALLBACK_PHOTOS["UK News"])}
+
+
 def photo_html(e):
+    e=display_photo(e)
     link=e.get("image_source","");img=e.get("image_url","")
     host=urllib.parse.urlsplit(img).hostname
     origin=urllib.parse.urlsplit(link).hostname
     if host not in ("upload.wikimedia.org","thumb.wikimedia.org") or origin!="commons.wikimedia.org" or not e.get("image_license"):
-        # Publish clearly labelled, original conceptual artwork rather than a false
-        # photographic depiction or an unlicensed third-party photograph.
-        return illustration_figure(e)
+        return ""
     title=escape(text(e.get("image_alt"),180),quote=True)
     artist=escape(text(e.get("image_credit"),120))
     lic=escape(text(e.get("image_license"),50))
@@ -495,6 +510,7 @@ def article(e,related=()):
     sections.append('<a href="../contact.html" class="article-correct">Send a correction ↗</a>'
                     '</div></aside></div>')
     body='<div class="article-shell container">'+''.join(sections)+related_reading(e,related)+'</div>'
+    e=display_photo(e)
     cover=(str(e.get("image_url")) if
            urllib.parse.urlsplit(str(e.get("image_url",""))).hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and
            urllib.parse.urlsplit(str(e.get("image_source",""))).hostname=="commons.wikimedia.org" and
@@ -516,6 +532,7 @@ def article(e,related=()):
 
 
 def thumbnail_html(e,href):
+    e=display_photo(e)
     category=text(e.get("category","UK News"),55)
     classname=re.sub(r"[^a-zA-Z0-9]+","-",category).strip("-")
     img=str(e.get("image_url",""));origin=str(e.get("image_source",""))
@@ -529,6 +546,7 @@ def thumbnail_html(e,href):
             '" aria-label="Read '+escape(text(e.get("title"),100),quote=True)+'">'+visual+'</a>')
 
 def category_image_credit(e):
+    e=display_photo(e)
     image=str(e.get("image_url",""));origin=str(e.get("image_source",""))
     if (urllib.parse.urlsplit(image).hostname not in ("upload.wikimedia.org","thumb.wikimedia.org") or
         urllib.parse.urlsplit(origin).hostname!="commons.wikimedia.org" or
@@ -776,6 +794,7 @@ def prerender_front_page(entries):
          '<span class="lead-story__tag" id="lead-kind">'+escape(text(lead.get("category"),50).upper())+'</span>')
     swap(r'(<a id="lead-link" href=")[^"]+(")',
          '<a id="lead-link" href="'+escape(href(lead),quote=True)+'"')
+    lead=display_photo(lead)
     primary_source=urllib.parse.urlsplit(str(lead.get("image_source","")))
     picture=urllib.parse.urlsplit(str(lead.get("image_url","")))
     if (picture.hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and primary_source.hostname=="commons.wikimedia.org"
