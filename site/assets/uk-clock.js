@@ -40,7 +40,7 @@
       world = document.createElement('section');
       world.id = 'uk-world-clock';
       world.className = 'world-clock-strip';
-      world.setAttribute('aria-label', 'Live world times in London, Dubai, Delhi and New York');
+      world.setAttribute('aria-label', 'Live world times in Dubai, Delhi and New York');
       const inner = document.createElement('div');
       inner.className = 'container world-clock-strip__inner';
       const title = document.createElement('strong');
@@ -48,7 +48,6 @@
       title.textContent = 'WORLD CLOCK';
       inner.append(title);
       const zones = [
-        ['LONDON', 'Europe/London'],
         ['DUBAI', 'Asia/Dubai'],
         ['DELHI', 'Asia/Kolkata'],
         ['NEW YORK', 'America/New_York']
