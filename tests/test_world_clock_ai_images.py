@@ -35,8 +35,8 @@ class WorldClockAiImagesTests(unittest.TestCase):
         js=(ROOT/"site/assets/uk-clock.js").read_text(encoding="utf-8")
         for zone in ("Europe/London","Asia/Dubai","Asia/Kolkata","America/New_York"):
             self.assertIn(zone,js)
-        self.assertIn("setInterval(update, 1000)",js)
-        self.assertIn("updateWorld(now)",js)
+        self.assertIn("setInterval(updateWorld, 1000)",js)
+        self.assertIn("updateWorld()",js)
         self.assertIn("world-clock-strip",js)
 
     def test_six_artworks_are_original_svg(self):
