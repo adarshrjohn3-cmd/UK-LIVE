@@ -33,6 +33,60 @@
     if (date) bar.insertBefore(box, date);
     else bar.append(box);
 
+    // Four-zone world clock: always compute actual IANA time, including DST.
+    // Use one source clock to prevent drift between locations.
+    let world = document.getElementById('uk-world-clock');
+    if (!world) {
+      world = document.createElement('section');
+      world.id = 'uk-world-clock';
+      world.className = 'world-clock-strip';
+      world.setAttribute('aria-label', 'Live world times in London, Dubai, Delhi and New York');
+      const inner = document.createElement('div');
+      inner.className = 'container world-clock-strip__inner';
+      const title = document.createElement('strong');
+      title.className = 'world-clock-strip__heading';
+      title.textContent = 'WORLD CLOCK';
+      inner.append(title);
+      const zones = [
+        ['LONDON', 'Europe/London'],
+        ['DUBAI', 'Asia/Dubai'],
+        ['DELHI', 'Asia/Kolkata'],
+        ['NEW YORK', 'America/New_York']
+      ];
+      for (const [city, tz] of zones) {
+        const item = document.createElement('div');
+        item.className = 'world-clock-strip__city';
+        const cityLabel = document.createElement('span');
+        cityLabel.className = 'world-clock-strip__name';
+        cityLabel.textContent = city;
+        const hours = document.createElement('time');
+        hours.className = 'world-clock-strip__time';
+        hours.setAttribute('aria-live', 'off');
+        hours.textContent = '--:--:--';
+        item.append(cityLabel, hours);
+        inner.append(item);
+        item._zone = tz;
+        item._clockFormatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: tz, hour: '2-digit', minute: '2-digit',
+          second: '2-digit', hourCycle: 'h23'
+        });
+      }
+      world.append(inner);
+      const utility = bar.closest('.utility');
+      if (utility) utility.insertAdjacentElement('afterend', world);
+      else bar.insertAdjacentElement('afterend', world);
+    }
+    function updateWorld(now) {
+      for (const city of world.querySelectorAll('.world-clock-strip__city')) {
+        const label = city.querySelector('.world-clock-strip__time');
+        if (label) {
+          label.textContent = city._clockFormatter.format(now);
+          label.dateTime = now.toISOString();
+          label.title = city._zone;
+        }
+      }
+    }
+
     const clockFormatter = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/London',
       hour: '2-digit', minute: '2-digit', second: '2-digit',
@@ -52,6 +106,7 @@
         .map(part => [part.type, part.value]));
       display.dateTime = dateParts.year + '-' + dateParts.month + '-' +
         dateParts.day + 'T' + display.textContent;
+      updateWorld(now);
     }
     update();
     setInterval(update, 1000);
