@@ -24,26 +24,30 @@ class WorldClockAiImagesTests(unittest.TestCase):
             self.assertIn("AI-created conceptual illustration",art)
             self.assertNotIn("http://upload.wikimedia.org",art)
 
-    def test_topic_related_image_and_prominent_ai_label(self):
-        cases=(
-            ("UK News","Railway station upgrade","traffic"),
-            ("UK News","Fraud trial court verdict","rule-changes"),
-            ("UK News","Visa settlement update","immigration"),
-            ("Business","Startup investment update","business"),
-            ("Entertainment","Film premiere","entertainment"),
+    def test_all_article_images_are_real_licensed_photographs(self):
+        examples=(
+            ("UK News","Railway station upgrade","Traffic"),
+            ("UK News","Fraud trial court verdict","Rule Changes"),
+            ("Immigration","Visa settlement update","Immigration"),
+            ("Business","Startup investment update","Business"),
+            ("Entertainment","Film premiere","Entertainment"),
         )
-        for category,title,expected in cases:
-            with self.subTest(category=category,title=title):
+        for category,title,backing in examples:
+            with self.subTest(title=title):
                 item={"category":category,"title":title,"source":"GOV.UK",
                       "url":"https://www.gov.uk/government/news/sample",
                       "published_at":"2026-12-12T06:00:00Z"}
-                self.assertEqual(news.editorial_illustration(item),expected)
-                html=news.article(item)
-                self.assertIn("../assets/editorial/"+expected+".svg",html)
-                self.assertIn("AI-generated editorial illustration",html)
-                self.assertIn("not a photograph",html.lower())
+                selected=news.display_photo(item)
+                self.assertTrue(selected["image_url"].startswith("https://"))
+                self.assertIn("wikimedia.org",selected["image_url"])
+                self.assertIn("commons.wikimedia.org",selected["image_source"])
+                self.assertTrue(selected["image_credit"])
+                page=news.article(item)
+                self.assertIn('class="article-figure"',page)
+                self.assertIn("Illustrative photograph",page)
+                self.assertNotIn("../assets/editorial/",page)
 
-    def test_category_thumbnails_are_illustrated_and_labelled(self):
+    def test_category_thumbnails_have_photographs_and_visible_credits(self):
         item={"category":"Business","title":"Business development grants",
               "url":"https://www.gov.uk/government/news/business-grants",
               "source":"GOV.UK","published_at":"2026-12-12T06:00:00Z",
@@ -51,8 +55,9 @@ class WorldClockAiImagesTests(unittest.TestCase):
               "official_extracts":["The government has explained how the updated programme will be delivered to qualified applicants across the country."]}
         self.assertTrue(news.editorial_ready(item))
         html=news.category_page("Business",[item])
-        self.assertIn("../assets/editorial/business.svg",html)
-        self.assertIn("AI-generated editorial illustration",html)
+        self.assertIn("City_of_London_skyline_1.jpg",html)
+        self.assertIn("Dimitri Hon",html)
+        self.assertIn("image source and licence",html)
 
 
 if __name__=="__main__":
