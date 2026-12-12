@@ -16,7 +16,7 @@ class EarnedSettlementFeatureTests(unittest.TestCase):
             "standard qualifying residence period", "five to ten years",
             "28-day application window", "204,667", "202,241",
             "Home Affairs Committee", "Work Rights Centre",
-            "Care", "consultation", "five-year",
+            "care", "consultation", "five-year",
         ):
             self.assertIn(required, article)
         self.assertIn(feature.STATEMENT,article)
