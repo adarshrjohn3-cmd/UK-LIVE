@@ -54,7 +54,7 @@ class EarnedSettlementFeatureTests(unittest.TestCase):
             self.assertEqual(feed["items"][0]["article_path"],feature.PATH)
             self.assertTrue(feed["items"][0]["editorial_ready"])
             self.assertIn(feature.URL,(root/"sitemap.xml").read_text(encoding="utf-8"))
-            self.assertIn('image',feed["items"][0]["image_source"])
+            self.assertIn("commons.wikimedia.org",feed["items"][0]["image_source"])
 
     def test_story_has_several_independent_named_sources(self):
         body=feature.article_body(feature.selected_photo({"items":[]}))
