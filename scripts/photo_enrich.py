@@ -26,6 +26,17 @@ CATEGORIES={
  "Traffic":"London traffic bus",
 }
 GOOD_PREFIX=("CC BY ","CC BY-SA ","CC0","Public domain")
+# Six photography fallbacks were verified against the Commons file pages.
+# Use these only as clearly identified SUBJECT illustrations, never event photos.
+FALLBACK_PHOTOS={
+ "Immigration":{"image_url":"https://upload.wikimedia.org/wikipedia/commons/5/5c/British_biometric_passport.jpg","image_source":"https://commons.wikimedia.org/wiki/File:British_biometric_passport.jpg","image_credit":"Stratforder","image_license":"Public domain","image_alt":"Illustrative photograph of a UK biometric passport"},
+ "Business":{"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/City_of_London_skyline_1.jpg/960px-City_of_London_skyline_1.jpg","image_source":"https://commons.wikimedia.org/wiki/File:City_of_London_skyline_1.jpg","image_credit":"Dimitri Hon","image_license":"CC BY-SA 3.0","image_alt":"Illustrative photograph of the City of London skyline"},
+ "UK News":{"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Westminster_palace.jpg/960px-Westminster_palace.jpg","image_source":"https://commons.wikimedia.org/wiki/File:Westminster_palace.jpg","image_credit":"DaniKauf","image_license":"CC BY-SA 3.0","image_alt":"Illustrative photograph of Westminster Palace"},
+ "Rule Changes":{"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Royal_Courts_of_Justice_exterior_-_05.jpg/960px-Royal_Courts_of_Justice_exterior_-_05.jpg","image_source":"https://commons.wikimedia.org/wiki/File:Royal_Courts_of_Justice_exterior_-_05.jpg","image_credit":"The wub","image_license":"CC BY-SA 4.0","image_alt":"Illustrative photograph of the Royal Courts of Justice"},
+ "Entertainment":{"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Electric_Cinema%2C_Notting_Hill.jpg/960px-Electric_Cinema%2C_Notting_Hill.jpg","image_source":"https://commons.wikimedia.org/wiki/File:Electric_Cinema,_Notting_Hill.jpg","image_credit":"Alexander White","image_license":"CC BY-SA 4.0","image_alt":"Illustrative photograph of a London cinema"},
+ "Traffic":{"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Taunton_-_GWR_800003_test_train_to_Paddington.JPG/960px-Taunton_-_GWR_800003_test_train_to_Paddington.JPG","image_source":"https://commons.wikimedia.org/wiki/File:Taunton_-_GWR_800003_test_train_to_Paddington.JPG","image_credit":"Geof Sheppard","image_license":"CC BY-SA 4.0","image_alt":"Illustrative photograph of a Great Western Railway passenger train"},
+}
+
 def tidy(s):
     return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]*>"," ",str(s or "")))).strip()[:90]
 def val(meta,key):
@@ -62,7 +73,7 @@ def fetch_photos(cat,term):
         if not str(i.get("mime","")).startswith("image/"):continue
         if not any(str(i.get("mime",""))==v for v in ("image/jpeg","image/png","image/webp")):continue
         title=page.get("title","")
-        if any(word in title.lower() for word in ("logo","vector","map","diagram","icon","screenshot","poster","drawing")):continue
+        if any(word in title.lower() for word in ("logo","vector","map","diagram","icon","screenshot","poster","drawing","painting","monet","watercolour","illustration","engraving","sketch","lithograph","cartoon")):continue
         image=i.get("thumburl") or i.get("url") or ""
         u=urllib.parse.urlparse(image)
         if u.scheme!="https" or u.hostname not in ("upload.wikimedia.org","thumb.wikimedia.org"):continue
@@ -139,13 +150,16 @@ def main():
         cat=entry.get("category")
         query=query_for(entry)
         pictures=bank.get(query) or bank.get(CATEGORIES.get(cat,"")) or []
-        if not pictures:continue
-        # Prefer genuine Commons photos, matched by visual subject, rather than
-        # the same SVG being recycled across unrelated headlines.
+        # The last fallback is a verified *real* photograph; no SVG filler.
         key=hashlib.sha256((entry.get("title") or "").encode()).hexdigest()
-        photo=pictures[int(key[:8],16)%len(pictures)]
+        if pictures:
+            photo=pictures[int(key[:8],16)%len(pictures)]
+            entry["image_query_used"]=query if bank.get(query) else CATEGORIES.get(cat,"")
+        else:
+            photo=FALLBACK_PHOTOS.get(cat,FALLBACK_PHOTOS["UK News"])
+            entry["image_query_used"]="licence-checked subject photograph"
         entry.update(photo)
-        entry["image_query_used"]=query if bank.get(query) else CATEGORIES.get(cat,"")
+        entry["image_label"]="Illustrative photograph — not an actual image of this specific news event"
         count+=1
     feed["images_note"]="Photographic news covers use openly licensed photographs selected by headline subject and credited to their actual creators. Illustrative locations are not claimed as photographs of specific events."
     feed["image_warnings"]=warnings
