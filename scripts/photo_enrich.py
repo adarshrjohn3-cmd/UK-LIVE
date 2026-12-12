@@ -18,7 +18,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/"site"/"data"/"news.json"
 CACHE=ROOT/".cache"/"photo-bank.json"
 CATEGORIES={
- "Immigration":"British passport",
+ "Immigration":"British biometric passport",
  "Business":"small business UK shopfront",
  "UK News":"Houses of Parliament London",
  "Rule Changes":"Palace Westminster",
@@ -110,8 +110,8 @@ SEARCH_RULES=[
  (r"\b(philippines|manila)\b","Philippine embassy London"),
  (r"\b(nhs|hospital|health service|patient|nurse|doctor)\b","NHS hospital United Kingdom"),
  (r"\b(courts?|judg|sentenc|prison|fraud|criminal|convict|police|jailed)\b","Royal Courts of Justice London"),
- (r"\b(visa|ukvi|immigration|passport|border|asylum|settlement|migration)\b","British biometric passport"),
- (r"\b(school|teacher|education|university|student)\b","school classroom United Kingdom"),
+ (r"\b(visas?|ukvi|immigration|passport|border|asylum|settlement|migration)\b","British biometric passport"),
+ (r"\b(schools?|teachers?|education|universit(?:y|ies)|students?)\b","school classroom United Kingdom"),
  (r"\b(farms?|farming|agriculture|farmers?|food security)\b","British farmland agriculture"),
  (r"\b(energy|electricity|gas|power|renewable)\b","electricity power station United Kingdom"),
  (r"\b(airport|flight|aviation|airline)\b","UK airport aircraft runway"),
