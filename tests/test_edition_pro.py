@@ -64,7 +64,8 @@ class EditionProTests(unittest.TestCase):
             with patch.object(pages,"ROOT",Path(temp)):
                 pages.prerender_front_page(news)
             rendered=(folder/"index.html").read_text()
-            self.assertIn('id="lead-title">Verified UK source headline</h2>',rendered)
+            self.assertIn('id="lead-title"><a href="stories/verified-uk-source-headline',rendered)
+            self.assertIn('Verified UK source headline</a></h2>',rendered)
             self.assertNotIn("Loading the latest headline",rendered)
             self.assertIn("Official UK visa announcement",rendered)
             self.assertIn("Verified UK business announcement",rendered)
