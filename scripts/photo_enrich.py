@@ -96,18 +96,29 @@ def fetch_photos(cat,term):
 # Match visual subjects to the *specific headline*, not an unrelated photo bank.
 # Names and recognisable public figures are never inferred from AI imagery.
 SEARCH_RULES=[
- (r"\b(great western railway|gwr|passenger rail|railways?|trains?|stations?)\b","Great Western Railway train"),
+ # Highly specific articles must win over generic references such as "government".
+ (r"\b(great western railway|gwr|class 800|paddington|railways?|trains?|stations?)\b","GWR class 800 train station"),
+ (r"\b(west midlands|birmingham|coventry).{0,70}\b(bus|buses)\b","National Express West Midlands bus"),
+ (r"\b(jobcentres?|youth hubs?|youth employment|young people into work|care leavers|jobs scheme|work and pensions|unemployment)\b","Jobcentre Plus building"),
+ (r"\b(quantum|semiconductor|microchip|photonics|research funding)\b","UK science research laboratory"),
+ (r"\b(pandemic|epidemic|vaccine|laboratory|virus research|disease control)\b","vaccine research laboratory"),
+ (r"\b(gaza|palestinian refugees|unrwa|humanitarian aid)\b","Gaza humanitarian aid trucks"),
+ (r"\b(african union|addis ababa)\b","African Union building Addis"),
+ (r"\b(oil tanker|shadow fleet|maritime sanctions)\b","oil tanker sea"),
+ (r"\b(satellite|space security|space technology)\b","Earth observation satellite photograph"),
+ (r"\b(creative trade|edinburgh festival|arts industry|theatre)\b","Edinburgh festival theatre building"),
+ (r"\b(philippines|manila)\b","Philippine embassy London"),
  (r"\b(nhs|hospital|health service|patient|nurse|doctor)\b","NHS hospital United Kingdom"),
  (r"\b(courts?|judg|sentenc|prison|fraud|criminal|convict|police|jailed)\b","Royal Courts of Justice London"),
- (r"\b(visa|ukvi|immigration|passport|border|asylum|settlement)\b","British passport immigration"),
+ (r"\b(visa|ukvi|immigration|passport|border|asylum|settlement|migration)\b","British biometric passport"),
  (r"\b(school|teacher|education|university|student)\b","school classroom United Kingdom"),
  (r"\b(farms?|farming|agriculture|farmers?|food security)\b","British farmland agriculture"),
  (r"\b(energy|electricity|gas|power|renewable)\b","electricity power station United Kingdom"),
  (r"\b(airport|flight|aviation|airline)\b","UK airport aircraft runway"),
- (r"\b(bus|road|traffic|motorway|vehicle)\b","London traffic red bus"),
+ (r"\b(bus|buses|road|traffic|motorway|vehicle)\b","London traffic red bus"),
  (r"\b(housing|rent|homes|property)\b","British residential housing street"),
  (r"\b(economy|business|startup|enterprise|trade|investment|tax)\b","City of London financial district"),
- (r"\b(cinema|film|movie|actor|theatre|music)\b","British cinema theatre exterior"),
+ (r"\b(cinema|film|movie|actor|music)\b","British cinema theatre exterior"),
  (r"\b(election|parliament|government|minister|policy|law|legislation)\b","Palace of Westminster London"),
 ]
 STOPWORDS={"the","with","from","that","have","will","over","about","into","after","more","than","under","this","their","today","years","united","kingdom","government","british","announces","announced","statement","update"}
@@ -152,7 +163,10 @@ def main():
         pictures=bank.get(query) or bank.get(CATEGORIES.get(cat,"")) or []
         # The last fallback is a verified *real* photograph; no SVG filler.
         key=hashlib.sha256((entry.get("title") or "").encode()).hexdigest()
-        if pictures:
+        if query=="British biometric passport":
+            photo=FALLBACK_PHOTOS["Immigration"]
+            entry["image_query_used"]="current UK biometric passport photography"
+        elif pictures:
             photo=pictures[int(key[:8],16)%len(pictures)]
             entry["image_query_used"]=query if bank.get(query) else CATEGORIES.get(cat,"")
         else:
