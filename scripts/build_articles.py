@@ -359,7 +359,7 @@ def display_photo(e):
 def photo_src(e,prefix="../"):
     """Prefer the actual cached photograph, retaining Commons credit provenance."""
     local=str(e.get("image_local") or "")
-    if re.fullmatch(r"assets/news-photos/[a-f0-9]{16}\\.webp",local):
+    if re.fullmatch(r"assets/news-photos/[a-f0-9]{16}\.webp",local):
         return prefix+local
     return str(e.get("image_url") or "")
 
