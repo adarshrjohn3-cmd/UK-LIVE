@@ -389,3 +389,46 @@
 .newspaper-edition .story-card h3 a:hover{
   color:#9c2822;text-decoration:underline;text-underline-offset:3px
 }
+
+/* World clock: four independently DST-aware zones, seconds visible. */
+.newspaper-edition .world-clock-strip{
+  background:#2a2824;
+  border-bottom:1px solid #5a4a3a;
+  color:#fff7e9;
+}
+.newspaper-edition .world-clock-strip__inner{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(12px,2vw,30px);
+  padding:7px 4px;min-height:39px;
+}
+.newspaper-edition .world-clock-strip__heading{
+  color:#e5b66d;
+  letter-spacing:.14em;font:800 9px/1.4 'DM Sans',Arial,sans-serif;
+  flex:0 0 auto;
+}
+.newspaper-edition .world-clock-strip__city{
+  display:flex;align-items:center;gap:8px;white-space:nowrap;
+  border-left:1px solid #61574b;padding-left:clamp(10px,1.5vw,24px);
+}
+.newspaper-edition .world-clock-strip__name{
+  font:800 9px/1.1 'DM Sans',Arial,sans-serif;letter-spacing:.07em;
+  color:#f4e6d6;
+}
+.newspaper-edition .world-clock-strip__time{
+  font:700 13px/1 'DM Sans',Arial,sans-serif;
+  letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  color:#fff9e9;min-width:73px;
+}
+@media(max-width:800px){
+  .newspaper-edition .world-clock-strip__inner{
+    overflow-x:auto;justify-content:flex-start;
+    scrollbar-width:thin;scrollbar-color:#7f6550 #2a2824;
+    scroll-snap-type:x proximity;gap:12px;
+    padding:8px 0;
+  }
+  .newspaper-edition .world-clock-strip__heading{padding-left:5px}
+  .newspaper-edition .world-clock-strip__city{
+    scroll-snap-align:start;gap:6px;flex:0 0 auto;padding-left:12px;
+  }
+  .newspaper-edition .world-clock-strip__time{font-size:12px;min-width:70px}
+}
