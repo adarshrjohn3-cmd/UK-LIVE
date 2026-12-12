@@ -24,6 +24,8 @@ class WorldClockAiImagesTests(unittest.TestCase):
              "Gaza humanitarian aid trucks"),
             ("New immigration visa and settlement rules",
              "British biometric passport"),
+            ("UK suspends Eritrean visit visas in first-of-its-kind action",
+             "British biometric passport"),
         ]
         for headline,wanted in cases:
             with self.subTest(headline=headline):
