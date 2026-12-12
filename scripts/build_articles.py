@@ -647,12 +647,15 @@ def category_page(category,rows):
                  "Read the full story at Filmoria" if publisher=="Filmoria" else
                  "ORIGINAL SOURCE")
             docs.append(
-                '<article class="source-index__item"><div><small>'+
+                '<article class="source-index__item source-index__item--photo">'+
+                thumbnail_html(e,link)+
+                '<div class="source-index__story"><small>'+
                 escape(text(e.get("source"),70))+' · '+escape(date_label(e.get("published_at")))+
                 '</small><h3><a href="'+escape(link,quote=True)+
                 '" target="_blank" rel="noopener noreferrer">'+
                 escape(text(e.get("title"),200))+
-                '</a></h3></div><a class="source-index__open" href="'+escape(link,quote=True)+
+                '</a></h3>'+category_image_credit(e)+
+                '</div><a class="source-index__open" href="'+escape(link,quote=True)+
                 '" target="_blank" rel="noopener noreferrer">'+escape(cta)+' ↗</a></article>')
         body+=(
            '<section class="container source-index" aria-label="'+escape(heading,quote=True)+'">'
