@@ -26,6 +26,7 @@ jobs:
       - name: Check browser scripts and subscriber security tests
         run: |
           node --check site/assets/app.js
+          node --check site/assets/latest-carousel.js
           node --check site/assets/newsletter.js
           python -m unittest discover -s tests -p 'test_*.py'
       - name: Collect official news, laws, entertainment and traffic
