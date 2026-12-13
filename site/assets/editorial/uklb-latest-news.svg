@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title desc">
+<title id="title">UK Live Brief editorial picture of UK news</title>
+<desc id="desc">Original conceptual illustration of London's skyline, a newsroom desk and a mobile phone. Not a photograph of a reported event.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2=".94" y2="1"><stop stop-color="#13243b"/><stop offset=".58" stop-color="#36475b"/><stop offset="1" stop-color="#a55845"/></linearGradient>
+ <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#344358"/><stop offset="1" stop-color="#101725"/></linearGradient>
+ <linearGradient id="light" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#f5c996"/><stop offset="1" stop-color="#d38e60"/></linearGradient>
+ <linearGradient id="phone" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#2d3950"/><stop offset="1" stop-color="#0c1426"/></linearGradient>
+ <filter id="shadow"><feDropShadow dx="0" dy="15" stdDeviation="16" flood-color="#070c15" flood-opacity=".55"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#sky)"/>
+<circle cx="962" cy="200" r="170" fill="#f6d2a5" opacity=".07"/>
+<path d="M0 490L0 360 75 360 75 318 107 318 107 333 142 333 142 300 155 300 155 273 165 300 176 300 176 340 205 340 205 295 227 295 227 255 239 255 239 295 264 295 264 370 300 370 300 330 328 330 328 280 343 280 343 330 388 330 388 378 432 378 432 301 462 301 462 255 472 255 472 301 503 301 503 325 560 325 560 381 609 381 609 286 632 286 632 220 652 220 652 286 677 286 677 334 708 334 708 308 758 308 758 360 788 360 788 294 810 294 810 322 855 322 855 278 885 278 885 360 925 360 925 315 981 315 981 354 1020 354 1020 301 1048 301 1048 377 1105 377 1105 338 1138 338 1138 305 1151 305 1151 338 1200 338 1200 490Z" fill="#101f30" opacity=".72"/>
+<path d="M32 493H1171" stroke="#d8ab7e" stroke-opacity=".34" stroke-width="4"/>
+<!-- Westminster inspired clock tower silhouette, generic editorial reference -->
+<path d="M915 376V205L905 205 905 177 937 145 969 177 969 205 958 205 958 376Z" fill="#0f1e2e"/>
+<rect x="922" y="216" width="29" height="34" rx="3" fill="#d5b588"/>
+<circle cx="937" cy="233" r="10" fill="#f1d7b0"/>
+<path d="M937 233v-7m0 7 5 3" stroke="#202431" stroke-width="2" fill="none"/>
+<path d="M937 146V110" stroke="#0f1e2e" stroke-width="8"/>
+<path d="M0 466Q350 454 680 470T1200 461V675H0Z" fill="#132130"/>
+<path d="M0 530Q290 522 620 538T1200 531V675H0Z" fill="#13212c"/>
+<!-- dramatic editorial desk -->
+<path d="M0 520L1200 490V675H0Z" fill="#633f35"/>
+<path d="M0 532L1200 500" stroke="#d5a07a" stroke-opacity=".6" stroke-width="5"/>
+<path d="M0 636L1200 595M60 570L900 532" stroke="#e2b98a" stroke-opacity=".12" stroke-width="2"/>
+<!-- newspaper and brand stripe -->
+<g transform="translate(94 470) rotate(-8 236 120)" filter="url(#shadow)">
+<rect width="435" height="210" rx="7" fill="#f4eee2"/>
+<rect width="435" height="24" fill="#aa3337"/>
+<text x="18" y="69" font-family="Georgia,serif" font-weight="700" font-size="35" fill="#202633">UK LIVE BRIEF</text>
+<path d="M20 84H413" stroke="#9a9183" stroke-width="2"/>
+<rect x="24" y="104" width="145" height="80" fill="#bac4c9"/>
+<path d="M28 176L75 130 104 157 144 121 168 151V184H28Z" fill="#68798e"/>
+<rect x="186" y="111" width="215" height="9" fill="#4a5260"/>
+<rect x="186" y="130" width="209" height="7" fill="#9197a3"/>
+<rect x="186" y="147" width="190" height="7" fill="#9197a3"/>
+<rect x="186" y="164" width="203" height="7" fill="#9197a3"/>
+</g>
+<!-- phone no person visible -->
+<g transform="translate(621 385) rotate(12 124 162)" filter="url(#shadow)">
+<rect width="255" height="299" rx="32" fill="#090f19" stroke="#657181" stroke-width="10"/>
+<rect x="17" y="15" width="221" height="264" rx="20" fill="url(#phone)"/>
+<rect x="97" y="24" width="62" height="8" rx="4" fill="#101521"/>
+<circle cx="73" cy="104" r="26" fill="#bd4347"/>
+<path d="M62 97q6 15 20 15" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>
+<rect x="110" y="94" width="101" height="9" rx="4" fill="#8b99b2"/>
+<rect x="110" y="110" width="83" height="7" rx="4" fill="#697994"/>
+<rect x="42" y="153" width="169" height="1" fill="#8d9bb2" opacity=".6"/>
+<circle cx="70" cy="198" r="22" fill="#326c94"/>
+<path d="M59 197h23m-18 9 4-8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<rect x="110" y="193" width="100" height="9" rx="4" fill="#8b99b2"/>
+<rect x="110" y="209" width="82" height="7" rx="4" fill="#697994"/>
+</g>
+<g transform="translate(1017 492)">
+<rect width="117" height="25" rx="6" fill="#e2bf97" transform="rotate(8)"/>
+<path d="M0 0L138 29" stroke="#171d28" stroke-width="13" stroke-linecap="round"/>
+<path d="M126 29L144 36" stroke="#e6ad57" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>
