@@ -229,9 +229,9 @@ def report_html():
       )) + '</ul>'
       '<p class="ilr-report__licence">Photo: '
       '<a href="' + escape(PHOTO["image_source"], quote=True) +
-      '" target="_blank" rel="noopener noreferrer">Pramodkumartk / Wikimedia Commons</a>, '
+      '" target="_blank" rel="noopener noreferrer">' + escape(PHOTO["image_credit"]) + ' / Wikimedia Commons</a>, '
       '<a href="' + escape(PHOTO["image_license_url"], quote=True) +
-      '" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. '
+      '" target="_blank" rel="noopener noreferrer">' + escape(PHOTO["image_license"]) + '</a>. '
       'Illustrative photograph, not a recorded enforcement incident.</p>'
       '<p class="ilr-report__correction">Investigated and written by '
       '<strong>' + escape(AUTHOR) + '</strong> · UK Live Brief, 13 December 2026. '
@@ -263,7 +263,7 @@ def feature_html(prefix):
     return (
        '<section class="container ilr-feature privacy-feature" aria-labelledby="privacy-feature-heading">'
        '<a class="ilr-feature__photo" href="' + href + '">'
-       '<img src="' + escape(pic["image_url"], quote=True) +
+       '<img src="' + escape((("../" if prefix else "") + pic["image_local"]) if pic.get("image_local") else pic["image_url"], quote=True) +
        '" alt="' + escape(pic["image_alt"], quote=True) +
        '" loading="lazy" decoding="async"></a>'
        '<div class="ilr-feature__copy">'
@@ -368,15 +368,43 @@ def publish(site=SITE):
     print("Published privacy special investigation:",PATH,
           "by",AUTHOR,"| homepage, UK News, Rule Changes, RSS, sitemap")
 
-if __name__=="__main__":
-    # Cache the genuine Commons photograph locally for fast, reliable page load.
-    # The press photo cache is imported after Pillow installation in the build.
+def prepare_feature_photo():
+    """Use a genuine, licence-attributed phone photograph cached in the build."""
+    from cache_news_photos import download_photo, OUT
+    from photo_enrich import fetch_photos
+    OUT.mkdir(parents=True,exist_ok=True)
+    candidates=[dict(PHOTO)]
     try:
-        import cache_news_photos as cache_photos
-        cache_photos.OUT.mkdir(parents=True,exist_ok=True)
-        _,local=cache_photos.download_photo(PHOTO["image_url"])
+        candidates.extend(fetch_photos("UK News","person talking on mobile phone"))
+        candidates.extend(fetch_photos("UK News","mobile phone in hand"))
+    except (OSError,ValueError,KeyError) as exc:
+        print("Commons metadata search unavailable:",type(exc).__name__)
+    for candidate in candidates:
+        try:
+            _,local=download_photo(candidate["image_url"])
+        except (OSError,ValueError) as exc:
+            print("Photo candidate rejected:",type(exc).__name__,str(getattr(exc,"code",""))[:12])
+            continue
+        PHOTO.update(candidate)
         PHOTO["image_local"]=local
-        print("Investigation photograph cached at",local)
-    except (OSError,ValueError,ImportError) as exc:
-        print("Photo local cache unavailable; using credited Commons original:",type(exc).__name__)
+        print("Verified Commons photo:",local,"|",PHOTO["image_credit"],"|",PHOTO["image_license"])
+        return
+    # Last resort: a previously verified local Commons photograph, never an unlicensed image.
+    from photo_enrich import FALLBACK_PHOTOS
+    from cache_news_photos import identifier
+    for default in (FALLBACK_PHOTOS["UK News"],FALLBACK_PHOTOS["Rule Changes"]):
+        local="assets/news-photos/"+identifier(default["image_url"])+".webp"
+        if (SITE/local).is_file():
+            PHOTO.update(default)
+            PHOTO["image_local"]=local
+            print("Using credited fallback:",local)
+            return
+    print("No verified local photograph; retaining attributed original URL")
+
+
+if __name__=="__main__":
+    try:
+        prepare_feature_photo()
+    except (OSError,ImportError,ValueError) as exc:
+        print("Photo cache recovery failed:",type(exc).__name__)
     publish()
