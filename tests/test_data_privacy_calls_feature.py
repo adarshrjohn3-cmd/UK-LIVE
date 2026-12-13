@@ -29,7 +29,18 @@ class DataPrivacyPublicationTests(unittest.TestCase):
             (site/"categories").mkdir()
             (site/"stories").mkdir()
             (site/"data/news.json").write_text('{"items":[]}',encoding="utf8")
-            (site/"index.html").write_text('<main><section class="container ilr-feature"</main>',encoding="utf8")
+            (site/"index.html").write_text(
+                '<main><article class="lead-story lead-story--photo" id="lead-story">'
+                '<span class="lead-story__date" id="lead-date">Date</span>'
+                '<div class="lead-story__art" id="lead-story-art" aria-hidden="true"><img src="old.jpg"></div>'
+                '<div class="lead-story__content">'
+                '<span class="lead-story__tag" id="lead-kind">News</span>'
+                '<h2 id="lead-title"><a href="old.html">Old news</a></h2>'
+                '<p id="lead-summary">Old description</p>'
+                '<a id="lead-link" href="old.html">READ MORE <span aria-hidden="true">↗</span></a>'
+                '<div id="lead-photo-credit" class="lead-photo-credit">Old image</div>'
+                '</div></article><section class="container ilr-feature"',
+                encoding="utf8")
             for cat in ("uk-news","rule-changes"):
                 (site/"categories"/(cat+".html")).write_text(
                     '<section class="container category-results"',encoding="utf8")
@@ -37,7 +48,14 @@ class DataPrivacyPublicationTests(unittest.TestCase):
             story.publish(site)
             body=(site/story.PATH).read_text(encoding="utf8")
             home=(site/"index.html").read_text(encoding="utf8")
-            self.assertIn('class="container ilr-feature privacy-feature"',home)
+            self.assertIn('class="lead-story lead-story--photo lead-story--investigation"',home)
+            self.assertIn('id="lead-title"><a href="'+story.PATH,home)
+            self.assertIn('id="lead-story-byline"',home)
+            self.assertIn('id="lead-story-art"',home)
+            self.assertIn('Pramodkumartk',home)
+            self.assertIn('Mobile_phone.jpg',home)
+            self.assertNotIn('id="lead-title"><a href="old.html"',home)
+            self.assertNotIn('class="container ilr-feature privacy-feature"',home)
             self.assertIn("Adarsh Reni John",body)
             self.assertIn(story.PATH,home)
             for cat in ("uk-news","rule-changes"):
