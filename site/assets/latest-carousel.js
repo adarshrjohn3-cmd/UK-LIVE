@@ -49,7 +49,7 @@
   function imageFor(item){
     const code=editorial[item.category]||'uk-news';
     const img=el('img','latest-carousel__image');
-    img.src='assets/editorial/'+code+'.svg';
+    img.src='assets/editorial/'+(item.category==='UK News'?'uklb-latest-news':code)+'.svg';
     img.alt='Conceptual illustration for '+item.category.toLowerCase()+'; not a photograph of this news event';
     img.loading='lazy';img.decoding='async';
     img.addEventListener('error',()=>{if(!img.src.endsWith('/uk-news.svg'))img.src='assets/editorial/uk-news.svg';},{once:true});
