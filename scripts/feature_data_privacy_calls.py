@@ -8,6 +8,7 @@ Editorial review: public ICO records only; no invented interview or allegation.
 import datetime as dt
 from html import escape
 import json
+import re
 from pathlib import Path
 
 try:
@@ -289,13 +290,59 @@ def insert(path, target, fragment):
         raise ValueError("Expected anchor missing in " + str(path))
     path.write_text(html.replace(target, fragment + "\n" + target, 1), encoding="utf-8")
 
+def promote_homepage_main(home):
+    """Pin the investigation to the actual masthead lead with a real credited photo.
+
+    Runs *after* build_articles.py regenerates the headline from fresh RSS. The
+    browser's live refresh pins the same canonical story (see app.js).
+    """
+    html=home.read_text(encoding="utf-8")
+    def replace(pattern,content):
+        nonlocal html
+        html,count=re.subn(pattern,lambda _:content,html,count=1,flags=re.S)
+        if count!=1:
+            raise ValueError("Homepage main story marker missing: "+pattern[:80])
+
+    cover=PHOTO.get("image_local") or PHOTO["image_url"]
+    image=('<img src="'+escape(cover,quote=True)+'" '
+           'alt="'+escape(PHOTO["image_alt"],quote=True)+'" '
+           'fetchpriority="high" loading="eager" decoding="async">')
+    replace(r'<h2 id="lead-title">.*?</h2>',
+            '<h2 id="lead-title"><a href="'+PATH+'">'+
+            escape(TITLE)+'</a></h2>')
+    replace(r'<p id="lead-summary">.*?</p>',
+            '<p id="lead-summary">They know your name. They have your number. '
+            'Sometimes they know what you searched for. Who shared your information '
+            '— and who is responsible? Read our documented investigation.</p>'
+            '<p class="lead-story__byline" id="lead-story-byline">'
+            'Investigated and written by <strong>'+escape(AUTHOR)+'</strong></p>')
+    replace(r'<span class="lead-story__date" id="lead-date">.*?</span>',
+            '<span class="lead-story__date" id="lead-date">PUBLISHED 13 DECEMBER 2026</span>')
+    replace(r'<span class="lead-story__tag" id="lead-kind">.*?</span>',
+            '<span class="lead-story__tag" id="lead-kind">SPECIAL INVESTIGATION</span>')
+    replace(r'<a id="lead-link" href="[^"]*">.*?</a>',
+            '<a id="lead-link" href="'+PATH+'">READ THE INVESTIGATION '
+            '<span aria-hidden="true">↗</span></a>')
+    replace(r'<div class="lead-story__art" id="lead-story-art" aria-hidden="true">.*?</div>',
+            '<div class="lead-story__art" id="lead-story-art" aria-hidden="true">'+image+'</div>')
+    replace(r'<div id="lead-photo-credit" class="lead-photo-credit">.*?</div>',
+            '<div id="lead-photo-credit" class="lead-photo-credit">'
+            'Illustrative photo: '+escape(PHOTO["image_credit"])+' · '+
+            escape(PHOTO["image_license"])+' · '
+            '<a href="'+escape(PHOTO["image_source"],quote=True)+'" '
+            'target="_blank" rel="noopener noreferrer">Image source and credit ↗</a></div>')
+    replace(r'<article class="lead-story(?: lead-story--photo)?" id="lead-story">',
+            '<article class="lead-story lead-story--photo lead-story--investigation" id="lead-story">')
+    home.write_text(html,encoding="utf-8")
+
+
 def publish(site=SITE):
     story_path=site / PATH
     story_path.parent.mkdir(parents=True, exist_ok=True)
     story_path.write_text(story(),encoding="utf-8")
     # Place above the earlier ILR investigation for visible editorial prominence.
-    insert(site / "index.html",'<section class="container ilr-feature"',
-           feature_html(""))
+    # Use the first, largest editorial hero rather than a second repeated home card.
+    promote_homepage_main(site / "index.html")
     for category in ("uk-news","rule-changes"):
         insert(site/"categories"/(category+".html"),
                '<section class="container category-results"',
@@ -322,4 +369,14 @@ def publish(site=SITE):
           "by",AUTHOR,"| homepage, UK News, Rule Changes, RSS, sitemap")
 
 if __name__=="__main__":
+    # Cache the genuine Commons photograph locally for fast, reliable page load.
+    # The press photo cache is imported after Pillow installation in the build.
+    try:
+        import cache_news_photos as cache_photos
+        cache_photos.OUT.mkdir(parents=True,exist_ok=True)
+        _,local=cache_photos.download_photo(PHOTO["image_url"])
+        PHOTO["image_local"]=local
+        print("Investigation photograph cached at",local)
+    except (OSError,ValueError,ImportError) as exc:
+        print("Photo local cache unavailable; using credited Commons original:",type(exc).__name__)
     publish()
