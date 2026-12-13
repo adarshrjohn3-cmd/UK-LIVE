@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate Python generators
-        run: python -m py_compile scripts/fetch_news.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/cache_news_photos.py scripts/build_articles.py scripts/feature_earned_settlement.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py scripts/stripe_checkout_gate.py
+        run: python -m py_compile scripts/fetch_news.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/cache_news_photos.py scripts/build_articles.py scripts/feature_earned_settlement.py scripts/feature_data_privacy_calls.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py scripts/stripe_checkout_gate.py
       - name: Check browser scripts and subscriber security tests
         run: |
           node --check site/assets/app.js
@@ -55,6 +55,8 @@ jobs:
         run: python scripts/build_articles.py
       - name: Publish in-depth ILR settlement news and worker responses
         run: python scripts/feature_earned_settlement.py
+      - name: Publish source-cited personal data and nuisance calls investigation
+        run: python scripts/feature_data_privacy_calls.py
       - name: Refresh sponsor placements and RSS feed
         env:
           ADSENSE_PUBLISHER_ID: ${{ vars.ADSENSE_PUBLISHER_ID }}
