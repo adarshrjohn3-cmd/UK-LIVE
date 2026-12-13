@@ -137,6 +137,29 @@
       </nav>
     </section>
 
+    <section class="container latest-carousel" id="latest-carousel" aria-labelledby="latest-carousel-heading">
+      <div class="latest-carousel__head">
+        <div>
+          <span class="section-kicker">FRESH FROM THE NEWS DESK</span>
+          <h2 id="latest-carousel-heading">Latest news <em>on the move.</em></h2>
+          <p>Swipe through current source-linked UK headlines. Images are conceptual editorial illustrations, not photographs of reported events.</p>
+        </div>
+        <div class="latest-carousel__controls" aria-label="Latest news slideshow controls">
+          <span class="latest-carousel__counter" id="latest-carousel-counter" aria-live="polite">—</span>
+          <button class="latest-carousel__arrow" id="latest-carousel-prev" type="button" aria-label="Previous news headline">‹</button>
+          <button class="latest-carousel__arrow" id="latest-carousel-next" type="button" aria-label="Next news headline">›</button>
+          <button class="latest-carousel__pause" id="latest-carousel-pause" type="button" aria-pressed="false">Pause autoplay</button>
+        </div>
+      </div>
+      <div class="latest-carousel__viewport" id="latest-carousel-viewport">
+        <div class="latest-carousel__track" id="latest-carousel-track" role="region" aria-roledescription="carousel" aria-label="Latest UK news slideshow" tabindex="0">
+          <p class="latest-carousel__loading">Loading the newest verified headlines… <a href="#latest">See all latest stories</a>.</p>
+        </div>
+      </div>
+      <div class="latest-carousel__progress" aria-hidden="true"><span id="latest-carousel-progress"></span></div>
+      <div class="latest-carousel__foot"><span>NEW HEADLINES APPEAR AFTER SOURCE CHECKS AND SITE DEPLOYMENT</span><a href="#latest">ALL STORIES ↗</a></div>
+    </section>
+
     <section class="container newspaper-desks" id="news-desks" aria-labelledby="news-desks-heading">
       <div class="newspaper-desks__heading">
         <div><span class="section-kicker">THE EDITION / MORE HEADLINES</span>
