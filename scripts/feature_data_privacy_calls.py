@@ -397,6 +397,10 @@ def prepare_feature_photo():
         if (SITE/local).is_file():
             PHOTO.update(default)
             PHOTO["image_local"]=local
+            PHOTO["image_license_url"]=(
+                "https://creativecommons.org/licenses/by-sa/3.0/" if
+                "BY-SA 3.0" in PHOTO["image_license"] else
+                "https://creativecommons.org/licenses/by-sa/4.0/")
             print("Using credited fallback:",local)
             return
     print("No verified local photograph; retaining attributed original URL")
