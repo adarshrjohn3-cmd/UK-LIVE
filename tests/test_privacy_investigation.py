@@ -27,6 +27,16 @@ class PrivacyInvestigationTests(unittest.TestCase):
             (root/"categories").mkdir()
             (root/"data/news.json").write_text('{"items":[]}',encoding="utf-8")
             (root/"index.html").write_text(
+               '<article class="lead-story lead-story--photo" id="lead-story">'
+               '<span class="lead-story__date" id="lead-date">Date</span>'
+               '<div class="lead-story__art" id="lead-story-art" aria-hidden="true"><img src="old.jpg"></div>'
+               '<div class="lead-story__content">'
+               '<span class="lead-story__tag" id="lead-kind">News</span>'
+               '<h2 id="lead-title"><a href="old.html">Old news</a></h2>'
+               '<p id="lead-summary">Old description</p>'
+               '<a id="lead-link" href="old.html">READ MORE <span aria-hidden="true">↗</span></a>'
+               '<div id="lead-photo-credit" class="lead-photo-credit">Old image</div>'
+               '</div></article>'
                '<section class="container ilr-feature"><h2>Other report</h2></section>',
                encoding="utf-8")
             for cat in ("uk-news","rule-changes"):
@@ -39,7 +49,10 @@ class PrivacyInvestigationTests(unittest.TestCase):
             home=(root/"index.html").read_text(encoding="utf-8")
             feed=json.loads((root/"data/news.json").read_text(encoding="utf-8"))
             self.assertIn("Adarsh Reni John",story)
-            self.assertIn("privacy-feature",home)
+            self.assertIn('id="lead-story-byline"',home)
+            self.assertIn('class="lead-story lead-story--photo lead-story--investigation"',home)
+            self.assertIn('Mobile_phone.jpg',home)
+            self.assertNotIn('id="lead-title"><a href="old.html"',home)
             self.assertIn(privacy.PATH,home)
             self.assertIn("privacy-feature",(root/"categories/uk-news.html").read_text(encoding="utf-8"))
             self.assertIn("privacy-feature",(root/"categories/rule-changes.html").read_text(encoding="utf-8"))
