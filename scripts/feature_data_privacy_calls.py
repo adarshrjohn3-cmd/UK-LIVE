@@ -46,13 +46,15 @@ SOURCES = {
  "tps": ("https://www.tpsonline.org.uk/", "Telephone Preference Service"),
 }
 PHOTO = {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Mobile_phone.jpg/1024px-Mobile_phone.jpg",
-    "image_source": "https://commons.wikimedia.org/wiki/File:Mobile_phone.jpg",
-    "image_credit": "Pramodkumartk",
+    # Object-only illustrative photo: no identifiable person or model release needed.
+    # Wikimedia Commons file page confirms original creator's CC BY-SA 4.0 grant.
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/The_phone_lying_on_the_desk.jpg/960px-The_phone_lying_on_the_desk.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230303051935",
+    "image_source": "https://commons.wikimedia.org/wiki/File:The_phone_lying_on_the_desk.jpg",
+    "image_credit": "Ibrohim Toxirov",
     "image_license": "CC BY-SA 4.0",
     "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "image_alt": "Illustrative real photograph of a mobile telephone, not evidence of a specific nuisance call",
-    "image_label": "Illustrative photograph — not a photograph of the reported enforcement incidents",
+    "image_alt": "Illustrative photograph of a mobile phone resting on a desk, with no identifiable person",
+    "image_label": "Illustrative device photograph; resized for web and cropped on front page",
 }
 
 def link(key, title=None):
@@ -232,7 +234,8 @@ def report_html():
       '" target="_blank" rel="noopener noreferrer">' + escape(PHOTO["image_credit"]) + ' / Wikimedia Commons</a>, '
       '<a href="' + escape(PHOTO["image_license_url"], quote=True) +
       '" target="_blank" rel="noopener noreferrer">' + escape(PHOTO["image_license"]) + '</a>. '
-      'Illustrative photograph, not a recorded enforcement incident.</p>'
+      'Photo resized for web and cropped in the homepage preview. '
+      'Illustrative image, not a photograph of an investigated caller or agency.</p>'
       '<p class="ilr-report__correction">Investigated and written by '
       '<strong>' + escape(AUTHOR) + '</strong> · UK Live Brief, 13 December 2026. '
       'For corrections, contact the <a href="../contact.html">newsroom</a>.</p>'
@@ -369,46 +372,53 @@ def publish(site=SITE):
           "by",AUTHOR,"| homepage, UK News, Rule Changes, RSS, sitemap")
 
 def prepare_feature_photo():
-    """Use a genuine, licence-attributed phone photograph cached in the build."""
-    from cache_news_photos import download_photo, OUT
-    from photo_enrich import fetch_photos
+    """Never display identifiable strangers in the report's main illustration.
+
+    Prefer an original photographer-licensed object-only photo. If the Commons
+    thumb is inaccessible, use another object-only licensed photo or a locally
+    cached public-building image rather than a random human portrait.
+    """
+    from cache_news_photos import download_photo, OUT, identifier
     OUT.mkdir(parents=True,exist_ok=True)
-    candidates=[dict(PHOTO)]
-    try:
-        candidates.extend(fetch_photos("UK News","person talking on mobile phone"))
-        candidates.extend(fetch_photos("UK News","mobile phone in hand"))
-    except (OSError,ValueError,KeyError) as exc:
-        print("Commons metadata search unavailable:",type(exc).__name__)
+    candidates=[dict(PHOTO),{
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Smartphone_with_case_cover_on_table.jpg/960px-Smartphone_with_case_cover_on_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20170515162016",
+        "image_source": "https://commons.wikimedia.org/wiki/File:Smartphone_with_case_cover_on_table.jpg",
+        "image_credit": "Santeri Viinamäki",
+        "image_license": "CC BY-SA 4.0",
+        "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "image_alt": "Illustrative photograph of a smartphone on a table, with no identifiable person",
+        "image_label": "Illustrative device photograph; resized for web and cropped on front page",
+    }]
     for candidate in candidates:
         try:
             _,local=download_photo(candidate["image_url"])
         except (OSError,ValueError) as exc:
-            print("Photo candidate rejected:",type(exc).__name__,str(getattr(exc,"code",""))[:12])
+            print("Object photo candidate not accessible:",type(exc).__name__)
             continue
         PHOTO.update(candidate)
         PHOTO["image_local"]=local
-        print("Verified Commons photo:",local,"|",PHOTO["image_credit"],"|",PHOTO["image_license"])
+        print("Verified Commons object-only photo:",local,"|",PHOTO["image_credit"])
         return
-    # Last resort: a previously verified local Commons photograph, never an unlicensed image.
     from photo_enrich import FALLBACK_PHOTOS
-    from cache_news_photos import identifier
-    for default in (FALLBACK_PHOTOS["UK News"],FALLBACK_PHOTOS["Rule Changes"]):
-        local="assets/news-photos/"+identifier(default["image_url"])+".webp"
+    for category in ("Rule Changes","UK News"):
+        fallback=FALLBACK_PHOTOS[category]
+        local="assets/news-photos/"+identifier(fallback["image_url"])+".webp"
         if (SITE/local).is_file():
-            PHOTO.update(default)
+            PHOTO.update(fallback)
             PHOTO["image_local"]=local
             PHOTO["image_license_url"]=(
                 "https://creativecommons.org/licenses/by-sa/3.0/" if
                 "BY-SA 3.0" in PHOTO["image_license"] else
                 "https://creativecommons.org/licenses/by-sa/4.0/")
-            print("Using credited fallback:",local)
+            PHOTO["image_label"]="Illustrative public-building photograph; resized for web"
+            print("Reusing verified building photo with no featured person:",local)
             return
-    print("No verified local photograph; retaining attributed original URL")
+    raise RuntimeError("No verified subject-safe local image; refuse to publish a portrait")
 
 
 if __name__=="__main__":
     try:
         prepare_feature_photo()
     except (OSError,ImportError,ValueError) as exc:
-        print("Photo cache recovery failed:",type(exc).__name__)
+        raise RuntimeError("Refusing to publish with an unverified or person-identifying photo") from exc
     publish()
