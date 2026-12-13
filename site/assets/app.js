@@ -279,12 +279,21 @@ function isFeatureCandidate(item) {
 
 function renderLead() {
   const homepage=removeBusinessDuplicates(articles.filter(isFeatureCandidate));
-  // Lead with the most recent evidence-backed article, not an older story solely because it has a photo.
-  const first = homepage[0];
+  // The public-interest investigation is intentionally pinned as the front-page
+  // cover story. Other current verified news still refreshes everywhere else.
+  const pinned='stories/who-gave-them-my-number-uk-nuisance-calls-data-brokers.html';
+  const first = homepage.find(item=>localArticle(item)===pinned) || homepage[0];
   if (!first) { byId('top-headlines').replaceChildren(make('p','Updates are temporarily unavailable. Check the official links below.','headline-placeholder')); return; }
   const heroArt=byId('lead-story-art');
   const heroCredit=byId('lead-photo-credit');
   const heroPanel=byId('lead-story');
+  const isInvestigation=localArticle(first)===pinned;
+  if(heroPanel)heroPanel.classList.toggle('lead-story--investigation',isInvestigation);
+  const authorByline=byId('lead-story-byline');
+  if(authorByline){
+    authorByline.hidden=!isInvestigation;
+    if(isInvestigation)authorByline.textContent='Investigated and written by '+(first.byline||'Adarsh Reni John');
+  }
   if(heroArt&&heroCredit&&heroPanel){
     heroArt.querySelectorAll('img').forEach(img=>img.remove());
     heroCredit.replaceChildren();
@@ -306,13 +315,13 @@ function renderLead() {
   leadHeadline.href=localArticle(first)||first.url;
   if(!localArticle(first)){leadHeadline.target='_blank';leadHeadline.rel='noopener noreferrer';}
   leadTitle.replaceChildren(leadHeadline);
-  byId('lead-date').textContent = 'SOURCE PUBLISHED ' + readableDate(first.published_at).toUpperCase();
-  byId('lead-kind').textContent = first.kind || 'GOV.UK UPDATE';
+  byId('lead-date').textContent = (isInvestigation?'PUBLISHED ':'SOURCE PUBLISHED ') + readableDate(first.published_at).toUpperCase();
+  byId('lead-kind').textContent = isInvestigation?'SPECIAL INVESTIGATION':(first.kind || 'GOV.UK UPDATE');
   byId('lead-summary').textContent = first.abstract || first.brief || first.note || 'Open our story to see the original source and supporting details.';
   const leadLink = byId('lead-link'); leadLink.href = localArticle(first) || first.url;
-  if(localArticle(first)){leadLink.removeAttribute('target');leadLink.removeAttribute('rel');leadLink.firstChild.textContent='READ EASY NEWS BRIEF ';}
+  if(localArticle(first)){leadLink.removeAttribute('target');leadLink.removeAttribute('rel');leadLink.firstChild.textContent=isInvestigation?'READ THE INVESTIGATION ':'READ EASY NEWS BRIEF ';}
   const parent=byId('top-headlines'); parent.replaceChildren();
-  const rest=homepage.filter(x=>x.url!==first.url&&isFeatureCandidate(x)).slice(0,4);
+  const rest=homepage.filter(x=>localArticle(x)!==localArticle(first)&&x.url!==first.url&&isFeatureCandidate(x)).slice(0,4);
   if (!rest.length) {parent.append(make('p','More source-linked headlines will appear after the next update.','headline-placeholder'));return;}
   rest.forEach((item,i)=>{
     const box=make('article',undefined,'top-headline');
