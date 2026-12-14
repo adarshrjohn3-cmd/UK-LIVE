@@ -17,7 +17,7 @@
 
   const editorial={
     'UK News':'uk-news','Immigration':'immigration','Business':'business',
-    'Rule Changes':'rule-changes','Traffic':'traffic','Entertainment':'entertainment'
+    'Rule Changes':'rule-changes','Traffic':'traffic','Entertainment':'entertainment','Politics':'uk-news'
   };
   const timeLabel=(iso)=>{
     const date=new Date(iso);
