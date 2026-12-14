@@ -315,7 +315,7 @@ function renderLead() {
   leadHeadline.href=localArticle(first)||first.url;
   if(!localArticle(first)){leadHeadline.target='_blank';leadHeadline.rel='noopener noreferrer';}
   leadTitle.replaceChildren(leadHeadline);
-  byId('lead-date').textContent = (isInvestigation?'PUBLISHED ':'SOURCE PUBLISHED ') + readableDate(first.published_at).toUpperCase();
+  byId('lead-date').textContent = (isInvestigation?(first.updated_at?'UPDATED ':'PUBLISHED '):'SOURCE PUBLISHED ') + readableDate(isInvestigation?(first.updated_at||first.published_at):first.published_at).toUpperCase();
   byId('lead-kind').textContent = isInvestigation?'SPECIAL INVESTIGATION':(first.kind || 'GOV.UK UPDATE');
   byId('lead-summary').textContent = first.abstract || first.brief || first.note || 'Open our story to see the original source and supporting details.';
   const leadLink = byId('lead-link'); leadLink.href = localArticle(first) || first.url;
