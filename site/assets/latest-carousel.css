@@ -12,7 +12,7 @@
 .latest-carousel__pause{padding:10px 12px;border:1px solid #bbb3a7;color:#322c27;background:transparent;font:700 10px/1.4 'DM Sans',Arial,sans-serif;white-space:nowrap;min-height:41px;}
 .latest-carousel__pause[aria-pressed="true"]{background:#29231e;color:#fff;}
 .latest-carousel__viewport{overflow:hidden;background:#f1ebe2;}
-.latest-carousel__track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;scroll-padding-inline:0;touch-action:pan-y pinch-zoom;}
+.latest-carousel__track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;scroll-padding-inline:0;touch-action:auto; /* Allow native horizontal finger swipes and vertical page scrolling. */}
 .latest-carousel__track::-webkit-scrollbar{display:none;}
 .latest-carousel__slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1.07fr;min-height:310px;background:#f3efe7;border:1px solid #d6d0c6;overflow:hidden;}
 .latest-carousel__media{display:block;position:relative;min-height:310px;background:#1d2936;overflow:hidden}
