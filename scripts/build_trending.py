@@ -8,6 +8,7 @@ If the Trends service fails, say so rather than publishing fabricated trends.
 import datetime as dt
 from html import escape
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -75,21 +76,29 @@ def list_terms(terms,compact=False):
     return "".join(out)
 
 
-def headline_cards(data):
-    if not data:
-        return '<p>No source-backed political or UK news headlines dated within the last 72 hours are available in the current feed.</p>'
+def headline_cards(data,site=SITE):
+    """Link exclusively to UK Live Brief's published reports and short briefs.
+
+    We never fall back to sending a reader straight to an outside publisher
+    when a local page has not actually been generated.
+    """
     out=[]
     for e in data:
-        path=e.get("article_path","")
-        local=isinstance(path,str) and path.startswith("stories/") and path.endswith(".html") and e.get("editorial_ready") is True
-        href=("../"+path) if local else e["url"]
+        path=e.get("article_path")
+        if not (isinstance(path,str) and re.fullmatch(r"stories/[a-z0-9-]+\\.html",path)
+                and (site/path).is_file()):
+            continue
+        href="../"+path
         date=escape(news.date_label(e.get("published_at")))
         src=escape(str(e.get("source","")))
-        target='' if local else ' target="_blank" rel="noopener noreferrer"'
-        out.append('<article class="trending-headline"><small>'+escape(e["category"])+' · '+date+' · '+src+
-                   '</small><h3><a href="'+escape(href,quote=True)+'"'+target+'>'+
+        kind="FULL REPORT" if e.get("editorial_ready") is True else "SOURCE-ATTRIBUTED BRIEF"
+        out.append('<article class="trending-headline"><small>'+
+                   escape(e["category"])+' · '+date+' · '+src+' · '+kind+
+                   '</small><h3><a href="'+escape(href,quote=True)+'">'+
                    escape(e["title"])+'</a></h3></article>')
-    return "".join(out)
+    return "".join(out) if out else (
+        '<p>No recent UK Live Brief reports are available in this edition. '
+        'The newsroom will update this page after verifying new source material.</p>')
 
 
 def build(site=SITE,now=None):
@@ -119,7 +128,7 @@ def build(site=SITE,now=None):
       '<h2 id="politics-headlines-title">Latest politics &amp; UK headlines</h2>'
       '<p>Current headlines from attributed publishers and government releases. '
       'This is a latest-news list, not a claim that every story is statistically trending.</p></div>'
-      +headline_cards(headlines)+
+      +headline_cards(headlines,site)+
       '<p class="trending-credit"><a href="politics.html">Browse all UK politics coverage ↗</a></p></section>'
     )
     page=news.template(
