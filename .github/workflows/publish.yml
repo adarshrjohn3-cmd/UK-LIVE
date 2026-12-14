@@ -79,7 +79,7 @@ jobs:
         run: python scripts/stripe_checkout_gate.py
       - name: Configure optional analytics
         env:
-          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
+          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID || 'G-6PXBJ4KTPX' }}
         run: python scripts/configure_analytics.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
