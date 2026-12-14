@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notify IndexNow participants of recently added UK Live Brief article URLs.
+"""Notify IndexNow participants of recently added or modified UK Live Brief URLs.
 
 No SEO manipulation, indexing guarantees, personal data or bulk historic URL
 submission. This does not submit to Google (which uses Search Console).
@@ -31,7 +31,7 @@ def changed_urls(data, now):
     if not isinstance(data,dict) or not isinstance(data.get("items"),list):
         raise ValueError("Invalid published news feed")
     chosen=[];seen=set();categories=set()
-    # Six-hour schedule, with narrow overlap for GitHub scheduling delays.
+    # Six-hour schedule, with narrow overlap for GitHub scheduling delays.\n    # Explicitly updated original reports qualify even when first published earlier.
     for row in data["items"]:
         if not isinstance(row,dict):continue
         path=row.get("article_path")
@@ -40,7 +40,7 @@ def changed_urls(data, now):
         if row.get("category") not in CATEGORIES:continue
         if row.get("editorial_ready") is not True:continue
         try:
-            t=datetime.fromisoformat(str(row.get("published_at","")).replace("Z","+00:00"))
+            t=datetime.fromisoformat(str(row.get("updated_at") or row.get("published_at","")).replace("Z","+00:00"))
         except ValueError:continue
         if t.tzinfo is None:continue
         age=now-t.astimezone(timezone.utc)
