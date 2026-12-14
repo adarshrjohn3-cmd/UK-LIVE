@@ -15,7 +15,7 @@ SITE=ROOT/"site"
 TODAY=dt.datetime.now(dt.timezone.utc).date()
 HOST="https://www.uklivebrief.co.uk/"
 CATS={"immigration":"Immigration","uk-news":"UK News","business":"Business",
-      "rule-changes":"Rule Changes","traffic":"Traffic","entertainment":"Entertainment"}
+      "rule-changes":"Rule Changes","traffic":"Traffic","entertainment":"Entertainment","politics":"Politics"}
 
 def safe_link(value):
     try:
