@@ -12,7 +12,8 @@
   const previous=document.getElementById('latest-carousel-prev');
   const next=document.getElementById('latest-carousel-next');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const delay=6500;
+  // Each slide advances after seven seconds unless the visitor pauses it.
+  const delay=7000;
   let list=[],index=0,timer=null,lastSignature='',paused=false,hovered=false,focused=false,scrollTick=null;
 
   const editorial={
@@ -36,21 +37,53 @@
     typeof item.published_at==='string'&&Number.isFinite(Date.parse(item.published_at))&&
     typeof item.category==='string'&&Object.hasOwn(editorial,item.category);
 
-  function slides(items){
-    const chosen=[],seen=new Set();
+  const validTrend=(item)=>{
+    if(!item || item.source!=='Google Trends · United Kingdom' ||
+       typeof item.title!=='string' || !item.title.trim() || item.title.length>110 ||
+       typeof item.published_at!=='string')return false;
+    const when=Date.parse(item.published_at);
+    const age=Date.now()-when;
+    return Number.isFinite(when) && age>=0 && age<=36*60*60*1000;
+  };
+  function slides(items,trendingSearches=[]){
+    // Actual news links stay inside UK Live Brief; no external headline redirects.
+    const news=[],seen=new Set();
     for(const story of items.filter(valid).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))){
-      if(story.article_path==='stories/who-gave-them-my-number-uk-nuisance-calls-data-brokers.html')continue; // already the large home lead
+      if(story.article_path==='stories/who-gave-them-my-number-uk-nuisance-calls-data-brokers.html')continue;
       if(seen.has(story.article_path))continue;
-      seen.add(story.article_path);chosen.push(story);
-      if(chosen.length===8)break;
+      seen.add(story.article_path);news.push(story);
+      if(news.length===6)break;
     }
-    return chosen;
+    // Google Trends reveals search demand; it is never labelled as verified news.
+    const trends=[],topics=new Set();
+    for(const term of (Array.isArray(trendingSearches)?trendingSearches:[])){
+      if(!validTrend(term))continue;
+      const key=term.title.trim().toLocaleLowerCase('en-GB');
+      if(topics.has(key))continue;
+      topics.add(key);
+      trends.push({
+        title:term.title.trim(),source:'Google Trends UK',
+        category:'UK SEARCH TREND',published_at:term.published_at,
+        article_path:'categories/trending.html',
+        trend:true,
+        abstract:'People in the UK are searching for this topic. Search activity does not verify an event or a news claim.'
+      });
+      if(trends.length===2)break;
+    }
+    const chosen=[];
+    for(let i=0;i<news.length;i++){
+      chosen.push(news[i]);
+      if((i===0||i===2) && trends.length)chosen.push(trends.shift());
+    }
+    // When there are no full news reports, show fresh search interests only.
+    return chosen.length?chosen:trends;
   }
   function imageFor(item){
     const code=editorial[item.category]||'uk-news';
     const img=el('img','latest-carousel__image');
     img.src='assets/editorial/'+(item.category==='UK News'?'uklb-latest-news':code)+'.svg';
-    img.alt='Conceptual illustration for '+item.category.toLowerCase()+'; not a photograph of this news event';
+    img.alt=item.trend?'Conceptual illustration of UK search trends, not evidence of a news event':
+      'Conceptual illustration for '+item.category.toLowerCase()+'; not a photograph of this news event';
     img.loading='lazy';img.decoding='async';
     img.addEventListener('error',()=>{if(!img.src.endsWith('/uk-news.svg'))img.src='assets/editorial/uk-news.svg';},{once:true});
     return img;
@@ -63,6 +96,7 @@
     picture.href=item.article_path;
     picture.append(imageFor(item));
     const artLabel=el('span','latest-carousel__art-note','EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
+    artLabel.textContent=item.trend?'GOOGLE SEARCH TREND · NOT A VERIFIED NEWS EVENT':artLabel.textContent;
     picture.append(artLabel);
     const body=el('div','latest-carousel__body');
     const meta=el('div','latest-carousel__meta');
@@ -75,7 +109,7 @@
     const text=typeof item.abstract==='string'?item.abstract:(typeof item.brief==='string'?item.brief:'');
     if(text)body.append(el('p','latest-carousel__summary',text.slice(0,225)));
     body.append(el('span','latest-carousel__publisher',item.source||'UK Live Brief'));
-    const cta=el('a','latest-carousel__read','READ THE NEWS BRIEF ↗');
+    const cta=el('a','latest-carousel__read',item.trend?'EXPLORE UK SEARCH TRENDS ↗':'READ NEWS ON UK LIVE BRIEF ↗');
     cta.href=item.article_path;body.append(cta);
     article.append(picture,body);
     return article;
@@ -106,15 +140,15 @@
     pauseButton.textContent=paused?'Resume autoplay':'Pause autoplay';
     rotate();
   }
-  function update(items){
-    const result=slides(items);
+  function update(items,trendingSearches=[]){
+    const result=slides(items,trendingSearches);
     if(!result.length)return;
-    const signature=result.map(x=>x.article_path).join('|');
+    const signature=result.map(x=>(x.trend?'trend:':'news:')+x.article_path+':'+x.title+':'+x.published_at).join('|');
     if(signature===lastSignature)return;
-    const current=list[index]?.article_path;
+    const current=list[index]?.title;
     stop();list=result;lastSignature=signature;
     track.replaceChildren(...result.map((item,i)=>buildCard(item,i,result.length)));
-    index=Math.max(0,result.findIndex(x=>x.article_path===current));
+    index=Math.max(0,result.findIndex(x=>x.title===current));
     moveTo(index,'instant');
     rotate();
   }
@@ -146,7 +180,7 @@
   document.addEventListener('visibilitychange',rotate);
   reduced.addEventListener('change',rotate);
   window.addEventListener('uklb:feed-updated',(event)=>{
-    if(Array.isArray(event.detail?.items))update(event.detail.items);
+    if(Array.isArray(event.detail?.items))update(event.detail.items,event.detail.trendingSearches);
   });
   updateCounter();
 })();
