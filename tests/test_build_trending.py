@@ -37,12 +37,17 @@ class TrendingPageTests(unittest.TestCase):
             site=Path(folder);(site/"data").mkdir()
             (site/"index.html").write_text(
                 '<main><section class="container latest-carousel"></section></main>')
+            story={"title":"UK Parliament debates bill","source":"BBC News",
+                   "category":"Politics","url":"https://www.bbc.co.uk/news/articles/abc",
+                   "published_at":"2026-12-14T11:00:00Z",
+                   "article_path":"stories/uk-parliament-debates-bill.html",
+                   "editorial_ready":False}
+            (site/"stories").mkdir()
+            (site/story["article_path"]).write_text("<html>UK Live Brief briefing</html>")
             feed={"trending_searches":[
                    {"title":"UK Parliament","source":"Google Trends · United Kingdom",
                     "published_at":"2026-12-14T14:00:00Z"}],
-                  "items":[{"title":"UK Parliament debates bill","source":"BBC News",
-                    "category":"Politics","url":"https://www.bbc.co.uk/news/articles/abc",
-                    "published_at":"2026-12-14T11:00:00Z"}]}
+                  "items":[story]}
             (site/"data/news.json").write_text(json.dumps(feed))
             trending.build(site,NOW)
             home=(site/"index.html").read_text()
@@ -53,6 +58,8 @@ class TrendingPageTests(unittest.TestCase):
             self.assertIn("UK Parliament debates bill",page)
             self.assertIn("BBC News",page)
             self.assertIn("politics.html",page)
+            self.assertIn('href="../stories/uk-parliament-debates-bill.html"',page)
+            self.assertNotIn('href="https://www.bbc.co.uk/news/articles/abc"',page)
 
 if __name__=="__main__":
     unittest.main()
