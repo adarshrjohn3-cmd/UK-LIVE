@@ -302,6 +302,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
  <a class="mobile-site-nav__sub" href="https://www.gov.uk/indefinite-leave-to-remain" target="_blank" rel="noopener noreferrer">ILR / settlement</a>
  <a class="mobile-site-nav__sub" href="https://www.gov.uk/guidance/online-immigration-status-evisa" target="_blank" rel="noopener noreferrer">eVisa / UKVI</a>
  <span class="mobile-site-nav__label">MORE NEWS</span>
+ <a href="../categories/politics.html">POLITICS</a><a href="../categories/trending.html">TRENDING</a>
  <a href="../categories/business.html">BUSINESS</a>
  <a href="../categories/rule-changes.html">RULE CHANGES</a>
  <a href="../weather.html">WEATHER &amp; WARNINGS</a>
