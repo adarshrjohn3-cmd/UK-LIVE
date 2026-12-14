@@ -1,0 +1,58 @@
+"""Daily trends pages report source status and never turn searches into facts."""
+import datetime as dt
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from scripts import build_trending as trending
+
+NOW=dt.datetime(2026,12,14,16,tzinfo=dt.timezone.utc)
+
+class TrendingPageTests(unittest.TestCase):
+    def test_filters_old_entries_and_escapes_untrusted_terms(self):
+        data={"trending_searches":[
+            {"title":"Budget & <script>alert(1)</script>","source":"Google Trends · United Kingdom",
+             "published_at":"2026-12-14T14:00:00Z","approx_searches":"1,000+"},
+            {"title":"Old holiday","source":"Google Trends · United Kingdom",
+             "published_at":"2026-12-01T14:00:00Z"},
+            {"title":"Invented entry","source":"Not Google",
+             "published_at":"2026-12-14T14:00:00Z"}]}
+        terms=trending.fresh_terms(data,NOW)
+        self.assertEqual(len(terms),1)
+        html=trending.list_terms(terms)
+        self.assertIn("&lt;script&gt;",html)
+        self.assertNotIn("<script>",html)
+
+    def test_filters_unsupported_headlines(self):
+        rows={"items":[
+          {"title":"Commons statement","category":"Politics","source":"GOV.UK",
+           "url":"https://www.gov.uk/government/news/commons-statement",
+           "published_at":"2026-12-14T11:00:00Z"},
+          {"title":"Malicious","category":"Politics","source":"Fake",
+           "url":"https://untrusted.example/steal","published_at":"2026-12-14T11:00:00Z"}]}
+        self.assertEqual(len(trending.current_headlines(rows,NOW)),1)
+
+    def test_full_page_build_has_search_disclaimer_and_newsroom_links(self):
+        with tempfile.TemporaryDirectory() as folder:
+            site=Path(folder);(site/"data").mkdir()
+            (site/"index.html").write_text(
+                '<main><section class="container latest-carousel"></section></main>')
+            feed={"trending_searches":[
+                   {"title":"UK Parliament","source":"Google Trends · United Kingdom",
+                    "published_at":"2026-12-14T14:00:00Z"}],
+                  "items":[{"title":"UK Parliament debates bill","source":"BBC News",
+                    "category":"Politics","url":"https://www.bbc.co.uk/news/articles/abc",
+                    "published_at":"2026-12-14T11:00:00Z"}]}
+            (site/"data/news.json").write_text(json.dumps(feed))
+            trending.build(site,NOW)
+            home=(site/"index.html").read_text()
+            page=(site/"categories/trending.html").read_text()
+            self.assertIn("trending-today",home)
+            self.assertIn("UK Parliament",home)
+            self.assertIn("not independently verified news",home)
+            self.assertIn("UK Parliament debates bill",page)
+            self.assertIn("BBC News",page)
+            self.assertIn("politics.html",page)
+
+if __name__=="__main__":
+    unittest.main()
