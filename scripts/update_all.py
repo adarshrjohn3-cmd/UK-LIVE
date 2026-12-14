@@ -6,11 +6,14 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 import fetch_news as core
+import politics_trends as discovery
 
 UTC=dt.timezone.utc
 extra_hosts=('www.legislation.gov.uk','legislation.gov.uk','www.film-news.co.uk',
              'film-news.co.uk','tfl.gov.uk','www.tfl.gov.uk',
-             'www.ons.gov.uk','ons.gov.uk')
+             'www.ons.gov.uk','ons.gov.uk',
+             'www.bbc.co.uk','bbc.co.uk','www.bbc.com','bbc.com',
+             'www.theguardian.com','theguardian.com')
 core.ALLOWED=tuple(set(core.ALLOWED+extra_hosts))
 now=dt.datetime.now(UTC)
 def entry(title,link,source,category,when,kind,note):
@@ -217,6 +220,8 @@ def main():
     seen={};logs={};errors=[]
     jobs=[('UK government news',gov_all),('UK official statistics',ons_releases),('New laws',laws),
           ('UK business news',business),
+           ('UK Government politics',lambda:discovery.official_politics(now)),
+           ('Independent political publisher headlines',lambda:discovery.publisher_politics(now)),
           ('DWP benefits and pensions',dwp_news),
           ('UK official foreign affairs',foreign_affairs_news),
           ('UK transport department',national_transport_news),
@@ -228,9 +233,11 @@ def main():
             rows=fn();data.extend(rows);logs[name]=len(rows);print(name,len(rows))
         except Exception as exc:
             errors.append(name);print('Source error',name,type(exc).__name__,str(exc)[:150])
-    expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,'Traffic':0.10,'Business':120}
+    expiry={'Immigration':75,'UK News':14,'Rule Changes':75,'Entertainment':14,
+            'Traffic':0.10,'Business':120,'Politics':14}
     count={category:0 for category in expiry}
-    limits={'Immigration':80,'UK News':100,'Rule Changes':85,'Entertainment':55,'Traffic':60,'Business':45}
+    limits={'Immigration':80,'UK News':100,'Rule Changes':85,'Entertainment':55,
+            'Traffic':60,'Business':45,'Politics':35}
     # Fixed source diversity: one busy general GOV.UK feed must not crowd out
     # real DWP, FCDO, DfT or official statistics news. Only eligible, dated
     # and actually sourced articles can occupy these slots.
@@ -244,7 +251,7 @@ def main():
     def story_order(p):
         name=p.get('title','').lower()
         descriptive=not name.startswith(('guidance:', 'policy paper:', 'news story:'))
-        speciality={'Business':3,'Immigration':2,'Rule Changes':1}.get(p.get('category'),0)
+        speciality={'Business':3,'Politics':3,'Immigration':2,'Rule Changes':1}.get(p.get('category'),0)
         # A known specialist publisher gives better attribution than general
         # GOV.UK when their copies refer to the same source URL and date.
         detailed=str(p.get('source','')).startswith('GOV.UK / ')
@@ -284,7 +291,15 @@ def main():
         publisher=str(report.get('source') or 'Unknown')
         publisher_counts[publisher]=publisher_counts.get(publisher,0)+1
     print('Published publisher breakdown:',publisher_counts)
+    try:
+        trends=discovery.trending_uk(now)
+        logs['Google Trends GB']=len(trends)
+    except Exception as exc:
+        trends=[]
+        errors.append('Google Trends GB')
+        print('Trending source unavailable:',type(exc).__name__,str(exc)[:150])
     saved.update(items=sorted(seen.values(),key=story_order,reverse=True),generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 trending_searches=trends,trends_checked_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                  source_counts=logs,source_errors=errors,
                  sources_warning=saved.get('sources_warning',False) or bool(errors),
                  entertainment_enabled=count['Entertainment']>0,
