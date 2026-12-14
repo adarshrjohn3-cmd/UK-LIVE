@@ -10,6 +10,7 @@ from html import escape
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlencode
 
 try:
     from . import build_articles as news
@@ -72,6 +73,21 @@ def link(key, title=None):
             '" target="_blank" rel="noopener noreferrer">' +
             escape(title or label) + '</a>')
 
+def social_share_html():
+    """User-initiated sharing only. Never sends a message automatically."""
+    title = TITLE + " — UK Live Brief"
+    channels = [
+      ("WhatsApp", "https://api.whatsapp.com/send?" + urlencode({"text": title + " " + URL})),
+      ("LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?" + urlencode({"url": URL})),
+      ("X", "https://twitter.com/intent/tweet?" + urlencode({"text": title, "url": URL})),
+    ]
+    links = ''.join('<a href="' + escape(url, quote=True) +
+                    '" rel="noopener noreferrer" target="_blank">' +
+                    escape(label) + ' ↗</a>' for label, url in channels)
+    return ('<nav class="article-share" aria-label="Share this investigation">'
+            '<strong>SHARE THIS INVESTIGATION</strong>' + links + '</nav>')
+
+
 def report_html():
     return (
       '<div class="container ilr-report privacy-report">'
@@ -88,7 +104,7 @@ def report_html():
       '<div class="article-byline"><strong>Investigated and written by '
       + escape(AUTHOR) + '</strong> · UK Live Brief · Published 13 December 2026 · Updated 14 December 2026</div>'
       '</header>'
-      + news.photo_html(PHOTO) +
+      + news.photo_html(PHOTO) + social_share_html() +
       '<div class="ilr-report__body">'
       '<p>It begins with an unfamiliar telephone number. A stranger introduces themselves '
       'as a representative of a marketing business, energy company, recruitment agency '
