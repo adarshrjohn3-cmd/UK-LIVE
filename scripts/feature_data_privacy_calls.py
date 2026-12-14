@@ -20,10 +20,11 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 PATH = "stories/who-gave-them-my-number-uk-nuisance-calls-data-brokers.html"
 URL = "https://www.uklivebrief.co.uk/" + PATH
 DATE = "2026-12-13"
+UPDATED = "2026-12-14"
 AUTHOR = "Adarsh Reni John"
-TITLE = "Who gave them my number? The hidden trade in personal data behind Britain's unwanted calls"
-DESCRIPTION = ("They know your name and have your number. Our source-led investigation "
-               "examines Britain's nuisance calls, data brokers, ICO fines and consumer rights.")
+TITLE = "Who Is Behind Britain's Mystery Calls? Unverified SIM Cards, Personal Data Trading and Questions for the Government"
+DESCRIPTION = ("Two reported caller IDs raise questions about UK prepaid SIM verification, "
+               "personal data trading, nuisance calls and Government safeguards.")
 SOURCES = {
  "bluon": ("https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/solar-firm-made-almost-500-nuisance-calls-every-day-for-a-year/",
            "ICO, 4 November 2026 — Bluon Energy enforcement announcement"),
@@ -44,6 +45,14 @@ SOURCES = {
  "complain": ("https://ico.org.uk/make-a-complaint/nuisance-calls-and-messages/",
               "Report nuisance calls to the ICO"),
  "tps": ("https://www.tpsonline.org.uk/", "Telephone Preference Service"),
+ "sim": ("https://www.ofcom.org.uk/siteassets/resources/documents/consultations/category-1-10-weeks/call-for-input-reducing-mobile-messaging-scams/main-documents/cfi-reducing-mobile-messaging-scams.pdf",
+         "Ofcom — Reducing mobile messaging scams, section 5.11, page 26"),
+ "spoof": ("https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/types-of-scam-calls-texts-and-messages",
+           "Ofcom, 15 July 2026 — caller ID spoofing"),
+ "rules2026": ("https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/new-rules-to-thwart-text-message-scammers-and-protect-consumers-and-businesses",
+               "Ofcom, 15 July 2026 — mobile anti-scam rules and calling-line guidance"),
+ "parliament2026": ("https://questions-statements.parliament.uk/written-questions/detail/2026-01-14/105890/",
+                    "UK Parliament — answer on nuisance calls, 23 January 2026"),
 }
 PHOTO = {
     # Object-only illustrative photo: no identifiable person or model release needed.
@@ -71,13 +80,11 @@ def report_html():
       '<span>›</span>Special investigation</nav>'
       '<header class="article-header">'
       '<div class="article-meta"><span>PUBLIC-INTEREST INVESTIGATION</span>'
-      '<span>13 DECEMBER 2026</span><span>DATA PRIVACY</span></div>'
+      '<span>13 DECEMBER 2026 · UPDATED 14 DECEMBER 2026</span><span>DATA PRIVACY</span></div>'
       '<p class="story-format">UK LIVE BRIEF / SPECIAL INVESTIGATION</p>'
-      '<h1>WHO GAVE THEM MY NUMBER? The hidden trade in personal data '
-      'behind Britain’s unwanted calls</h1>'
-      '<p class="article-deck"><strong>They know your name. They have your number. '
-      'Sometimes they know what you searched for. But you never contacted them. '
-      'Who shared your information — and who is responsible?</strong></p>'
+      '<h1>WHO IS BEHIND BRITAIN’S MYSTERY CALLS? Unverified SIM cards, '
+      'personal data trading and questions for the Government</h1>'
+      '<p class="article-deck"><strong>Two reader-reported caller IDs, no blanket UK identity-registration requirement for prepaid SIMs, and questions over data brokers. Who is accountable?</strong></p>'
       '<div class="article-byline"><strong>Investigated and written by '
       + escape(AUTHOR) + '</strong> · UK Live Brief · Published 13 December 2026</div>'
       '</header>'
@@ -94,6 +101,36 @@ def report_html():
       'commercial leads and intermediaries, and that some businesses have broken the '
       'rules governing the resulting calls. They do <strong>not</strong> prove that '
       'every unexpected call is illegal or that every agency uses unlawfully obtained data.</p>'
+      '<h2>Two reported caller IDs — what can be verified?</h2>'
+      '<p>The writer, Adarsh Reni John, reports receiving calls with two '
+      'UK mobile numbers displayed: <strong>07519 ***117</strong> and '
+      '<strong>07546 ***850</strong>. Their middle digits are deliberately '
+      'masked because the actual callers have not been identified.</p>'
+      '<p>The reported caller IDs are not independently verified '
+      'call-routing evidence. UK Live Brief has not established '
+      'who placed either call, who owns either number or whether '
+      'the calls were unlawful. A displayed number can be '
+      'spoofed and may belong to an uninvolved subscriber. '
+      'No person or company associated with either number is '
+      'accused of wrongdoing. Readers should not contact '
+      'or target these numbers. See '
+      + link("spoof", "Ofcom’s caller-ID warning") + '.</p>'
+      '<h2>Why does Britain not require ID checks for all prepaid SIMs?</h2>'
+      '<p>There is <strong>no blanket UK requirement for mobile '
+      'networks to obtain identity-registration information '
+      'when issuing SIM cards</strong>, as Ofcom explains in '
+      + link("sim", "section 5.11 of its official report") +
+      '. Pay-monthly operators normally gather billing '
+      'details and carry out credit checks; prepaid '
+      'services typically do not require credit checks. '
+      'The policy creates questions about tracing abuse.</p>'
+      '<p>Neither reported caller ID has been shown to come '
+      'from an unregistered prepaid SIM. Ofcom also warns '
+      'of possible privacy, access and black-market '
+      'drawbacks to universal registration. Policymakers '
+      'should explain the evidence for the present balance '
+      'and what alternative anti-scam measures can trace '
+      'misuse without unnecessarily collecting personal data.</p>'
       '<h2>Nearly 200,000 calls — and a £105,000 fine</h2>'
       '<p>On <strong>4 November 2026</strong>, the ICO announced a '
       '<strong>£105,000 fine</strong> against <strong>Bluon Energy Ltd</strong>, '
@@ -227,7 +264,8 @@ def report_html():
       'been obtained through a direct press enquiry.</p>'
       '<ul>' + ''.join('<li>' + link(k) + '</li>' for k in (
          "bluon", "penalty", "complaints", "july", "brokers",
-         "leads", "pecr", "rights", "complain"
+         "leads", "pecr", "rights", "complain", "sim", "spoof",
+          "rules2026", "parliament2026"
       )) + '</ul>'
       '<p class="ilr-report__licence">Photo: '
       '<a href="' + escape(PHOTO["image_source"], quote=True) +
@@ -249,7 +287,7 @@ def story():
        "headline": TITLE,
        "description": DESCRIPTION,
        "datePublished": DATE,
-       "dateModified": DATE,
+       "dateModified": UPDATED,
        "inLanguage": "en-GB",
        "mainEntityOfPage": URL,
        "author": {"@type": "Person", "name": AUTHOR},
@@ -320,7 +358,7 @@ def promote_homepage_main(home):
             '<p class="lead-story__byline" id="lead-story-byline">'
             'Investigated and written by <strong>'+escape(AUTHOR)+'</strong></p>')
     replace(r'<span class="lead-story__date" id="lead-date">.*?</span>',
-            '<span class="lead-story__date" id="lead-date">PUBLISHED 13 DECEMBER 2026</span>')
+            '<span class="lead-story__date" id="lead-date">UPDATED 14 DECEMBER 2026</span>')
     replace(r'<span class="lead-story__tag" id="lead-kind">.*?</span>',
             '<span class="lead-story__tag" id="lead-kind">SPECIAL INVESTIGATION</span>')
     replace(r'<a id="lead-link" href="[^"]*">.*?</a>',
@@ -355,7 +393,7 @@ def publish(site=SITE):
     entry={
        "title": TITLE, "category": "UK News", "source": "UK Live Brief",
        "url": SOURCES["bluon"][0], "article_path": PATH,
-       "published_at": DATE+"T13:00:00Z",
+       "published_at": DATE+"T13:00:00Z", "updated_at": UPDATED+"T09:20:00Z",
        "abstract": DESCRIPTION, "brief": DESCRIPTION, "byline": AUTHOR,
        "editorial_ready": True, "kind": "Original public-records investigation", **PHOTO
     }
