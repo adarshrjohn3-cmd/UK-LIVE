@@ -191,7 +191,8 @@ def snippet(entry):
         return ("GOV.UK summary: "+official) if official else (note or "An official UK business announcement. Check the publisher’s source for the full details.")
     if entry.get("rule_detail"):return text(entry.get("rule_detail"),460)
     if category=="Traffic":return text(entry.get("traffic_detail"),460) or note or "TfL has listed a disruption; check live travel status."
-    if category=="Politics" and entry.get("kind")=="Publisher headline":return note or "Attributed headline only: read the original publisher for details."
+    if category=="Politics" and entry.get("kind")=="Publisher headline":
+        return "UK Live Brief's short political briefing based on a report from " + text(entry.get("source"),75) + ". Source and publication date are credited."
     if category=="Entertainment":return text(entry.get("brief"),350) or "The publisher has listed this story. Read its original report for the full details."
     if abstract:return abstract
     if category=="Rule Changes":return "A legislative document has been published. Its publication date is not necessarily when its rules take effect."
@@ -395,7 +396,9 @@ def article(e,related=()):
         "www.gov.uk","gov.uk","assets.publishing.service.gov.uk",
         "www.legislation.gov.uk","legislation.gov.uk",
         "www.film-news.co.uk","film-news.co.uk",
-        "tfl.gov.uk","www.tfl.gov.uk","www.ons.gov.uk","ons.gov.uk"
+        "tfl.gov.uk","www.tfl.gov.uk","www.ons.gov.uk","ons.gov.uk",
+        "www.bbc.co.uk","bbc.co.uk","www.bbc.com","bbc.com",
+        "www.theguardian.com","theguardian.com"
     }
     safeurl=(source_url.startswith("https://") and
              urllib.parse.urlsplit(source_url).hostname in (good_hosts|{"www.filmoria.co.uk","filmoria.co.uk"}))
@@ -425,10 +428,16 @@ def article(e,related=()):
         '</nav>')
     is_gov=source_url.startswith("https://www.gov.uk/")
     label="NEWS / SOURCE-VERIFIED" if indexable else (
+        "POLITICS / UK LIVE BRIEF SOURCE-ATTRIBUTED SUMMARY" if category=="Politics" else
         "TRANSPORT UPDATE" if category=="Traffic" else
         "OFFICIAL DOCUMENT" if category=="Rule Changes" or is_gov else
         "PUBLISHER BRIEF")
     lead=text(e.get("official_description") or e.get("abstract") or desc,550)
+    if category=="Politics" and not indexable:
+        lead=("A UK Live Brief political briefing based on a "
+              +("government announcement" if is_gov else "report from "+source)
+              +" dated "+published+". We distinguish the credited headline "
+              "from independently established facts.")
     if category=="Traffic":
         lead=text(e.get("traffic_detail") or lead,500)
     if category=="Entertainment":
@@ -483,6 +492,25 @@ def article(e,related=()):
             sections.append('<p>This is a Transport for London service-status snapshot, '
                             'not a permanent news story. Road and service conditions may change '
                             'after the source update.</p>')
+        elif category=="Politics":
+            # UK Live Brief editorial framing, never a reproduced or invented
+            # third-party article. These limited notices remain noindex.
+            sections.append('<section class="politics-brief">'
+                            '<h2>What has been reported</h2><p>'+
+                            escape(source)+' published a political headline on '+
+                            escape(published)+'. Its reported subject is: <strong>'+
+                            escape(title)+'</strong>.</p>'
+                            '<h2>What we can verify</h2><p>UK Live Brief has '
+                            'identified the credited publication and source date. '
+                            'This briefing does not independently establish the '
+                            'underlying allegations, responses, policy outcomes '
+                            'or whether any proposed measure is in force.</p>'
+                            '<h2>Why attribution matters</h2><p>Government '
+                            'announcements reflect the issuing body’s position. '
+                            'Independent news publishers report their own findings. '
+                            'Neither should be mistaken for a separately verified '
+                            'conclusion by UK Live Brief. The cited source is '
+                            'available below for readers to check.</p></section>')
         elif category=="Entertainment":
             sections.append('<p>This short entertainment update uses information permitted by '
                             'the credited publisher. The complete report remains on its website.</p>')
@@ -654,21 +682,25 @@ def category_page(category,rows):
             cta=("Read the full article at Film-News.co.uk" if publisher=="Film-News.co.uk" else
                  "Read the full story at Filmoria" if publisher=="Filmoria" else
                  "ORIGINAL SOURCE")
+            # The reader reaches our own Politics briefing first, then has
+            # an optional reference link to the attributed original inside it.
+            on_site=category=="Politics"
+            destination="../stories/"+slug(e)+".html" if on_site else link
+            attrs="" if on_site else ' target="_blank" rel="noopener noreferrer"'
+            if on_site: cta="READ UK LIVE BRIEF BRIEFING"
             docs.append(
                 '<article class="source-index__item source-index__item--photo">'+
-                thumbnail_html(e,link)+
+                thumbnail_html(e,destination)+
                 '<div class="source-index__story"><small>'+
                 escape(text(e.get("source"),70))+' · '+escape(date_label(e.get("published_at")))+
-                '</small><h3><a href="'+escape(link,quote=True)+
-                '" target="_blank" rel="noopener noreferrer">'+
+                '</small><h3><a href="'+escape(destination,quote=True)+attrs+'">'+
                 escape(text(e.get("title"),200))+
                 '</a></h3>'+category_image_credit(e)+
-                '</div><a class="source-index__open" href="'+escape(link,quote=True)+
-                '" target="_blank" rel="noopener noreferrer">'+escape(cta)+' ↗</a></article>')
+                '</div><a class="source-index__open" href="'+escape(destination,quote=True)+attrs+'">'+escape(cta)+' ↗</a></article>')
         body+=(
            '<section class="container source-index" aria-label="'+escape(heading,quote=True)+'">'
            '<span class="section-kicker">SOURCE DESK / REFERENCE</span><h2>'+escape(heading)+'</h2>'
-           '<p>These are notices, official documents, transport status reports or '
+           '<p>These are sourced updates and official documents, including political briefings. '
            'credited publisher headlines. We link to the original rather than '
            'presenting a short source listing as an independently reported news article.</p>'+
            "".join(docs[:12])+
