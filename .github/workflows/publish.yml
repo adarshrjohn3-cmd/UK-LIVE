@@ -58,7 +58,9 @@ jobs:
         run: python scripts/feature_earned_settlement.py
       - name: Publish source-cited personal data and nuisance calls investigation
         run: python scripts/feature_data_privacy_calls.py
-      - name: Publish recent original reporting to Google News sitemap\n        run: python scripts/build_news_sitemap.py\n      - name: Refresh sponsor placements and RSS feed
+      - name: Publish recent original reporting to Google News sitemap
+        run: python scripts/build_news_sitemap.py
+      - name: Refresh sponsor placements and RSS feed
         env:
           ADSENSE_PUBLISHER_ID: ${{ vars.ADSENSE_PUBLISHER_ID }}
         run: python scripts/monetize_build.py
