@@ -36,7 +36,7 @@ class TrendingPageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             site=Path(folder);(site/"data").mkdir()
             (site/"index.html").write_text(
-                '<main><section class="container latest-carousel"></section></main>')
+                '<main><section class="latest-carousel"></section><section class="container newspaper-desks"></section></main>')
             story={"title":"UK Parliament debates bill","source":"BBC News",
                    "category":"Politics","url":"https://www.bbc.co.uk/news/articles/abc",
                    "published_at":"2026-12-14T11:00:00Z",
