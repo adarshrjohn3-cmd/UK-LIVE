@@ -12,8 +12,8 @@
   const previous=document.getElementById('latest-carousel-prev');
   const next=document.getElementById('latest-carousel-next');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  // Each slide advances after seven seconds unless the visitor pauses it.
-  const delay=7000;
+  // Each slide advances after three seconds unless the visitor pauses it.
+  const delay=3000;
   let list=[],index=0,timer=null,lastSignature='',paused=false,hovered=false,focused=false,scrollTick=null;
 
   const editorial={
