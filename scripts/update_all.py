@@ -284,6 +284,15 @@ def main():
                 if add_if_eligible(report):chosen+=1
                 if chosen>=max_items:break
         print('Reserved source selected:',publisher,chosen)
+    # Reserve some places for attributable primary government sources.
+    # Otherwise fast-moving press feeds can fill Politics before official
+    # documents are offered, leaving readers only third-party summaries.
+    politics_official=0
+    for report in ordered:
+        if report.get('category')=='Politics' and str(report.get('source','')).startswith('GOV.UK /'):
+            if add_if_eligible(report):politics_official+=1
+            if politics_official>=6:break
+    print('Official Politics sources selected:',politics_official)
     for report in ordered:
         add_if_eligible(report)
     publisher_counts={}
