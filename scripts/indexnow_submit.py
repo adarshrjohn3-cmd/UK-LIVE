@@ -31,7 +31,8 @@ def changed_urls(data, now):
     if not isinstance(data,dict) or not isinstance(data.get("items"),list):
         raise ValueError("Invalid published news feed")
     chosen=[];seen=set();categories=set()
-    # Six-hour schedule, with narrow overlap for GitHub scheduling delays.\n    # Explicitly updated original reports qualify even when first published earlier.
+    # Six-hour schedule, with narrow overlap for GitHub scheduling delays.
+    # Explicitly updated original reports qualify even when first published earlier.
     for row in data["items"]:
         if not isinstance(row,dict):continue
         path=row.get("article_path")
