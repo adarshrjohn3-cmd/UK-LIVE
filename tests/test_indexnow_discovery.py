@@ -33,6 +33,18 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertEqual(urls.count(index.SITE+"stories/new-policy-123.html"),1)
         self.assertNotIn("attacker.example"," ".join(urls))
 
+    def test_updated_original_report_can_be_resubmitted(self):
+        now=datetime(2026,12,14,11,0,tzinfo=timezone.utc)
+        data={"items":[{
+          "category":"UK News",
+          "article_path":"stories/updated-investigation.html",
+          "published_at":"2026-12-11T09:00:00Z",
+          "updated_at":"2026-12-14T09:20:00Z",
+          "editorial_ready":True
+        }]}
+        urls=index.changed_urls(data,now)
+        self.assertIn(index.SITE+"stories/updated-investigation.html",urls)
+
     def test_old_records_or_empty_feed_do_not_trigger_ping(self):
         now=datetime(2026,12,11,18,0,tzinfo=timezone.utc)
         rows={"items":[{"category":"UK News",
