@@ -150,7 +150,10 @@ def build(site=SITE,now=None):
     )
     index=site/"index.html"
     source=index.read_text(encoding="utf-8")
-    marker='<section class="container latest-carousel"'
+    # The photo carousel now sits in the right-hand column of the lead area.
+    # Keep the independent daily search-trends index below the main lead,
+    # before the following newspaper desks, without moving the sidebar.
+    marker='<section class="container newspaper-desks"'
     if source.count(marker)!=1 or 'id="trending-today"' in source:
         raise ValueError("Cannot safely place daily trending section on homepage")
     index.write_text(source.replace(marker,home+"\n    "+marker,1),encoding="utf-8")
