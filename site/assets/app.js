@@ -1,6 +1,6 @@
 'use strict';
 
-const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'filmoria.co.uk', 'www.filmoria.co.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'film-news.co.uk', 'www.film-news.co.uk', 'tfl.gov.uk', 'www.tfl.gov.uk', 'www.ons.gov.uk', 'ons.gov.uk', 'ico.org.uk', 'www.ico.org.uk']);
+const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'filmoria.co.uk', 'www.filmoria.co.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'film-news.co.uk', 'www.film-news.co.uk', 'tfl.gov.uk', 'www.tfl.gov.uk', 'www.ons.gov.uk', 'ons.gov.uk', 'ico.org.uk', 'www.ico.org.uk', 'www.bbc.co.uk', 'bbc.co.uk', 'www.bbc.com', 'bbc.com', 'www.theguardian.com', 'theguardian.com']);
 const MAX_PER_PAGE = 9;
 let articles = [];
 let category = 'All';
@@ -121,7 +121,7 @@ function filteredArticles() {
     (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm) || (item.abstract||'').toLowerCase().includes(searchTerm)));
   if(category==='All') items=removeBusinessDuplicates(items.filter(x=>x.editorial_ready===true));
   if(category !== 'All' || searchTerm) return items;
-  const grouped=['UK News','Immigration','Business','Rule Changes','Entertainment','Traffic'];
+  const grouped=['UK News','Politics','Immigration','Business','Rule Changes','Entertainment','Traffic'];
   const groups=grouped.map(c=>items.filter(x=>x.category===c));
   const out=[];let more=true;
   while(more){more=false;for(const group of groups){if(group.length){out.push(group.shift());more=true;}}}
@@ -345,6 +345,7 @@ function refreshCounts(){
   byId('count-immigration').textContent=articles.filter(x=>x.category==='Immigration').length;
   byId('count-entertainment').textContent=articles.filter(x=>x.category==='Entertainment').length;
   byId('count-uknews').textContent=articles.filter(x=>x.category==='UK News').length;
+  byId('count-politics').textContent=articles.filter(x=>x.category==='Politics').length;
   byId('count-rules').textContent=articles.filter(x=>x.category==='Rule Changes').length;
   byId('count-traffic').textContent=articles.filter(x=>x.category==='Traffic').length;
 }
@@ -386,7 +387,7 @@ function loadLatestNews(){
     // Do not replace the working feed with undated or older published content.
     if(feedLoaded && (!generation || (mostRecentFeed && Date.parse(generation)<=Date.parse(mostRecentFeed))))return;
     const filtered=feed.items
-      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business'].includes(x.category))
+      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business','Politics'].includes(x.category))
       .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
     if(!filtered.length && feedLoaded)return;
     articles=filtered;
