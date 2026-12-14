@@ -29,15 +29,16 @@ OUT=ROOT/"site"/"stories"
 CATS=ROOT/"site"/"categories"
 BASE="https://www.uklivebrief.co.uk/"
 OGL="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-TOPICS={"Immigration":"immigration","UK News":"uk-news","Rule Changes":"rule-changes","Entertainment":"entertainment","Traffic":"traffic","Business":"business"}
-TITLES={"Immigration":"UK Immigration & Visa News","UK News":"Latest UK News","Rule Changes":"UK Law & Rule Changes","Entertainment":"UK Entertainment News","Traffic":"London Traffic & Travel Updates","Business":"UK Business News & Founders"}
+TOPICS={"Immigration":"immigration","UK News":"uk-news","Rule Changes":"rule-changes","Entertainment":"entertainment","Traffic":"traffic","Business":"business","Politics":"politics"}
+TITLES={"Immigration":"UK Immigration & Visa News","UK News":"Latest UK News","Rule Changes":"UK Law & Rule Changes","Entertainment":"UK Entertainment News","Traffic":"London Traffic & Travel Updates","Business":"UK Business News & Founders","Politics":"UK Politics, Parliament & Government News"}
 CATEGORY_HEADINGS={
     "Immigration":"Latest UK immigration and visa updates",
     "UK News":"Latest UK news and official updates",
     "Rule Changes":"Latest UK legislation and rule changes",
     "Entertainment":"Recent entertainment and film news",
     "Traffic":"Latest London traffic and travel reports",
-    "Business":"Latest UK business and founder news"
+    "Business":"Latest UK business and founder news",
+    "Politics":"Latest UK politics, Parliament and government headlines"
 }
 CATEGORY_DESCRIPTIONS={
     "Immigration":"Latest UK immigration and visa news, including official rule changes and Home Office updates. Clear summaries, publication dates and original sources.",
@@ -45,7 +46,8 @@ CATEGORY_DESCRIPTIONS={
     "Rule Changes":"Follow UK law and government rule changes, from published legislation to new proposals. Check effective dates, exceptions and original sources.",
     "Entertainment":"UK entertainment news and film headlines in concise, attributed briefs. Check the publisher's original report for full details.",
     "Traffic":"Latest London traffic and travel updates from Transport for London, including roadworks and disruptions. Check the source before travelling.",
-    "Business":"UK business news, small-business updates, founder stories and government announcements. Practical context with links to original sources."
+    "Business":"UK business news, small-business updates, founder stories and government announcements. Practical context with links to original sources.",
+    "Politics":"Recent UK political and parliamentary news from attributed publishers and official government releases. Check sources and publication dates."
 }
 CATEGORY_INTROS={
     "Immigration":"Read updates on UK immigration, visas, settlement and new Home Office guidance. We link to original publications and distinguish a rule being announced from a rule taking effect. Check the relevant official guidance for eligibility and application decisions.",
@@ -53,7 +55,8 @@ CATEGORY_INTROS={
     "Rule Changes":"Find summaries of UK legislation, proposed policy changes and newly published government rules. Publication does not always mean a change has taken effect: look for commencement dates, exceptions and the nations covered.",
     "Entertainment":"Explore selected UK entertainment and film news from credited publisher feeds. We provide short source-linked summaries, not copies of copyrighted articles. Open the original publisher's report for full information.",
     "Traffic":"Review recent London traffic and travel updates from Transport for London, including closures, roadworks and incidents. Conditions can change quickly. Confirm the latest information with TfL before setting off.",
-    "Business":"Follow UK business news, government announcements, small-business opportunities and founder stories. We distinguish an official announcement from independent business advice and link to the underlying sources."
+    "Business":"Follow UK business news, government announcements, small-business opportunities and founder stories. We distinguish an official announcement from independent business advice and link to the underlying sources.",
+    "Politics":"Follow Westminster, Parliament and political developments through official announcements and credited independent publisher headlines. Government statements are attributed, and source dates are shown."
 }
 HEADERS={"User-Agent":"UKLiveBrief/2.1 (https://www.uklivebrief.co.uk/; government content under OGL)",
          "Accept":"application/json"}
@@ -167,7 +170,7 @@ def editorial_ready(e):
     snapshots and third-party single-sentence feeds stay useful source notices,
     not synthetic reporting designed to rank in Google.
     """
-    if e.get("category") not in ("UK News","Immigration","Business"):
+    if e.get("category") not in ("UK News","Immigration","Business","Politics"):
         return False
     url=str(e.get("url",""))
     path=urllib.parse.urlsplit(url).path
@@ -188,6 +191,7 @@ def snippet(entry):
         return ("GOV.UK summary: "+official) if official else (note or "An official UK business announcement. Check the publisher’s source for the full details.")
     if entry.get("rule_detail"):return text(entry.get("rule_detail"),460)
     if category=="Traffic":return text(entry.get("traffic_detail"),460) or note or "TfL has listed a disruption; check live travel status."
+    if category=="Politics" and entry.get("kind")=="Publisher headline":return note or "Attributed headline only: read the original publisher for details."
     if category=="Entertainment":return text(entry.get("brief"),350) or "The publisher has listed this story. Read its original report for the full details."
     if abstract:return abstract
     if category=="Rule Changes":return "A legislative document has been published. Its publication date is not necessarily when its rules take effect."
@@ -265,6 +269,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
  <a class="primary-nav__home" href="../">HOME</a>
  <a href="../#headlines">HEADLINES</a><a href="../#latest">ALL STORIES</a>
  <a href="../categories/uk-news.html">UK NEWS</a>
+  <a href="../categories/politics.html">POLITICS</a><a href="../categories/trending.html">TRENDING TODAY</a>
  <details class="nav-dropdown"><summary>IMMIGRATION <span aria-hidden="true">⌄</span></summary>
  <div class="nav-dropdown__menu">
  <a href="../categories/immigration.html#immigration-news">Immigration news</a>
@@ -310,6 +315,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
 <a href="../categories/immigration.html">IMMIGRATION</a>
 <a href="../categories/business.html">BUSINESS</a>
 <a href="../categories/rule-changes.html">UK RULES</a>
+  <a href="../categories/politics.html">POLITICS</a><a href="../categories/trending.html">TRENDING</a>
 <a href="../weather.html">WEATHER</a>
 <a href="../categories/traffic.html">TRAVEL</a>
 <a href="../categories/entertainment.html">CULTURE</a>
@@ -635,7 +641,8 @@ def category_page(category,rows):
                '<a href="https://tfl.gov.uk/info-for/open-data-users" target="_blank" rel="noopener noreferrer">'
                'Powered by TfL Open Data</a>. Live status may change; check TfL directly.</p>')
     if sources:
-        heading=("Publisher headlines & original reports" if category=="Entertainment" else
+        heading=("Publisher headlines & official announcements" if category=="Politics" else
+                 "Publisher headlines & original reports" if category=="Entertainment" else
                  "Current service snapshots" if category=="Traffic" else
                  "Official publications, notices & source updates")
         docs=[]
@@ -913,6 +920,7 @@ def sitemap(entries):
     urls=[BASE,BASE+"students.html",BASE+"contact.html",BASE+"submit-news.html",BASE+"privacy.html",BASE+"advertise.html",BASE+"weather.html",BASE+"media-kit.html",BASE+"advertiser-next-steps.html",BASE+"subscribe.html",BASE+"about.html"]
     urls += [BASE+"categories/"+v+".html" for v in TOPICS.values()]
     urls.append(BASE+"categories/topics.html")
+    urls.append(BASE+"categories/trending.html")
     urls += [BASE+"stories/"+slug(e)+".html" for e in entries if editorial_ready(e)]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(u)+'</loc></url>\n' for u in urls)+'</urlset>\n'
 def main():
