@@ -402,7 +402,7 @@ function loadLatestNews(){
     const editionItems=removeBusinessDuplicates(articles);
     refreshCounts();renderHeadlineStrip(editionItems);renderDeskHighlights(editionItems);renderLead();renderList();
     // Reuse the same verified feed for the homepage swipe carousel without extra fetching.
-    window.dispatchEvent(new CustomEvent('uklb:feed-updated',{detail:{items:articles}}));
+    window.dispatchEvent(new CustomEvent('uklb:feed-updated',{detail:{items:articles, trendingSearches:Array.isArray(feed.trending_searches)?feed.trending_searches:[]}}));
   }).catch(()=>{
     // Keep last known good news on a temporary network failure.
     if(feedLoaded){
