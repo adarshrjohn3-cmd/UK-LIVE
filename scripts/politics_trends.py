@@ -10,7 +10,10 @@ import json
 import urllib.parse
 import xml.etree.ElementTree as ET
 
-import fetch_news as core
+try:
+    from . import fetch_news as core
+except ImportError:
+    import fetch_news as core
 
 UTC = dt.timezone.utc
 TRENDS_URL = "https://trends.google.com/trending/rss?geo=GB"
