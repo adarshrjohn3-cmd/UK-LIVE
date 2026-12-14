@@ -1,0 +1,24 @@
+/* Daily UK search-interest section. Neutral, compact, legible and responsive. */
+.trending-home{margin-block:24px 35px;padding-block:28px;border-top:2px solid var(--ink, #222);border-bottom:1px solid #c7c9c9}
+.trending-home__intro{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.trending-home__intro h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.15;margin:8px 0}
+.trending-home__intro p,.trending-page p{max-width:750px;line-height:1.65}
+.trending-home__intro a,.trending-home__links a{font-weight:750;white-space:normal}
+.trending-terms{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:18px 0 12px;counter-reset:trends}
+.trending-terms li{counter-increment:trends;min-width:0;border:1px solid #d8d6d1;border-radius:8px;padding:13px 16px;background:#faf9f6;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.trending-terms li:before{content:counter(trends,decimal-leading-zero);font-size:.85rem;font-weight:800;opacity:.6;margin-right:10px}
+.trending-terms li strong{font-weight:700;overflow-wrap:anywhere}
+.trending-terms li span{font-size:.82rem;width:100%;padding-left:31px;color:#555}
+.trending-terms--compact{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.trending-terms--compact li{align-items:flex-start}
+.trending-terms--compact li:before{display:block;width:100%}
+.trending-home__links{display:flex;justify-content:space-between;gap:16px;color:#555;font-size:.9rem}
+.trending-page{padding-block:26px 18px}
+.trending-page__header h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:10px 0}
+.trending-headline{padding:18px 0;border-bottom:1px solid #ddd}
+.trending-headline small{display:block;color:#666;letter-spacing:.03em}
+.trending-headline h3{font-size:clamp(1.07rem,2vw,1.3rem);margin:7px 0}
+.trending-none{padding:15px;border:1px solid #d8d6d1;background:#faf9f6}
+.trending-credit{margin:18px 0 4px}
+@media(max-width:800px){.trending-terms--compact{grid-template-columns:repeat(2,minmax(0,1fr))}.trending-home__intro{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(max-width:580px){.trending-terms{grid-template-columns:1fr}.trending-home__links{flex-direction:column}.trending-home{margin-block:16px}}
