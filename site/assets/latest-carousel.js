@@ -78,14 +78,51 @@
     // When there are no full news reports, show fresh search interests only.
     return chosen.length?chosen:trends;
   }
+  // Only use photos already licence-checked by the UK Live Brief source
+  // collector. Cached local WebP images retain the Commons source credit.
+  const photoLocal=(path)=>typeof path==='string' &&
+    /^assets\/news-photos\/[0-9a-f]{16}[.]webp$/.test(path)?path:'';
+  const trustedPhoto=(item)=>{
+    if(!item || item.trend)return null;
+    try{
+      const original=new URL(item.image_url),credit=new URL(item.image_source);
+      if(original.protocol!=='https:' ||
+        !['upload.wikimedia.org','thumb.wikimedia.org'].includes(original.hostname) ||
+        credit.protocol!=='https:' || credit.hostname!=='commons.wikimedia.org' ||
+        typeof item.image_credit!=='string' || !item.image_credit.trim() ||
+        typeof item.image_license!=='string' || !item.image_license.trim())return null;
+      return {url:photoLocal(item.image_local)||item.image_url,
+        backup:item.image_url,source:item.image_source,artist:item.image_credit,
+        license:item.image_license,alt:item.image_alt||
+          'Licensed illustrative photograph for a UK news topic; not necessarily an event photo.'};
+    }catch{return null;}
+  };
+  // Subject-neutral image for UK search-trend cards, sourced from Commons.
+  // Never suggest a trend has independent news-event photography.
+  const UK_TRENDS_PHOTO={
+    url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Westminster_palace.jpg/960px-Westminster_palace.jpg',
+    backup:null,
+    source:'https://commons.wikimedia.org/wiki/File:Westminster_palace.jpg',
+    artist:'DaniKauf',license:'CC BY-SA 3.0',
+    alt:'Illustrative photo of the Palace of Westminster, unrelated to the reported search term.'
+  };
+  const photoFor=(item)=>trustedPhoto(item)||(item.trend?UK_TRENDS_PHOTO:null);
   function imageFor(item){
-    const code=editorial[item.category]||'uk-news';
+    const photo=photoFor(item);
     const img=el('img','latest-carousel__image');
-    img.src='assets/editorial/'+(item.category==='UK News'?'uklb-latest-news':code)+'.svg';
-    img.alt=item.trend?'Conceptual illustration of UK search trends, not evidence of a news event':
+    const code=editorial[item.category]||'uk-news';
+    const fallback='assets/editorial/'+(item.category==='UK News'?'uklb-latest-news':code)+'.svg';
+    img.src=photo?photo.url:fallback;
+    img.alt=photo?photo.alt:
       'Conceptual illustration for '+item.category.toLowerCase()+'; not a photograph of this news event';
     img.loading='lazy';img.decoding='async';
-    img.addEventListener('error',()=>{if(!img.src.endsWith('/uk-news.svg'))img.src='assets/editorial/uk-news.svg';},{once:true});
+    img.addEventListener('error',()=>{
+      if(photo && photo.backup && img.src!==photo.backup){
+        img.src=photo.backup;
+      }else if(!img.src.endsWith('/uk-news.svg')){
+        img.src='assets/editorial/uk-news.svg';
+      }
+    });
     return img;
   }
   function buildCard(item,i,total){
@@ -100,8 +137,8 @@
       item.title+' — slide '+(i+1)+' of '+total);
     const picture=el('div','latest-carousel__media');
     picture.append(imageFor(item));
-    const artLabel=el('span','latest-carousel__art-note','EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
-    artLabel.textContent=item.trend?'GOOGLE SEARCH TREND · NOT A VERIFIED NEWS EVENT':artLabel.textContent;
+    const artLabel=el('span','latest-carousel__art-note',photoFor(item)?'ILLUSTRATIVE PHOTOGRAPH · NOT EVENT EVIDENCE':'EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
+    if(item.trend)artLabel.textContent='UK SEARCH INTEREST · NOT VERIFIED NEWS';
     picture.append(artLabel);
     const body=el('div','latest-carousel__body');
     const meta=el('div','latest-carousel__meta');
@@ -122,6 +159,18 @@
   function updateCounter(){
     counter.textContent=list.length?String(index+1)+' / '+list.length:'—';
     progress.style.width=list.length?String((index+1)*100/list.length)+'%':'0%';
+    // The licence link sits outside the one-click slide to avoid nested links.
+    const credit=document.getElementById('latest-carousel-photo-credit');
+    if(credit){
+      const photo=list.length?photoFor(list[index]):null;
+      credit.hidden=!photo;
+      if(photo){
+        credit.href=photo.source;
+        credit.textContent='Illustrative photo: '+photo.artist+' · '+photo.license+' · Commons credit ↗';
+      }else{
+        credit.removeAttribute('href');
+      }
+    }
     previous.disabled=list.length<2;
     next.disabled=list.length<2;
     pauseButton.disabled=list.length<2;
