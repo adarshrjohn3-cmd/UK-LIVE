@@ -85,7 +85,7 @@ def headline_cards(data,site=SITE):
     out=[]
     for e in data:
         path=e.get("article_path")
-        if not (isinstance(path,str) and re.fullmatch(r"stories/[a-z0-9-]+\\.html",path)
+        if not (isinstance(path,str) and re.fullmatch(r"stories/[a-z0-9-]+[.]html",path)
                 and (site/path).is_file()):
             continue
         href="../"+path
