@@ -32,6 +32,17 @@ class CarouselTests(unittest.TestCase):
         self.assertIn("7 seconds",HOME)
         self.assertIn("touch-action:auto",STYLES)
         self.assertIn("window.setInterval",CAROUSEL)
+        # Entire slide is one native internal link: no nested anchors,
+        # script-driven redirects or accidental external publisher navigation.
+        self.assertIn("const card=el('a','latest-carousel__slide')",CAROUSEL)
+        self.assertIn("card.href=item.article_path",CAROUSEL)
+        self.assertIn("card.append(picture,body)",CAROUSEL)
+        self.assertNotIn("const picture=el('a','latest-carousel__media')",CAROUSEL)
+        self.assertIn("Click anywhere on a slide",HOME)
+        self.assertIn("grid-template-columns:minmax(0,1.14fr)",STYLES)
+        self.assertIn("min-height:490px",STYLES)
+        self.assertIn("border-radius:16px",STYLES)
+        self.assertIn(".latest-carousel__slide:focus-visible",STYLES)
         self.assertIn("scroll-snap-type:x mandatory",STYLES)
         self.assertIn("prefers-reduced-motion: reduce",CAROUSEL)
         self.assertIn("document.hidden",CAROUSEL)
