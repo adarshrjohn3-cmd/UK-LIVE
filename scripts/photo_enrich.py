@@ -23,7 +23,8 @@ CATEGORIES={
  "UK News":"Houses of Parliament London",
  "Rule Changes":"Palace Westminster",
  "Entertainment":"cinema interior",
- "Traffic":"London traffic bus",
+ "Politics":"Houses of Parliament London",
+  "Traffic":"London traffic bus",
 }
 GOOD_PREFIX=("CC BY ","CC BY-SA ","CC0","Public domain")
 # Six photography fallbacks were verified against the Commons file pages.
@@ -36,6 +37,8 @@ FALLBACK_PHOTOS={
  "Entertainment":{"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Electric_Cinema%2C_Notting_Hill.jpg/960px-Electric_Cinema%2C_Notting_Hill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","image_source":"https://commons.wikimedia.org/wiki/File:Electric_Cinema,_Notting_Hill.jpg","image_credit":"Alexander White","image_license":"CC BY-SA 4.0","image_alt":"Illustrative photograph of a London cinema"},
  "Traffic":{"image_url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Taunton_-_GWR_800003_test_train_to_Paddington.JPG/960px-Taunton_-_GWR_800003_test_train_to_Paddington.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","image_source":"https://commons.wikimedia.org/wiki/File:Taunton_-_GWR_800003_test_train_to_Paddington.JPG","image_credit":"Geof Sheppard","image_license":"CC BY-SA 4.0","image_alt":"Illustrative photograph of a Great Western Railway passenger train"},
 }
+
+FALLBACK_PHOTOS["Politics"] = dict(FALLBACK_PHOTOS["UK News"])
 
 def tidy(s):
     return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]*>"," ",str(s or "")))).strip()[:90]
