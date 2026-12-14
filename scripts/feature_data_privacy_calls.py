@@ -86,7 +86,7 @@ def report_html():
       'personal data trading and questions for the Government</h1>'
       '<p class="article-deck"><strong>Two reader-reported caller IDs, no blanket UK identity-registration requirement for prepaid SIMs, and questions over data brokers. Who is accountable?</strong></p>'
       '<div class="article-byline"><strong>Investigated and written by '
-      + escape(AUTHOR) + '</strong> · UK Live Brief · Published 13 December 2026</div>'
+      + escape(AUTHOR) + '</strong> · UK Live Brief · Published 13 December 2026 · Updated 14 December 2026</div>'
       '</header>'
       + news.photo_html(PHOTO) +
       '<div class="ilr-report__body">'
@@ -316,7 +316,7 @@ def story():
        "author": {"@type": "Person", "name": AUTHOR},
        "publisher": {"@type": "Organization", "name": "UK Live Brief",
                      "url": "https://www.uklivebrief.co.uk/"},
-       "isBasedOn": [u for u, _ in SOURCES.values() if u.startswith("https://ico.org.uk/")],
+       "isBasedOn": [u for u, _ in SOURCES.values() if u.startswith(("https://ico.org.uk/", "https://www.ofcom.org.uk/", "https://questions-statements.parliament.uk/"))],
     }
     return news.template(TITLE, DESCRIPTION, report_html(), canonical=URL,
                          social_image=PHOTO["image_url"], article_schema=schema)
