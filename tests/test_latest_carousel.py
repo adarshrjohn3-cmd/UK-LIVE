@@ -21,7 +21,7 @@ class CarouselTests(unittest.TestCase):
     def test_source_linked_slides_and_auto_swipe(self):
         self.assertIn("uklb:feed-updated",APP)
         self.assertIn("uklb:feed-updated",CAROUSEL)
-        self.assertIn("const delay=7000;",CAROUSEL)
+        self.assertIn("const delay=3000;",CAROUSEL)
         self.assertIn("trendingSearches",CAROUSEL)
         self.assertIn("Google Trends · United Kingdom",CAROUSEL)
         self.assertIn("UK SEARCH TREND",CAROUSEL)
@@ -29,7 +29,7 @@ class CarouselTests(unittest.TestCase):
         self.assertIn("categories/trending.html",CAROUSEL)
         self.assertIn("trendingSearches:Array.isArray(feed.trending_searches)",APP)
         self.assertIn("Trending <em>now.</em>",HOME)
-        self.assertIn("7 seconds",HOME)
+        self.assertIn("3 seconds",HOME)
         self.assertIn("touch-action:auto",STYLES)
         self.assertIn("window.setInterval",CAROUSEL)
         # Entire slide is one native internal link: no nested anchors,
@@ -38,7 +38,7 @@ class CarouselTests(unittest.TestCase):
         self.assertIn("card.href=item.article_path",CAROUSEL)
         self.assertIn("card.append(picture,body)",CAROUSEL)
         self.assertNotIn("const picture=el('a','latest-carousel__media')",CAROUSEL)
-        self.assertIn("Swipe every 7 seconds",HOME)
+        self.assertIn("Swipe every 3 seconds",HOME)
         self.assertIn('class="lead-side"',HOME)
         self.assertLess(HOME.index('id="latest-carousel"'),HOME.index('id="headlines"'))
         self.assertIn('id="latest-carousel-photo-credit"',HOME)
