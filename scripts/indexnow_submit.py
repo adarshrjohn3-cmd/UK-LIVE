@@ -19,7 +19,7 @@ NEWS_PATH=SITE+"data/news.json"
 API="https://api.indexnow.org/indexnow"
 CATEGORIES={
     "UK News":"uk-news","Immigration":"immigration","Business":"business",
-    "Rule Changes":"rule-changes","Traffic":"traffic","Entertainment":"entertainment"
+    "Rule Changes":"rule-changes","Traffic":"traffic","Entertainment":"entertainment","Politics":"politics"
 }
 
 def fetch_text(url):
