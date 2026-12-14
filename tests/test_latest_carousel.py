@@ -28,7 +28,7 @@ class CarouselTests(unittest.TestCase):
         self.assertIn("Search activity does not verify",CAROUSEL)
         self.assertIn("categories/trending.html",CAROUSEL)
         self.assertIn("trendingSearches:Array.isArray(feed.trending_searches)",APP)
-        self.assertIn("Trending &amp; latest",HOME)
+        self.assertIn("Trending <em>now.</em>",HOME)
         self.assertIn("7 seconds",HOME)
         self.assertIn("touch-action:auto",STYLES)
         self.assertIn("window.setInterval",CAROUSEL)
