@@ -83,7 +83,7 @@ def article(story,row):
     return news.template(row["title"],row["abstract"],body,canonical=href,social_image=row["image_url"],article_schema=schema)
 
 def cards(rows,prefix):
-    return ('<section class="container newspaper-desks" aria-label="15 December morning edition">'
+    return ('<section class="container morning-edition newspaper-desks" aria-label="15 December morning edition">'
             '<div class="newspaper-desks__heading"><div><span class="section-kicker">15 DECEMBER 2026 / MORNING EDITION</span>'
             '<h2>Fresh from the <em>newsroom.</em></h2></div></div><div class="newspaper-desks__grid">'+
             ''.join('<article class="newspaper-desks__card"><span class="section-kicker">'+escape(r["category"].upper())+
