@@ -61,6 +61,8 @@ jobs:
         run: python scripts/feature_data_privacy_calls.py
       - name: Publish verified 15 December morning edition
         run: python scripts/feature_morning_20261215.py
+      - name: Publish verified 15 December evening edition
+        run: python scripts/feature_evening_20261215.py
       - name: Publish daily GB trending searches and political news
         run: python scripts/build_trending.py
       - name: Publish recent original reporting to Google News sitemap
