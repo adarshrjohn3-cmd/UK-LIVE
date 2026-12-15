@@ -234,6 +234,32 @@ def seo_browser_title(raw):
         short=f"{road}: {issue}"
     return short[:max_length].strip(" -:")
 
+STORY_RESPONSIVE_CSS = """
+/* Shared article layout, loaded after the newspaper theme. */
+body.news-story-page main{width:100%;min-width:0}
+body.news-story-page .primary-nav__inner,body.news-story-page .edition-quick-nav__inner{min-width:0;max-width:100%;overflow-x:auto;justify-content:flex-start}
+body.news-story-page #main>.container,body.news-story-page #main>.article-shell{width:min(1120px,calc(100% - 64px));max-width:1120px;margin-inline:auto;min-width:0}
+body.news-story-page #main .article-header,body.news-story-page #main .story-breadcrumb,body.news-story-page #main .article-figure{width:100%;max-width:900px;margin-inline:auto;min-width:0}
+body.news-story-page #main .article-header h1{font-size:clamp(32px,4.5vw,60px);line-height:1.12;overflow-wrap:break-word;text-align:left}
+body.news-story-page #main .article-deck{max-width:100%;text-align:left}
+body.news-story-page #main .article-figure img{display:block;width:100%;max-width:100%;height:clamp(220px,38vw,430px);object-fit:cover}
+body.news-story-page #main .article-layout{display:block;width:100%;min-width:0}
+body.news-story-page #main .article-body,body.news-story-page #main .ilr-report__body{width:100%;max-width:780px;margin-inline:auto;min-width:0;text-align:left}
+body.news-story-page #main .article-sidebar{position:static;max-width:780px;margin:32px auto 0;min-width:0}
+body.news-story-page #main .article-body h2,body.news-story-page #main .ilr-report__body h2{font-size:clamp(25px,3vw,34px);line-height:1.2;overflow-wrap:break-word}
+body.news-story-page #main .article-body p,body.news-story-page #main .ilr-report__body p{line-height:1.8;overflow-wrap:break-word}
+body.news-story-page #main a{overflow-wrap:anywhere}
+body.news-story-page #main img,body.news-story-page #main svg{max-width:100%}
+body.news-story-page #main .article-related{max-width:900px;margin-inline:auto;min-width:0}
+@media(max-width:850px){
+ body.news-story-page #main>.container,body.news-story-page #main>.article-shell{width:calc(100% - 40px);padding-inline:0}
+ body.news-story-page #main .article-header,body.news-story-page #main .article-figure,body.news-story-page #main .article-body,body.news-story-page #main .ilr-report__body{max-width:none;width:100%;margin-inline:auto}
+ body.news-story-page #main .article-header h1{font-size:clamp(31px,8.5vw,43px)}
+ body.news-story-page #main .article-body p,body.news-story-page #main .ilr-report__body p{font-size:15px;line-height:1.75}
+}
+@media(max-width:480px){body.news-story-page #main>.container,body.news-story-page #main>.article-shell{width:calc(100% - 32px)}}
+"""
+
 def template(title,description,body,css="../assets/",canonical=None,social_image=None,article_schema=None,indexable=True):
     meta=escape(text(description,155),quote=True)
     url=f'<link rel="canonical" href="{escape(canonical,quote=True)}">' if canonical else ""
@@ -249,6 +275,9 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
         # Encode untrusted source metadata as JSON, not injected markup or script.
         safe_json=json.dumps(article_schema,ensure_ascii=True,separators=(",",":")).replace("<","\\u003c")
         schema_html='<script type="application/ld+json">'+safe_json+'</script>'
+    story_page = bool(canonical and "/stories/" in canonical)
+    story_class = " news-story-page" if story_page else ""
+    responsive_style = "<style>"+STORY_RESPONSIVE_CSS+"</style>" if story_page else ""
     return f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#29251f"><meta name="robots" content="{robots}"><title>{escape(seo_browser_title(title))} | UK Live Brief</title>
@@ -263,7 +292,7 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
 <link rel="stylesheet" href="{css}styles.css"><link rel="stylesheet" href="{css}coverage.css"><link rel="stylesheet" href="{css}story.css"><link rel="stylesheet" href="{css}editorial.css"><link rel="stylesheet" href="{css}newsroom.css"><link rel="stylesheet" href="{css}monetization.css"><link rel="stylesheet" href="{css}newspaper.css"><link rel="stylesheet" href="{css}edition-pro.css"><link rel="stylesheet" href="{css}trending.css">
 <script defer src="{css}uk-clock.js"></script>
 <link rel="alternate" type="application/rss+xml" title="UK Live Brief news RSS" href="{css}../feed.xml">
-</head><body class="newspaper-edition"><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
+{responsive_style}</head><body class="newspaper-edition{story_class}"><a class="skip" href="#main">Skip to article</a><div class="utility"><div class="container utility__inner"><span class="eyebrow utility__editorial">INDEPENDENT UK NEWS DESK</span><span>ORIGINAL SOURCES · VERIFIED DATES</span></div></div>
 <header class="site-header"><div class="container masthead">
 <div class="masthead__edition"><strong>UNITED KINGDOM EDITION</strong><small>Independent digital newspaper<br>Established 2026</small></div><a class="wordmark wordmark--newspaper" href="../" aria-label="UK Live Brief homepage"><span class="newspaper-wordmark__name">UK LIVE BRIEF</span><span class="newspaper-wordmark__strap">THE NEWS. THE FACTS. THE SOURCE.</span></a><a class="header-link" href="../contact.html">CONTACT THE NEWSROOM ↗</a>
 </div></header><nav class="primary-nav" aria-label="Main navigation"><div class="container primary-nav__inner">
