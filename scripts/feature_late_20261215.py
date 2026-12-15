@@ -234,6 +234,8 @@ def make_row(story,site):
         editorial_ready=True,kind="Original source-checked news",**photo)
 
 ILR_LAYOUT_CSS = """
+.newspaper-edition:has(.ilr-deadline-story) .primary-nav__inner{min-width:0;max-width:100%;overflow-x:auto;justify-content:flex-start}
+.newspaper-edition:has(.ilr-deadline-story) .edition-quick-nav__inner{min-width:0;max-width:100%;overflow-x:auto}
 .newspaper-edition .ilr-deadline-story{width:min(1120px,calc(100% - 64px));margin-inline:auto;padding-bottom:64px;min-width:0}
 .newspaper-edition .ilr-deadline-story .story-breadcrumb{max-width:900px;margin:20px auto 28px}
 .newspaper-edition .ilr-deadline-story .article-header{max-width:900px;margin-inline:auto;text-align:left}
@@ -252,7 +254,7 @@ ILR_LAYOUT_CSS = """
 .newspaper-edition .ilr-deadline-story .article-body a{text-decoration:underline;text-underline-offset:3px}
 .newspaper-edition .ilr-deadline-story .ilr-comparison{margin:48px auto 0;padding-top:26px;border-top:2px solid #29251f;width:100%;min-width:0;text-align:left}
 .ilr-comparison h2{font:650 clamp(25px,3vw,36px)/1.2 'Newsreader',Georgia,serif;margin:0 0 20px;color:#29251f}
-.ilr-comparison .ilr-table{border-collapse:collapse;table-layout:fixed;width:100%;font:400 14px/1.55 'DM Sans',Arial,sans-serif;color:#332f2a}
+.ilr-comparison .ilr-table{max-width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;width:100%;font:400 14px/1.55 'DM Sans',Arial,sans-serif;color:#332f2a}
 .ilr-comparison .ilr-table th,.ilr-comparison .ilr-table td{border:1px solid #d7d0c6;padding:14px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .ilr-comparison .ilr-table th{background:#29251f;color:#fff;font-weight:700}
 .ilr-comparison .ilr-table tbody th{background:#f1ece3;color:#29251f;font-weight:700}
@@ -263,7 +265,7 @@ ILR_LAYOUT_CSS = """
 .ilr-comparison .ilr-table thead th:nth-child(4){width:15%}
 .ilr-comparison .ilr-table thead th:nth-child(5){width:23%}
 .ilr-comparison .ilr-table-note{font:400 13px/1.6 'DM Sans',Arial,sans-serif;color:#655d52;margin:16px 0 0}
-@media(max-width:850px){
+@media(max-width:1100px){
 .newspaper-edition .ilr-deadline-story{width:calc(100% - 40px)}
 .ilr-comparison .ilr-table,.ilr-comparison .ilr-table tbody{display:block;width:100%}
 .ilr-comparison .ilr-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
