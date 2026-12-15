@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate Python generators
-        run: python -m py_compile scripts/fetch_news.py scripts/politics_trends.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/cache_news_photos.py scripts/build_articles.py scripts/feature_earned_settlement.py scripts/feature_data_privacy_calls.py scripts/feature_morning_20261215.py scripts/feature_evening_20261215.py scripts/refresh_homepage_lead.py scripts/build_trending.py scripts/build_news_sitemap.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py scripts/stripe_checkout_gate.py
+        run: python -m py_compile scripts/fetch_news.py scripts/politics_trends.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/cache_news_photos.py scripts/build_articles.py scripts/feature_earned_settlement.py scripts/feature_data_privacy_calls.py scripts/feature_morning_20261215.py scripts/feature_evening_20261215.py scripts/feature_late_20261215.py scripts/refresh_homepage_lead.py scripts/build_trending.py scripts/build_news_sitemap.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py scripts/stripe_checkout_gate.py
       - name: Check browser scripts and subscriber security tests
         run: |
           node --check site/assets/app.js
@@ -63,6 +63,8 @@ jobs:
         run: python scripts/feature_morning_20261215.py
       - name: Publish verified 15 December evening edition
         run: python scripts/feature_evening_20261215.py
+      - name: Publish verified 15 December late edition
+        run: python scripts/feature_late_20261215.py
       - name: Refresh homepage lead from final news feed
         run: python scripts/refresh_homepage_lead.py
       - name: Publish daily GB trending searches and political news
@@ -90,6 +92,20 @@ jobs:
         env:
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID || 'G-6PXBJ4KTPX' }}
         run: python scripts/configure_analytics.py
+      - name: Check generated homepage in six browser viewport sizes
+        if: github.event_name != 'schedule'
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.51.0
+          if ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null; then python -m playwright install --with-deps chromium; fi
+          python scripts/check_responsive_homepage.py
+      - name: Save responsive browser previews
+        if: always() && github.event_name != 'schedule'
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-homepage-previews
+          path: responsive-preview/
+          if-no-files-found: ignore
+          retention-days: 3
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
