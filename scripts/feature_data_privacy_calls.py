@@ -499,3 +499,6 @@ if __name__=="__main__":
     except (OSError,ImportError,ValueError) as exc:
         raise RuntimeError("Refusing to publish with an unverified or person-identifying photo") from exc
     publish()
+    # Preserve original dated reporting on each subsequent site rebuild.
+    from feature_morning_20261215 import publish as publish_morning
+    publish_morning()
