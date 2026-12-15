@@ -233,21 +233,74 @@ def make_row(story,site):
         published_at=story.get("stamp",STAMP),abstract=story["abstract"],brief=story["abstract"],
         editorial_ready=True,kind="Original source-checked news",**photo)
 
+ILR_LAYOUT_CSS = """
+.newspaper-edition .ilr-deadline-story{width:min(1120px,calc(100% - 64px));margin-inline:auto;padding-bottom:64px;min-width:0}
+.newspaper-edition .ilr-deadline-story .story-breadcrumb{max-width:900px;margin:20px auto 28px}
+.newspaper-edition .ilr-deadline-story .article-header{max-width:900px;margin-inline:auto;text-align:left}
+.newspaper-edition .ilr-deadline-story .article-header h1{font-size:clamp(34px,4.5vw,60px);line-height:1.12;margin:18px 0;overflow-wrap:break-word}
+.newspaper-edition .ilr-deadline-story .article-deck{max-width:none;margin-bottom:20px}
+.newspaper-edition .ilr-deadline-story .article-byline{margin-bottom:0}
+.newspaper-edition .ilr-deadline-story .article-figure{width:100%;max-width:900px;margin:28px auto 38px}
+.newspaper-edition .ilr-deadline-story .article-figure img{height:clamp(220px,38vw,430px);object-fit:cover}
+.newspaper-edition .ilr-deadline-story .article-layout{display:block;width:100%;min-width:0}
+.newspaper-edition .ilr-deadline-story .article-body{width:100%;max-width:780px;margin:0 auto;min-width:0;text-align:left}
+.newspaper-edition .ilr-deadline-story .article-body h2{font-size:clamp(25px,3vw,34px);line-height:1.2;margin:34px 0 12px;overflow-wrap:break-word}
+.newspaper-edition .ilr-deadline-story .article-body h2:first-child{margin-top:0}
+.newspaper-edition .ilr-deadline-story .article-body p{font-size:16px;line-height:1.8;margin:0 0 20px}
+.newspaper-edition .ilr-deadline-story .article-body ul{padding-left:1.4em;margin:0 0 20px}
+.newspaper-edition .ilr-deadline-story .article-body li{margin-bottom:8px;overflow-wrap:anywhere}
+.newspaper-edition .ilr-deadline-story .article-body a{text-decoration:underline;text-underline-offset:3px}
+.newspaper-edition .ilr-deadline-story .ilr-comparison{margin:48px auto 0;padding-top:26px;border-top:2px solid #29251f;width:100%;min-width:0;text-align:left}
+.ilr-comparison h2{font:650 clamp(25px,3vw,36px)/1.2 'Newsreader',Georgia,serif;margin:0 0 20px;color:#29251f}
+.ilr-comparison .ilr-table{border-collapse:collapse;table-layout:fixed;width:100%;font:400 14px/1.55 'DM Sans',Arial,sans-serif;color:#332f2a}
+.ilr-comparison .ilr-table th,.ilr-comparison .ilr-table td{border:1px solid #d7d0c6;padding:14px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.ilr-comparison .ilr-table th{background:#29251f;color:#fff;font-weight:700}
+.ilr-comparison .ilr-table tbody th{background:#f1ece3;color:#29251f;font-weight:700}
+.ilr-comparison .ilr-table tbody tr:nth-child(even) td{background:#f6f3ee}
+.ilr-comparison .ilr-table thead th:nth-child(1){width:24%}
+.ilr-comparison .ilr-table thead th:nth-child(2){width:12%}
+.ilr-comparison .ilr-table thead th:nth-child(3){width:26%}
+.ilr-comparison .ilr-table thead th:nth-child(4){width:15%}
+.ilr-comparison .ilr-table thead th:nth-child(5){width:23%}
+.ilr-comparison .ilr-table-note{font:400 13px/1.6 'DM Sans',Arial,sans-serif;color:#655d52;margin:16px 0 0}
+@media(max-width:850px){
+.newspaper-edition .ilr-deadline-story{width:calc(100% - 40px)}
+.ilr-comparison .ilr-table,.ilr-comparison .ilr-table tbody{display:block;width:100%}
+.ilr-comparison .ilr-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ilr-comparison .ilr-table tbody tr{display:block;border:1px solid #d7d0c6;margin:0 0 16px;background:#fff}
+.ilr-comparison .ilr-table tbody th{display:block;border:0;border-bottom:1px solid #d7d0c6;padding:14px;font-size:15px}
+.ilr-comparison .ilr-table tbody td{display:grid;grid-template-columns:minmax(100px,35%) minmax(0,1fr);gap:12px;border:0;border-bottom:1px solid #e6e0d7;padding:12px 14px;background:transparent!important}
+.ilr-comparison .ilr-table tbody td:last-child{border-bottom:0}
+.ilr-comparison .ilr-table tbody td::before{content:attr(data-label);font-weight:700;color:#29251f}
+}
+@media(max-width:480px){
+.newspaper-edition .ilr-deadline-story{width:calc(100% - 32px);padding-bottom:40px}
+.newspaper-edition .ilr-deadline-story .article-header h1{font-size:clamp(31px,8.5vw,40px)}
+.newspaper-edition .ilr-deadline-story .article-body p{font-size:15px;line-height:1.75}
+.newspaper-edition .ilr-deadline-story .article-figure{margin:22px auto 26px}
+.newspaper-edition .ilr-deadline-story .article-figure img{height:220px}
+.ilr-comparison .ilr-table tbody td{grid-template-columns:1fr;gap:4px}
+}
+"""
+
 def eligibility_table(story):
     rows=story.get("eligibility_table",[])
     if not rows:
         return ""
-    return ('<h2>Five-year versus ten-year ILR: eligibility at a glance</h2><div style="overflow-x:auto"><table style="border-collapse:collapse;min-width:780px;width:100%;text-align:left"><thead><tr>'+
-            ''.join('<th scope="col" style="padding:12px;border:1px solid #999;vertical-align:top">'+escape(cell)+'</th>' for cell in rows[0])+
-            '</tr></thead><tbody>'+
-            ''.join('<tr>'+''.join('<td style="padding:12px;border:1px solid #999;vertical-align:top">'+escape(cell)+'</td>' for cell in row)+'</tr>' for row in rows[1:])+
-            '</tbody></table></div><p>All five-year routes remain subject to the other applicable settlement requirements.</p>')
+    headings=rows[0]
+    return ('<section class="ilr-comparison" aria-labelledby="ilr-comparison-title"><h2 id="ilr-comparison-title">Five-year versus ten-year ILR: eligibility at a glance</h2>'+
+            '<table class="ilr-table" role="table" aria-labelledby="ilr-comparison-title"><thead role="rowgroup"><tr role="row">'+
+            ''.join('<th scope="col" role="columnheader">'+escape(cell)+'</th>' for cell in headings)+
+            '</tr></thead><tbody role="rowgroup">'+
+            ''.join('<tr role="row"><th scope="row" role="rowheader">'+escape(row[0])+'</th>'+
+                    ''.join('<td role="cell" data-label="'+escape(headings[k],quote=True)+'">'+escape(cell)+'</td>' for k,cell in enumerate(row[1:],1))+'</tr>' for row in rows[1:])+
+            '</tbody></table><p class="ilr-table-note">All five-year routes remain subject to the other applicable settlement requirements.</p></section>')
 
 def article(story,row):
     e=escape
     category=row["category"]
     href=HOST+row["article_path"]
-    body=('<div class="container"><nav class="story-breadcrumb"><a href="../">Home</a> › '
+    body=('<div class="container'+(' ilr-deadline-story' if story.get("eligibility_table") else '')+'"><nav class="story-breadcrumb"><a href="../">Home</a> › '
           '<a href="../categories/'+news.TOPICS[category]+'.html">'+e(category)+'</a></nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e(category.upper())+
           '</span><span>15 DECEMBER 2026 · LATE EDITION</span></div><h1>'+e(row["title"])+
@@ -256,12 +309,15 @@ def article(story,row):
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
           '<h2>Sources and verification</h2><ul>'+
           ''.join('<li><a href="'+e(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for u,label in story["sources"])+
-          '</ul><p>Source-based reporting, checked on 15 December 2026. For corrections, contact our <a href="../contact.html">newsroom</a>.</p>'+eligibility_table(story)+'</div></div></div>')
+          '</ul><p>Source-based reporting, checked on 15 December 2026. For corrections, contact our <a href="../contact.html">newsroom</a>.</p></div></div>'+eligibility_table(story)+'</div>')
     schema={"@context":"https://schema.org","@type":"NewsArticle","headline":row["title"],
             "description":row["abstract"],"datePublished":row["published_at"],"dateModified":row["published_at"],
             "author":{"@type":"Person","name":story["author"]} if story.get("author") else {"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},
             "mainEntityOfPage":href,"image":row["image_url"],"isBasedOn":[u for u,_ in story["sources"]]}
-    return news.template(row["title"],row["abstract"],body,canonical=href,social_image=row["image_url"],article_schema=schema)
+    page=news.template(row["title"],row["abstract"],body,canonical=href,social_image=row["image_url"],article_schema=schema)
+    if story.get("eligibility_table"):
+        page=page.replace("</head>","<style>"+ILR_LAYOUT_CSS+"</style></head>",1)
+    return page
 
 def cards(rows,prefix):
     return ('<section class="container late-edition newspaper-desks" aria-label="15 December late edition">'
