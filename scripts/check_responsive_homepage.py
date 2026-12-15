@@ -60,6 +60,34 @@ try:
                 result["autoplay_3_seconds"]=(before!=after)
                 if before==after:errors.append("desktop: carousel did not advance after 3 seconds")
             print("RESPONSIVE",name,w,h,"document",data["documentWidth"],"slider",round(data["slider"]["width"]),"lead",data["title"][:90])
+            # The ILR article uses a single reading column and a final responsive comparison.
+            page.goto(base+"stories/uk-ilr-28-day-deadline-five-more-years-2027.html",wait_until="domcontentloaded")
+            page.wait_for_selector(".ilr-deadline-story .ilr-comparison",timeout=10000)
+            article=page.evaluate("""() => {
+                const rect = s => {const r=document.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width};};
+                const story=document.querySelector('.ilr-deadline-story');
+                const body=document.querySelector('.ilr-deadline-story .article-body');
+                const comparison=document.querySelector('.ilr-comparison');
+                return {viewport:document.documentElement.clientWidth,documentWidth:document.documentElement.scrollWidth,
+                    story:rect('.ilr-deadline-story'),header:rect('.ilr-deadline-story .article-header'),
+                    body:rect('.ilr-deadline-story .article-body'),comparison:rect('.ilr-comparison'),
+                    table:rect('.ilr-table'),tableDisplay:getComputedStyle(document.querySelector('.ilr-table')).display,
+                    finalSection:story.lastElementChild===comparison,
+                    readingOrder:!!(body.compareDocumentPosition(comparison)&Node.DOCUMENT_POSITION_FOLLOWING)};
+            }""")
+            result["ilr_article"]=article
+            if article["documentWidth"]>w+2:errors.append(f"{name}: ILR article horizontal overflow {article['documentWidth']} > {w}")
+            if not article["finalSection"] or not article["readingOrder"]:errors.append(f"{name}: ILR comparison not at end")
+            if article["comparison"]["top"]<article["body"]["bottom"]-2:errors.append(f"{name}: ILR comparison overlaps news")
+            for key in ("story","header","body","comparison","table"):
+                if article[key]["left"] < -2 or article[key]["right"]>w+2:errors.append(f"{name}: ILR {key} outside viewport")
+            if w<700:
+                if abs(article["header"]["left"]-article["body"]["left"])>2 or abs(article["header"]["width"]-article["body"]["width"])>2:errors.append(f"{name}: ILR headline/body widths not aligned")
+                if article["tableDisplay"]!="block":errors.append(f"{name}: ILR mobile comparison not stacked")
+            page.screenshot(path=str(OUT/(name+"-ilr-top.png")),full_page=False)
+            page.locator(".ilr-comparison").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/(name+"-ilr-comparison.png")),full_page=False)
+            print("ILR RESPONSIVE",name,w,h,"document",article["documentWidth"],"comparison",article["tableDisplay"])
             page.close()
         browser.close()
 finally:
