@@ -131,6 +131,10 @@
     // Avoid nested links, click handlers and automatic page navigation.
     const card=el('a','latest-carousel__slide');
     card.href=item.article_path;
+    card.dataset.analyticsPosition=String(i+1);
+    card.dataset.analyticsCategory=item.category;
+    // Hash public trending labels so no free-form search text enters custom analytics fields.
+    if(item.trend){let h=2166136261;for(const c of item.title){h=Math.imul(h^c.charCodeAt(0),16777619);}card.dataset.analyticsTrendId='trend-'+(h>>>0).toString(16);}
     card.setAttribute('aria-roledescription','slide');
     card.setAttribute('aria-label',(
       item.trend?'Explore UK search trend: ':'Read UK Live Brief news: ')+

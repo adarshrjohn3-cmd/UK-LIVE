@@ -9,7 +9,7 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 ENV_KEY = "GA4_MEASUREMENT_ID"
 TAG = "data-measurement-id"
 NOTICE = '''<section aria-labelledby="website-analytics"><h2 id="website-analytics">Optional website analytics</h2>
-<p>If you accept analytics, UK Live Brief uses Google Analytics to estimate reader numbers and count article views. Analytics are not required to read the site. We do not enable advertising features or send the query string in the page address. The tag receives only the referring site's origin, not the full link.</p>
+<p>If you accept analytics, UK Live Brief uses Google Analytics to estimate reader numbers and count article views. Analytics are not required to read the site. With consent, we also measure article engagement, reading progress, clicks on headlines and featured news, and approved campaign labels. We do not use this information to create individual reader profiles. We do not enable advertising features or send the query string in the page address. The tag receives only the referring site's origin, not the full link.</p>
 <p>The <code>_ga</code> and <code>_ga_*</code> first-party cookies distinguish browsers and preserve session state. Use the Analytics settings button on any page to reject analytics or withdraw a previous choice. The site remembers that choice for up to 180 days.</p>
 <p>Read <a href="https://policies.google.com/technologies/partner-sites">how Google handles data from sites that use its services</a>.</p></section>'''
 
