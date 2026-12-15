@@ -420,9 +420,7 @@ def publish(site=SITE):
     story_path=site / PATH
     story_path.parent.mkdir(parents=True, exist_ok=True)
     story_path.write_text(story(),encoding="utf-8")
-    # Place above the earlier ILR investigation for visible editorial prominence.
-    # Use the first, largest editorial hero rather than a second repeated home card.
-    promote_homepage_main(site / "index.html")
+    # Retain the investigation as an article and in its categories, without overriding the latest-news hero.
     for category in ("uk-news","rule-changes"):
         insert(site/"categories"/(category+".html"),
                '<section class="container category-results"',
