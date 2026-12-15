@@ -1,6 +1,6 @@
 'use strict';
 
-const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'filmoria.co.uk', 'www.filmoria.co.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'film-news.co.uk', 'www.film-news.co.uk', 'tfl.gov.uk', 'www.tfl.gov.uk', 'www.ons.gov.uk', 'ons.gov.uk', 'ico.org.uk', 'www.ico.org.uk', 'www.bbc.co.uk', 'bbc.co.uk', 'www.bbc.com', 'bbc.com', 'www.theguardian.com', 'theguardian.com', 'www.parliament.uk', 'bills.parliament.uk', 'commonslibrary.parliament.uk']);
+const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'filmoria.co.uk', 'www.filmoria.co.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'film-news.co.uk', 'www.film-news.co.uk', 'tfl.gov.uk', 'www.tfl.gov.uk', 'www.ons.gov.uk', 'ons.gov.uk', 'ico.org.uk', 'www.ico.org.uk', 'www.bbc.co.uk', 'bbc.co.uk', 'www.bbc.com', 'bbc.com', 'www.theguardian.com', 'theguardian.com', 'www.parliament.uk', 'bills.parliament.uk', 'commonslibrary.parliament.uk', 'committees.parliament.uk']);
 const MAX_PER_PAGE = 9;
 let articles = [];
 let category = 'All';
