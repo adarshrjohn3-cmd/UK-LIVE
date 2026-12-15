@@ -4,8 +4,9 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Frequent best-effort refresh; GitHub can delay/skip scheduled runs.
-    - cron: '4,14,24,34,44,54 * * * *'
+    # Collect and publish new verified source items twice per hour (UTC).
+    # GitHub may delay scheduled runs; do not invent news when sources are quiet.
+    - cron: '7,37 * * * *'
 permissions:
   contents: read
   pages: write
@@ -92,8 +93,7 @@ jobs:
         env:
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID || 'G-6PXBJ4KTPX' }}
         run: python scripts/configure_analytics.py
-      - name: Check generated homepage in six browser viewport sizes
-        if: github.event_name != 'schedule'
+      - name: Check homepage and news articles in six browser viewport sizes
         run: |
           python -m pip install --disable-pip-version-check playwright==1.51.0
           if ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null; then python -m playwright install --with-deps chromium; fi
