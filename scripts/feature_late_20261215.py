@@ -20,6 +20,66 @@ STAMP=DATE+"T17:24:00Z"
 HOST="https://www.uklivebrief.co.uk/"
 STORIES=[
   {
+    "slug": "uk-ilr-28-day-deadline-five-more-years-2027",
+    "category": "Immigration",
+    "title": "28 days or five more years: UK’s new ILR deadline raises questions for migrant workers",
+    "abstract": "From 27 January 2027, some Skilled Workers will have a one-off opportunity to secure settlement after five years. A missed deadline or a refused application could close that route.",
+    "stamp": "2026-12-15T23:04:00Z",
+    "author": "Adarsh Reni John",
+    "sources": [
+      [
+        "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026-accessible",
+        "Home Office: HC 791, SW 19.2(e)–(f), SW 21 and SW 23A (10 December 2026)"
+      ],
+      [
+        "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible",
+        "Home Office explanatory memorandum, paragraphs 5.1–5.14 (10 December 2026)"
+      ],
+      [
+        "https://www.gov.uk/government/consultations/earned-settlement/outcome/a-fairer-pathway-to-settlement-government-response-to-the-consultation",
+        "Government response to the earned settlement consultation (2 November 2026)"
+      ],
+      [
+        "https://www.lauradevine.com/news/home-office-publishes-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-to-begin-implementation-of-earned-settlement-2/",
+        "Laura Devine Immigration: analysis of the one-off settlement provisions (11 December 2026)"
+      ]
+    ],
+    "sections": [
+      [
+        "Five years of work, but a deadline measured in days",
+        "A worker may spend five years building a career, paying taxes and establishing a family in Britain, yet face the prospect of another five years on temporary immigration permission. The Home Office published changes on 10 December 2026 that will make ten years the standard Skilled Worker settlement period from 27 January 2027. For certain people who retain the shorter route, timing will become a decisive additional condition. The rules have been published but are not yet in force."
+      ],
+      [
+        "Who faces the new 28-day restriction?",
+        "The restriction covers eligible transitional care workers and specified below-degree-level health and education workers, and those using the five-year option based on a sponsored salary of at least £50,271 and the applicable going rate. Transitional eligibility depends in part on an application made before 12 May 2025 and the relevant employment history. Care workers must meet additional earnings conditions. Rule SW 19.2(e) sets a deadline after the fifth qualifying anniversary, not merely the familiar rule allowing applications shortly before it."
+      ],
+      [
+        "When the deadline is longer",
+        "Where permission held on 27 January 2027 already covers the date the worker reaches five qualifying years, the existing permission's expiry date can instead determine the deadline. Workers who completed five years by 27 January may also use this expiry-date protection. These are specific transitional provisions, not an open-ended extension. SW 19.2(f) makes clear that the usual exceptions for overstaying do not extend the relevant window."
+      ],
+      [
+        "A missed deadline or refused application",
+        "The explanatory memorandum says affected applicants who miss their applicable window lose the one-off opportunity. The same restriction applies to a refusal resulting from a settlement application submitted on or after 27 January 2027. For workers relying on transitional arrangements, the consequence may be another five qualifying years before settlement. The wider earned settlement system is still being phased in. A refusal or missed deadline does not itself mean that someone is immediately required to leave if they retain valid permission."
+      ],
+      [
+        "Two workers, different treatment",
+        "Consider two hypothetical workers completing their qualifying periods on 1 June 2028. A worker subject to the 28-day rule who has no applicable expiry-date protection would normally have until 29 June 2028, subject to maintaining valid status. A speech and language therapist whose entire five-year Skilled Worker history is in eligible Table 3 occupations is not subject to the one-off restriction. That professional can apply later while holding valid permission and meeting the other conditions. Eligible Table 3 workers must meet the relevant pay requirements, including a £25,000 general salary floor and the applicable going rate."
+      ],
+      [
+        "Why the change raises questions about fairness",
+        "People who made long-term decisions in reliance on a five-year route may have to reconsider housing, family finances and employment plans. An additional period of sponsored status can mean further visa costs and continued reliance on an employer. Immigration lawyers at Laura Devine Immigration highlighted the restrictive window and consequences of refusal in their 11 December analysis. The policy raises practical questions: how will applicants be informed of their individual deadlines, and what safeguards will exist where evidence or administrative difficulties prevent a timely application? These are questions of policy design and proportionality, not evidence of criminal fraud."
+      ],
+      [
+        "What the government says",
+        "The Home Office describes the changes as the first stage of earned settlement, intended to recognise economic contribution, integration and compliance. It says a defined assessment point is appropriate for the one-off options, while preserving occupation-based access for designated public-service professionals. The government's targeted care-worker protections and permitted-absence adjustments are part of its response to the consultation."
+      ],
+      [
+        "What affected workers should do now",
+        "Check the occupation codes across your qualifying history, the date five qualifying years are completed, the immigration permission held on 27 January 2027, the applicable salary and sponsorship evidence, and the exact application deadline. Do not assume that every Skilled Worker qualifies for five years or that a refusal is harmless. Obtain regulated immigration advice before submitting if there is uncertainty. Further reforms are expected in 2027. This article is general reporting, not individual legal advice."
+      ]
+    ]
+  },
+  {
     "slug": "family-courts-domestic-abuse-justice-inquiry-december-2026",
     "category": "Politics",
     "title": "MPs launch family court inquiry focused on domestic abuse and child safety",
@@ -88,7 +148,7 @@ def make_row(story,site):
         photo["image_local"]=local
     return dict(title=story["title"],category=story["category"],source="UK Live Brief",
         url=story["sources"][0][0],article_path="stories/"+story["slug"]+".html",
-        published_at=STAMP,abstract=story["abstract"],brief=story["abstract"],
+        published_at=story.get("stamp",STAMP),abstract=story["abstract"],brief=story["abstract"],
         editorial_ready=True,kind="Original source-checked news",**photo)
 
 def article(story,row):
@@ -99,15 +159,15 @@ def article(story,row):
           '<a href="../categories/'+news.TOPICS[category]+'.html">'+e(category)+'</a></nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e(category.upper())+
           '</span><span>15 DECEMBER 2026 · LATE EDITION</span></div><h1>'+e(row["title"])+
-          '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">UK Live Brief editorial desk · 15 December 2026</p></header>'+
+          '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · 15 December 2026</p></header>'+
           news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
           '<h2>Sources and verification</h2><ul>'+
           ''.join('<li><a href="'+e(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for u,label in story["sources"])+
           '</ul><p>Source-based reporting, checked on 15 December 2026. For corrections, contact our <a href="../contact.html">newsroom</a>.</p></div></div></div>')
     schema={"@context":"https://schema.org","@type":"NewsArticle","headline":row["title"],
-            "description":row["abstract"],"datePublished":STAMP,"dateModified":STAMP,
-            "author":{"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},
+            "description":row["abstract"],"datePublished":row["published_at"],"dateModified":row["published_at"],
+            "author":{"@type":"Person","name":story["author"]} if story.get("author") else {"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},
             "mainEntityOfPage":href,"image":row["image_url"],"isBasedOn":[u for u,_ in story["sources"]]}
     return news.template(row["title"],row["abstract"],body,canonical=href,social_image=row["image_url"],article_schema=schema)
 
