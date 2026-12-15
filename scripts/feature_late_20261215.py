@@ -242,9 +242,9 @@ def article(story,row):
           '<header class="article-header"><div class="article-meta"><span>'+e(category.upper())+
           '</span><span>15 DECEMBER 2026 · LATE EDITION</span></div><h1>'+e(row["title"])+
           '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · 15 December 2026</p></header>'+
-          news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+eligibility_table(story)+
+          news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
-          '<h2>Sources and verification</h2><ul>'+
+          eligibility_table(story)+'<h2>Sources and verification</h2><ul>'+
           ''.join('<li><a href="'+e(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for u,label in story["sources"])+
           '</ul><p>Source-based reporting, checked on 15 December 2026. For corrections, contact our <a href="../contact.html">newsroom</a>.</p></div></div></div>')
     schema={"@context":"https://schema.org","@type":"NewsArticle","headline":row["title"],
