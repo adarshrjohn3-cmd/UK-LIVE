@@ -22,8 +22,8 @@ STORIES=[
   {
     "slug": "uk-ilr-28-day-deadline-five-more-years-2027",
     "category": "Immigration",
-    "title": "28 days or five more years: UK’s new ILR deadline raises questions for migrant workers",
-    "abstract": "From 27 January 2027, some Skilled Workers will have a one-off opportunity to secure settlement after five years. A missed deadline or a refused application could close that route.",
+    "title": "UK ILR new rules 2027: 28-day deadline, who qualifies for 5 years and who must wait 10 years",
+    "abstract": "UK Skilled Worker and Health and Care Worker ILR changes from 27 January 2027: five-year exceptions, the 28-day deadline, £50,271 and £25,000 salary tests, eligible jobs and dependant rules.",
     "stamp": "2026-12-15T23:04:00Z",
     "author": "Adarsh Reni John",
     "sources": [
@@ -42,6 +42,14 @@ STORIES=[
       [
         "https://www.lauradevine.com/news/home-office-publishes-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-to-begin-implementation-of-earned-settlement-2/",
         "Laura Devine Immigration: analysis of the one-off settlement provisions (11 December 2026)"
+      ],
+      [
+        "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-occupations",
+        "Home Office Appendix Skilled Occupations, Tables 3 and 3a"
+      ],
+      [
+        "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker",
+        "Appendix Skilled Worker, dependent partner and child settlement provisions"
       ]
     ],
     "sections": [
@@ -52,6 +60,26 @@ STORIES=[
       [
         "Who faces the new 28-day restriction?",
         "The restriction covers eligible transitional care workers and specified below-degree-level health and education workers, and those using the five-year option based on a sponsored salary of at least £50,271 and the applicable going rate. Transitional eligibility depends in part on an application made before 12 May 2025 and the relevant employment history. Care workers must meet additional earnings conditions. Rule SW 19.2(e) sets a deadline after the fifth qualifying anniversary, not merely the familiar rule allowing applications shortly before it."
+      ],
+      [
+        "Who qualifies for five-year ILR without the 28-day restriction?",
+        "A worker with five continuous years of Skilled Worker permission exclusively for eligible Table 3 jobs qualifies under SW 21.3, subject to salary, sponsorship and all other requirements. Examples include doctors, registered nurses, midwives, physiotherapists, occupational therapists, speech and language therapists (2223), qualifying teachers and social workers. The salary must reach £25,000 and the applicable going rate. The May 2025 cut-off does not apply to this occupation-based route."
+      ],
+      [
+        "Care worker ILR rules: transitional protection and £25,000 earnings",
+        "For codes 6135 and 6136 (and relevant former codes 6145 and 6146), the latest permission must be for an eligible care job. Earlier qualifying permissions can cover those care codes or Table 3 or 3a roles. The five-year period must include a grant linked to an application made before 12 May 2025. The current salary and relevant sponsored earnings must each satisfy the £25,000 test, and the applicable going rate must be met. Normally the earnings evidence covers the preceding 12 months; permitted maternity, parental or sick leave can trigger adjustments."
+      ],
+      [
+        "Which other health and education jobs have transitional protection?",
+        "Table 3a includes medical and dental technicians (3213), certain health associate professionals (3219), higher-level teaching assistants (3231), teaching assistants (6112), educational support assistants (6113), nursing auxiliaries and assistants (6131), ambulance staff excluding paramedics (6132), and dental nurses (6133). Five qualifying years in these jobs and a grant linked to a pre-12 May 2025 application are required under SW 21.2(b)(ii), alongside £25,000 salary and the going rate. The one-off deadline applies."
+      ],
+      [
+        "Who does not qualify for five-year Skilled Worker ILR?",
+        "Workers outside the specified occupational or transitional provisions who do not earn at least £50,271 from their sponsor and satisfy the going rate ordinarily face the ten-year route. Examples may include a software developer or business professional on £40,000, or a care worker who first applied to switch into the route on or after 12 May 2025 and has no other qualifying exception. Merely holding a visa before January 2027, having a degree or having lived in the UK for five years is insufficient. These examples are hypothetical; alternative settlement routes may have different rules."
+      ],
+      [
+        "Does the 28-day ILR rule apply to dependants, students or Graduate visa holders?",
+        "HC 791 adds the one-off restriction to principal Skilled Worker settlement applications, not the separate dependant-partner settlement rules. Under the currently published SW 42.1 a partner needs five qualifying years as the dependant of the same principal, and the principal must be settling or already settled in the specified circumstances. Children have separate requirements. Student and Graduate visa time does not count towards this five-year Skilled Worker route; other routes, including long residence, have different conditions. Future earned settlement reforms may change these rules."
       ],
       [
         "When the deadline is longer",
@@ -76,6 +104,50 @@ STORIES=[
       [
         "What affected workers should do now",
         "Check the occupation codes across your qualifying history, the date five qualifying years are completed, the immigration permission held on 27 January 2027, the applicable salary and sponsorship evidence, and the exact application deadline. Do not assume that every Skilled Worker qualifies for five years or that a refusal is harmless. Obtain regulated immigration advice before submitting if there is uncertainty. Further reforms are expected in 2027. This article is general reporting, not individual legal advice."
+      ],
+      [
+        "Can I apply before 27 January 2027?",
+        "Applications covered by the commencement saving and made before 27 January 2027 are assessed under the relevant rules in force on 26 January. Workers close to the five-year point should check the usual early-application provisions and obtain advice rather than assume eligibility."
+      ],
+      [
+        "Does missing the 28-day deadline automatically cancel my visa?",
+        "No. Missing the relevant settlement window removes the applicable one-off five-year option; it does not itself cancel valid immigration permission. Further extensions or another lawful route may be needed."
+      ],
+      [
+        "Can I combine two jobs to reach £50,271?",
+        "The threshold relates to qualifying pay from the sponsor under the applicable salary rules. Do not assume that second-job earnings can be added to satisfy this requirement."
+      ]
+    ],
+    "eligibility_table": [
+      [
+        "Applicant category",
+        "Five-year route?",
+        "28-day restriction?"
+      ],
+      [
+        "Table 3 eligible professionals, five years entirely in listed jobs",
+        "Yes, £25,000 plus going rate",
+        "No"
+      ],
+      [
+        "Transitional care workers (eligible pre-12 May 2025 application)",
+        "Yes, salary and earnings tests plus going rate",
+        "Yes, subject to expiry-date protection"
+      ],
+      [
+        "Transitional Table 3a workers",
+        "Yes, £25,000 plus going rate",
+        "Yes, subject to expiry-date protection"
+      ],
+      [
+        "Other sponsored workers earning at least £50,271 plus going rate",
+        "Yes, if qualifying residence and other tests met",
+        "Yes, subject to expiry-date protection"
+      ],
+      [
+        "Other workers with no applicable five-year exception",
+        "Normally ten years",
+        "Not applicable"
       ]
     ]
   },
@@ -151,6 +223,16 @@ def make_row(story,site):
         published_at=story.get("stamp",STAMP),abstract=story["abstract"],brief=story["abstract"],
         editorial_ready=True,kind="Original source-checked news",**photo)
 
+def eligibility_table(story):
+    rows=story.get("eligibility_table",[])
+    if not rows:
+        return ""
+    return ('<h2>Five-year versus ten-year ILR: eligibility at a glance</h2><div style="overflow-x:auto"><table><thead><tr>'+
+            ''.join('<th scope="col">'+escape(cell)+'</th>' for cell in rows[0])+
+            '</tr></thead><tbody>'+
+            ''.join('<tr>'+''.join('<td>'+escape(cell)+'</td>' for cell in row)+'</tr>' for row in rows[1:])+
+            '</tbody></table></div><p>All five-year routes remain subject to the other applicable settlement requirements.</p>')
+
 def article(story,row):
     e=escape
     category=row["category"]
@@ -160,7 +242,7 @@ def article(story,row):
           '<header class="article-header"><div class="article-meta"><span>'+e(category.upper())+
           '</span><span>15 DECEMBER 2026 · LATE EDITION</span></div><h1>'+e(row["title"])+
           '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · 15 December 2026</p></header>'+
-          news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+
+          news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+eligibility_table(story)+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
           '<h2>Sources and verification</h2><ul>'+
           ''.join('<li><a href="'+e(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for u,label in story["sources"])+
