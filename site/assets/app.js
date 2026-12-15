@@ -279,15 +279,13 @@ function isFeatureCandidate(item) {
 
 function renderLead() {
   const homepage=removeBusinessDuplicates(articles.filter(isFeatureCandidate));
-  // The public-interest investigation is intentionally pinned as the front-page
-  // cover story. Other current verified news still refreshes everywhere else.
-  const pinned='stories/who-gave-them-my-number-uk-nuisance-calls-data-brokers.html';
-  const first = homepage.find(item=>localArticle(item)===pinned) || homepage[0];
+  // Lead with the most recently published verified report, never a permanent editorial pin.
+  const first = homepage[0];
   if (!first) { byId('top-headlines').replaceChildren(make('p','Updates are temporarily unavailable. Check the official links below.','headline-placeholder')); return; }
   const heroArt=byId('lead-story-art');
   const heroCredit=byId('lead-photo-credit');
   const heroPanel=byId('lead-story');
-  const isInvestigation=localArticle(first)===pinned;
+  const isInvestigation=first.kind==='Original public-records investigation';
   if(heroPanel)heroPanel.classList.toggle('lead-story--investigation',isInvestigation);
   const authorByline=byId('lead-story-byline');
   if(authorByline){
