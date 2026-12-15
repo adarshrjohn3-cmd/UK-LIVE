@@ -88,6 +88,33 @@ try:
             page.locator(".ilr-comparison").scroll_into_view_if_needed()
             page.screenshot(path=str(OUT/(name+"-ilr-comparison.png")),full_page=False)
             print("ILR RESPONSIVE",name,w,h,"document",article["documentWidth"],"comparison",article["tableDisplay"])
+            # Sample each article category plus every original special report at every width.
+            # At phone width also validate every generated story, with local assets only.
+            feed=json.loads((SITE/"data/news.json").read_text(encoding="utf-8"))
+            groups={}
+            originals=[]
+            for item in feed.get("items",[]):
+                story_path=item.get("article_path","")
+                if not story_path.startswith("stories/") or not (SITE/story_path).is_file():continue
+                groups.setdefault(item.get("category",""),[]).append(story_path)
+                if item.get("source")=="UK Live Brief":originals.append(story_path)
+            sample=sorted(set(originals+[p for paths in groups.values() for p in paths[:2]]))
+            if name=="phone":
+                sample=sorted(set(sample+[str(p.relative_to(SITE)) for p in (SITE/"stories").glob("*.html")]))
+            failures=[]
+            for story_path in sample:
+                page.goto(base+story_path,wait_until="domcontentloaded",timeout=15000)
+                check=page.evaluate("""() => {
+                    const nodes=[...document.querySelectorAll('#main .article-header,#main .article-figure,#main .article-body,#main .ilr-report__body')];
+                    const viewport=document.documentElement.clientWidth;
+                    return {viewport,width:document.documentElement.scrollWidth,heading:!!document.querySelector('#main h1'),overflow:nodes.filter(n=>{const r=n.getBoundingClientRect();return r.left< -2||r.right>viewport+2}).map(n=>n.className)};
+                }""")
+                if check["width"]>w+2 or check["overflow"] or not check["heading"]:
+                    failures.append((story_path,check))
+            result["article_pages_checked"]=len(sample)
+            result["article_failures"]=failures
+            if failures:errors.append(f"{name}: {len(failures)} article layout failures: {failures[:5]}")
+            print("ALL NEWS RESPONSIVE",name,"checked",len(sample),"failed",len(failures))
             page.close()
         browser.close()
 finally:
