@@ -267,7 +267,11 @@ MEDIA_REPORT = {
         ],
         [
             "Who gets the money and who checks payments?",
-            "The levy would fund the BBC separately from general taxation. Ministers want the BBC to verify licence status on iPlayer and review how TV Licensing’s enforcement affects households. The government has yet to publish the detailed enforcement arrangements or a date for iPlayer checks. The new BBC Charter is expected to take effect on 1 January 2028."
+            "TV Licensing would collect the National Media Licence directly from households to fund the BBC. Ministers want the BBC to verify licence status on iPlayer and review how TV Licensing’s enforcement affects households. The government has yet to publish the detailed enforcement arrangements or a date for iPlayer checks."
+        ],
+        [
+            "When would the new household levy start?",
+            "The new BBC Charter is expected to take effect on 1 January 2028. Parliament still needs to pass legislation for the universal licence fee. Ministers plan a phased transition, so the Charter date alone does not tell a newly liable household when its first payment would be due. The proposed £150 starting rate would rise with inflation."
         ],
         [
             "UK Live Brief opinion | Is it fair to charge non-viewers?",
