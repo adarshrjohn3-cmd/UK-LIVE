@@ -1,7 +1,8 @@
-"""Late edition: independently written, source-attributed news, 15 Dec 2026.
+"""Late edition: independently written, source-attributed news, 15–16 Dec 2026.
 Fixed publication date; subsequent refreshes must not pretend these stories are new.
 """
 import json
+from datetime import date
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -223,6 +224,58 @@ STORIES=[
   }
 ]
 
+MEDIA_REPORT = {
+    "slug": "bbc-tv-licence-2028-150-household-levy-who-pays",
+    "category": "Rule Changes",
+    "title": "BBC TV licence changes in 2028 – who pays £150 even without a TV?",
+    "abstract": "A household paying £180 would save £30. A neighbour who only watches Netflix on demand could go from paying nothing to £150 under the proposed National Media Licence.",
+    "stamp": "2026-12-16T19:18:00Z",
+    "sources": [
+        [
+            "https://www.gov.uk/government/publications/our-national-broadcaster-personal-local-universal-the-bbc-royal-charter-review-white-paper/our-national-broadcaster-personal-local-universal-the-bbc-royal-charter-review-white-paper",
+            "BBC Charter Review White Paper, chapter 5 – funding, concessions and collection"
+        ],
+        [
+            "https://www.gov.uk/government/news/first-cut-to-licence-fee-in-history-brings-price-down-for-millions-of-households",
+            "Government announcement of 16 December 2026"
+        ],
+        [
+            "https://www.gov.uk/find-licences/tv-licence",
+            "GOV.UK guide to current TV licence requirements"
+        ]
+    ],
+    "sections": [
+        [
+            "Would I pay if I never watch the BBC?",
+            "Under the government’s plan announced on 16 December, yes, unless an exemption applies. The charge would follow the household, regardless of whether anyone owns a television, watches live sport or opens BBC iPlayer. Two adults sharing one household would face one standard £150 bill between them."
+        ],
+        [
+            "What do I need to pay today?",
+            "The announcement does not create a bill today. You still need a licence to watch or record live TV on any channel or streaming service, or to use BBC iPlayer. Watching a film on Netflix on demand alone does not require one. Watching a live match on the same service does."
+        ],
+        [
+            "Who saves money and who loses out?",
+            "Ministers estimate that 23 million existing licence payers would benefit. At the standard colour rate, £180 a year becomes £150, a saving of £2.50 a month. For someone who legally pays nothing today and would owe the full household levy, the extra cost is £12.50 a month. That one new bill equals the savings of five full-rate households."
+        ],
+        [
+            "Who qualifies for the £100 basic rate?",
+            "The government has yet to decide. It plans to consult on help for people who cannot use the full range of BBC services, including those without digital access. An introductory offer for under-25s and hardship support are also under consideration. Being under 25 alone does not guarantee a £100 bill."
+        ],
+        [
+            "Will pensioners still get a free TV licence?",
+            "The White Paper promises to keep free licences for people aged 75 or over receiving Pension Credit. It also retains the 50% discount for registered blind or severely sight-impaired people and reduced fees for eligible residents in qualifying accommodation, including some care homes."
+        ],
+        [
+            "Who gets the money and who checks payments?",
+            "The levy would fund the BBC separately from general taxation. Ministers want the BBC to verify licence status on iPlayer and review how TV Licensing’s enforcement affects households. The government has yet to publish the detailed enforcement arrangements or a date for iPlayer checks. The new BBC Charter is expected to take effect on 1 January 2028."
+        ],
+        [
+            "UK Live Brief opinion | Is it fair to charge non-viewers?",
+            "The BBC’s strongest argument is that anyone can benefit from local reporting, emergency broadcasts and educational programmes. But consider the family that gave up live TV to cut its bills. It followed the rules and saved £180. Under this plan, that same choice could save it nothing. Ministers should explain why a household on a tight budget that rarely uses the BBC should pay the same £150 as one that uses it every day. Publishing the criteria for the £100 rate would be a start."
+        ]
+    ]
+}
+
 def make_row(story,site):
     photo=dict(FALLBACK_PHOTOS[story["category"]])
     local="assets/news-photos/"+identifier(photo["image_url"])+".webp"
@@ -302,16 +355,17 @@ def article(story,row):
     e=escape
     category=row["category"]
     href=HOST+row["article_path"]
+    day=date.fromisoformat(row["published_at"][:10]).strftime("%d %B %Y")
     body=('<div class="container'+(' ilr-deadline-story' if story.get("eligibility_table") else '')+'"><nav class="story-breadcrumb"><a href="../">Home</a> › '
           '<a href="../categories/'+news.TOPICS[category]+'.html">'+e(category)+'</a></nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e(category.upper())+
-          '</span><span>15 DECEMBER 2026 · LATE EDITION</span></div><h1>'+e(row["title"])+
-          '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · 15 December 2026</p></header>'+
+          '</span><span>'+day.upper()+' · LATE EDITION</span></div><h1>'+e(row["title"])+
+          '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · '+day+'</p></header>'+
           news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
           '<h2>Sources and verification</h2><ul>'+
           ''.join('<li><a href="'+e(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for u,label in story["sources"])+
-          '</ul><p>Source-based reporting, checked on 15 December 2026. For corrections, contact our <a href="../contact.html">newsroom</a>.</p></div></div>'+eligibility_table(story)+'</div>')
+          '</ul><p>Source-based reporting, checked on '+day+'. For corrections, contact our <a href="../contact.html">newsroom</a>.</p></div></div>'+eligibility_table(story)+'</div>')
     schema={"@context":"https://schema.org","@type":"NewsArticle","headline":row["title"],
             "description":row["abstract"],"datePublished":row["published_at"],"dateModified":row["published_at"],
             "author":{"@type":"Person","name":story["author"]} if story.get("author") else {"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},
@@ -321,9 +375,9 @@ def article(story,row):
         page=page.replace("</head>","<style>"+ILR_LAYOUT_CSS+"</style></head>",1)
     return page
 
-def cards(rows,prefix):
-    return ('<section class="container late-edition newspaper-desks" aria-label="15 December late edition">'
-            '<div class="newspaper-desks__heading"><div><span class="section-kicker">15 DECEMBER 2026 / LATE EDITION</span>'
+def cards(rows,prefix,day="15 December"):
+    return ('<section class="container late-edition newspaper-desks" aria-label="'+day+' late edition">'
+            '<div class="newspaper-desks__heading"><div><span class="section-kicker">'+day.upper()+' 2026 / LATE EDITION</span>'
             '<h2>New <em>headlines.</em></h2></div></div><div class="newspaper-desks__grid">'+
             ''.join('<article class="newspaper-desks__card"><span class="section-kicker">'+escape(r["category"].upper())+
             '</span><h3><a href="'+prefix+escape(r["article_path"],quote=True)+'">'+escape(r["title"])+
@@ -333,8 +387,9 @@ def cards(rows,prefix):
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    rows=[make_row(s,site) for s in STORIES]
-    for story,row in zip(STORIES,rows):
+    reports=[MEDIA_REPORT,*STORIES]
+    rows=[make_row(s,site) for s in reports]
+    for story,row in zip(reports,rows):
         path=site/row["article_path"]
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(article(story,row),encoding="utf-8")
@@ -349,6 +404,12 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    media,rows=rows[0],rows[1:]
+    category_page=site/"categories"/(news.TOPICS[media["category"]]+".html")
+    category_html=category_page.read_text(encoding="utf-8")
+    marker='<section class="container category-results"'
+    if media["article_path"] not in category_html:
+        category_page.write_text(category_html.replace(marker,cards([media],"../","16 December")+"\n"+marker,1),encoding="utf-8")
     home=site/"index.html"
     # Retain the existing public-interest investigation, but keep the morning
     # edition visible even before JS hydrates. Never duplicate the daily panel.
@@ -362,7 +423,7 @@ def publish(site=SITE):
         marker='<section class="container category-results"'
         if marker in html and 'aria-label="15 December late edition"' not in html:
             path.write_text(html.replace(marker,cards([r for r in rows if r["category"]==category],"../")+"\n"+marker,1),encoding="utf-8")
-    print("Late edition published:",len(rows),"original source-checked articles")
+    print("Late edition published:",len(reports),"original source-checked articles")
 
 if __name__=="__main__":
     publish()
