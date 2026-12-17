@@ -224,6 +224,114 @@ STORIES=[
   }
 ]
 
+DECEMBER_17 = [
+    {
+        "slug": "60p-rail-fare-cap-2027-free-bus-travel-england",
+        "category": "UK News",
+        "title": "£97 off Brighton to Manchester? Which train fares could fall in 2027",
+        "abstract": "The government plans to cap long-distance Anytime fares at 60p a mile. Families in England will have to wait longer for free bus travel for 16 and 17-year-olds.",
+        "stamp": "2026-12-17T11:50:56Z",
+        "sources": [
+            [
+                "https://www.gov.uk/government/news/pms-10-year-plan-for-britain-end-to-rip-off-rail-fares-and-free-bus-travel-for-16-and-17-year-olds-17-december-2026",
+                "Prime Minister’s Office, transport plans announced on 17 December 2026"
+            ]
+        ],
+        "sections": [
+            [
+                "Who stands to save the most?",
+                "A passenger heading to a job interview tomorrow may have little choice about which train to catch. That is where the new fare cap could make a difference. The government says it will apply to long-distance Anytime tickets, including those bought at the last minute, when cheaper Advance tickets can be hard to find."
+            ],
+            [
+                "How much cheaper could a ticket be?",
+                "Ministers put the saving on a Brighton to Manchester Anytime single at £97. Their Oxford to Newcastle example cuts £54 from a single, while the London to Bristol Anytime fare could halve. Those figures compare flexible fares. A passenger who usually buys an Advance ticket cannot assume the same saving."
+            ],
+            [
+                "What would 60p a mile mean?",
+                "For a journey priced over 150 miles, the proposed ceiling would work out at £90. A ceiling sets the most a passenger would pay for a qualifying fare. It gives no discount on a ticket already below that amount."
+            ],
+            [
+                "When do the changes start?",
+                "Ministers plan to introduce the cap when Great British Railways launches in 2027. They estimate that five million journeys a year will cost less. The announcement gives no exact launch date, so passengers booking Christmas travel this week should compare the fares currently on sale."
+            ],
+            [
+                "Which teenagers get free bus travel?",
+                "The separate offer covers 16 and 17-year-olds in England from April 2028. A teenager who turns 18 before then will miss out under the announced age limits. Families planning for college next September should bear that gap in mind."
+            ]
+        ]
+    },
+    {
+        "slug": "dvsa-driving-test-strike-17-december-rebooking-expenses",
+        "category": "Rule Changes",
+        "title": "Driving test strike on 17 December: why missing your appointment could cost you the fee",
+        "abstract": "DVSA says learners should turn up unless told otherwise. Some early or late tests could also be disrupted from Friday 18 December.",
+        "stamp": "2026-12-17T11:50:55Z",
+        "sources": [
+            [
+                "https://www.gov.uk/government/news/driving-examiner-strike-17-december-2026",
+                "DVSA guidance for the 17 December strike and subsequent overtime ban"
+            ]
+        ],
+        "sections": [
+            [
+                "Should I go to the test centre?",
+                "Yes, unless the Driver and Vehicle Standards Agency tells you to stay away. Some examiners across Great Britain planned to strike on Thursday 17 December. Others may be working as usual. DVSA says it may only know whether a particular appointment can go ahead when the candidate arrives."
+            ],
+            [
+                "What happens if I stay home?",
+                "If you miss the appointment without instructions from DVSA, you lose the test fee and must make another booking yourself. The special arrangement for moving a Thursday test in advance closed on Wednesday 16 December."
+            ],
+            [
+                "What if the examiner cannot take my test?",
+                "If the strike prevents your car test from going ahead, DVSA will arrange another date and send the details. You get two chances to change the replacement date online. You can also claim eligible expenses through the guide linked in the DVSA notice. Keep receipts for costs you incurred."
+            ],
+            [
+                "Which bookings are different?",
+                "Theory tests and tests with private providers are unaffected by this action. If a trainer booked a motorcycle or vocational test and it falls through because of the strike, DVSA will refund the trainer, who must make a fresh booking."
+            ],
+            [
+                "Could Friday’s tests be affected too?",
+                "From 18 December some examiners may decline overtime and work only their contracted hours. That puts appointments outside ordinary hours at particular risk. The advice remains to attend unless DVSA contacts you with different instructions."
+            ]
+        ]
+    },
+    {
+        "slug": "netflix-prime-disney-plus-ofcom-subtitles-2027",
+        "category": "Entertainment",
+        "title": "Netflix, Prime Video and Disney+ face new UK rules on subtitles and content warnings",
+        "abstract": "Ofcom has set out how streaming services must help viewers choose what to watch. The new standards start in December 2027, with accessibility targets rising over four years.",
+        "stamp": "2026-12-17T11:50:54Z",
+        "sources": [
+            [
+                "https://www.ofcom.org.uk/tv-radio-and-on-demand/accessibility/new-standards-for-streaming-services-what-it-means-for-you-as-a-viewer",
+                "Ofcom’s guide for streaming viewers, published 16 December 2026"
+            ]
+        ],
+        "sections": [
+            [
+                "Will every programme have subtitles?",
+                "No. Ofcom will measure the share of programme hours with accessibility features. By the end of the four-year rollout, services such as Netflix, Prime Video and Disney+ will need subtitles on at least 80% of those hours. That still leaves room for a favourite series to be unavailable with captions."
+            ],
+            [
+                "How will viewers know what is available?",
+                "Services must tell viewers which programmes offer accessibility features. Look for labels such as S for subtitles, AD for audio description or SL for sign language. Ofcom says poor-quality provision will not count towards the targets."
+            ],
+            [
+                "What about viewers with sight loss?",
+                "The final targets include audio description for 10% of programme hours. This adds a voice explaining visual details, such as a character silently slipping a key into a pocket. At least 5% of hours must offer signing, either through an interpreter or programmes presented in sign language."
+            ],
+            [
+                "How will the rules work without a watershed?",
+                "A child can start an on-demand film at breakfast even if a broadcaster would show it late at night. Ofcom puts more emphasis on warnings and information before viewers press play. The regulator says it will not approve programmes in advance."
+            ],
+            [
+                "Which services are covered?",
+                "The standards cover platforms averaging more than 500,000 UK users a month and public service broadcasters’ streaming services. The BBC follows a separate regulatory process. Ofcom expects to explain in early 2027 how viewers will be able to complain about streaming content."
+            ]
+        ]
+    }
+]
+
 MEDIA_REPORT = {
     "slug": "bbc-tv-licence-2028-150-household-levy-who-pays",
     "category": "Rule Changes",
@@ -363,7 +471,7 @@ def article(story,row):
     body=('<div class="container'+(' ilr-deadline-story' if story.get("eligibility_table") else '')+'"><nav class="story-breadcrumb"><a href="../">Home</a> › '
           '<a href="../categories/'+news.TOPICS[category]+'.html">'+e(category)+'</a></nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e(category.upper())+
-          '</span><span>'+day.upper()+' · LATE EDITION</span></div><h1>'+e(row["title"])+
+          '</span><span>'+day.upper()+' · UK LIVE BRIEF</span></div><h1>'+e(row["title"])+
           '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · '+day+'</p></header>'+
           news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
@@ -381,7 +489,7 @@ def article(story,row):
 
 def cards(rows,prefix,day="15 December"):
     return ('<section class="container late-edition newspaper-desks" aria-label="'+day+' late edition">'
-            '<div class="newspaper-desks__heading"><div><span class="section-kicker">'+day.upper()+' 2026 / LATE EDITION</span>'
+            '<div class="newspaper-desks__heading"><div><span class="section-kicker">'+day.upper()+' 2026 / UK LIVE BRIEF</span>'
             '<h2>New <em>headlines.</em></h2></div></div><div class="newspaper-desks__grid">'+
             ''.join('<article class="newspaper-desks__card"><span class="section-kicker">'+escape(r["category"].upper())+
             '</span><h3><a href="'+prefix+escape(r["article_path"],quote=True)+'">'+escape(r["title"])+
@@ -391,7 +499,7 @@ def cards(rows,prefix,day="15 December"):
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[MEDIA_REPORT,*STORIES]
+    reports=[*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
     for story,row in zip(reports,rows):
         path=site/row["article_path"]
@@ -408,6 +516,13 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    new_rows,rows=rows[:len(DECEMBER_17)],rows[len(DECEMBER_17):]
+    for item in new_rows:
+        category_path=site/"categories"/(news.TOPICS[item["category"]]+".html")
+        category_html=category_path.read_text(encoding="utf-8")
+        marker='<section class="container category-results"'
+        if item["article_path"] not in category_html:
+            category_path.write_text(category_html.replace(marker,cards([item],"../","17 December")+"\n"+marker,1),encoding="utf-8")
     media,rows=rows[0],rows[1:]
     category_page=site/"categories"/(news.TOPICS[media["category"]]+".html")
     category_html=category_page.read_text(encoding="utf-8")
@@ -420,7 +535,7 @@ def publish(site=SITE):
     html=home.read_text(encoding="utf-8")
     marker='<section class="container evening-edition newspaper-desks"' if 'aria-label="15 December evening edition"' in html else '<section class="container newspaper-desks" id="news-desks"'
     if marker in html and 'aria-label="15 December late edition"' not in html:
-        home.write_text(html.replace(marker,cards(rows,"")+"\n"+marker,1),encoding="utf-8")
+        home.write_text(html.replace(marker,cards(new_rows,"","17 December")+cards(rows,"")+"\n"+marker,1),encoding="utf-8")
     for category in sorted({r['category'] for r in rows}):
         path=site/"categories"/(news.TOPICS[category]+".html")
         html=path.read_text(encoding="utf-8")
