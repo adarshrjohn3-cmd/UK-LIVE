@@ -228,7 +228,7 @@ DECEMBER_17 = [
     {
         "slug": "60p-rail-fare-cap-2027-free-bus-travel-england",
         "category": "UK News",
-        "title": "£97 off Brighton to Manchester? Which train fares could fall in 2027",
+        "title": "UK train fare cap 2027: who could save £97 on an Anytime ticket?",
         "abstract": "The government plans to cap long-distance Anytime fares at 60p a mile. Families in England will have to wait longer for free bus travel for 16 and 17-year-olds.",
         "stamp": "2026-12-17T11:50:56Z",
         "sources": [
@@ -255,7 +255,7 @@ DECEMBER_17 = [
                 "Ministers plan to introduce the cap when Great British Railways launches in 2027. They estimate that five million journeys a year will cost less. The announcement gives no exact launch date, so passengers booking Christmas travel this week should compare the fares currently on sale."
             ],
             [
-                "Which teenagers get free bus travel?",
+                "When does free bus travel start for 16 and 17-year-olds in England?",
                 "The separate offer covers 16 and 17-year-olds in England from April 2028. A teenager who turns 18 before then will miss out under the announced age limits. Families planning for college next September should bear that gap in mind."
             ]
         ]
@@ -263,7 +263,7 @@ DECEMBER_17 = [
     {
         "slug": "dvsa-driving-test-strike-17-december-rebooking-expenses",
         "category": "Rule Changes",
-        "title": "Driving test strike on 17 December: why missing your appointment could cost you the fee",
+        "title": "DVSA driving test strike on 17 December: cancellations, rebooking and expenses",
         "abstract": "DVSA says learners should turn up unless told otherwise. Some early or late tests could also be disrupted from Friday 18 December.",
         "stamp": "2026-12-17T11:50:55Z",
         "sources": [
@@ -298,7 +298,7 @@ DECEMBER_17 = [
     {
         "slug": "netflix-prime-disney-plus-ofcom-subtitles-2027",
         "category": "Entertainment",
-        "title": "Netflix, Prime Video and Disney+ face new UK rules on subtitles and content warnings",
+        "title": "New Ofcom streaming rules for 2027: what changes for Netflix, Prime Video and Disney+?",
         "abstract": "Ofcom has set out how streaming services must help viewers choose what to watch. The new standards start in December 2027, with accessibility targets rising over four years.",
         "stamp": "2026-12-17T11:50:54Z",
         "sources": [
@@ -354,7 +354,7 @@ MEDIA_REPORT = {
     ],
     "sections": [
         [
-            "Would I pay if I never watch the BBC?",
+            "Would I pay the £150 household levy if I never watch the BBC?",
             "Under the government’s plan announced on 16 December, yes, unless an exemption applies. The charge would follow the household, regardless of whether anyone owns a television, watches live sport or opens BBC iPlayer. Two adults sharing one household would face one standard £150 bill between them."
         ],
         [

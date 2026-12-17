@@ -30,7 +30,7 @@ CATS=ROOT/"site"/"categories"
 BASE="https://www.uklivebrief.co.uk/"
 OGL="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 TOPICS={"Immigration":"immigration","UK News":"uk-news","Rule Changes":"rule-changes","Entertainment":"entertainment","Traffic":"traffic","Business":"business","Politics":"politics"}
-TITLES={"Immigration":"UK Immigration & Visa News","UK News":"Latest UK News","Rule Changes":"UK Law & Rule Changes","Entertainment":"UK Entertainment News","Traffic":"London Traffic & Travel Updates","Business":"UK Business News & Founders","Politics":"UK Politics, Parliament & Government News"}
+TITLES={"Immigration":"UK Immigration & Visa News","UK News":"Latest UK News","Rule Changes":"UK Law & Rule Changes","Entertainment":"UK Entertainment News","Traffic":"London Traffic Updates, Road Closures and Roadworks","Business":"UK Business News & Founders","Politics":"UK Politics, Parliament & Government News"}
 CATEGORY_HEADINGS={
     "Immigration":"Latest UK immigration and visa updates",
     "UK News":"Latest UK news and official updates",
@@ -45,7 +45,7 @@ CATEGORY_DESCRIPTIONS={
     "UK News":"Read the latest UK news from official sources, including government updates and national statistics. Plain-English briefs with original links.",
     "Rule Changes":"Follow UK law and government rule changes, from published legislation to new proposals. Check effective dates, exceptions and original sources.",
     "Entertainment":"UK entertainment news and film headlines in concise, attributed briefs. Check the publisher's original report for full details.",
-    "Traffic":"Latest London traffic and travel updates from Transport for London, including roadworks and disruptions. Check the source before travelling.",
+    "Traffic":"Check London traffic, road closures and roadworks by street or borough, including the A1080 in Haringey. Confirm conditions with TfL before leaving.",
     "Business":"UK business news, small-business updates, founder stories and government announcements. Practical context with links to original sources.",
     "Politics":"Recent UK political and parliamentary news from attributed publishers and official government releases. Check sources and publication dates."
 }
@@ -416,6 +416,8 @@ def article(e,related=()):
     """Readable, source-backed news narrative — never a templated assignment."""
     title=text(e.get("title"),180)
     category=e.get("category","UK News")
+    if category=="Traffic" and "westbury avenue" in title.lower() and "a1080" in title.lower():
+        title="Westbury Avenue road closure updates and A1080 works in Haringey"
     desc=snippet(e)
     source=text(e.get("source"),100)
     published=date_label(e.get("published_at"))
@@ -518,6 +520,8 @@ def article(e,related=()):
                             'not in itself establish a commencement date, a new legal obligation or '
                             'an immediate change for everyone.</p>')
         elif category=="Traffic":
+            if "westbury avenue" in title.lower():
+                sections.append('<p><a href="../categories/traffic.html">Is Westbury Avenue closed? Check the latest London traffic updates and TfL links.</a></p>')
             sections.append('<p>This is a Transport for London service-status snapshot, '
                             'not a permanent news story. Road and service conditions may change '
                             'after the source update.</p>')
@@ -661,6 +665,19 @@ BUSINESS_DESK = """<div class="container category-results">
   </div></article>
 </div>"""
 
+def westbury_guide(rows):
+    reports=[e for e in rows if e.get("source")=="Transport for London"
+             and "westbury avenue" in e.get("title","").lower() and e.get("traffic_detail")]
+    details="".join('<p><strong>TfL snapshot, '+escape(str(e.get("published_at","")).replace("T"," ").replace("Z"," UTC"))+
+                    '</strong><br>'+escape(text(e["traffic_detail"],500))+'</p>' for e in reports)
+    if not details:
+        details="<p>Our latest feed has no matching notice. That alone cannot confirm the road is open.</p>"
+    return ('<section class="container category-results"><h2>Is Westbury Avenue closed?</h2>'+
+            details+'<p>For Westbury Avenue road closure updates in Haringey, search for the A1080 on '
+            '<a href="https://tfl.gov.uk/traffic/status/">TfL’s traffic map</a>. Check the direction and the junctions listed before choosing a route. '
+            'If you are travelling by bus, check your route number on the <a href="https://tfl.gov.uk/bus/status/">TfL bus status page</a> for skipped stops.</p>'
+            '<p><a href="../weather.html">Check UK weather warnings before travelling</a></p></section>')
+
 def category_page(category,rows):
     """Separate actual reporting from notices and third-party source listings."""
     title=TITLES[category]
@@ -688,6 +705,8 @@ def category_page(category,rows):
     heading=CATEGORY_HEADINGS[category]
     intro=CATEGORY_INTROS[category]
     guides=IMMIGRATION_GUIDES if category=="Immigration" else ""
+    if category=="Traffic":
+        guides=westbury_guide(rows)
     news_id=' id="immigration-news"' if category=="Immigration" else ""
     body=(f'<div class="category-header"><div class="container"><span>UK LIVE BRIEF / {escape(category.upper())}</span>'
           f'<h1>{escape(title)}<b>.</b></h1><p>{escape(intro)}</p></div></div>'+
