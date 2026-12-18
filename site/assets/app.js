@@ -414,7 +414,7 @@ function loadLatestNews(){
     renderTodayRules(feed);
     refreshCounts();
     renderHeadlineStrip([]);
-    const approvedReports=(Array.isArray(feed.trending_reports)?feed.trending_reports:[]).filter(x=>x&&safeSource(x.url)&&localArticle(x)&&x.editorial_ready===true);
+    const approvedReports=(Array.isArray(feed.trending_reports)?feed.trending_reports:[]).filter(path=>typeof path==='string'&&articles.some(item=>localArticle(item)===path));
     renderLead(approvedReports);
     const editionItems=removeBusinessDuplicates(articles).filter(available);
     renderDeskHighlights(editionItems);
