@@ -228,8 +228,8 @@ CARE_REPORT = {
     "slug": "uk-ilr-2027-care-workers-25000-overtime-night-pay",
     "category": "Immigration",
     "stamp": "2026-12-18T07:11:07Z",
-    "title": "UK ILR 2027: The £1 salary trap that could cost care workers another five years",
-    "abstract": "At £12.82 an hour for 37.5 paid hours a week, 52 weeks of work add up to £24,999. If you rely on overtime or night premiums to reach £25,000, check what counts before risking your one chance at five-year settlement.",
+    "title": "Enough to pay British taxes, but not enough to settle?",
+    "abstract": "UK ILR 2027: How the £25,000 earnings test could turn five years into ten for some care workers. Overtime and night premiums can push gross pay above £31,000 and still leave a shortfall.",
     "sources": [
         [
             "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible",
@@ -258,6 +258,10 @@ CARE_REPORT = {
             "From 27 January 2027, the extra earnings check applies to care workers and senior care workers relying on Row A of the five-year Skilled Worker settlement rules. Their qualifying period must include permission linked to an application made before 12 May 2025. The job codes and sponsorship history also matter. Working in a care home alone does not put someone in this group."
         ],
         [
+            "The 28-day ILR trap: Could a £1 shortfall turn five years into ten?",
+            "First check which deadline applies. Some care workers have longer than 28 days. If you completed five years by 27 January 2027 or reach that milestone during the immigration permission you held on that date, you can also apply by the expiry of that permission. Otherwise, the usual deadline for this group is 28 days after completing five qualifying years. Those 28 days do not extend your visa. A £1 shortfall alone does not automatically add five years. The risk is losing the one-off route through a refusal or a missed deadline."
+        ],
+        [
             "How could someone earning £31,284.50 still fall £215.50 short?",
             "Take a hypothetical care worker on 37.5 paid hours a week. At £12.71 an hour for 52 weeks, basic pay comes to £24,784.50. Add £4,000 in overtime and £2,500 in night shift premiums and the worker earns £31,284.50 before tax. Exclude those two extras and the worker is £215.50 below £25,000. This example illustrates the arithmetic. Sponsored jobs can have separate minimum pay requirements."
         ],
@@ -272,10 +276,6 @@ CARE_REPORT = {
         [
             "Will the April 2027 rise close the gap?",
             "For workers aged 21 and over, the National Living Wage rises to £13.21 in April. A full year at that rate on 37.5 paid hours a week gives £25,759.50. But ten equal months at £12.71 and two at £13.21 give only £24,947. Actual pay periods matter. The published settlement rules specify £25,000 and contain no automatic April increase to that figure."
-        ],
-        [
-            "Check the deadline before deciding to wait",
-            "The usual deadline for this group is 28 days after completing five qualifying years. Someone who completes five years during the permission held on 27 January 2027, or had already completed them by that date, can also use that permission’s expiry date under the transitional rules. Check your immigration permission separately. The 28 days do not extend a visa."
         ],
         [
             "What to check before submitting",
