@@ -24,7 +24,7 @@ class TrendingPageTests(unittest.TestCase):
             (site/"stories").mkdir()
             (site/"stories/example.html").write_text("Example")
             self.assertEqual(trending.select_reports(data,terms,NOW,site),([],[]))
-            html=trending.cards([{"article_path":"stories/example.html","title":terms[0]["title"],
+            html=trending.headline_cards([{"article_path":"stories/example.html","title":terms[0]["title"],
               "category":"UK News","published_at":"2026-12-14T14:00:00Z","source":"UK Live Brief"}],site,"../")
         self.assertIn("&lt;script&gt;",html)
         self.assertNotIn("<script>",html)

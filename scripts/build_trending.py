@@ -97,7 +97,7 @@ def select_reports(data,terms,now,site):
         if item not in picks:picks.append(item)
     return matches,picks[:max(0,12-len(matches))]
 
-def cards(items,site,prefix):
+def headline_cards(items,site=SITE,prefix="../"):
     out=[]
     for item in items:
         path=item.get("article_path","")
@@ -109,6 +109,7 @@ def cards(items,site,prefix):
                    escape(item["source"])+'</small><h3><a href="'+href+'">'+escape(item["title"])+'</a></h3>'+
                    '<p>'+escape(item.get("abstract") or item.get("brief") or "")+'</p>'+
                    '<a class="report-open" href="'+href+'">Read story ↗</a>'+news.category_image_credit(item)+'</div></article>')
+    if not out:return '<p>No recent UK Live Brief reports in this section.</p>'
     return '<div class="report-tiles">'+"".join(out)+'</div>'
 
 STYLE="""<style>
