@@ -228,8 +228,8 @@ CARE_REPORT = {
     "slug": "uk-ilr-2027-care-workers-25000-overtime-night-pay",
     "category": "Immigration",
     "stamp": "2026-12-18T07:11:07Z",
-    "title": "UK ILR 2027: How care workers earning over £31,000 could fall £215.50 short",
-    "abstract": "Overtime and night premiums can lift a payslip above £25,000 while leaving a care worker short of the five-year settlement test. Here’s what to check before applying.",
+    "title": "UK ILR 2027: The £1 salary trap that could cost care workers another five years",
+    "abstract": "At £12.82 an hour for 37.5 paid hours a week, 52 weeks of work add up to £24,999. If you rely on overtime or night premiums to reach £25,000, check what counts before risking your one chance at five-year settlement.",
     "sources": [
         [
             "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible",
@@ -250,12 +250,16 @@ CARE_REPORT = {
     ],
     "sections": [
         [
-            "How can £31,284.50 leave a shortfall?",
-            "Take a hypothetical care worker on 37.5 paid hours a week. At £12.71 an hour for 52 weeks, basic pay comes to £24,784.50. Add £4,000 in overtime and £2,500 in night shift premiums and the worker earns £31,284.50 before tax. Exclude those two extras and the worker is £215.50 below £25,000. This example illustrates the arithmetic. Sponsored jobs can have separate minimum pay requirements."
+            "Could you be £1 short? Check your contract first",
+            "If your contract guarantees £25,000 a year, your payslip might show £12.82 as a rounded hourly equivalent. That figure alone does not prove a shortfall. If payroll actually pays exactly £12.82 for 1,950 hours, however, basic earnings come to £24,999. One penny more per hour brings the total to £25,018.50. Check both your annual guarantee and what you earned in the relevant 12 months."
         ],
         [
             "Who risks another five years?",
             "From 27 January 2027, the extra earnings check applies to care workers and senior care workers relying on Row A of the five-year Skilled Worker settlement rules. Their qualifying period must include permission linked to an application made before 12 May 2025. The job codes and sponsorship history also matter. Working in a care home alone does not put someone in this group."
+        ],
+        [
+            "How could someone earning £31,284.50 still fall £215.50 short?",
+            "Take a hypothetical care worker on 37.5 paid hours a week. At £12.71 an hour for 52 weeks, basic pay comes to £24,784.50. Add £4,000 in overtime and £2,500 in night shift premiums and the worker earns £31,284.50 before tax. Exclude those two extras and the worker is £215.50 below £25,000. This example illustrates the arithmetic. Sponsored jobs can have separate minimum pay requirements."
         ],
         [
             "Why a pay rise can come too late",
@@ -264,10 +268,6 @@ CARE_REPORT = {
         [
             "Does night work count towards ILR?",
             "Basic pay for contracted night hours can count. A separate enhancement for working nights is excluded, even when guaranteed. The rules also exclude overtime and bonuses. For example, if a payslip shows £13 basic pay plus a £2 night premium, use the £13 basic rate for an initial check. Ask payroll to explain how it records any fixed night rate."
-        ],
-        [
-            "The £1 difference at 37.5 hours",
-            "At exactly £12.82 for 1,950 paid hours, basic earnings total £24,999. At £12.83 they reach £25,018.50. A contract guaranteeing £25,000 a year may display a rounded hourly equivalent of £12.82. Check the actual annual guarantee and qualifying payroll figures before assuming a £1 shortfall."
         ],
         [
             "Will the April 2027 rise close the gap?",
