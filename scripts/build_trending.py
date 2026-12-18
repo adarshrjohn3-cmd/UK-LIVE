@@ -69,7 +69,8 @@ def list_terms(terms,compact=False):
     out=['<ol class="trending-terms'+(' trending-terms--compact' if compact else '')+'">']
     for item in terms[:5 if compact else 10]:
         volume=str(item.get("approx_searches") or "")
-        out.append('<li><strong>'+escape(item["title"])+'</strong>'+
+        anchor='' if compact else ' id="trend-'+escape(item["title"].strip(),quote=True)+'"'
+        out.append('<li'+anchor+'><strong>'+escape(item["title"])+'</strong>'+
                    ('<span>Google approximate search volume: '+escape(volume[:20])+'</span>' if volume and not compact else '')+
                    '</li>')
     out.append('</ol>')
@@ -156,7 +157,20 @@ def build(site=SITE,now=None):
     marker='<section class="container newspaper-desks"'
     if source.count(marker)!=1 or 'id="trending-today"' in source:
         raise ValueError("Cannot safely place daily trending section on homepage")
-    index.write_text(source.replace(marker,home+"\n    "+marker,1),encoding="utf-8")
+    # Put dated editions in a browsable archive after the current feed.
+    editions=[]
+    def archive(match):
+        editions.append(match.group().replace("New <em>headlines.</em>","In this edition"))
+        return ""
+    source=re.sub(r'<section class="container (?:morning|evening|late)-edition newspaper-desks"[^>]*>.*?</section>',archive,source,flags=re.S)
+    archive_html=('<details class="container edition-archive"><summary>Previous editions and special reports</summary>'+
+                  "".join(editions)+'</details>') if editions else ''
+    anchor='<section class="container about"'
+    if anchor in source:
+        source=source.replace(anchor,archive_html+anchor,1)
+    else:
+        source=source.replace('</main>',archive_html+'</main>',1)
+    index.write_text(source.replace('<section class="container topic-index"',home+'\n<section class="container topic-index"',1),encoding="utf-8")
     print("Daily trending section:",len(terms),"recent verified Google UK search terms;",
           len(headlines),"source-attributed political/UK headlines.")
 

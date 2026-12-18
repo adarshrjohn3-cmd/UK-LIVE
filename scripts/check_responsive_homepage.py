@@ -1,4 +1,4 @@
-"""Exercise the generated homepage in real headless Chromium at four device widths."""
+"""Exercise the generated homepage in real headless Chromium at six device widths."""
 import json
 import os
 import shutil
@@ -31,13 +31,13 @@ try:
             # No external trackers, paid services or third-party requests.
             page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base) else route.abort())
             page.goto(base,wait_until="domcontentloaded")
-            page.wait_for_selector(".latest-carousel__slide",timeout=20000)
+            page.wait_for_selector("#fresh-carousel .latest-carousel__slide",timeout=20000)
             page.evaluate("document.fonts.ready")
             data=page.evaluate("""() => {
                 const rect = id => { const r=document.querySelector(id).getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}; };
                 const slide=document.querySelector('.latest-carousel__slide');
                 return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,
-                    lead:rect('#lead-story'),slider:rect('#latest-carousel'),headlines:rect('#headlines'),
+                    lead:rect('#fresh-carousel'),slider:rect('#latest-carousel'),headlines:rect('#headlines'),
                     firstSlide:rect('.latest-carousel__slide'),photo:rect('.latest-carousel__image'),
                     grid: getComputedStyle(document.querySelector('.lead-layout')).gridTemplateColumns,
                     href:slide.getAttribute('href'),title:document.querySelector('#lead-title').innerText,
@@ -47,18 +47,30 @@ try:
             result={"device":name,"viewport":[w,h],**data}
             results.append(result)
             if data["documentWidth"]>w+2:errors.append(f"{name}: page horizontal overflow {data['documentWidth']} > {w}: {data['overflow']}")
-            if not str(data["href"]).startswith(("stories/","categories/trending.html")):errors.append(f"{name}: carousel does not link internally")
-            if w>=900 and not (data["slider"]["x"]>=data["lead"]["right"]-2 and abs(data["slider"]["y"]-data["lead"]["y"])<3):errors.append(f"{name}: slider not beside lead")
-            if 700<=w<900 and not (data["slider"]["y"]>=data["lead"]["bottom"]-2 and data["headlines"]["x"]>=data["slider"]["right"]-2):errors.append(f"{name}: tablet panel positions incorrect")
+            if not str(data["href"]).startswith("stories/"):errors.append(f"{name}: carousel does not link internally")
+            if w>=700 and not (data["slider"]["x"]>=data["lead"]["right"]-2 and abs(data["slider"]["y"]-data["lead"]["y"])<3):errors.append(f"{name}: slider not beside lead")
             if w<700 and not (data["slider"]["y"]>=data["lead"]["bottom"]-2 and data["headlines"]["y"]>=data["slider"]["bottom"]-2):errors.append(f"{name}: phone reading order incorrect")
             if data["slider"]["width"]<200 or data["firstSlide"]["height"]<230:errors.append(f"{name}: news panel too small")
-            if name=="desktop":
-                before=page.locator("#latest-carousel-counter").inner_text()
+            fresh=page.locator("#fresh-carousel .latest-carousel__slide")
+            trends=page.locator("#latest-carousel .latest-carousel__slide")
+            if fresh.first.get_attribute("href")!=page.locator("#lead-title a").get_attribute("href"):
+                errors.append(f"{name}: latest report not first")
+            if trends.count() and not trends.first.get_attribute("href").startswith("categories/trending.html#trend-"):
+                errors.append(f"{name}: trend link missing")
+            if name=="desktop" and fresh.count()>1:
+                before=page.locator("#fresh-carousel-counter").inner_text()
                 page.mouse.move(0,0)
                 page.wait_for_timeout(3450)
-                after=page.locator("#latest-carousel-counter").inner_text()
+                after=page.locator("#fresh-carousel-counter").inner_text()
                 result["autoplay_3_seconds"]=(before!=after)
                 if before==after:errors.append("desktop: carousel did not advance after 3 seconds")
+            if name=="desktop" and trends.count()>1:
+                page.locator("#latest-carousel-pause").click()
+                old=page.locator("#latest-carousel-counter").inner_text()
+                page.locator("#latest-carousel-next").click()
+                page.wait_for_timeout(650)
+                if old==page.locator("#latest-carousel-counter").inner_text():errors.append("Trending controls failed")
+            print("DUAL CAROUSELS",name,fresh.count(),trends.count())
             print("RESPONSIVE",name,w,h,"document",data["documentWidth"],"slider",round(data["slider"]["width"]),"lead",data["title"][:90])
             # The ILR article uses a single reading column and a final responsive comparison.
             page.goto(base+"stories/uk-ilr-28-day-deadline-five-more-years-2027.html",wait_until="domcontentloaded")

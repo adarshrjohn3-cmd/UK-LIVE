@@ -2,15 +2,16 @@
 /* UK Live Brief — source-linked mobile-swipe news carousel.
    Every slide is an actual on-site article, with conceptual art instead of
    potentially misattributed photos of private people. No automatic page redirects. */
-(() => {
-  const root=document.getElementById('latest-carousel');
-  const track=document.getElementById('latest-carousel-track');
+['fresh-carousel','latest-carousel'].forEach(id=>{
+  const fresh=id==='fresh-carousel';
+  const root=document.getElementById(id+'');
+  const track=document.getElementById(id+'-track');
   if(!root || !track)return;
-  const counter=document.getElementById('latest-carousel-counter');
-  const progress=document.getElementById('latest-carousel-progress');
-  const pauseButton=document.getElementById('latest-carousel-pause');
-  const previous=document.getElementById('latest-carousel-prev');
-  const next=document.getElementById('latest-carousel-next');
+  const counter=document.getElementById(id+'-counter');
+  const progress=document.getElementById(id+'-progress');
+  const pauseButton=document.getElementById(id+'-pause');
+  const previous=document.getElementById(id+'-prev');
+  const next=document.getElementById(id+'-next');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   // Each slide advances after three seconds unless the visitor pauses it.
   const delay=3000;
@@ -49,11 +50,12 @@
     // Actual news links stay inside UK Live Brief; no external headline redirects.
     const news=[],seen=new Set();
     for(const story of items.filter(valid).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))){
-      if(story.article_path==='stories/who-gave-them-my-number-uk-nuisance-calls-data-brokers.html')continue;
+      if(story.category==='Traffic'||Date.parse(story.published_at)>Date.now()||!isFeatureCandidate(story))continue;
       if(seen.has(story.article_path))continue;
       seen.add(story.article_path);news.push(story);
-      if(news.length===6)break;
+      if(news.length===12)break;
     }
+    if(fresh)return news;
     // Google Trends reveals search demand; it is never labelled as verified news.
     const trends=[],topics=new Set();
     for(const term of (Array.isArray(trendingSearches)?trendingSearches:[])){
@@ -64,19 +66,13 @@
       trends.push({
         title:term.title.trim(),source:'Google Trends UK',
         category:'UK SEARCH TREND',published_at:term.published_at,
-        article_path:'categories/trending.html',
+        article_path:'categories/trending.html#trend-'+encodeURIComponent(term.title.trim()),
         trend:true,
         abstract:'People in the UK are searching for this topic. Search activity does not verify an event or a news claim.'
       });
-      if(trends.length===2)break;
+      if(trends.length===10)break;
     }
-    const chosen=[];
-    for(let i=0;i<news.length;i++){
-      chosen.push(news[i]);
-      if((i===0||i===2) && trends.length)chosen.push(trends.shift());
-    }
-    // When there are no full news reports, show fresh search interests only.
-    return chosen.length?chosen:trends;
+    return trends;
   }
   // Only use photos already licence-checked by the UK Live Brief source
   // collector. Cached local WebP images retain the Commons source credit.
@@ -140,7 +136,10 @@
       item.trend?'Explore UK search trend: ':'Read UK Live Brief news: ')+
       item.title+' — slide '+(i+1)+' of '+total);
     const picture=el('div','latest-carousel__media');
-    picture.append(imageFor(item));
+    const image=imageFor(item);
+    if(!i)image.loading='eager';
+    picture.append(image);
+    if(item.trend)picture.append(el('span','trend-number',String(i+1).padStart(2,'0')));
     const artLabel=el('span','latest-carousel__art-note',photoFor(item)?'ILLUSTRATIVE PHOTOGRAPH · NOT EVENT EVIDENCE':'EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
     if(item.trend)artLabel.textContent='UK SEARCH INTEREST · NOT VERIFIED NEWS';
     picture.append(artLabel);
@@ -164,7 +163,7 @@
     counter.textContent=list.length?String(index+1)+' / '+list.length:'—';
     progress.style.width=list.length?String((index+1)*100/list.length)+'%':'0%';
     // The licence link sits outside the one-click slide to avoid nested links.
-    const credit=document.getElementById('latest-carousel-photo-credit');
+    const credit=document.getElementById(id+'-photo-credit');
     if(credit){
       const photo=list.length?photoFor(list[index]):null;
       credit.hidden=!photo;
@@ -175,6 +174,7 @@
         credit.removeAttribute('href');
       }
     }
+    [...track.children].forEach((card,i)=>{card.tabIndex=i===index?0:-1;});
     previous.disabled=list.length<2;
     next.disabled=list.length<2;
     pauseButton.disabled=list.length<2;
@@ -195,21 +195,28 @@
   function changePause(shouldPause){
     paused=shouldPause;
     pauseButton.setAttribute('aria-pressed',String(paused));
-    pauseButton.textContent=paused?'Resume autoplay':'Pause autoplay';
+    pauseButton.textContent=paused?'Resume':'Pause';
     rotate();
   }
   function update(items,trendingSearches=[]){
     const result=slides(items,trendingSearches);
-    if(!result.length)return;
+    if(!result.length){
+      stop();list=[];index=0;lastSignature='';updateCounter();
+      if(fresh){root.hidden=true;document.getElementById('lead-story').hidden=false;}
+      else track.replaceChildren(el('p','latest-carousel__loading','No recent UK search data available. Check back after the next refresh.'));
+      return;
+    }
+    if(fresh){document.getElementById('lead-story').hidden=true;root.hidden=false;}
     const signature=result.map(x=>(x.trend?'trend:':'news:')+x.article_path+':'+x.title+':'+x.published_at).join('|');
     if(signature===lastSignature)return;
-    const current=list[index]?.title;
+    const current=paused||focused||hovered?list[index]?.title:null;
     stop();list=result;lastSignature=signature;
     track.replaceChildren(...result.map((item,i)=>buildCard(item,i,result.length)));
     index=Math.max(0,result.findIndex(x=>x.title===current));
     moveTo(index,'instant');
     rotate();
   }
+  new ResizeObserver(()=>{if(list.length)moveTo(index,'instant');}).observe(track);
   previous.addEventListener('click',()=>moveTo(index-1));
   next.addEventListener('click',()=>moveTo(index+1));
   pauseButton.addEventListener('click',()=>changePause(!paused));
@@ -241,4 +248,4 @@
     if(Array.isArray(event.detail?.items))update(event.detail.items,event.detail.trendingSearches);
   });
   updateCounter();
-})();
+});
