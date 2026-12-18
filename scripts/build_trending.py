@@ -144,16 +144,16 @@ def build(site=SITE,now=None):
         picks=current_headlines(doc,now)
         headlines=picks
     body='<section class="container report-shelf"><h1>'+('Trending UK news' if matches else 'Top UK stories')+'</h1>'
-    if matches:body+=cards(matches,site,"../")
+    if matches:body+=headline_cards(matches,site,"../")
     if picks:
         if matches:body+='<h2>More from the newsroom</h2>'
-        body+=cards(picks,site,"../")
+        body+=headline_cards(picks,site,"../")
     body+='<p><a href="politics.html">UK politics ↗</a> · <a href="uk-news.html">Latest UK news ↗</a></p></section>'
     page=news.template("Trending UK news and top stories","Read the latest UK Live Brief coverage of public services, politics, money and immigration.",body,css="../assets/",canonical=URL,indexable=True)
     (site/"categories").mkdir(parents=True,exist_ok=True)
     (site/"categories/trending.html").write_text(page.replace("</head>",STYLE+"</head>",1),encoding="utf-8")
     home=('<section class="container report-shelf" id="trending-today"><h2>Stories to follow</h2>'+
-          cards(headlines[:6],site,"")+'<p><a href="categories/trending.html">More stories ↗</a></p></section>')
+          headline_cards(headlines[:6],site,"")+'<p><a href="categories/trending.html">More stories ↗</a></p></section>')
     index=site/"index.html"
     source=index.read_text(encoding="utf-8").replace("</head>",STYLE+"</head>",1)
     marker='<section class="container newspaper-desks"'
