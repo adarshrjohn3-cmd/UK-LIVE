@@ -224,6 +224,238 @@ STORIES=[
   }
 ]
 
+BRITAIN = [
+    {
+        "slug": "uk-under-16-social-media-may-2027-smartphone-guidance",
+        "category": "UK News",
+        "title": "Under 16 on 26 May 2027? The UK social media accounts your child could lose access to",
+        "abstract": "Instagram, TikTok and Discord are among the services ministers expect to be covered. A separate proposal about primary-school children owning smartphones has caused confusion.",
+        "stamp": "2026-12-18T10:12:34Z",
+        "sources": [
+            [
+                "https://assets.publishing.service.gov.uk/media/6b23ea91151adcdc01d0ca17/Hope_for_Britain.pdf#page=20",
+                "Hope for Britain, full plan (PDF, page 20)"
+            ],
+            [
+                "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+                "Government announcement on age checks and services expected to be covered"
+            ],
+            [
+                "https://www.gov.uk/government/news/reclaiming-childhood-young-people-at-heart-of-governments-plan-for-britain",
+                "Government proposals on children’s smartphone use"
+            ]
+        ],
+        "sections": [
+            [
+                "Two children, two different questions",
+                "A 15-year-old who turns 16 in June could face a gap in access to a favourite social account in May. For the parents of a nine-year-old asking for a first phone, the question is different. The government is preparing advice about when to give children a smartphone. The account restriction has its own timetable."
+            ],
+            [
+                "What happens on 26 May?",
+                "Under regulations laid before Parliament in December, ministers say services covered by the rules will have to check ages and restrict accounts for UK users under 16 from 26 May 2027. The age test concerns the person using the service. Owning a phone or using the family computer does not settle it."
+            ],
+            [
+                "Which apps are on the list?",
+                "The government expects the rules to cover YouTube, Instagram, Snapchat, TikTok, Facebook, Reddit, X, Threads, Twitch, Discord and Pinterest. That is its expectation about coverage. Families should check the individual service’s instructions about existing accounts before assuming photos, contacts or messages will disappear."
+            ],
+            [
+                "Is buying a smartphone for a child being banned?",
+                "The ten-year plan unveiled on 17 December proposes consulting parents and schools on advice against smartphone ownership at primary age or younger. It creates no purchase ban. Ministers expect to issue wider advice on screen use for ages five to 18 in the new year."
+            ],
+            [
+                "One practical step for families",
+                "If a sports team or after-school club sends every fixture change through a social account, ask the organiser for a second way to receive updates. That gives families time to stay in touch before the age checks begin."
+            ]
+        ]
+    },
+    {
+        "slug": "live-facial-recognition-buses-trains-uk-plan",
+        "category": "Politics",
+        "title": "Could your face be scanned on the bus? What Britain’s transport plan leaves unanswered",
+        "abstract": "Ministers want live facial recognition on buses and trains to help enforce passenger bans. The plan leaves commuters without a route list or a start date.",
+        "stamp": "2026-12-18T10:12:33Z",
+        "sources": [
+            [
+                "https://assets.publishing.service.gov.uk/media/6b23ea91151adcdc01d0ca17/Hope_for_Britain.pdf#page=99",
+                "Hope for Britain, full plan (PDF, page 99)"
+            ],
+            [
+                "https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control",
+                "Downing Street’s 17 December announcement"
+            ]
+        ],
+        "sections": [
+            [
+                "What the plan actually says",
+                "The government’s Hope for Britain plan describes two uses for live facial recognition. It backs mobile CCTV vans as part of a local response to serious crime. It also says ministers want to extend the technology to public transport to help keep threatening passengers off services."
+            ],
+            [
+                "What would happen to an ordinary passenger?",
+                "Consider a commuter boarding a bus alongside someone barred from travelling. Identifying the banned passenger raises a separate question for everyone else. Which faces would the system compare against a watchlist, and how quickly would it discard information about people who do not match? The transport proposal gives no operating instructions for that journey."
+            ],
+            [
+                "What if the camera gets it wrong?",
+                "A possible match could have immediate consequences for a passenger trying to get to work. Before deployment, operators should explain who checks an alert, what evidence staff need before intervening and how a wrongly identified passenger can challenge a decision. Those are questions for the rollout, not a description of an existing national procedure."
+            ],
+            [
+                "What to look for next",
+                "Downing Street has promised a clearer legal framework for facial recognition and a public list of police AI tools. For passengers, a route notice explaining when cameras operate and who handles complaints would answer a more immediate question. The announcement alone does not establish that a particular bus or train scans passengers."
+            ]
+        ]
+    },
+    {
+        "slug": "60bn-council-housing-fund-how-much-new-money",
+        "category": "UK News",
+        "title": "£60 billion for council housing? £40 billion was already in the plan",
+        "abstract": "The new fund adds £20 billion to an existing programme. Families in temporary accommodation face a different question. When will more homes actually be available?",
+        "stamp": "2026-12-18T10:12:32Z",
+        "sources": [
+            [
+                "https://assets.publishing.service.gov.uk/media/6b23ea91151adcdc01d0ca17/Hope_for_Britain.pdf#page=73",
+                "Hope for Britain, full plan (PDF, page 73)"
+            ],
+            [
+                "https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control",
+                "Downing Street’s 17 December announcement"
+            ]
+        ],
+        "sections": [
+            [
+                "Where the £60 billion comes from",
+                "The government plans to fold its £40 billion Social and Affordable Homes Programme into a ten-year Council Housing Delivery Fund. Increasing £40 billion by half adds £20 billion. Counting the two programmes separately would inflate the announced total to £100 billion."
+            ],
+            [
+                "When will the extra money arrive?",
+                "The plan puts the launch in April 2028. Ministers say they will shift money within existing capital spending plans to finance the increase. Councils can prepare projects before then, but that date tells a family little about when builders will hand over the keys."
+            ],
+            [
+                "Who could benefit?",
+                "The fund prioritises homes for social rent. Housing associations as well as councils could deliver them. The plan also allows investment in improving poor-quality properties and helping families move out of unsuitable, expensive temporary accommodation. A pound spent renovating a home will not necessarily produce an extra property."
+            ],
+            [
+                "What should families ask their council?",
+                "Look for the number of additional social rent homes, their bedroom sizes and their expected completion dates. A borough might announce a large development while offering very few properties suitable for a family of five. The national funding figure alone cannot predict an individual waiting time."
+            ]
+        ]
+    },
+    {
+        "slug": "house-of-lords-replacement-senate-next-general-election",
+        "category": "Politics",
+        "title": "Scrapping the House of Lords could change what your next general election vote decides",
+        "abstract": "Andy Burnham wants election votes to shape both chambers of Parliament. Voters are still waiting to hear how those votes would translate into Senate seats.",
+        "stamp": "2026-12-18T10:12:31Z",
+        "sources": [
+            [
+                "https://assets.publishing.service.gov.uk/media/6b23ea91151adcdc01d0ca17/Hope_for_Britain.pdf#page=40",
+                "Hope for Britain, full plan (PDF, page 40)"
+            ],
+            [
+                "https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control",
+                "Downing Street’s 17 December announcement"
+            ]
+        ],
+        "sections": [
+            [
+                "What could change at the ballot box?",
+                "A voter choosing a local MP at the next general election could also help determine who sits in the upper chamber. The government wants to replace the House of Lords with a smaller Senate of the Nations and Regions. It intends to use votes cast at that election to determine its membership."
+            ],
+            [
+                "Would everyone get a second vote?",
+                "The launch announcement leaves that question open. Using general election votes could mean more than one electoral design. Until ministers publish the proposed ballot and counting method, voters cannot tell whether they would be able to support different parties in the two chambers."
+            ],
+            [
+                "Why the boundaries matter",
+                "Imagine a party that finishes second across several neighbouring constituencies. It could win substantial support without securing an MP in any of those seats. Whether that support would earn a Senate seat depends on how votes are grouped and counted. That example illustrates the stakes of the design still to come."
+            ],
+            [
+                "Has the House of Lords been abolished?",
+                "No. Ministers intend to introduce legislation during this Parliament and preserve the Commons’ leading role. The questions to watch in the bill include the number of seats for each nation and region and how senators would be chosen."
+            ]
+        ]
+    },
+    {
+        "slug": "water-bills-failing-companies-public-ownership-plan",
+        "category": "Business",
+        "title": "Could the government take over your water company and still leave you with a higher bill?",
+        "abstract": "Ministers propose taking control of persistent failures. Their plan for water customers includes a new way to challenge prices, with no guarantee of a bill cut.",
+        "stamp": "2026-12-18T10:12:30Z",
+        "sources": [
+            [
+                "https://assets.publishing.service.gov.uk/media/6b23ea91151adcdc01d0ca17/Hope_for_Britain.pdf#page=94",
+                "Hope for Britain, full plan (PDF, page 94)"
+            ],
+            [
+                "https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control",
+                "Downing Street’s 17 December announcement"
+            ]
+        ],
+        "sections": [
+            [
+                "When could a takeover happen?",
+                "The proposed Water Bill would set a timetable for a poorly performing company to improve. The regulator would set requirements and work with the supplier. Continued failure after that period could trigger government intervention through a statutory process. A bad year or an individual complaint would not automatically transfer ownership."
+            ],
+            [
+                "Who would run the supplier?",
+                "Public ownership is one of three possible destinations. The plan also allows for a mutual or a non-profit organisation. It proposes tighter controls on debt and payments to shareholders for private suppliers, alongside a new regulator to replace Ofwat."
+            ],
+            [
+                "Why a different owner might still mean a bigger bill",
+                "A supplier that needs to replace ageing pipes still has to pay for the work after a change of ownership. The cost customers bear will depend on which projects the regulator approves and how they are financed. The announcement contains no automatic household discount."
+            ],
+            [
+                "Who could challenge a price decision?",
+                "The plan would give a consumer watchdog power to contest regulators’ pricing decisions on terms comparable to the companies themselves. That would let the watchdog challenge what customers collectively pay for investment. A household disputing a meter reading would still be dealing with a different issue."
+            ]
+        ]
+    },
+    {
+        "slug": "uk-government-ai-police-register-planning-human-control",
+        "category": "Politics",
+        "title": "If AI gets a public decision wrong, who can step in? Britain’s plan faces a test",
+        "abstract": "Ministers promise faster planning decisions and a public register of police AI tools. The harder question is how someone affected could get a mistake corrected.",
+        "stamp": "2026-12-18T10:12:29Z",
+        "sources": [
+            [
+                "https://assets.publishing.service.gov.uk/media/6b23ea91151adcdc01d0ca17/Hope_for_Britain.pdf#page=40",
+                "Hope for Britain, full plan (PDF, page 40)"
+            ],
+            [
+                "https://www.gov.uk/government/news/prime-minister-plan-for-britain-will-treat-ai-as-foundational-to-the-economy",
+                "Government proposals for human oversight and independent verification"
+            ],
+            [
+                "https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control",
+                "Downing Street’s 17 December announcement"
+            ]
+        ],
+        "sections": [
+            [
+                "A decision in a day",
+                "Downing Street wants standard planning applications decided within a day. For someone waiting to extend a home, speed could matter. But imagine a system reading an old site plan and flagging the wrong boundary. A fast response is useful only if someone can see the evidence and correct the mistake."
+            ],
+            [
+                "Who takes responsibility?",
+                "The government says people must be able to detect mistakes and intervene. Its proposed approach also calls for transparency, independent checks and controls on misuse. A practical test for a council is whether it can identify the officer responsible for reviewing a disputed result and explain how to reach them."
+            ],
+            [
+                "What would a police AI register reveal?",
+                "Ministers have promised a public register of AI tools used by police. Knowing which systems a force uses could help residents ask more precise questions. A list of tools alone would not tell someone whether software influenced a specific decision about them."
+            ],
+            [
+                "Three questions to ask",
+                "If a public body gives a decision you cannot understand, ask what information it relied on, whether an automated tool influenced the outcome and who can review the evidence. The government’s launch statement sets ambitions for public services. It does not establish a single review process for every agency."
+            ]
+        ]
+    }
+]
+
+def series_links(story):
+    if story not in BRITAIN:
+        return ""
+    return ('<nav aria-label="Britain 2036"><h2>More from Britain 2036</h2><ul>'+
+        ''.join('<li><a href="'+escape(other["slug"])+'.html">'+escape(other["title"])+'</a></li>'
+                for other in BRITAIN if other != story)+'</ul></nav>')
+
 CARE_REPORT = {
     "slug": "uk-ilr-2027-care-workers-25000-overtime-night-pay",
     "category": "Immigration",
@@ -535,6 +767,7 @@ def article(story,row):
           '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · '+day+'</p></header>'+
           news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
+          series_links(story)+
           '<h2>Sources and verification</h2><ul>'+
           ''.join('<li><a href="'+e(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for u,label in story["sources"])+
           '</ul><p>Source-based reporting, checked on '+day+'. For corrections, contact our <a href="../contact.html">newsroom</a>.</p></div></div>'+eligibility_table(story)+'</div>')
@@ -559,7 +792,7 @@ def cards(rows,prefix,day="15 December"):
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
+    reports=[*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
     for story,row in zip(reports,rows):
         path=site/row["article_path"]
@@ -576,8 +809,20 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    series,rows=rows[:len(BRITAIN)],rows[len(BRITAIN):]
     care,rows=rows[0],rows[1:]
     new_rows,rows=rows[:len(DECEMBER_17)],rows[len(DECEMBER_17):]
+    def series_panel(items,prefix):
+        return (cards(items,prefix,"18 December")
+                .replace('18 December late edition','Britain 2036')
+                .replace('New <em>headlines.</em>','Britain 2036 <em>What could change?</em>'))
+    for topic in sorted({r["category"] for r in series}):
+        path=site/"categories"/(news.TOPICS[topic]+".html")
+        html=path.read_text(encoding="utf-8")
+        marker='<section class="container category-results"'
+        if marker in html and 'aria-label="Britain 2036"' not in html:
+            panel=series_panel([r for r in series if r["category"]==topic],"../")
+            path.write_text(html.replace(marker,panel+"\n"+marker,1),encoding="utf-8")
     for item in [care,*new_rows]:
         category_path=site/"categories"/(news.TOPICS[item["category"]]+".html")
         category_html=category_path.read_text(encoding="utf-8")
@@ -596,7 +841,7 @@ def publish(site=SITE):
     html=home.read_text(encoding="utf-8")
     marker='<section class="container evening-edition newspaper-desks"' if 'aria-label="15 December evening edition"' in html else '<section class="container newspaper-desks" id="news-desks"'
     if marker in html and 'aria-label="15 December late edition"' not in html:
-        home.write_text(html.replace(marker,cards([care],"","18 December")+cards(new_rows,"","17 December")+cards(rows,"")+"\n"+marker,1),encoding="utf-8")
+        home.write_text(html.replace(marker,series_panel(series,"")+cards([care],"","18 December")+cards(new_rows,"","17 December")+cards(rows,"")+"\n"+marker,1),encoding="utf-8")
     for category in sorted({r['category'] for r in rows}):
         path=site/"categories"/(news.TOPICS[category]+".html")
         html=path.read_text(encoding="utf-8")
