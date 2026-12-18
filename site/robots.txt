@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.uklivebrief.co.uk/sitemap.xml\nSitemap: https://www.uklivebrief.co.uk/news-sitemap.xml\n
+Sitemap: https://www.uklivebrief.co.uk/sitemap.xml
+Sitemap: https://www.uklivebrief.co.uk/news-sitemap.xml

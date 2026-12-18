@@ -177,4 +177,7 @@ def build(site=SITE,now=None):
           len(headlines),"linked stories.")
 
 
-if __name__=="__main__":build()
+if __name__=="__main__":
+    build()
+    import build_local
+    build_local.main()
