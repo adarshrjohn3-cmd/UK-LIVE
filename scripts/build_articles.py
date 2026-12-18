@@ -750,7 +750,7 @@ def category_page(category,rows):
         body+=(
            '<section class="container source-index" aria-label="'+escape(heading,quote=True)+'">'
            '<span class="section-kicker">SOURCE DESK / REFERENCE</span><h2>'+escape(heading)+'</h2>'
-           '<p>Read the latest updates from the sources below.</p>'+
+           '<p>For external notices, we link to the original rather than reproduce it here.</p>'+
            "".join(docs[:12])+
            ('<details class="archive-more"><summary>SHOW '+str(len(docs)-12)+
             ' MORE SOURCE UPDATES ↓</summary><div class="archive-more__items">'+
