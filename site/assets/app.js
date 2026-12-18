@@ -412,8 +412,12 @@ function loadLatestNews(){
       : 'Source feed awaiting a dated update';
     if(feed.entertainment_enabled && byId('entertainment-status'))byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines update automatically.';
     renderTodayRules(feed);
-    const editionItems=removeBusinessDuplicates(articles);
-    refreshCounts();renderHeadlineStrip([]);renderLead(feed.trending_reports||[]);renderDeskHighlights(editionItems.filter(available));renderList();
+    refreshCounts();
+    renderHeadlineStrip([]);
+    renderLead(feed.trending_reports||[]);
+    const editionItems=removeBusinessDuplicates(articles).filter(available);
+    renderDeskHighlights(editionItems);
+    renderList();
     // Reuse the same verified feed for the homepage swipe carousel without extra fetching.
     window.dispatchEvent(new CustomEvent('uklb:feed-updated',{detail:{items:articles,recent:window.uklbRecent, reports:Array.isArray(feed.trending_reports)?feed.trending_reports:[],matches:Array.isArray(feed.trend_matches)?feed.trend_matches:[]}}));
   }).catch(()=>{
