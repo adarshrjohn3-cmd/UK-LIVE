@@ -794,6 +794,20 @@ def publish(site=SITE):
     data=json.loads(feed.read_text(encoding="utf-8"))
     reports=[*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
+    # Match photos already fetched with attribution and a checked licence.
+    subjects={"social media":"The_phone_lying","on the bus":"Richmond_-_Traffic_Hub",
+              "council housing":"Battersea_Park_Road","house of lords":"Houses_of_Parliament",
+              "public decision":"Royal_Courts_of_Justice_2019","train fare":"GWR_Hitachi",
+              "driving test":"Traffic_on_Romney","tv licence":"Clock_Tower",
+              "taxi licensing":"Richmond_-_Traffic","hydrogen":"Power_lines",
+              "trade and ai":"Financial_District_At_Night","family court":"Royal_Courts_of_Justice."}
+    for row in rows:
+        keyword=next((v for k,v in subjects.items() if k in row["title"].lower()),None)
+        if not keyword:continue
+        for pic in data["items"]:
+            if keyword in str(pic.get("image_source")) and pic.get("image_license") and pic.get("image_credit") and pic.get("image_local") and (site/pic["image_local"]).is_file():
+                row.update({k:v for k,v in pic.items() if k.startswith("image_")})
+                break
     for story,row in zip(reports,rows):
         path=site/row["article_path"]
         path.parent.mkdir(parents=True,exist_ok=True)

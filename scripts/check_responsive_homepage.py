@@ -53,8 +53,9 @@ try:
             if data["slider"]["width"]<200 or data["firstSlide"]["height"]<230:errors.append(f"{name}: news panel too small")
             fresh=page.locator("#fresh-carousel .latest-carousel__slide")
             trends=page.locator("#latest-carousel .latest-carousel__slide")
-            if fresh.first.get_attribute("href")!=page.locator("#lead-title a").get_attribute("href"):
-                errors.append(f"{name}: latest report not first")
+            links=page.locator("#lead-title a,#front-pair .latest-carousel__slide,#top-headlines h3 a").evaluate_all("nodes=>nodes.map(a=>a.getAttribute('href'))")
+            if len(set(links))!=len(links) or not page.locator("#lead-story").is_visible():
+                errors.append(f"{name}: duplicate report or missing main story")
             expected_paths=json.loads((SITE/"data/news.json").read_text())["trending_reports"]
             if trends.evaluate_all("cards=>cards.map(c=>c.getAttribute('href'))")!=expected_paths:
                 errors.append(f"{name}: Trending carousel missing published reports")
@@ -80,6 +81,14 @@ try:
                 if old==page.locator("#latest-carousel-counter").inner_text():errors.append("Trending controls failed")
             print("DUAL CAROUSELS",name,fresh.count(),trends.count())
             print("RESPONSIVE",name,w,h,"document",data["documentWidth"],"slider",round(data["slider"]["width"]),"lead",data["title"][:90])
+            page.locator("#area-switch select").select_option("/local/edinburgh.html")
+            page.wait_for_url("**/local/edinburgh.html")
+            page.wait_for_selector(".place-mast h1")
+            if "Edinburgh" not in page.locator(".place-mast h1").inner_text() or page.evaluate("document.documentElement.scrollWidth")>w+2:
+                errors.append(f"{name}: local edition navigation or width failed")
+            if any(not s.startswith("Edinburgh ·") for s in page.locator(".place-item small").all_text_contents()):
+                errors.append(f"{name}: unrelated local story")
+            print("LOCAL CHECK",name,page.locator(".place-item").count())
             # The ILR article uses a single reading column and a final responsive comparison.
             page.goto(base+"stories/uk-ilr-28-day-deadline-five-more-years-2027.html",wait_until="domcontentloaded")
             page.wait_for_selector(".ilr-deadline-story .ilr-comparison",timeout=10000)

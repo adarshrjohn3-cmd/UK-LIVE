@@ -81,11 +81,12 @@ def select_reports(data,terms,now,site):
         except (ValueError,TypeError,KeyError,AttributeError):
             continue
         title=words(item["title"])
-        if age<0 or age>168 or path in seen or tuple(title) in seen:continue
-        seen.update([path,tuple(title)])
+        if age<0 or age>168 or path in seen or tuple(title[:8]) in seen:continue
+        seen.update([path,tuple(title[:8])])
         overlap=any(len(q)>=2 and ' '+' '.join(q)+' ' in ' '+' '.join(title)+' ' for q in keywords)
         pool.append((age,item,overlap))
     pool.sort(key=lambda r:r[0])
+    if len(pool)>2:pool=pool[min(7,len(pool)//2):]
     matches=[e for age,e,hit in pool if hit and age<=96][:10]
     # Select different desks, favouring stories outside the opening slides.
     options=[e for _,e,_ in pool if e not in matches]
@@ -154,6 +155,7 @@ def build(site=SITE,now=None):
     (site/"categories/trending.html").write_text(page.replace("</head>",STYLE+"</head>",1),encoding="utf-8")
     home=('<section class="container report-shelf" id="trending-today"><h2>Stories to follow</h2>'+
           headline_cards(headlines[:6],site,"")+'<p><a href="categories/trending.html">More stories ↗</a></p></section>')
+    home="<noscript>"+home+"</noscript>"
     index=site/"index.html"
     source=index.read_text(encoding="utf-8").replace("</head>",STYLE+"</head>",1)
     marker='<section class="container newspaper-desks"'

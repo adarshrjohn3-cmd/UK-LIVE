@@ -116,11 +116,16 @@ function removeBusinessDuplicates(items) {
   const businessUrls=new Set(items.filter(x=>x.category==='Business').map(x=>x.url.replace(/\/$/,'')));
   return items.filter(x=>x.category!=='UK News' || !businessUrls.has(x.url.replace(/\/$/,'')));
 }
+const frontSlots=new Set();
+const headlineKey=x=>x.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').slice(0,8).join(' ');
+function reserve(x){frontSlots.add(x.article_path||x.url);frontSlots.add(headlineKey(x));}
+function available(x){return !frontSlots.has(x.article_path||x.url)&&!frontSlots.has(headlineKey(x));}
 function filteredArticles() {
   let items=articles.filter(item => (category === 'All' || item.category === category) &&
     (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm) || (item.abstract||'').toLowerCase().includes(searchTerm)));
   if(category==='All') items=removeBusinessDuplicates(items.filter(x=>x.editorial_ready===true));
   if(category !== 'All' || searchTerm) return items;
+  items=items.filter(available);
   const grouped=['UK News','Politics','Immigration','Business','Rule Changes','Entertainment','Traffic'];
   const groups=grouped.map(c=>items.filter(x=>x.category===c));
   const out=[];let more=true;
@@ -227,7 +232,7 @@ function renderDeskHighlights(items) {
     }
     if(!relevant.length)column.append(make('p','No recent verified reports for this desk.','newspaper-desks__empty'));
     for(const story of relevant){
-      selected.add(story.url);
+      selected.add(story.url);reserve(story);
       const piece=make('article',undefined,'newspaper-desks__item');
       piece.append(make('span',readableDate(story.published_at)+' · '+story.source,'newspaper-desks__meta'));
       const headline=make('h4');
@@ -277,7 +282,7 @@ function isFeatureCandidate(item) {
     !/\/\d{4}\/\d{4}$/.test(item.title);
 }
 
-function renderLead() {
+function renderLead(paths) {
   const homepage=removeBusinessDuplicates(articles.filter(isFeatureCandidate));
   // Lead with the most recently published verified report, never a permanent editorial pin.
   const first = homepage[0];
@@ -319,7 +324,17 @@ function renderLead() {
   const leadLink = byId('lead-link'); leadLink.href = localArticle(first) || first.url;
   if(localArticle(first)){leadLink.removeAttribute('target');leadLink.removeAttribute('rel');leadLink.firstChild.textContent=isInvestigation?'READ THE INVESTIGATION ':'READ EASY NEWS BRIEF ';}
   const parent=byId('top-headlines'); parent.replaceChildren();
-  const rest=homepage.filter(x=>localArticle(x)!==localArticle(first)&&x.url!==first.url&&isFeatureCandidate(x)).slice(0,4);
+  frontSlots.clear();reserve(first);
+  for(const x of articles)if(paths.includes(x.article_path))reserve(x);
+  const fresh=[],rest=[];
+  for(const x of homepage){
+    if(!available(x)||!x.article_path||Date.parse(x.published_at)>Date.now())continue;
+    reserve(x);
+    if(fresh.length<6)fresh.push(x);
+    else rest.push(x);
+    if(rest.length===4)break;
+  }
+  window.uklbRecent=fresh;
   if (!rest.length) {parent.append(make('p','More source-linked headlines will appear after the next update.','headline-placeholder'));return;}
   rest.forEach((item,i)=>{
     const box=make('article',undefined,'top-headline');
@@ -398,9 +413,9 @@ function loadLatestNews(){
     if(feed.entertainment_enabled && byId('entertainment-status'))byId('entertainment-status').textContent='Film-News.co.uk source-linked entertainment headlines update automatically.';
     renderTodayRules(feed);
     const editionItems=removeBusinessDuplicates(articles);
-    refreshCounts();renderHeadlineStrip(editionItems);renderDeskHighlights(editionItems);renderLead();renderList();
+    refreshCounts();renderHeadlineStrip([]);renderLead(feed.trending_reports||[]);renderDeskHighlights(editionItems.filter(available));renderList();
     // Reuse the same verified feed for the homepage swipe carousel without extra fetching.
-    window.dispatchEvent(new CustomEvent('uklb:feed-updated',{detail:{items:articles, reports:Array.isArray(feed.trending_reports)?feed.trending_reports:[],matches:Array.isArray(feed.trend_matches)?feed.trend_matches:[]}}));
+    window.dispatchEvent(new CustomEvent('uklb:feed-updated',{detail:{items:articles,recent:window.uklbRecent, reports:Array.isArray(feed.trending_reports)?feed.trending_reports:[],matches:Array.isArray(feed.trend_matches)?feed.trend_matches:[]}}));
   }).catch(()=>{
     // Keep last known good news on a temporary network failure.
     if(feedLoaded){

@@ -84,15 +84,47 @@ def fetch(job):
         return out
     except Exception:return []
 
+
+# Supplement quiet towns with dated public notices from UK public authorities.
+def notices(group):
+    query='('+' OR '.join('"'+p+'"' for p in group)+') site:gov.uk when:7d'
+    link='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=query,hl='en-GB',gl='GB',ceid='GB:en'))
+    out=[]
+    try:
+        with urllib.request.urlopen(link,timeout=5) as r:
+            root=ET.fromstring(r.read(1500000))
+        for item in root.findall('./channel/item'):
+            src=item.find('source')
+            if src is None or not src.text:continue
+            host=urllib.parse.urlsplit(src.get('url','')).hostname or ''
+            if not host.endswith('.gov.uk'):continue
+            title=html.unescape(item.findtext('title','')).removesuffix(' - '+src.text).strip()
+            href=item.findtext('link','')
+            if not href.startswith('https://news.google.com/rss/articles/'):continue
+            when=parsedate_to_datetime(item.findtext("pubDate","")).astimezone(dt.timezone.utc)
+            if not 0<=(NOW-when).total_seconds()<7*86400:continue
+            for place in group:
+                if named(place,title) and (place not in ('Reading','Bath','Derby','Sutton','Newport','Perth','Lincoln','York','Brent','Durham') or slug(place) in host):
+                    out.append([place,title,href,when.isoformat(),src.text])
+    except Exception:pass
+    return out
+
 def local_rows():
     jobs=[(r,s) for r,ss in feeds.items() for s in ss.split()]
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows=[x for group in pool.map(fetch,jobs) for x in group]
+    covered={x[0] for x in rows}
+    quiet=[p for p in places if p not in AREAS and p not in covered]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        notices_found=[x for group in pool.map(notices,[quiet[i:i+5] for i in range(0,len(quiet),5)]) for x in group]
+    print('LOCAL additional public notices',len(notices_found))
+    rows.extend(notices_found)
     print('Regional sources:',len(rows),'headlines')
     data=json.loads((SITE/'data/news.json').read_text())
     for item in data['items']:
         if not item.get('article_path') or not item.get('editorial_ready') or not (SITE/item['article_path']).is_file():continue
         title=item['title']
+        if not 0 <= (NOW-dt.datetime.fromisoformat(item['published_at'].replace('Z','+00:00'))).total_seconds()<7*86400:continue
         for place in places:
             if place in ('North West','North East','South East','South West','Reading','Bath','Perth','Sutton','York','Newport','Derby','Brent','Durham','Highlands','Lincoln'):continue
             if named(place,title):
@@ -128,9 +160,10 @@ CSS="""<style>
 .local-paper .place-item .read-local{color:#982e25;font:700 14px/1.4 Arial,sans-serif}
 @media(max-width:760px){#area-switch{gap:8px;font-size:13px}#area-switch select{flex:1;min-width:115px;font-size:16px}#area-switch a:nth-of-type(n+2){display:none}.local-paper .place-grid{grid-template-columns:100%}}
 </style>"""
+active=set()
 def switch(current=""):
     common=['London','South East','South West','Scotland','Edinburgh','Wales','Northern Ireland']
-    options=''.join('<option value="'+url(p)+'"'+(' selected' if p==current else '')+'>'+esc(label(p))+'</option>' for p in sorted(places))
+    options=''.join('<option value="'+url(p)+'"'+(' selected' if p==current else '')+'>'+esc(label(p))+('' if p in active else ' — no recent stories')+'</option>' for p in sorted(places,key=lambda p:(p not in active,p)))
     return ('<nav class="container" id="area-switch" aria-label="Local news"><a href="/local/index.html">Local news ↗</a>'+
             ''.join('<a href="'+url(p)+'">'+esc(label(p))+'</a>' for p in common)+
             '<select aria-label="Choose your area" onchange="if(this.value)location.assign(this.value)"><option value="">Choose area</option><option value="/">UK front page</option>'+options+'</select></nav>')
@@ -141,12 +174,14 @@ def links(group):
 def save(name,content,title,desc,visible=True):
     link="local/"+(slug(name) if name else 'index')+'.html'
     page=news.template(title,desc,'<div class="container local-paper">'+content+'</div>',canonical=BASE+link,indexable=visible)
+    if name:page=page.replace('UNITED KINGDOM EDITION',esc(label(name).upper())+' EDITION',1)
     (SITE/link).write_text(page.replace("</head>",CSS+"</head>",1).replace('<main id="main">','<main id="main">'+switch(name),1),encoding='utf-8')
     return link
 
 def main():
     (SITE/'local').mkdir(exist_ok=True)
     rows=local_rows()
+    originals={'/'+r['article_path']:r for r in json.loads((SITE/'data/news.json').read_text())['items'] if r.get('article_path')}
     briefs={}
     for p,title,summary,href,src,until in SPECIAL:
         if "2026-12-18"<=NOW.date().isoformat()<until:
@@ -156,12 +191,17 @@ def main():
     for area,title,href,stamp,src in rows:
         key=re.sub(r'\W+',' ',title.lower()).strip()
         for p in ancestors(area):
+            if any(entry[2]==href for entry in buckets[p].values()):continue
             buckets[p][key]=(area,title,href,stamp,src)
+    active.clear()
+    active.update(p for p in places if buckets[p])
     pages=[]
     directory='<header class="place-mast"><small>UK LIVE BRIEF / LOCAL</small><h1>Find your <b>local news</b></h1><p>Choose a nation, region, county or city.</p>'+links(NATIONS)+'</header>'
     for area in AREAS:
         if area=="England":continue
-        directory+='<h2><a href="'+url(area)+'">'+esc(area)+'</a></h2>'+links(sorted(AREAS[area]))
+        directory+='<h2><a href="'+url(area)+'">'+esc(area)+'</a></h2>'+links(sorted(p for p in AREAS[area] if p in active))
+    if active!=set(places):
+        directory+='<details><summary>Areas awaiting recent stories</summary>'+links(sorted(set(places)-active))+'</details>'
     pages.append(save("",directory,"Local UK news by city, region and nation","Find UK Live Brief editions for England, Scotland, Wales and Northern Ireland."))
     for p,records in buckets.items():
         chosen=sorted(records.values(),key=lambda r:r[3],reverse=True)[:24]
@@ -177,6 +217,9 @@ def main():
             dtlabel=dt.datetime.fromisoformat(stamp.replace("Z","+00:00")).astimezone(UK).strftime('%d %b %Y')
             action='Read on UK Live Brief' if href.startswith('/') else ('View official notice' if href in briefs else 'Read at '+src)
             body+='<article class="place-item"><small>'+esc(area+' · '+dtlabel+' · '+src)+'</small><h2><a href="'+esc(href)+'">'+esc(title)+'</a></h2>'
+            if href in originals:
+                row=originals[href]
+                body+=news.thumbnail_html(row,href)+'<p>'+esc(row.get('abstract') or '')+'</p>'
             if href in briefs:body+='<p>'+esc(briefs[href])+'</p>'
             body+='<a class="read-local" href="'+esc(href)+'">'+esc(action)+' ↗</a></article>'
         body+='</div>'

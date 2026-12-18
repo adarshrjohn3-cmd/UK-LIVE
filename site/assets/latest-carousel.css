@@ -270,3 +270,16 @@
  #front-pair .latest-carousel__foot{font-size:10px}
  #main .lead{padding-top:10px}
 }
+
+#main .front-title{position:static;width:auto;height:auto;clip-path:none;font:700 clamp(27px,3vw,39px)/1.15 Georgia,serif;margin:10px 0 14px}
+#main #lead-story{margin-bottom:24px;min-width:0;overflow-wrap:anywhere}
+#main #lead-story h2{font-size:clamp(27px,3.1vw,49px);line-height:1.09}
+#main #lead-story .lead-story__art img{width:100%;height:100%;object-fit:cover}
+@media(min-width:880px){
+ #main #lead-story.lead-story--photo{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:0 24px}
+ #main #lead-story.lead-story--photo .lead-story__art{grid-row:1;grid-column:1;align-self:stretch;height:auto;min-height:320px;position:relative}
+ #main #lead-story.lead-story--photo .lead-story__art img{position:absolute;inset:0}
+ #main #lead-story .lead-story__content{grid-column:2;grid-row:1;padding:20px 14px 20px 0}
+}
+
+@media(min-width:880px){#main #lead-story.lead-story--photo .lead-story__art{aspect-ratio:auto;max-height:none;width:100%}#main #lead-story .lead-story__top{width:49%;right:auto}}

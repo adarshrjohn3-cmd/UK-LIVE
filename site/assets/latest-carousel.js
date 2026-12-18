@@ -52,7 +52,7 @@
       if(story.category==='Traffic'||Date.parse(story.published_at)>Date.now()||!isFeatureCandidate(story))continue;
       if(seen.has(story.article_path))continue;
       seen.add(story.article_path);news.push(story);
-      if(news.length===12)break;
+      if(news.length===6)break;
     }
     return news;
   }
@@ -176,7 +176,7 @@
       else track.replaceChildren(el('p','latest-carousel__loading','Browse the latest reports below.'));
       return;
     }
-    if(fresh){document.getElementById('lead-story').hidden=true;root.hidden=false;}
+    if(fresh){document.getElementById('lead-story').hidden=false;root.hidden=false;}
     const signature=result.map(x=>(x.matched?'trend:':'news:')+x.article_path+':'+x.title+':'+x.published_at).join('|');
     if(signature===lastSignature)return;
     const current=paused||focused||hovered?list[index]?.title:null;
@@ -215,7 +215,7 @@
   document.addEventListener('visibilitychange',rotate);
   reduced.addEventListener('change',rotate);
   window.addEventListener('uklb:feed-updated',(event)=>{
-    if(Array.isArray(event.detail?.items))update(event.detail.items,event.detail.reports,event.detail.matches);
+    if(Array.isArray(event.detail?.items))update(fresh?(event.detail.recent||[]):event.detail.items,event.detail.reports,event.detail.matches);
   });
   updateCounter();
 });
