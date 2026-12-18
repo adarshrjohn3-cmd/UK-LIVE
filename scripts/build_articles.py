@@ -170,6 +170,8 @@ def editorial_ready(e):
     snapshots and third-party single-sentence feeds stay useful source notices,
     not synthetic reporting designed to rank in Google.
     """
+    if re.match(r"^(have your say|call for evidence|consultation[: ])",str(e.get("title","")),re.I):
+        return False
     if e.get("category") not in ("UK News","Immigration","Business","Politics"):
         return False
     url=str(e.get("url",""))
@@ -748,7 +750,7 @@ def category_page(category,rows):
         body+=(
            '<section class="container source-index" aria-label="'+escape(heading,quote=True)+'">'
            '<span class="section-kicker">SOURCE DESK / REFERENCE</span><h2>'+escape(heading)+'</h2>'
-           '<p>For external notices, we link to the original rather than reproduce it here.</p>'+
+           '<p>Read the latest updates from the sources below.</p>'+
            "".join(docs[:12])+
            ('<details class="archive-more"><summary>SHOW '+str(len(docs)-12)+
             ' MORE SOURCE UPDATES ↓</summary><div class="archive-more__items">'+

@@ -55,6 +55,9 @@ try:
             trends=page.locator("#latest-carousel .latest-carousel__slide")
             if fresh.first.get_attribute("href")!=page.locator("#lead-title a").get_attribute("href"):
                 errors.append(f"{name}: latest report not first")
+            expected_paths=json.loads((SITE/"data/news.json").read_text())["trending_reports"]
+            if trends.evaluate_all("cards=>cards.map(c=>c.getAttribute('href'))")!=expected_paths:
+                errors.append(f"{name}: Trending carousel missing published reports")
             if not trends.count():errors.append(f"{name}: missing news panel")
             for link in page.locator("#front-pair .latest-carousel__slide").evaluate_all("nodes=>nodes.map(a=>a.getAttribute('href'))"):
                 if not link.startswith("stories/") or not (SITE/link).is_file():errors.append(f"{name}: missing story {link}")
