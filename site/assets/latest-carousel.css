@@ -241,7 +241,7 @@
 #front-pair .latest-carousel__tap-note,#front-pair .latest-carousel__publisher,#front-pair .latest-carousel__summary{display:none}
 #front-pair .latest-carousel__read{margin-top:9px}
 #front-pair .latest-carousel__media:after{background:linear-gradient(180deg,#0810190a,#07101b55 30%,#070e1af5)}
-#latest-carousel .latest-carousel__media:after{background:linear-gradient(150deg,#123447db,#041729f7)}
+#latest-carousel .latest-carousel__media:after{background:linear-gradient(180deg,#1234470d,#041729ed)}
 #latest-carousel .latest-carousel__category{background:#fae4af;color:#1c2735}
 #latest-carousel .trend-number{position:absolute;top:2%;left:5%;font:italic 700 clamp(76px,9vw,140px)/1 Georgia;color:#ffffff40;z-index:1}
 #latest-carousel .latest-carousel__progress span{background:#173349}

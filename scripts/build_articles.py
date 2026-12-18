@@ -743,14 +743,12 @@ def category_page(category,rows):
                 escape(text(e.get("source"),70))+' · '+escape(date_label(e.get("published_at")))+
                 '</small><h3><a href="'+escape(destination,quote=True)+attrs+'">'+
                 escape(text(e.get("title"),200))+
-                '</a></h3>'+category_image_credit(e)+
+                '</a></h3><p>'+escape(text(e.get('traffic_detail') or e.get('brief') or e.get('abstract') or '',260))+'</p>'+category_image_credit(e)+
                 '</div><a class="source-index__open" href="'+escape(destination,quote=True)+attrs+'">'+escape(cta)+' ↗</a></article>')
         body+=(
            '<section class="container source-index" aria-label="'+escape(heading,quote=True)+'">'
            '<span class="section-kicker">SOURCE DESK / REFERENCE</span><h2>'+escape(heading)+'</h2>'
-           '<p>These are sourced updates and official documents, including political briefings. '
-           'credited publisher headlines. We link to the original rather than '
-           'presenting a short source listing as an independently reported news article.</p>'+
+           '<p>Read the latest updates from the sources below.</p>'+
            "".join(docs[:12])+
            ('<details class="archive-more"><summary>SHOW '+str(len(docs)-12)+
             ' MORE SOURCE UPDATES ↓</summary><div class="archive-more__items">'+

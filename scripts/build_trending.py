@@ -63,97 +63,98 @@ def current_headlines(data,now):
     return politics+general
 
 
-def list_terms(terms,compact=False):
-    if not terms:
-        return '<p class="trending-none">The Google Trends UK feed could not supply recent verified search terms. We will retry during the next scheduled update; nothing has been invented.</p>'
-    out=['<ol class="trending-terms'+(' trending-terms--compact' if compact else '')+'">']
-    for item in terms[:5 if compact else 10]:
-        volume=str(item.get("approx_searches") or "")
-        anchor='' if compact else ' id="trend-'+escape(item["title"].strip(),quote=True)+'"'
-        out.append('<li'+anchor+'><strong>'+escape(item["title"])+'</strong>'+
-                   ('<span>Google approximate search volume: '+escape(volume[:20])+'</span>' if volume and not compact else '')+
-                   '</li>')
-    out.append('</ol>')
-    return "".join(out)
-
-
-def headline_cards(data,site=SITE):
-    """Link exclusively to UK Live Brief's published reports and short briefs.
-
-    We never fall back to sending a reader straight to an outside publisher
-    when a local page has not actually been generated.
-    """
-    out=[]
-    for e in data:
-        path=e.get("article_path")
-        if not (isinstance(path,str) and re.fullmatch(r"stories/[a-z0-9-]+[.]html",path)
-                and (site/path).is_file()):
+def select_reports(data,terms,now,site):
+    """Use search interest to select existing reporting only. Never publish raw queries."""
+    def words(value):
+        return re.findall(r"[a-z0-9]+",value.casefold().replace("television","tv"))
+    keywords=[words(t["title"]) for t in terms]
+    pool=[]
+    seen=set()
+    for item in data.get("items",[]):
+        path=item.get("article_path","")
+        if not (item.get("editorial_ready") is True and item.get("category")!="Traffic"
+                and isinstance(path,str) and re.fullmatch(r"stories/[a-z0-9-]+\.html",path)
+                and (site/path).is_file() and item.get("abstract") and item.get("title")):
             continue
-        href="../"+path
-        date=escape(news.date_label(e.get("published_at")))
-        src=escape(str(e.get("source","")))
-        kind="FULL REPORT" if e.get("editorial_ready") is True else "SOURCE-ATTRIBUTED BRIEF"
-        out.append('<article class="trending-headline"><small>'+
-                   escape(e["category"])+' · '+date+' · '+src+' · '+kind+
-                   '</small><h3><a href="'+escape(href,quote=True)+'">'+
-                   escape(e["title"])+'</a></h3></article>')
-    return "".join(out) if out else (
-        '<p>No recent UK Live Brief reports are available in this edition. '
-        'The newsroom will update this page after verifying new source material.</p>')
+        try:
+            age=(now-dt.datetime.fromisoformat(item["published_at"].replace("Z","+00:00"))).total_seconds()/3600
+        except (ValueError,TypeError,KeyError,AttributeError):
+            continue
+        title=words(item["title"])
+        if age<0 or age>168 or path in seen or tuple(title) in seen:continue
+        seen.update([path,tuple(title)])
+        overlap=any(len(q)>=2 and ' '+' '.join(q)+' ' in ' '+' '.join(title)+' ' for q in keywords)
+        pool.append((age,item,overlap))
+    pool.sort(key=lambda r:r[0])
+    matches=[e for age,e,hit in pool if hit and age<=96][:10]
+    # Select different desks, favouring stories outside the opening slides.
+    options=[e for _,e,_ in pool if e not in matches]
+    picks=[]
+    for item in options[4:]+options[:4]:
+        if all(other["category"]!=item["category"] for other in picks):
+            picks.append(item)
+    for item in options:
+        if item not in picks:picks.append(item)
+    return matches,picks[:max(0,12-len(matches))]
 
+def cards(items,site,prefix):
+    out=[]
+    for item in items:
+        path=item.get("article_path","")
+        if not (isinstance(path,str) and re.fullmatch(r"stories/[a-z0-9-]+\.html",path) and (site/path).is_file()):continue
+        href=prefix+path
+        image=news.thumbnail_html(item,href).replace('src="../assets/','src="'+prefix+'assets/')
+        out.append('<article class="report-tile">'+image+'<div><small>'+
+                   escape(item["category"])+' · '+escape(news.date_label(item["published_at"]))+' · '+
+                   escape(item["source"])+'</small><h3><a href="'+href+'">'+escape(item["title"])+'</a></h3>'+
+                   '<p>'+escape(item.get("abstract") or item.get("brief") or "")+'</p>'+
+                   '<a class="report-open" href="'+href+'">Read story ↗</a>'+news.category_image_credit(item)+'</div></article>')
+    return '<div class="report-tiles">'+"".join(out)+'</div>'
+
+STYLE="""<style>
+#main .report-shelf{padding-block:20px;margin-block:0}
+#main .report-shelf h1,#main .report-shelf h2{font:700 clamp(26px,3vw,40px)/1.1 Newsreader,Georgia,serif;margin:0 0 15px}
+#main .report-shelf h2{font-size:26px;margin-top:20px}
+#main .report-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:22px}
+#main .report-tile{min-width:0;border-top:3px solid #a5302b;background:#fffcf7;color:#231f1c;overflow-wrap:anywhere}
+#main .report-tile>div{padding:14px}
+#main .report-tile .category-thumb{display:block;width:100%;height:auto;aspect-ratio:2/1;overflow:hidden;border-radius:0}
+#main .report-tile img{display:block;width:100%;height:100%;object-fit:cover}
+#main .report-tile h3{font:700 clamp(22px,2vw,28px)/1.13 Newsreader,Georgia,serif;margin:9px 0}
+#main .report-tile h3 a{color:inherit;text-decoration:none}
+#main .report-tile h3 a:hover{text-decoration:underline}
+#main .report-tile p{font:400 16px/1.52 'DM Sans',sans-serif;margin:0 0 12px}
+#main .report-tile .category-image-credit{font-size:11px;line-height:1.35;margin:8px 0;color:#56504b}#main .report-tile small{display:block;font-size:11px;line-height:1.4}
+#main .report-open{display:block;color:#92251f;font-weight:700;margin-bottom:8px}
+</style>"""
 
 def build(site=SITE,now=None):
     now=now or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:raise ValueError("Expected aware UTC time")
-    now=now.astimezone(dt.timezone.utc)
-    doc=json.loads((site/"data/news.json").read_text(encoding="utf-8"))
+    feed=site/"data/news.json"
+    doc=json.loads(feed.read_text(encoding="utf-8"))
     terms=fresh_terms(doc,now)
-    headlines=current_headlines(doc,now)
-    date=now.astimezone(LOCAL).strftime("%-d %B %Y")
-    intro=('Latest data from the Google Trends United Kingdom RSS feed. '
-           'Trending search terms are topics people are looking up, not verified '
-           'claims, political endorsements or a ranking of our site traffic.')
-    body=(
-      '<div class="category-header"><div class="container"><span>UK LIVE BRIEF / DISCOVERY</span>'
-      '<h1>Trending in the UK <b>today.</b></h1><p>'+escape(intro)+'</p></div></div>'
-      '<section class="container trending-page" aria-labelledby="trend-searches-title">'
-      '<div class="trending-page__header"><span class="section-kicker">UNITED KINGDOM / GOOGLE SEARCH INTEREST</span>'
-      '<h2 id="trend-searches-title">Trending searches · '+escape(date)+'</h2>'
-      '<p>Google Trends shows heightened search interest, not independently verified news. '
-      'The displayed approximate traffic is a Google Trends estimate, not readership of UK Live Brief.</p></div>'
-      +list_terms(terms)+
-      '<p class="trending-credit"><a href="https://trends.google.com/trending?geo=GB" '
-      'target="_blank" rel="noopener noreferrer">View the original Google Trends UK feed ↗</a></p>'
-      '</section><section class="container trending-page" aria-labelledby="politics-headlines-title">'
-      '<div class="trending-page__header"><span class="section-kicker">VERIFIED SOURCE DATES / NEWS</span>'
-      '<h2 id="politics-headlines-title">Latest politics &amp; UK headlines</h2>'
-      '<p>Current headlines from attributed publishers and government releases. '
-      'This is a latest-news list, not a claim that every story is statistically trending.</p></div>'
-      +headline_cards(headlines,site)+
-      '<p class="trending-credit"><a href="politics.html">Browse all UK politics coverage ↗</a></p></section>'
-    )
-    page=news.template(
-      "UK trending searches and today's political headlines",
-      "Current UK Google Trends searches and the latest source-attributed UK political headlines, with original publication dates.",
-      body,css="../assets/",canonical=URL,indexable=True)
+    matches,picks=select_reports(doc,terms,now,site)
+    headlines=matches+picks
+    doc["trending_reports"]=[e["article_path"] for e in headlines]
+    doc["trend_matches"]=[e["article_path"] for e in matches]
+    feed.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if not headlines:
+        picks=current_headlines(doc,now)
+        headlines=picks
+    body='<section class="container report-shelf"><h1>'+('Trending UK news' if matches else 'Top UK stories')+'</h1>'
+    if matches:body+=cards(matches,site,"../")
+    if picks:
+        if matches:body+='<h2>More from the newsroom</h2>'
+        body+=cards(picks,site,"../")
+    body+='<p><a href="politics.html">UK politics ↗</a> · <a href="uk-news.html">Latest UK news ↗</a></p></section>'
+    page=news.template("Trending UK news and top stories","Read the latest UK Live Brief coverage of public services, politics, money and immigration.",body,css="../assets/",canonical=URL,indexable=True)
     (site/"categories").mkdir(parents=True,exist_ok=True)
-    (site/"categories/trending.html").write_text(page,encoding="utf-8")
-    home=(
-      '<section class="container trending-home" id="trending-today" aria-labelledby="trending-home-heading">'
-      '<div class="trending-home__intro"><div><span class="section-kicker">UPDATED FROM UK SEARCH DATA</span>'
-      '<h2 id="trending-home-heading">Trending in the UK <em>today.</em></h2>'
-      '<p>Search topics from Google Trends UK. These are search interests, not independently '
-      'verified news or the most-read articles on this website.</p></div>'
-      '<a href="categories/trending.html">ALL TRENDS &amp; POLITICAL NEWS ↗</a></div>'
-      +list_terms(terms,compact=True)+
-      '<div class="trending-home__links"><a href="categories/politics.html">Latest UK politics ↗</a>'
-      '<span>Source: Google Trends · '+escape(date)+'</span></div></section>'
-    )
+    (site/"categories/trending.html").write_text(page.replace("</head>",STYLE+"</head>",1),encoding="utf-8")
+    home=('<section class="container report-shelf" id="trending-today"><h2>Stories to follow</h2>'+
+          cards(headlines[:6],site,"")+'<p><a href="categories/trending.html">More stories ↗</a></p></section>')
     index=site/"index.html"
-    source=index.read_text(encoding="utf-8")
-    # The photo carousel now sits in the right-hand column of the lead area.
-    # Keep the independent daily search-trends index below the main lead,
-    # before the following newspaper desks, without moving the sidebar.
+    source=index.read_text(encoding="utf-8").replace("</head>",STYLE+"</head>",1)
     marker='<section class="container newspaper-desks"'
     if source.count(marker)!=1 or 'id="trending-today"' in source:
         raise ValueError("Cannot safely place daily trending section on homepage")
@@ -172,7 +173,7 @@ def build(site=SITE,now=None):
         source=source.replace('</main>',archive_html+'</main>',1)
     index.write_text(source.replace(marker,home+"\n"+marker,1),encoding="utf-8")
     print("Daily trending section:",len(terms),"recent verified Google UK search terms;",
-          len(headlines),"source-attributed political/UK headlines.")
+          len(headlines),"linked stories.")
 
 
 if __name__=="__main__":build()

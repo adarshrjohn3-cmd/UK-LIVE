@@ -32,7 +32,7 @@ class TrendingPageTests(unittest.TestCase):
            "url":"https://untrusted.example/steal","published_at":"2026-12-14T11:00:00Z"}]}
         self.assertEqual(len(trending.current_headlines(rows,NOW)),1)
 
-    def test_full_page_build_has_search_disclaimer_and_newsroom_links(self):
+    def test_full_page_links_to_reports_without_search_terms(self):
         with tempfile.TemporaryDirectory() as folder:
             site=Path(folder);(site/"data").mkdir()
             (site/"index.html").write_text(
@@ -41,7 +41,7 @@ class TrendingPageTests(unittest.TestCase):
                    "category":"Politics","url":"https://www.bbc.co.uk/news/articles/abc",
                    "published_at":"2026-12-14T11:00:00Z",
                    "article_path":"stories/uk-parliament-debates-bill.html",
-                   "editorial_ready":False}
+                   "editorial_ready":True,"abstract":"Parliament discussed proposed changes."}
             (site/"stories").mkdir()
             (site/story["article_path"]).write_text("<html>UK Live Brief briefing</html>")
             feed={"trending_searches":[
@@ -54,7 +54,11 @@ class TrendingPageTests(unittest.TestCase):
             page=(site/"categories/trending.html").read_text()
             self.assertIn("trending-today",home)
             self.assertIn("UK Parliament",home)
-            self.assertIn("not independently verified news",home)
+            self.assertIn("Parliament discussed proposed changes.",home)
+            self.assertIn('href="stories/uk-parliament-debates-bill.html"',home)
+            self.assertNotIn("Google approximate search volume",page+home)
+            self.assertNotIn("trending-terms",page+home)
+            self.assertEqual(json.loads((site/"data/news.json").read_text())["trend_matches"],[story["article_path"]])
             self.assertIn("UK Parliament debates bill",page)
             self.assertIn("BBC News",page)
             self.assertIn("politics.html",page)

@@ -38,15 +38,11 @@
     typeof item.published_at==='string'&&Number.isFinite(Date.parse(item.published_at))&&
     typeof item.category==='string'&&Object.hasOwn(editorial,item.category);
 
-  const validTrend=(item)=>{
-    if(!item || item.source!=='Google Trends · United Kingdom' ||
-       typeof item.title!=='string' || !item.title.trim() || item.title.length>110 ||
-       typeof item.published_at!=='string')return false;
-    const when=Date.parse(item.published_at);
-    const age=Date.now()-when;
-    return Number.isFinite(when) && age>=0 && age<=36*60*60*1000;
-  };
-  function slides(items,trendingSearches=[]){
+  function slides(items,paths=[],matches=[]){
+    if(!fresh){
+      const reports=new Map(items.filter(valid).map(x=>[x.article_path,x]));
+      return paths.filter(path=>reports.has(path)).map(path=>({...reports.get(path),matched:matches.includes(path)}));
+    }
     // Actual news links stay inside UK Live Brief; no external headline redirects.
     const news=[],seen=new Set();
     for(const story of items.filter(valid).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))){
@@ -55,31 +51,14 @@
       seen.add(story.article_path);news.push(story);
       if(news.length===12)break;
     }
-    if(fresh)return news;
-    // Google Trends reveals search demand; it is never labelled as verified news.
-    const trends=[],topics=new Set();
-    for(const term of (Array.isArray(trendingSearches)?trendingSearches:[])){
-      if(!validTrend(term))continue;
-      const key=term.title.trim().toLocaleLowerCase('en-GB');
-      if(topics.has(key))continue;
-      topics.add(key);
-      trends.push({
-        title:term.title.trim(),source:'Google Trends UK',
-        category:'UK SEARCH TREND',published_at:term.published_at,
-        article_path:'categories/trending.html#trend-'+encodeURIComponent(term.title.trim()),
-        trend:true,
-        abstract:'People in the UK are searching for this topic. Search activity does not verify an event or a news claim.'
-      });
-      if(trends.length===10)break;
-    }
-    return trends;
+    return news;
   }
   // Only use photos already licence-checked by the UK Live Brief source
   // collector. Cached local WebP images retain the Commons source credit.
   const photoLocal=(path)=>typeof path==='string' &&
     /^assets\/news-photos\/[0-9a-f]{16}[.]webp$/.test(path)?path:'';
   const trustedPhoto=(item)=>{
-    if(!item || item.trend)return null;
+    if(!item)return null;
     try{
       const original=new URL(item.image_url),credit=new URL(item.image_source);
       if(original.protocol!=='https:' ||
@@ -93,16 +72,7 @@
           'Licensed illustrative photograph for a UK news topic; not necessarily an event photo.'};
     }catch{return null;}
   };
-  // Subject-neutral image for UK search-trend cards, sourced from Commons.
-  // Never suggest a trend has independent news-event photography.
-  const UK_TRENDS_PHOTO={
-    url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Westminster_palace.jpg/960px-Westminster_palace.jpg',
-    backup:null,
-    source:'https://commons.wikimedia.org/wiki/File:Westminster_palace.jpg',
-    artist:'DaniKauf',license:'CC BY-SA 3.0',
-    alt:'Illustrative photo of the Palace of Westminster, unrelated to the reported search term.'
-  };
-  const photoFor=(item)=>trustedPhoto(item)||(item.trend?UK_TRENDS_PHOTO:null);
+  const photoFor=trustedPhoto;
   function imageFor(item){
     const photo=photoFor(item);
     const img=el('img','latest-carousel__image');
@@ -129,23 +99,19 @@
     card.href=item.article_path;
     card.dataset.analyticsPosition=String(i+1);
     card.dataset.analyticsCategory=item.category;
-    // Hash public trending labels so no free-form search text enters custom analytics fields.
-    if(item.trend){let h=2166136261;for(const c of item.title){h=Math.imul(h^c.charCodeAt(0),16777619);}card.dataset.analyticsTrendId='trend-'+(h>>>0).toString(16);}
     card.setAttribute('aria-roledescription','slide');
     card.setAttribute('aria-label',(
-      item.trend?'Explore UK search trend: ':'Read UK Live Brief news: ')+
+      'Read UK Live Brief news: ')+
       item.title+' — slide '+(i+1)+' of '+total);
     const picture=el('div','latest-carousel__media');
     const image=imageFor(item);
     if(!i)image.loading='eager';
     picture.append(image);
-    if(item.trend)picture.append(el('span','trend-number',String(i+1).padStart(2,'0')));
     const artLabel=el('span','latest-carousel__art-note',photoFor(item)?'ILLUSTRATIVE PHOTOGRAPH · NOT EVENT EVIDENCE':'EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
-    if(item.trend)artLabel.textContent='UK SEARCH INTEREST · NOT VERIFIED NEWS';
     picture.append(artLabel);
     const body=el('div','latest-carousel__body');
     const meta=el('div','latest-carousel__meta');
-    meta.append(el('span','latest-carousel__category',item.category.toUpperCase()));
+    meta.append(el('span','latest-carousel__category',(fresh?'':item.matched?'TRENDING · ':'DESK PICK · ')+item.category.toUpperCase()));
     meta.append(el('time','latest-carousel__date',timeLabel(item.published_at)));
     body.append(meta);
     const heading=el('h3','latest-carousel__title',item.title);
@@ -154,7 +120,7 @@
     if(summary)body.append(el('p','latest-carousel__summary',summary.slice(0,250)));
     body.append(el('span','latest-carousel__publisher','SOURCE: '+(item.source||'UK Live Brief')));
     body.append(el('span','latest-carousel__read',
-      item.trend?'OPEN UK TRENDING NEWS ↗':'OPEN FULL NEWS STORY ↗'));
+      'OPEN FULL NEWS STORY ↗'));
     body.append(el('span','latest-carousel__tap-note','TAP OR CLICK ANYWHERE ON THIS NEWS CARD'));
     card.append(picture,body);
     return card;
@@ -198,16 +164,17 @@
     pauseButton.textContent=paused?'Resume':'Pause';
     rotate();
   }
-  function update(items,trendingSearches=[]){
-    const result=slides(items,trendingSearches);
+  function update(items,paths=[],matches=[]){
+    const result=slides(items,paths,matches);
+    if(!fresh)document.getElementById('latest-carousel-heading').textContent=result.some(x=>x.matched)?'Trending now':'Top stories';
     if(!result.length){
       stop();list=[];index=0;lastSignature='';updateCounter();
       if(fresh){root.hidden=true;document.getElementById('lead-story').hidden=false;}
-      else track.replaceChildren(el('p','latest-carousel__loading','No recent UK search data available. Check back after the next refresh.'));
+      else track.replaceChildren(el('p','latest-carousel__loading','Browse the latest reports below.'));
       return;
     }
     if(fresh){document.getElementById('lead-story').hidden=true;root.hidden=false;}
-    const signature=result.map(x=>(x.trend?'trend:':'news:')+x.article_path+':'+x.title+':'+x.published_at).join('|');
+    const signature=result.map(x=>(x.matched?'trend:':'news:')+x.article_path+':'+x.title+':'+x.published_at).join('|');
     if(signature===lastSignature)return;
     const current=paused||focused||hovered?list[index]?.title:null;
     stop();list=result;lastSignature=signature;
@@ -245,7 +212,7 @@
   document.addEventListener('visibilitychange',rotate);
   reduced.addEventListener('change',rotate);
   window.addEventListener('uklb:feed-updated',(event)=>{
-    if(Array.isArray(event.detail?.items))update(event.detail.items,event.detail.trendingSearches);
+    if(Array.isArray(event.detail?.items))update(event.detail.items,event.detail.reports,event.detail.matches);
   });
   updateCounter();
 });

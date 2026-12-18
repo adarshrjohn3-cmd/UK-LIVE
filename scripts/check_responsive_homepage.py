@@ -55,8 +55,13 @@ try:
             trends=page.locator("#latest-carousel .latest-carousel__slide")
             if fresh.first.get_attribute("href")!=page.locator("#lead-title a").get_attribute("href"):
                 errors.append(f"{name}: latest report not first")
-            if trends.count() and not trends.first.get_attribute("href").startswith("categories/trending.html#trend-"):
-                errors.append(f"{name}: trend link missing")
+            if not trends.count():errors.append(f"{name}: missing news panel")
+            for link in page.locator("#front-pair .latest-carousel__slide").evaluate_all("nodes=>nodes.map(a=>a.getAttribute('href'))"):
+                if not link.startswith("stories/") or not (SITE/link).is_file():errors.append(f"{name}: missing story {link}")
+            for listing in ["index.html","categories/trending.html"]:
+                html=(SITE/listing).read_text()
+                if "Google approximate search volume" in html or 'class="trending-terms' in html or 'class="report-tile"' not in html:
+                    errors.append(f"{name}: expected news cards in {listing}")
             if name=="desktop" and fresh.count()>1:
                 before=page.locator("#fresh-carousel-counter").inner_text()
                 page.mouse.move(0,0)
