@@ -170,7 +170,7 @@ def build(site=SITE,now=None):
         source=source.replace(anchor,archive_html+anchor,1)
     else:
         source=source.replace('</main>',archive_html+'</main>',1)
-    index.write_text(source.replace('<section class="container topic-index"',home+'\n<section class="container topic-index"',1),encoding="utf-8")
+    index.write_text(source.replace(marker,home+"\n"+marker,1),encoding="utf-8")
     print("Daily trending section:",len(terms),"recent verified Google UK search terms;",
           len(headlines),"source-attributed political/UK headlines.")
 

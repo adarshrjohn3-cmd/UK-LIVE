@@ -163,7 +163,7 @@
     counter.textContent=list.length?String(index+1)+' / '+list.length:'—';
     progress.style.width=list.length?String((index+1)*100/list.length)+'%':'0%';
     // The licence link sits outside the one-click slide to avoid nested links.
-    const credit=document.getElementById(id+'-photo-credit');
+    const credit=document.getElementById(fresh?'fresh-carousel-photo-credit':'latest-carousel-photo-credit');
     if(credit){
       const photo=list.length?photoFor(list[index]):null;
       credit.hidden=!photo;
