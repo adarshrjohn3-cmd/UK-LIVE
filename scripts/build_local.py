@@ -40,19 +40,6 @@ def ancestors(place):
         place=parent.get(place)
 def label(s):return "London Live" if s=="London" else s
 
-# Per-area sources. BBC headlines open at the original publisher.
-feeds={
-"London":"england/london","South East":"england/surrey england/kent england/sussex england/hampshire england/oxford england/berkshire",
-"South West":"england/bristol england/devon england/cornwall england/somerset england/dorset england/wiltshire england/gloucestershire",
-"East of England":"england/essex england/norfolk england/suffolk england/cambridgeshire england/beds_bucks_and_herts",
-"East Midlands":"england/nottingham england/leicester england/derbyshire england/lincolnshire england/northamptonshire",
-"West Midlands":"england/birmingham_and_black_country england/coventry_and_warwickshire england/stoke_and_staffordshire england/shropshire england/hereford_and_worcester",
-"North West":"england/manchester england/merseyside england/lancashire england/cumbria",
-"North East":"england/tyne england/tees england/wear",
-"Yorkshire and the Humber":"england/leeds england/sheffield_and_south_yorkshire england/york_and_north_yorkshire england/humberside",
-"Scotland":"scotland scotland/edinburgh_east_and_fife scotland/glasgow_and_west scotland/tayside_and_central scotland/north_east_orkney_and_shetland scotland/highlands_and_islands scotland/south_scotland",
-"Wales":"wales wales/north_west_wales wales/south_east_wales wales/south_west_wales wales/north_east_wales wales/mid_wales",
-"Northern Ireland":"northern_ireland northern_ireland/foyle_and_west"}
 def named(place,title):
     if place in ('Reading','Bath','Perth','Newport','York','Derby','Sutton','Brent','Richmond upon Thames','Durham','Lincoln','Harrow','Highlands','Stirling'):
         if not re.search(r'\b'+re.escape(place)+r'\b',title):return False
@@ -60,69 +47,14 @@ def named(place,title):
     if place=='London' and 'london, ontario' in title.lower():return False
     if place=='Newcastle upon Tyne':return bool(re.search(r'\bnewcastle\b(?![- ]under)',title,re.I))
     return bool(re.search(r'\b'+re.escape(place)+r'\b',title,re.I))
-def fetch(job):
-    region,source=job
-    address="https://feeds.bbci.co.uk/news/"+source+"/rss.xml"
-    try:
-        req=urllib.request.Request(address,headers={"User-Agent":"UKLiveBrief/1.0 (+https://www.uklivebrief.co.uk/contact.html)"})
-        with urllib.request.urlopen(req,timeout=6) as r:
-            root=ET.fromstring(r.read(1800000))
-        out=[]
-        for item in root.findall('./channel/item')[:60]:
-            title=' '.join(html.unescape(item.findtext("title","")).split())
-            link=item.findtext("link","").split('?')[0]
-            if not re.match(r'https://www\.bbc\.(?:com|co\.uk)/news/',link) or not title:continue
-            try:when=parsedate_to_datetime(item.findtext("pubDate","")).astimezone(dt.timezone.utc)
-            except Exception:continue
-            if not 0<=(NOW-when).total_seconds()<7*86400:continue
-            summary=item.findtext("description","")
-            targets=[p for p in AREAS[region] if named(p,title+" "+summary)]
-            if not targets and source.split('/')[-1] in ('surrey','kent','devon','cornwall','somerset','dorset','wiltshire','gloucestershire','essex','norfolk','suffolk','cambridgeshire','derbyshire','lincolnshire','northamptonshire','shropshire','lancashire','cumbria'):
-                targets=[source.split('/')[-1].title()]
-            if not targets:targets=[region]
-            for p in targets:out.append([p,title,link,when.isoformat(),'BBC News'])
-        return out
-    except Exception:return []
-
-
-# Supplement quiet towns with dated public notices from UK public authorities.
-def notices(group):
-    query='('+' OR '.join('"'+p+'"' for p in group)+') site:gov.uk when:7d'
-    link='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=query,hl='en-GB',gl='GB',ceid='GB:en'))
-    out=[]
-    try:
-        with urllib.request.urlopen(link,timeout=5) as r:
-            root=ET.fromstring(r.read(1500000))
-        for item in root.findall('./channel/item'):
-            src=item.find('source')
-            if src is None or not src.text:continue
-            host=urllib.parse.urlsplit(src.get('url','')).hostname or ''
-            if not host.endswith('.gov.uk'):continue
-            title=html.unescape(item.findtext('title','')).removesuffix(' - '+src.text).strip()
-            href=item.findtext('link','')
-            if not href.startswith('https://news.google.com/rss/articles/'):continue
-            when=parsedate_to_datetime(item.findtext("pubDate","")).astimezone(dt.timezone.utc)
-            if not 0<=(NOW-when).total_seconds()<7*86400:continue
-            for place in group:
-                if named(place,title) and (place not in ('Reading','Bath','Derby','Sutton','Newport','Perth','Lincoln','York','Brent','Durham') or slug(place) in host):
-                    out.append([place,title,href,when.isoformat(),src.text])
-    except Exception:pass
-    return out
-
 def local_rows():
-    jobs=[(r,s) for r,ss in feeds.items() for s in ss.split()]
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        rows=[x for group in pool.map(fetch,jobs) for x in group]
-    covered={x[0] for x in rows}
-    quiet=[p for p in places if p not in AREAS and p not in covered]
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        notices_found=[x for group in pool.map(notices,[quiet[i:i+5] for i in range(0,len(quiet),5)]) for x in group]
-    print('LOCAL additional public notices',len(notices_found))
-    rows.extend(notices_found)
-    print('Regional sources:',len(rows),'headlines')
+    # Publish only existing original reports from the newsroom feed.
+    rows=[]
     data=json.loads((SITE/'data/news.json').read_text())
     for item in data['items']:
         if not item.get('article_path') or not item.get('editorial_ready') or not (SITE/item['article_path']).is_file():continue
+        host=(urllib.parse.urlsplit(item.get('url','')).hostname or '').lower()
+        if not (host=='gov.uk' or host.endswith('.gov.uk') or host in ('parliament.uk','www.parliament.uk','legislation.gov.uk','www.legislation.gov.uk','ons.gov.uk','www.ons.gov.uk','tfl.gov.uk','www.tfl.gov.uk','ofcom.org.uk','www.ofcom.org.uk')):continue
         title=item['title']
         if not 0 <= (NOW-dt.datetime.fromisoformat(item['published_at'].replace('Z','+00:00'))).total_seconds()<7*86400:continue
         for place in places:
@@ -185,10 +117,15 @@ def main():
     briefs={}
     for p,title,summary,href,src,until in SPECIAL:
         if "2026-12-18"<=NOW.date().isoformat()<until:
-            briefs[href]=summary
-            rows.append([p,title,href,"2026-12-18T11:45:00+00:00",src])
+            story_path="stories/local-"+slug(title)+".html"
+            (SITE/"stories").mkdir(exist_ok=True)
+            content='<article class="container local-paper"><h1>'+esc(title)+'</h1><p>'+esc(summary)+'</p><p>Primary source: <a href="'+esc(href)+'">'+esc(src)+'</a></p><p><a href="'+url(p)+'">Back to local news</a></p></article>'
+            (SITE/story_path).write_text(news.template(title,summary,content,canonical=BASE+story_path,indexable=True),encoding="utf-8")
+            briefs["/"+story_path]=summary
+            rows.append([p,title,"/"+story_path,"2026-12-18T11:45:00+00:00","UK Live Brief"])
     buckets={p:{} for p in places}
     for area,title,href,stamp,src in rows:
+        if not href.startswith('/stories/'):continue
         key=re.sub(r'\W+',' ',title.lower()).strip()
         for p in ancestors(area):
             if any(entry[2]==href for entry in buckets[p].values()):continue
