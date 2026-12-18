@@ -36,8 +36,8 @@
   <script defer src="assets/uk-clock.js"></script>
   <script defer src="assets/app.js?v=areas-1812f"></script>
   <script defer src="assets/latest-carousel.js?v=areas-1812f"></script>
-<style>.utility .utility__inner{flex-wrap:wrap;gap:.5rem 1rem}.utility-language{display:flex;align-items:center;gap:.4rem;margin-left:auto;white-space:nowrap;font-size:12px}.utility-language select{max-width:135px;padding:3px 5px;border:1px solid #a4a9b0;border-radius:3px;background:#fff;color:#142033;font:inherit}.utility-language label{font-weight:700}@media(max-width:600px){.utility-language{margin-left:auto}.utility .utility__inner{display:flex;align-items:center}}</style>
-<style>body .utility{display:block!important;visibility:visible!important;height:auto!important;overflow:visible!important}body .utility .utility__inner{display:flex!important;flex-wrap:wrap!important;height:auto!important;overflow:visible!important}body .utility .utility-language{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:10;flex-shrink:0;color:inherit}body .utility .utility-language select{display:inline-block!important;visibility:visible!important;opacity:1!important;width:125px;min-height:28px}body .utility .utility-language label{display:inline!important;visibility:visible!important}</style>
+
+
 </head>
 <body class="newspaper-edition">
   <a class="skip" href="#main">Skip to main content</a>
@@ -45,7 +45,7 @@
     <div class="container utility__inner">
       <span class="eyebrow utility__editorial"><span class="live-dot" aria-hidden="true"></span> INDEPENDENT UK NEWS DESK</span>
       <span class="utility__date" id="current-date">UNITED KINGDOM EDITION</span>
-      <span class="utility__tag">OFFICIAL SOURCES. CLEAR CONTEXT.</span><div class="utility-language"><label for="edition-language">🌐 Languages / ഭാഷ</label><select class="notranslate" translate="no" id="edition-language" aria-label="Choose news language"><option value="en" lang="en">English</option><optgroup label="Indian languages"><option value="ml" lang="ml">മലയാളം</option><option value="hi" lang="hi">हिन्दी</option><option value="as" lang="as">অসমীয়া</option><option value="bn" lang="bn">বাংলা</option><option value="brx" lang="brx">बड़ो</option><option value="doi" lang="doi">डोगरी</option><option value="gu" lang="gu">ગુજરાતી</option><option value="kn" lang="kn">ಕನ್ನಡ</option><option value="ks" lang="ks">کٲشُر</option><option value="kok" lang="kok">कोंकणी</option><option value="mai" lang="mai">मैथिली</option><option value="mni" lang="mni">ꯃꯤꯇꯩ ꯂꯣꯟ</option><option value="mr" lang="mr">मराठी</option><option value="ne" lang="ne">नेपाली</option><option value="or" lang="or">ଓଡ଼ିଆ</option><option value="pa" lang="pa">ਪੰਜਾਬੀ</option><option value="sa" lang="sa">संस्कृतम्</option><option value="sat" lang="sat">ᱥᱟᱱᱛᱟᱲᱤ</option><option value="sd" lang="sd">سنڌي</option><option value="ta" lang="ta">தமிழ்</option><option value="te" lang="te">తెలుగు</option><option value="ur" lang="ur">اردو</option></optgroup><optgroup label="European languages"><option value="sq" lang="sq">Shqip</option><option value="hy" lang="hy">Հայերեն</option><option value="az" lang="az">azərbaycan</option><option value="eu" lang="eu">Euskara</option><option value="be" lang="be">Беларуская</option><option value="bs" lang="bs">bosanski</option><option value="bg" lang="bg">български</option><option value="ca" lang="ca">català</option><option value="hr" lang="hr">hrvatski</option><option value="cs" lang="cs">čeština</option><option value="da" lang="da">dansk</option><option value="nl" lang="nl">Nederlands</option><option value="et" lang="et">eesti</option><option value="fi" lang="fi">suomi</option><option value="fr" lang="fr">français</option><option value="gl" lang="gl">Galego</option><option value="ka" lang="ka">ქართული</option><option value="de" lang="de">Deutsch</option><option value="el" lang="el">Ελληνικά</option><option value="hu" lang="hu">magyar</option><option value="is" lang="is">Íslenska</option><option value="ga" lang="ga">Gaeilge</option><option value="it" lang="it">italiano</option><option value="kk" lang="kk">қазақ тілі</option><option value="lv" lang="lv">latviešu</option><option value="lt" lang="lt">lietuvių</option><option value="lb" lang="lb">Lëtzebuergesch</option><option value="mk" lang="mk">Македонски</option><option value="mt" lang="mt">Malti</option><option value="mo" lang="mo">Română</option><option value="cnr" lang="cnr">Crnogorski</option><option value="no" lang="no">norsk</option><option value="pl" lang="pl">polski</option><option value="pt" lang="pt">português</option><option value="ro" lang="ro">română</option><option value="rm" lang="rm">Rumantsch</option><option value="ru" lang="ru">русский</option><option value="gd" lang="gd">Gàidhlig</option><option value="sr" lang="sr">српски</option><option value="sk" lang="sk">slovenčina</option><option value="sl" lang="sl">slovenščina</option><option value="es" lang="es">español</option><option value="sv" lang="sv">svenska</option><option value="tr" lang="tr">Türkçe</option><option value="uk" lang="uk">українська</option><option value="cy" lang="cy">Cymraeg</option></optgroup></select></div><script>document.getElementById('edition-language').addEventListener('change',function(){const lang=this.value;if(lang==='ml'){location.href='/?lang=ml';return;}if(lang==='en'){location.href='https://www.uklivebrief.co.uk/';return;}location.href='https://translate.google.com/translate?sl=en&tl='+encodeURIComponent(lang)+'&u='+encodeURIComponent(location.origin+'/');});</script>
+      <span class="utility__tag">OFFICIAL SOURCES. CLEAR CONTEXT.</span>
     </div>
   </div>
   <header class="site-header">
@@ -124,62 +124,7 @@
     </div>
   </section>
   <main id="main">
-<section id="ml-news" lang="ml" hidden class="container">
-<h1>യുകെ വാർത്തകൾ</h1>
-<p>മുഴുവൻ വാർത്തയും മലയാളത്തിൽ വായിക്കാൻ തലക്കെട്ടിൽ അമർത്തൂ. വാർത്ത തുറക്കുന്നത് ഗൂഗിൾ പരിഭാഷയിലാണ്. പേരുകളും തീയതികളും തുകയും ഇംഗ്ലീഷ് വാർത്തയുമായി ഒത്തുനോക്കുക.</p>
-<div id="ml-list">വാർത്തകൾ വരുന്നു…</div>
-<a href="https://translate.google.com/translate?sl=en&amp;tl=ml&amp;u=https%3A%2F%2Fwww.uklivebrief.co.uk%2F">കൂടുതൽ വാർത്തകൾ മലയാളത്തിൽ വായിക്കാം (ഗൂഗിൾ പരിഭാഷ) ↗</a>
-</section>
-<style>
-#ml-news{padding-block:24px;line-height:1.8;overflow-wrap:anywhere}
-#ml-news h1,#ml-news h2{font-family:system-ui,sans-serif;line-height:1.55;letter-spacing:normal}
-#ml-news h1{font-size:clamp(26px,4vw,42px)}
-#ml-news h2{font-size:clamp(19px,2vw,25px);margin:0}
-#ml-news article{border-top:1px solid #ccc;padding:18px 0}
-#ml-news a:hover{text-decoration:underline}
-#ml-news p{margin:8px 0 16px}
-#ml-news article>a{font-size:14px;text-decoration:underline}
-</style>
-<script>
-if(new URLSearchParams(location.search).get('lang')==='ml'){
- const menu=document.getElementById('edition-language');
- menu.value='ml';
- menu.labels[0].textContent='🌐 ഭാഷ';
- menu.querySelectorAll('optgroup').forEach((el,i)=>el.label=i?'യൂറോപ്യൻ ഭാഷകൾ':'ഇന്ത്യൻ ഭാഷകൾ');
- document.title='യുകെ വാർത്തകൾ മലയാളത്തിൽ | UK Live Brief';
- const box=document.getElementById('ml-news'), list=document.getElementById('ml-list');
- box.hidden=false;
- const briefs=[
- ['thousands of miles of roadworks','ക്രിസ്മസിന് യാത്ര പോകുന്നവർക്ക് ആശ്വാസം','തിരക്ക് കുറയ്ക്കാൻ ആയിരക്കണക്കിന് മൈൽ ദൂരത്ത് റോഡ് പണി താൽക്കാലികമായി നിർത്തിവയ്ക്കുന്നു.'],
- ['new chair of police','പൊലീസുകാരുടെ ശമ്പളം പരിശോധിക്കുന്ന സമിതികളിൽ പുതിയ നിയമനം','പൊലീസിലെയും നാഷണൽ ക്രൈം ഏജൻസിയിലെയും ജീവനക്കാരുടെ ശമ്പളം സംബന്ധിച്ച് ശുപാർശ നൽകുന്ന സമിതികളുടെ അധ്യക്ഷ സ്ഥാനത്തേക്കാണ് നിയമനം.'],
- ['under 16 on 26 may','2027 മേയ് 26ന് നിങ്ങളുടെ കുട്ടിക്ക് 16 വയസ്സിൽ താഴെയാണോ?','ഏതൊക്കെ സോഷ്യൽ മീഡിയ അക്കൗണ്ടുകൾ കുട്ടിക്ക് തുടർന്നും ഉപയോഗിക്കാനാകുമെന്ന കാര്യത്തിൽ രക്ഷിതാക്കൾ അറിയേണ്ടത്.'],
- ['could your face','ബസിൽ കയറുമ്പോൾ മുഖം സ്കാൻ ചെയ്യുമോ?','യുകെയിലെ പുതിയ ഗതാഗത പദ്ധതിയിൽ യാത്രക്കാരുടെ സ്വകാര്യതയെക്കുറിച്ച് ഇനിയും വ്യക്തത വരാനുണ്ട്.'],
- ['£60 billion for council','കൗൺസിൽ വീടുകൾക്ക് 6,000 കോടി പൗണ്ട്. ഇതിൽ എത്രയാണ് പുതുതായി നൽകുന്നത്?','ഇതിൽ 4,000 കോടി പൗണ്ട് നേരത്തേ തന്നെ പദ്ധതിയിൽ ഉൾപ്പെടുത്തിയിരുന്നു.'],
- ['scrapping the house','ഹൗസ് ഓഫ് ലോർഡ്സ് ഒഴിവാക്കിയാൽ നിങ്ങളുടെ വോട്ടിന് എന്ത് മാറ്റം വരും?','ബ്രിട്ടീഷ് പാർലമെന്റിലെ ഉപരിസഭ ഒഴിവാക്കണമെന്ന നിർദേശം നടപ്പായാൽ അടുത്ത തിരഞ്ഞെടുപ്പിൽ എന്തൊക്കെ മാറാം?'],
- ['could the government take','വാട്ടർ കമ്പനി സർക്കാർ ഏറ്റെടുത്താലും വെള്ളക്കരം കൂടുമോ?','കമ്പനി ആരുടെ കൈയിലാണെന്നതുകൊണ്ട് മാത്രം ബിൽ കുറയുമോ എന്നറിയാനാകില്ല.'],
- ['if ai gets','സർക്കാർ സേവനങ്ങളിൽ എഐക്ക് തെറ്റുപറ്റിയാൽ ആരാണ് തിരുത്തുക?','തീരുമാനം തെറ്റിയാൽ ആരെ സമീപിക്കാം എന്നതാണ് ജനങ്ങളെ നേരിട്ട് ബാധിക്കുന്ന ചോദ്യം.'],
- ['enough to pay','യുകെയിൽ നികുതി അടയ്ക്കുന്നുണ്ട്. എന്നിട്ടും സ്ഥിരതാമസത്തിന് വരുമാനം തികയില്ലേ?','സ്ഥിരതാമസത്തിന് അപേക്ഷിക്കാൻ ഒരുങ്ങുന്നവർക്ക് ശമ്പളത്തെക്കുറിച്ചുള്ള ആശങ്ക എന്താണ്?'],
- ['new medicines could','പുതിയ മരുന്നുകൾ രോഗികൾക്ക് വേഗം കിട്ടുമോ?','മരുന്നുകൾ കണ്ടെത്താൻ എഐയുടെ സഹായം തേടുകയാണ് ബ്രിട്ടൻ.'],
- ['uk train fare cap','ട്രെയിൻ ടിക്കറ്റിൽ ആർക്കൊക്കെ 97 പൗണ്ട് ലാഭിക്കാം?','2027ലെ നിരക്ക് പരിധി എനിടൈം ടിക്കറ്റ് എടുക്കുന്നവരെ എങ്ങനെ ബാധിക്കും?'],
- ['dvsa driving test','ഡിസംബർ 17ലെ സമരത്തിൽ ഡ്രൈവിങ് ടെസ്റ്റ് മുടങ്ങിയോ?','ടെസ്റ്റ് വീണ്ടും എങ്ങനെ ബുക്ക് ചെയ്യാം? യാത്രയ്ക്ക് ചെലവായ പണം തിരികെ കിട്ടുമോ?']
- ];
- fetch('data/news.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
- const used=new Set(),cards=[];
- for(const item of data.items){
- if(!item.editorial_ready||!/^stories\/[a-z0-9-]+\.html$/.test(item.article_path))continue;
- const brief=briefs.find(b=>item.title.toLowerCase().startsWith(b[0]));
- if(!brief||used.has(brief))continue;
- used.add(brief);
- const card=document.createElement('article'),h=document.createElement('h2'),a=document.createElement('a'),p=document.createElement('p'),en=document.createElement('a');
- en.href=item.article_path;en.textContent='ഇംഗ്ലീഷിൽ വായിക്കാം';
- a.href='https://translate.google.com/translate?sl=en&tl=ml&u='+encodeURIComponent(en.href);
- a.textContent=brief[1];p.textContent=brief[2];h.append(a);card.append(h,p,en);cards.push(card);
- }
- list.replaceChildren(...cards);
- if(!cards.length)list.textContent='പുതിയ വാർത്തകൾക്ക് താഴെയുള്ള ലിങ്ക് തുറക്കൂ.';
- }).catch(()=>list.textContent='വാർത്തകൾ ഇപ്പോൾ ലഭ്യമല്ല. താഴെയുള്ള ലിങ്ക് തുറക്കൂ.');
-}
-</script>
+
 
 
     <section class="container lead" aria-labelledby="lead-heading">
