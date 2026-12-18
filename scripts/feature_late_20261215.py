@@ -224,6 +224,66 @@ STORIES=[
   }
 ]
 
+CARE_REPORT = {
+    "slug": "uk-ilr-2027-care-workers-25000-overtime-night-pay",
+    "category": "Immigration",
+    "stamp": "2026-12-18T07:11:07Z",
+    "title": "UK ILR 2027: How care workers earning over £31,000 could fall £215.50 short",
+    "abstract": "Overtime and night premiums can lift a payslip above £25,000 while leaving a care worker short of the five-year settlement test. Here’s what to check before applying.",
+    "sources": [
+        [
+            "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible",
+            "Home Office explanation of the one-off opportunity and exceptions, paragraphs 5.8 to 5.14"
+        ],
+        [
+            "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026-accessible",
+            "HC 791, Skilled Worker rules SW 19.2, SW 21 and SW 23A"
+        ],
+        [
+            "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker",
+            "Appendix Skilled Worker, pay included and excluded under SW 14"
+        ],
+        [
+            "https://www.gov.uk/national-minimum-wage-rates",
+            "GOV.UK minimum wage rates for April 2026 and April 2027"
+        ]
+    ],
+    "sections": [
+        [
+            "How can £31,284.50 leave a shortfall?",
+            "Take a hypothetical care worker on 37.5 paid hours a week. At £12.71 an hour for 52 weeks, basic pay comes to £24,784.50. Add £4,000 in overtime and £2,500 in night shift premiums and the worker earns £31,284.50 before tax. Exclude those two extras and the worker is £215.50 below £25,000. This example illustrates the arithmetic. Sponsored jobs can have separate minimum pay requirements."
+        ],
+        [
+            "Who risks another five years?",
+            "From 27 January 2027, the extra earnings check applies to care workers and senior care workers relying on Row A of the five-year Skilled Worker settlement rules. Their qualifying period must include permission linked to an application made before 12 May 2025. The job codes and sponsorship history also matter. Working in a care home alone does not put someone in this group."
+        ],
+        [
+            "Why a pay rise can come too late",
+            "The sponsor must confirm qualifying current and continuing pay of at least £25,000 and the relevant going rate. An employed Row A applicant must also show £25,000 in qualifying earnings from their sponsor in the 12 months ending on the application date. A rise today cannot change what the worker earned last winter. The separate Row B route for certain health and education workers does not impose this same retrospective test."
+        ],
+        [
+            "Does night work count towards ILR?",
+            "Basic pay for contracted night hours can count. A separate enhancement for working nights is excluded, even when guaranteed. The rules also exclude overtime and bonuses. For example, if a payslip shows £13 basic pay plus a £2 night premium, use the £13 basic rate for an initial check. Ask payroll to explain how it records any fixed night rate."
+        ],
+        [
+            "The £1 difference at 37.5 hours",
+            "At exactly £12.82 for 1,950 paid hours, basic earnings total £24,999. At £12.83 they reach £25,018.50. A contract guaranteeing £25,000 a year may display a rounded hourly equivalent of £12.82. Check the actual annual guarantee and qualifying payroll figures before assuming a £1 shortfall."
+        ],
+        [
+            "Will the April 2027 rise close the gap?",
+            "For workers aged 21 and over, the National Living Wage rises to £13.21 in April. A full year at that rate on 37.5 paid hours a week gives £25,759.50. But ten equal months at £12.71 and two at £13.21 give only £24,947. Actual pay periods matter. The published settlement rules specify £25,000 and contain no automatic April increase to that figure."
+        ],
+        [
+            "Check the deadline before deciding to wait",
+            "The usual deadline for this group is 28 days after completing five qualifying years. Someone who completes five years during the permission held on 27 January 2027, or had already completed them by that date, can also use that permission’s expiry date under the transitional rules. Check your immigration permission separately. The 28 days do not extend a visa."
+        ],
+        [
+            "What to check before submitting",
+            "A Skilled Worker settlement refusal on an application made from 27 January 2027 can close this one-off route. Missing the applicable deadline can also mean another five qualifying years. Ask payroll for a breakdown of basic pay, enhancements and overtime covering the exact 12 months. Compare it with your contract, sponsorship record and visa expiry date. Certain permitted absences can change the calculation. If the figures are close or you changed sponsors, seek advice from a regulated immigration adviser or solicitor before applying or delaying."
+        ]
+    ]
+}
+
 DECEMBER_17 = [
     {
         "slug": "60p-rail-fare-cap-2027-free-bus-travel-england",
@@ -499,7 +559,7 @@ def cards(rows,prefix,day="15 December"):
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[*DECEMBER_17,MEDIA_REPORT,*STORIES]
+    reports=[CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
     for story,row in zip(reports,rows):
         path=site/row["article_path"]
@@ -516,13 +576,14 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    care,rows=rows[0],rows[1:]
     new_rows,rows=rows[:len(DECEMBER_17)],rows[len(DECEMBER_17):]
-    for item in new_rows:
+    for item in [care,*new_rows]:
         category_path=site/"categories"/(news.TOPICS[item["category"]]+".html")
         category_html=category_path.read_text(encoding="utf-8")
         marker='<section class="container category-results"'
         if item["article_path"] not in category_html:
-            category_path.write_text(category_html.replace(marker,cards([item],"../","17 December")+"\n"+marker,1),encoding="utf-8")
+            category_path.write_text(category_html.replace(marker,cards([item],"../",date.fromisoformat(item["published_at"][:10]).strftime("%d %B"))+"\n"+marker,1),encoding="utf-8")
     media,rows=rows[0],rows[1:]
     category_page=site/"categories"/(news.TOPICS[media["category"]]+".html")
     category_html=category_page.read_text(encoding="utf-8")
@@ -535,7 +596,7 @@ def publish(site=SITE):
     html=home.read_text(encoding="utf-8")
     marker='<section class="container evening-edition newspaper-desks"' if 'aria-label="15 December evening edition"' in html else '<section class="container newspaper-desks" id="news-desks"'
     if marker in html and 'aria-label="15 December late edition"' not in html:
-        home.write_text(html.replace(marker,cards(new_rows,"","17 December")+cards(rows,"")+"\n"+marker,1),encoding="utf-8")
+        home.write_text(html.replace(marker,cards([care],"","18 December")+cards(new_rows,"","17 December")+cards(rows,"")+"\n"+marker,1),encoding="utf-8")
     for category in sorted({r['category'] for r in rows}):
         path=site/"categories"/(news.TOPICS[category]+".html")
         html=path.read_text(encoding="utf-8")
