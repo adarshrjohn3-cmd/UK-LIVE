@@ -1,7 +1,28 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-12-18T12:44:00Z",
   "status": "awaiting_refresh",
   "sources_warning": false,
   "entertainment_enabled": false,
-  "items": []
+  "items": [
+    {
+      "title": "Retail sales rise in the three months to November",
+      "category": "Business",
+      "source": "Office for National Statistics",
+      "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026",
+      "published_at": "2026-12-18T07:00:00Z",
+      "abstract": "New official figures point to an increase in the volume of goods bought in Great Britain over the three months to November.",
+      "article_path": "stories/retail-sales-november-2026.html",
+      "editorial_ready": true
+    },
+    {
+      "title": "Government sets out plans to cap long-distance rail fares",
+      "category": "Politics",
+      "source": "Prime Minister's Office",
+      "url": "https://www.gov.uk/government/news/pm-statement-to-the-house-of-commons-17-december-2026",
+      "published_at": "2026-12-17",
+      "abstract": "The Prime Minister has outlined a proposed mileage-based rail fare cap and changes to bus services.",
+      "article_path": "stories/rail-fare-cap-plan-december-2026.html",
+      "editorial_ready": true
+    }
+  ]
 }
