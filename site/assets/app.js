@@ -1,6 +1,6 @@
 'use strict';
 
-const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'assets.publishing.service.gov.uk', 'www.ofcom.org.uk', 'ofcom.org.uk', 'filmoria.co.uk', 'www.filmoria.co.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'film-news.co.uk', 'www.film-news.co.uk', 'tfl.gov.uk', 'www.tfl.gov.uk', 'www.ons.gov.uk', 'ons.gov.uk', 'ico.org.uk', 'www.ico.org.uk', 'www.bbc.co.uk', 'bbc.co.uk', 'www.bbc.com', 'bbc.com', 'www.theguardian.com', 'theguardian.com', 'www.parliament.uk', 'bills.parliament.uk', 'commonslibrary.parliament.uk', 'committees.parliament.uk']);
+const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'assets.publishing.service.gov.uk', 'www.ofcom.org.uk', 'ofcom.org.uk', 'filmoria.co.uk', 'www.filmoria.co.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'film-news.co.uk', 'www.film-news.co.uk', 'tfl.gov.uk', 'www.tfl.gov.uk', 'www.ons.gov.uk', 'ons.gov.uk', 'ico.org.uk', 'www.ico.org.uk', 'www.theguardian.com', 'theguardian.com', 'www.parliament.uk', 'bills.parliament.uk', 'commonslibrary.parliament.uk', 'committees.parliament.uk']);
 const MAX_PER_PAGE = 9;
 let articles = [];
 let category = 'All';
@@ -400,7 +400,7 @@ function loadLatestNews(){
     // Do not replace the working feed with undated or older published content.
     if(feedLoaded && (!generation || (mostRecentFeed && Date.parse(generation)<=Date.parse(mostRecentFeed))))return;
     const filtered=feed.items
-      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business','Politics'].includes(x.category))
+      .filter(x=>x&&typeof x.title==='string'&&typeof x.source==='string'&&typeof x.published_at==='string'&&safeSource(x.url)&&localArticle(x)&&x.editorial_ready===true&&['Immigration','UK News','Rule Changes','Entertainment','Traffic','Business','Politics'].includes(x.category))
       .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
     if(!filtered.length && feedLoaded)return;
     articles=filtered;
@@ -414,12 +414,13 @@ function loadLatestNews(){
     renderTodayRules(feed);
     refreshCounts();
     renderHeadlineStrip([]);
-    renderLead(feed.trending_reports||[]);
+    const approvedReports=(Array.isArray(feed.trending_reports)?feed.trending_reports:[]).filter(x=>x&&safeSource(x.url)&&localArticle(x)&&x.editorial_ready===true);
+    renderLead(approvedReports);
     const editionItems=removeBusinessDuplicates(articles).filter(available);
     renderDeskHighlights(editionItems);
     renderList();
     // Reuse the same verified feed for the homepage swipe carousel without extra fetching.
-    window.dispatchEvent(new CustomEvent('uklb:feed-updated',{detail:{items:articles,recent:window.uklbRecent, reports:Array.isArray(feed.trending_reports)?feed.trending_reports:[],matches:Array.isArray(feed.trend_matches)?feed.trend_matches:[]}}));
+    window.dispatchEvent(new CustomEvent('uklb:feed-updated',{detail:{items:articles,recent:window.uklbRecent, reports:approvedReports,matches:Array.isArray(feed.trend_matches)?feed.trend_matches:[]}}));
   }).catch(()=>{
     // Keep last known good news on a temporary network failure.
     if(feedLoaded){
