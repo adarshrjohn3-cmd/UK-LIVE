@@ -49,7 +49,7 @@
       seenPaths.add(x.article_path);seenTitles.add(key(x));result.push(x);
       if(result.length>=limit)break;
     }return result;};
-    const trending=unique(paths.map(p=>reports.get(p)),12);
+    const trending=unique(paths.filter(path=>reports.has(path)).map(path=>reports.get(path)),12);
     if(!fresh)return trending.map(x=>({...x,matched:matches.includes(x.article_path)}));
     return unique(ordered.filter(x=>x.category!=='Traffic'&&Date.parse(x.published_at)<=Date.now()&&isFeatureCandidate(x)),12);
   }
