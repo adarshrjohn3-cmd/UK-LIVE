@@ -74,8 +74,8 @@ CSS="""<style>
 #area-switch a,.edition-links a{color:#28221f;text-decoration:none}
 #area-switch a:first-child{color:#fff;background:#9a3027;padding:9px 13px;border-radius:4px}
 #area-switch a:hover,.edition-links a:hover,.place-item a:hover{text-decoration:underline}
-#area-switch select{margin-left:auto;max-width:100%;min-width:0;width:200px;padding:8px;border:1px solid #b7aa99;background:white;color:#30251c;font:inherit}
-.local-paper{margin-block:24px 52px;color:#221f1c}
+#area-switch select{margin-left:auto;max-width:100%;min-width:0;width:200px;flex-shrink:1;padding:8px;border:1px solid #b7aa99;background:white;color:#30251c;font:inherit}
+.local-paper{margin-block:24px 52px;color:#221f1c;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
 .local-paper .place-mast{border-bottom:4px solid #a8332a;padding-bottom:18px}
 .local-paper h1{font:700 clamp(32px,5vw,65px)/1.04 Georgia,serif;margin:10px 0;overflow-wrap:anywhere;letter-spacing:-.035em}
 .local-paper h1 b,.local-paper small{color:#973027}
@@ -90,7 +90,7 @@ CSS="""<style>
 .local-paper .place-item:first-child h2{font-size:clamp(27px,3.5vw,46px)}
 .local-paper .place-item h2 a{color:#25211e;text-decoration:none}
 .local-paper .place-item .read-local{color:#982e25;font:700 14px/1.4 Arial,sans-serif}
-@media(max-width:760px){#area-switch{gap:8px;font-size:13px}#area-switch select{flex:1;min-width:115px;font-size:16px}#area-switch a:nth-of-type(n+2){display:none}.local-paper .place-grid{grid-template-columns:100%}}
+@media(max-width:1100px){#area-switch{gap:8px;font-size:13px}#area-switch select{flex:1;min-width:115px;font-size:16px}#area-switch a:nth-of-type(n+2){display:none}.local-paper .place-grid{grid-template-columns:100%}}
 </style>"""
 active=set()
 def switch(current=""):
