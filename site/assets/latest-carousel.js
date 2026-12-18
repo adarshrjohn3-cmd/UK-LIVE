@@ -39,19 +39,22 @@
     typeof item.category==='string'&&Object.hasOwn(editorial,item.category);
 
   function slides(items,paths=[],matches=[]){
-    const ordered=items.filter(valid).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
-    const lead=document.querySelector('#lead-title a')?.getAttribute('href');
-    const key=x=>x.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-    const seenPaths=new Set(lead?[lead]:[]),seenTitles=new Set(ordered.filter(x=>x.article_path===lead).map(key));
-    const reports=new Map(ordered.map(x=>[x.article_path,x]));
-    const unique=(rows,limit)=>{const result=[];for(const x of rows){
-      if(!x||seenPaths.has(x.article_path)||seenTitles.has(key(x)))continue;
-      seenPaths.add(x.article_path);seenTitles.add(key(x));result.push(x);
-      if(result.length>=limit)break;
-    }return result;};
-    const trending=unique(paths.filter(path=>reports.has(path)).map(path=>reports.get(path)),12);
-    if(!fresh)return trending.map(x=>({...x,matched:matches.includes(x.article_path)}));
-    return unique(ordered.filter(x=>x.category!=='Traffic'&&Date.parse(x.published_at)<=Date.now()&&isFeatureCandidate(x)),12);
+    if(!fresh){
+      const reports=new Map(items.filter(valid).map(x=>[x.article_path,x]));
+      const seen=new Set();
+      return [...new Set(paths)].filter(path=>reports.has(path)).map(path=>({...reports.get(path),matched:matches.includes(path)})).filter(x=>{
+        const key=x.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+        if(seen.has(key))return false;seen.add(key);return true;
+      });
+    }
+    const news=[],seen=new Set();
+    for(const story of items.filter(valid).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))){
+      if(story.category==='Traffic'||Date.parse(story.published_at)>Date.now()||!isFeatureCandidate(story))continue;
+      if(seen.has(story.article_path))continue;
+      seen.add(story.article_path);news.push(story);
+      if(news.length===12)break;
+    }
+    return news;
   }
   // Only use photos already licence-checked by the UK Live Brief source
   // collector. Cached local WebP images retain the Commons source credit.
@@ -173,7 +176,7 @@
       else track.replaceChildren(el('p','latest-carousel__loading','Browse the latest reports below.'));
       return;
     }
-    if(fresh){document.getElementById('lead-story').hidden=false;root.hidden=false;}
+    if(fresh){document.getElementById('lead-story').hidden=true;root.hidden=false;}
     const signature=result.map(x=>(x.matched?'trend:':'news:')+x.article_path+':'+x.title+':'+x.published_at).join('|');
     if(signature===lastSignature)return;
     const current=paused||focused||hovered?list[index]?.title:null;
