@@ -430,7 +430,6 @@ def article(e,related=()):
         "www.legislation.gov.uk","legislation.gov.uk",
         "www.film-news.co.uk","film-news.co.uk",
         "tfl.gov.uk","www.tfl.gov.uk","www.ons.gov.uk","ons.gov.uk",
-        "www.bbc.co.uk","bbc.co.uk","www.bbc.com","bbc.com",
         "www.theguardian.com","theguardian.com"
     }
     safeurl=(source_url.startswith("https://") and
