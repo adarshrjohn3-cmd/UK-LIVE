@@ -18,14 +18,8 @@ except ImportError:
 UTC = dt.timezone.utc
 TRENDS_URL = "https://trends.google.com/trending/rss?geo=GB"
 TRENDS_PAGE = "https://trends.google.com/trending?geo=GB"
-POLITICS_RSS = (
-    ("BBC News", "https://feeds.bbci.co.uk/news/politics/rss.xml"),
-    ("The Guardian", "https://www.theguardian.com/politics/rss"),
-)
-PUBLISHER_HOSTS = {
-    "BBC News": {"www.bbc.co.uk", "bbc.co.uk", "www.bbc.com", "bbc.com"},
-    "The Guardian": {"www.theguardian.com", "theguardian.com"},
-}
+POLITICS_RSS = ()
+PUBLISHER_HOSTS = {}
 
 
 def _recent(value, now, hours):
