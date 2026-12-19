@@ -12,8 +12,7 @@ UTC=dt.timezone.utc
 extra_hosts=('www.legislation.gov.uk','legislation.gov.uk','www.film-news.co.uk',
              'film-news.co.uk','tfl.gov.uk','www.tfl.gov.uk',
              'www.ons.gov.uk','ons.gov.uk',
-             'www.bbc.co.uk','bbc.co.uk','www.bbc.com','bbc.com',
-             'www.theguardian.com','theguardian.com')
+             )
 core.ALLOWED=tuple(set(core.ALLOWED+extra_hosts))
 now=dt.datetime.now(UTC)
 def entry(title,link,source,category,when,kind,note):
@@ -221,7 +220,6 @@ def main():
     jobs=[('UK government news',gov_all),('UK official statistics',ons_releases),('New laws',laws),
           ('UK business news',business),
            ('UK Government politics',lambda:discovery.official_politics(now)),
-           ('Independent political publisher headlines',lambda:discovery.publisher_politics(now)),
           ('DWP benefits and pensions',dwp_news),
           ('UK official foreign affairs',foreign_affairs_news),
           ('UK transport department',national_transport_news),
