@@ -789,13 +789,53 @@ def cards(rows,prefix,day="15 December"):
             '</a></h3><p>'+escape(r["abstract"])+'</p><p><a href="'+prefix+escape(r["article_path"],quote=True)+'">READ REPORT ↗</a></p></article>' for r in rows)+
             '</div></section>')
 
+PARKING_REPORT = {
+    "slug": "supermarket-parking-rules-21-december-2026-parent-child-bays",
+    "title": "Supermarket parking changes on Monday. Can you spend the extra 10 minutes shopping?",
+    "category": "UK News",
+    "stamp": "2026-12-19T14:00:00Z",
+    "abstract": "Drivers looking for a parent and child bay get time to find one under the new private parking code. The clock works differently when you leave.",
+    "sections": [
+        [
+            "What changes on 21 December?",
+            "A shopper who drives past a row of full family spaces may have to circle the car park before unloading a buggy. Under the government’s new code, the operator must take account of the time a driver needs to find and reach a suitable space. The examples include drivers looking for family bays and Blue Badge spaces."
+        ],
+        [
+            "Which supermarkets are covered?",
+            "The code takes effect on Monday 21 December 2026 on qualifying private land in England, Scotland and Wales. That includes eligible supermarket car parks. Northern Ireland is outside its scope. The government says some standards will have a transition period for enforcement, with details due on the start date."
+        ],
+        [
+            "Two clocks, two different purposes",
+            "Take a customer-only supermarket car park. Annex B sets a minimum of five minutes to consider the terms and ten minutes to leave after permitted parking ends. The first period can end early if you accept the terms, for example by buying a ticket. Larger public car parks offering free parking can have different timings."
+        ],
+        [
+            "What if your parking ends at 4pm?",
+            "If the ten-minute grace period applies and you have followed the other conditions, you need to be off the site by 4.10pm. Reaching the checkout at 4.10pm leaves no time to load the car and drive out. You cannot combine the arrival and departure periods into a free parking allowance. Designated short-stay locations have no minimum exit grace period under the table."
+        ],
+        [
+            "What to keep if you receive a charge",
+            "Check the entrance sign for the time limit and any requirement to validate your registration in store. Keep the receipt and a copy of the notice. If you dispute the timing, explain how long it took to find a bay and when you left, and follow the appeal instructions on the notice."
+        ]
+    ],
+    "sources": [
+        [
+            "https://www.gov.uk/government/publications/private-parking-code-of-practice",
+            "Ministry of Housing, Communities and Local Government • start date, coverage and transition"
+        ],
+        [
+            "https://www.gov.uk/government/publications/private-parking-code-of-practice/private-parking-code-of-practice",
+            "Private Parking Code of Practice • section 5 and Annex B, table B.1"
+        ]
+    ]
+}
+
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
+    reports=[PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
     # Match photos already fetched with attribution and a checked licence.
-    subjects={"social media":"The_phone_lying","on the bus":"Richmond_-_Traffic_Hub",
+    subjects={"supermarket parking":"Traffic_on_Romney","social media":"The_phone_lying","on the bus":"Richmond_-_Traffic_Hub",
               "council housing":"Battersea_Park_Road","house of lords":"Houses_of_Parliament",
               "public decision":"Royal_Courts_of_Justice_2019","train fare":"GWR_Hitachi",
               "driving test":"Traffic_on_Romney","tv licence":"Clock_Tower",
@@ -823,6 +863,7 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    parking,rows=rows[0],rows[1:]
     series,rows=rows[:len(BRITAIN)],rows[len(BRITAIN):]
     care,rows=rows[0],rows[1:]
     new_rows,rows=rows[:len(DECEMBER_17)],rows[len(DECEMBER_17):]
@@ -837,7 +878,7 @@ def publish(site=SITE):
         if marker in html and 'aria-label="Britain 2036"' not in html:
             panel=series_panel([r for r in series if r["category"]==topic],"../")
             path.write_text(html.replace(marker,panel+"\n"+marker,1),encoding="utf-8")
-    for item in [care,*new_rows]:
+    for item in [parking,care,*new_rows]:
         category_path=site/"categories"/(news.TOPICS[item["category"]]+".html")
         category_html=category_path.read_text(encoding="utf-8")
         marker='<section class="container category-results"'

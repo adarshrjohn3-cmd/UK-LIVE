@@ -65,26 +65,8 @@ def official_politics(now):
 
 
 def publisher_politics(now):
-    """Only RSS titles and original links: never copy article bodies or photos."""
-    rows=[]
-    for publisher,feed in POLITICS_RSS:
-        try:
-            root=ET.fromstring(core.fetch(feed))
-        except (OSError,ValueError,ET.ParseError) as exc:
-            print("Politics feed unavailable",publisher,type(exc).__name__)
-            continue
-        for item in root.findall("./channel/item")[:35]:
-            title=core.tidy(item.findtext("title"))
-            url=(item.findtext("link") or "").strip()
-            published=_recent(item.findtext("pubDate"),now,14*24)
-            host=urllib.parse.urlsplit(url).hostname
-            if (not title or not published or host not in PUBLISHER_HOSTS[publisher]
-                    or not url.startswith("https://")):continue
-            rows.append({"title":title,"url":url,"source":publisher,
-                "category":"Politics","published_at":published,
-                "kind":"Publisher headline",
-                "note":"Credited headline only; the complete report is owned by the original publisher."})
-    return rows
+    """Retired publisher feed. Never request third-party news."""
+    return []
 
 
 def trending_uk(now):

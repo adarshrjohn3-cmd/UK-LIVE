@@ -22,18 +22,11 @@ class PoliticsTrendsTests(unittest.TestCase):
         self.assertIn("government's published position",rows[0]["note"])
         self.assertTrue(rows[0]["url"].startswith("https://www.gov.uk/"))
 
-    def test_attributed_publisher_headlines_only(self):
-        rss=b"""<rss><channel><item><title>Commons debates a new proposal</title>
-        <link>https://www.bbc.co.uk/news/articles/demo</link>
-        <pubDate>Mon, 14 Dec 2026 13:00:00 GMT</pubDate>
-        <description>Protected full content</description></item></channel></rss>"""
-        with patch.object(pt,"POLITICS_RSS",(("BBC News","https://feeds.bbci.co.uk/news/politics/rss.xml"),)):
-          with patch.object(pt.core,"fetch",return_value=rss):
-            rows=pt.publisher_politics(NOW)
-        self.assertEqual(len(rows),1)
-        self.assertNotIn("description",rows[0])
-        self.assertNotIn("Protected full content",str(rows))
-        self.assertEqual(rows[0]["source"],"BBC News")
+    def test_no_publisher_ingestion(self):
+        self.assertFalse(pt.POLITICS_RSS)
+        with patch.object(pt.core,"fetch") as request:
+            self.assertEqual(pt.publisher_politics(NOW),[])
+            request.assert_not_called()
 
     def test_trends_are_terms_not_news_and_old_entries_excluded(self):
         rss=b"""<rss xmlns:ht="https://trends.google.com/trending/rss"><channel>

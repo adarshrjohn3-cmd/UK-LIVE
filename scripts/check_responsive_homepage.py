@@ -20,6 +20,12 @@ server=ThreadingHTTPServer(("127.0.0.1",0),partial(QuietHandler,directory=str(SI
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/"
 screens=[("phone-small",320,720),("phone",390,844),("tablet",768,1024),("laptop",1024,768),("laptop-wide",1366,768),("desktop",1920,1080)]
+import re
+for asset in SITE.rglob("*"):
+    if asset.suffix in (".html",".xml",".json",".js") and asset.is_file():
+        if re.search(r'//(?:[\w-]+\.)*(?:bbc\.com|bbc\.co\.uk|bbci\.co\.uk|bbc\.in)\b',asset.read_text(),re.I):
+            raise AssertionError("Excluded BBC destination in "+str(asset))
+print("Source check passed across pages, feeds and scripts")
 results=[]
 errors=[]
 try:

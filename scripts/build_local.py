@@ -106,6 +106,14 @@ def links(group):
 def save(name,content,title,desc,visible=True):
     link="local/"+(slug(name) if name else 'index')+'.html'
     page=news.template(title,desc,'<div class="container local-paper">'+content+'</div>',canonical=BASE+link,indexable=visible)
+    page=page.replace('</head>','''<style>
+    body.newspaper-edition .primary-nav__inner,body.newspaper-edition .edition-quick-nav__inner,
+    body.newspaper-edition .mobile-site-nav__inner{max-width:100%;min-width:0;overflow-x:auto;justify-content:flex-start;box-sizing:border-box}
+    .local-paper .place-item img{max-width:100%;height:auto}
+    @media(max-width:1150px){body.newspaper-edition .masthead{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    body.newspaper-edition .masthead>*{max-width:100%;min-width:0;white-space:normal}
+    body.newspaper-edition .utility__inner{flex-wrap:wrap}}
+    </style></head>''',1)
     if name:page=page.replace('UNITED KINGDOM EDITION',esc(label(name).upper())+' EDITION',1)
     (SITE/link).write_text(page.replace("</head>",CSS+"</head>",1).replace('<main id="main">','<main id="main">'+switch(name),1),encoding='utf-8')
     return link
@@ -156,7 +164,7 @@ def main():
             body+='<article class="place-item"><small>'+esc(area+' · '+dtlabel+' · '+src)+'</small><h2><a href="'+esc(href)+'">'+esc(title)+'</a></h2>'
             if href in originals:
                 row=originals[href]
-                body+=news.thumbnail_html(row,href)+'<p>'+esc(row.get('abstract') or '')+'</p>'
+                body+=news.thumbnail_html(row,href)+news.category_image_credit(row)+'<p>'+esc(row.get('abstract') or '')+'</p>'
             if href in briefs:body+='<p>'+esc(briefs[href])+'</p>'
             body+='<a class="read-local" href="'+esc(href)+'">'+esc(action)+' ↗</a></article>'
         body+='</div>'

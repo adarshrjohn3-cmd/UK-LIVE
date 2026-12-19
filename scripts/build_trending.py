@@ -49,8 +49,7 @@ def current_headlines(data,now):
         if not (isinstance(story.get("title"),str) and isinstance(story.get("url"),str)):
             continue
         host=urlsplit(story["url"]).hostname
-        if host not in ("www.gov.uk","www.bbc.co.uk","www.bbc.com",
-                        "www.theguardian.com","theguardian.com"):continue
+        if host not in ("www.gov.uk","gov.uk"):continue
         try:
             when=dt.datetime.fromisoformat(story.get("published_at","").replace("Z","+00:00"))
             age=(now-when).total_seconds()/3600

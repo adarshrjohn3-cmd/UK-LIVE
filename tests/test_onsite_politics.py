@@ -8,12 +8,12 @@ from scripts import build_trending
 
 REPORT={
  "title":"Parliament considers a new proposal",
- "source":"BBC News",
+ "source":"GOV.UK / Cabinet Office",
  "category":"Politics",
- "url":"https://www.bbc.co.uk/news/articles/example",
+ "url":"https://www.gov.uk/government/news/example",
  "published_at":"2026-12-14T12:00:00Z",
- "kind":"Publisher headline",
- "note":"Credited headline only; the complete report belongs to its publisher."
+ "kind":"Official government announcement",
+ "note":"Official release."
 }
 
 class UKLiveBriefOwnPoliticalNews(unittest.TestCase):
@@ -30,10 +30,15 @@ class UKLiveBriefOwnPoliticalNews(unittest.TestCase):
     self.assertIn("What we can verify",page)
     self.assertIn("UK Live Brief",page)
     self.assertIn("SOURCE-ATTRIBUTED SUMMARY",page)
-    self.assertIn("BBC News",page)
+    self.assertIn("GOV.UK / Cabinet Office",page)
     self.assertIn('href="'+REPORT["url"]+'"',page)
     self.assertIn('content="noindex,follow"',page)
     self.assertNotIn("further independently verified",page)
+
+ def test_excluded_publisher_link(self):
+    for domain in ("www.bbc.co.uk","www.bbc.com","feeds.bbci.co.uk"):
+        page=news.article(dict(REPORT,url="https://"+domain+"/news/example",source="BBC News"))
+        self.assertNotIn("https://"+domain+"/",page)
 
  def test_trending_links_to_local_file_even_for_attributed_brief(self):
     report=dict(REPORT)
