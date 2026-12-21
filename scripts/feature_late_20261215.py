@@ -1054,7 +1054,7 @@ NEWS_SWEEP_21 = [
     {
         "slug": "uk-ilr-50271-salary-hurdle-academic-researchers-december-2026",
         "category": "Immigration",
-        "title": "Britain’s £50,271 settlement hurdle: universities warn of losing international talent",
+        "title": "The £50,271 ILR shock: researchers could face another five years in limbo",
         "stamp": "2026-12-21T19:02:00Z",
         "abstract": "University leaders are challenging the new Skilled Worker settlement rules before 27 January 2027. Some researchers face a longer wait for permanent residence, with exceptions that depend on the immigration route and occupation.",
         "photo": {
@@ -1109,7 +1109,7 @@ NEWS_SWEEP_21 = [
     {
         "slug": "burnham-christmas-rough-sleeping-5800-offers-december-2026",
         "category": "Politics",
-        "title": "Burnham’s Christmas homelessness pledge: 5,800 offered help, but how many came off the streets?",
+        "title": "Christmas on the streets? Burnham’s 5,800 offers are no guarantee of a home",
         "stamp": "2026-12-21T19:02:00Z",
         "abstract": "The latest official figures show a rise in people receiving offers of help in England. They do not yet prove that everyone sleeping rough will be housed by Christmas.",
         "photo": {
@@ -1160,7 +1160,7 @@ NEWS_SWEEP_21 = [
     {
         "slug": "ukraine-christmas-ceasefire-extension-uncertainty-december-2026",
         "category": "UK News",
-        "title": "Three holiday truces, no lasting peace: Ukraine ceasefire extension remains uncertain",
+        "title": "Christmas ceasefire fears: Ukraine could face renewed fighting after the holiday truces",
         "stamp": "2026-12-21T19:01:00Z",
         "abstract": "Ukraine has announced agreements for three holiday pauses in the war, but Moscow says it is unaware of a formal request to extend them. A durable peace has not been secured.",
         "photo": {
@@ -1211,7 +1211,7 @@ NEWS_SWEEP_21 = [
     {
         "slug": "nhs-62535-ae-twelve-hour-waits-winter-2026",
         "category": "Politics",
-        "title": "NHS winter pressure: 62,535 waits exceeded 12 hours after doctors decided to admit",
+        "title": "NHS winter crisis: 62,535 waits for a hospital bed lasted over 12 hours in November",
         "stamp": "2026-12-21T19:01:00Z",
         "abstract": "Official NHS England figures confirm a sharp increase in November’s long admission delays. Liberal Democrats say the annual record has already been exceeded before December is counted.",
         "photo": {
