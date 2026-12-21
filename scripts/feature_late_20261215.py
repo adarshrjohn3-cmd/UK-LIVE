@@ -772,7 +772,8 @@ def article(story,row):
           '<a href="../categories/'+news.TOPICS[category]+'.html">'+e(category)+'</a></nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e("CHIEF EDITOR’S VIEW · OPINION" if opinion else category.upper())+
           '</span><span>'+day.upper()+' · UK LIVE BRIEF</span></div><h1>'+e(row["title"])+
-          '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · '+day+'</p></header>'+
+          '</h1><p class="article-deck">'+e(row["abstract"])+'</p>'+
+          (chief_editor_byline("../",day) if opinion else '<p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · '+day+'</p>')+'</header>'+
           visual+'<div class="article-layout"><div class="article-body">'+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
           series_links(story)+
@@ -783,6 +784,8 @@ def article(story,row):
             "description":row["abstract"],"datePublished":row["published_at"],"dateModified":row["published_at"],
             "author":{"@type":"Person","name":story["author"]} if story.get("author") else {"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},
             "mainEntityOfPage":href,"image":row["image_url"],"isBasedOn":[u for u,_ in story["sources"]]}
+    if opinion:
+        schema["author"].update({"name":"Adarsh Reni John","jobTitle":"Chief Editor","url":"https://adarshrenijohn.co.uk/","image":HOST+CHIEF_EDITOR_PORTRAIT})
     page=news.template(row["title"],row["abstract"],body,canonical=href,social_image=row["image_url"],article_schema=schema)
     if opinion:
         image=escape(HOST+CHIEF_EDITOR_ASSET,quote=True)
@@ -1111,6 +1114,14 @@ CHIEF_EDITOR = {
     ]
 }
 CHIEF_EDITOR_ASSET = "assets/editorial/chief-editor-ilr-20261221.webp"
+CHIEF_EDITOR_PORTRAIT = "assets/editorial/adarsh-reni-john.webp"
+
+def chief_editor_byline(prefix, day):
+    return ('<div class="chief-editor-byline" style="display:flex;align-items:center;gap:14px;min-width:0;margin:16px 0;text-align:left">'
+            '<img src="'+prefix+CHIEF_EDITOR_PORTRAIT+'" alt="Adarsh Reni John, Chief Editor" width="88" height="88" '
+            'style="display:block;box-sizing:border-box;width:88px;height:88px;max-width:100%;object-fit:cover;object-position:center 30%;border-radius:50%;border:1px solid #d7d0c6;flex:0 0 88px">'
+            '<div style="min-width:0;line-height:1.4"><a href="https://adarshrenijohn.co.uk/" style="font-weight:700;color:inherit;text-decoration:none">Adarsh Reni John</a>'
+            '<span style="display:block;font-size:13px">Chief Editor · '+escape(day)+'</span></div></div>')
 
 def chief_editor_panel(row,prefix=""):
     title=escape(row["title"])
@@ -1118,10 +1129,11 @@ def chief_editor_panel(row,prefix=""):
     return ('<section class="container chief-editor-section newspaper-desks" id="chief-editors-view" aria-labelledby="chief-editor-heading">'
             '<div class="newspaper-desks__heading"><div><span class="section-kicker">OPINION / UK LIVE BRIEF</span>'
             '<h2 id="chief-editor-heading">Chief Editor’s <em>View.</em></h2></div></div>'
-            '<article class="newspaper-desks__card" style="max-width:100%;min-width:0">'
+            '<article class="newspaper-desks__card" style="max-width:100%;min-width:0">'+
+            chief_editor_byline(prefix,"21 December 2026")+
             '<a href="'+href+'"><img src="'+prefix+CHIEF_EDITOR_ASSET+'" alt="Editorial concept showing an anonymous care worker outside a closed door" '
             'width="1440" height="810" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto"></a>'
-            '<p class="section-kicker">EDITORIAL OPINION · ADARSH RENI JOHN · 21 DECEMBER 2026</p>'
+            '<p class="section-kicker">EDITORIAL OPINION</p>'
             '<h3><a href="'+href+'">'+title+'</a></h3><p>'+escape(row["abstract"])+'</p>'
             '<p><a href="'+href+'">READ THE CHIEF EDITOR’S VIEW ↗</a></p>'
             '<p>AI-generated conceptual illustration, not a photograph of an actual refusal.</p></article></section>')
