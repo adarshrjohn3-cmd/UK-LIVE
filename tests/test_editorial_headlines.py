@@ -21,6 +21,7 @@ class HeadlineReviewTests(unittest.TestCase):
     def test_product_warning_requires_named_risk_on_official_source(self):
         row={"title":"Product Recall: Example","abstract":"Product Recall for Example presenting a serious chemical risk.","url":"https://www.gov.uk/product-safety-alerts/example"}
         self.assertEqual(h.safety_headline(row),"Product Recall: Example — serious chemical risk")
+        self.assertIsNone(h.safety_headline(dict(row,title=h.safety_headline(row))))
         self.assertIsNone(h.safety_headline(dict(row,abstract="Product has been withdrawn")))
         self.assertIsNone(h.safety_headline(dict(row,url="https://unknown.example/")))
 
@@ -31,6 +32,7 @@ class HeadlineReviewTests(unittest.TestCase):
         self.assertIn('href="../stories/test.html">New &amp; news',result)
         self.assertIn('href="https://www.gov.uk/stories/test.html">Old &amp; news',result)
         self.assertIn('href="../stories/test.html">Read more',result)
+        self.assertIn("New &amp; news",h.rewrite_links('<h2><a href="stories/test.html">Alternate hero title</a></h2>',changes))
 
     def test_publish_keeps_path_date_and_body(self):
         with tempfile.TemporaryDirectory() as tmp:

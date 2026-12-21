@@ -51,7 +51,8 @@ def safety_headline(row):
     m=re.search(r"\bpresenting (?:a |an )?(serious chemical risk|chemical risk|microbiological risk|serious risk of fire|risk of fire|risk of serious injuries|risk of injuries)\b",summary,re.I)
     if not m:
         return None
-    return title+" — "+m.group(1).lower()
+    suffix=" — "+m.group(1).lower()
+    return None if title.casefold().endswith(suffix.casefold()) else title+suffix
 
 def traffic_headline(row):
     """Do not infer an actual road closure from generic roadworks."""
@@ -107,6 +108,16 @@ def rewrite_links(html,changes):
             return m[1]+escape(new,quote=True)+m[5]
         return m[0]
     html=ANCHOR.sub(anchor,html)
+    # Custom lead/category headings may deliberately use a shorter headline.
+    # Update only a heading containing one local story link, never a body CTA.
+    linked_heading=re.compile(r"(<h[1-6]\b[^>]*>)(\s*<a\b[^>]*>.*?</a\s*>\s*)(</h[1-6]\s*>)",re.I|re.S)
+    def linked(m):
+        link=ANCHOR.fullmatch(m[2].strip())
+        path=local_path(link[3]) if link else ""
+        if path not in changes:
+            return m[0]
+        return m[1]+link[1]+escape(changes[path][1],quote=True)+link[5]+m[3]
+    html=linked_heading.sub(linked,html)
     # Some front-page or category headings are plain text rather than links.
     by_title={normal(old):new for old,new in changes.values()}
     def heading(m):
