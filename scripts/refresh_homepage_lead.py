@@ -17,7 +17,7 @@ def latest_report(rows, site, now=None):
     candidates=[]
     for row in rows:
         path=row.get("article_path","")
-        if row.get("editorial_ready") is not True or row.get("category")=="Traffic" or row.get("opinion") is True:
+        if row.get("editorial_ready") is not True or row.get("category")=="Traffic" or row.get("opinion") is True or not news.allowed_front_source(row.get("url")):
             continue
         if not re.fullmatch(r"stories/[a-z0-9-]+\.html",path) or not (site/path).is_file():
             continue

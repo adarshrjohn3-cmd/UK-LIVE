@@ -38,13 +38,29 @@ class TrendingPageTests(unittest.TestCase):
            "url":"https://untrusted.example/steal","published_at":"2026-12-14T11:00:00Z"}]}
         self.assertEqual(len(trending.current_headlines(rows,NOW)),1)
 
+    def test_trending_rejects_unapproved_sources_and_accepts_only_exact_interview(self):
+        from scripts import build_articles as articles
+        self.assertTrue(articles.allowed_front_source("https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html"))
+        self.assertFalse(articles.allowed_front_source("https://www.aol.com/articles/another-story.html"))
+        self.assertFalse(articles.allowed_front_source("https://www.bbc.co.uk/news/articles/abc"))
+        with tempfile.TemporaryDirectory() as folder:
+            site=Path(folder);(site/"stories").mkdir()
+            (site/"stories/test.html").write_text("<h1>Test</h1>")
+            base={"title":"UK policy report","category":"Politics","source":"UK Live Brief",
+                  "published_at":"2026-12-14T14:00:00Z","article_path":"stories/test.html",
+                  "editorial_ready":True,"abstract":"Source-linked reporting."}
+            for bad in ("https://www.aol.com/articles/another-story.html","https://www.bbc.co.uk/news/articles/abc"):
+                self.assertEqual(trending.select_reports({"items":[dict(base,url=bad)]},[],NOW,site),([],[]))
+            matches,picks=trending.select_reports({"items":[dict(base,url="https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html")]},[],NOW,site)
+            self.assertEqual([row["article_path"] for row in matches+picks],["stories/test.html"])
+
     def test_full_page_links_to_reports_without_search_terms(self):
         with tempfile.TemporaryDirectory() as folder:
             site=Path(folder);(site/"data").mkdir()
             (site/"index.html").write_text(
                 '<main><section class="latest-carousel"></section><section class="container newspaper-desks"></section></main>')
-            story={"title":"UK Parliament debates bill","source":"BBC News",
-                   "category":"Politics","url":"https://www.bbc.co.uk/news/articles/abc",
+            story={"title":"UK Parliament debates bill","source":"UK Parliament",
+                   "category":"Politics","url":"https://www.parliament.uk/business/news/uk-parliament-debates-bill",
                    "published_at":"2026-12-14T11:00:00Z",
                    "article_path":"stories/uk-parliament-debates-bill.html",
                    "editorial_ready":True,"abstract":"Parliament discussed proposed changes."}
@@ -66,7 +82,7 @@ class TrendingPageTests(unittest.TestCase):
             self.assertNotIn("trending-terms",page+home)
             self.assertEqual(json.loads((site/"data/news.json").read_text())["trend_matches"],[story["article_path"]])
             self.assertIn("UK Parliament debates bill",page)
-            self.assertIn("BBC News",page)
+            self.assertIn("UK Parliament",page)
             self.assertIn("politics.html",page)
             self.assertIn('href="../stories/uk-parliament-debates-bill.html"',page)
             self.assertNotIn('href="https://www.bbc.co.uk/news/articles/abc"',page)

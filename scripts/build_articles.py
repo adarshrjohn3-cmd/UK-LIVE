@@ -403,6 +403,19 @@ def photo_src(e,prefix="../"):
     return str(e.get("image_url") or "")
 
 
+# Keep source selection aligned with app.js's front-page allowlist. An original
+# interview available through syndication is approved only at its exact URL.
+FRONT_SOURCE_HOSTS=frozenset(["gov.uk","www.gov.uk","assets.publishing.service.gov.uk","www.ofcom.org.uk","ofcom.org.uk","filmoria.co.uk","www.filmoria.co.uk","legislation.gov.uk","www.legislation.gov.uk","film-news.co.uk","www.film-news.co.uk","tfl.gov.uk","www.tfl.gov.uk","www.ons.gov.uk","ons.gov.uk","ico.org.uk","www.ico.org.uk","www.theguardian.com","theguardian.com","www.parliament.uk","bills.parliament.uk","commonslibrary.parliament.uk","committees.parliament.uk"])
+FRONT_EXACT_SOURCES=frozenset(["https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html"])
+
+def allowed_front_source(url):
+    if not isinstance(url,str):return False
+    try:
+        parsed=urllib.parse.urlsplit(url)
+        return parsed.scheme=="https" and (parsed.hostname in FRONT_SOURCE_HOSTS or url in FRONT_EXACT_SOURCES)
+    except ValueError:
+        return False
+
 def signed_author_html(prefix="../", detail="Chief Editor", name_text="Adarsh Reni John"):
     """The approved real portrait for personally signed editorials/reports only."""
     return ('<div class="chief-editor-byline" style="display:flex;align-items:center;gap:14px;min-width:0;margin:16px 0;text-align:left">'

@@ -73,7 +73,8 @@ def select_reports(data,terms,now,site):
         path=item.get("article_path","")
         if not (item.get("editorial_ready") is True and item.get("category")!="Traffic" and item.get("opinion") is not True
                 and isinstance(path,str) and re.fullmatch(r"stories/[a-z0-9-]+\.html",path)
-                and (site/path).is_file() and item.get("abstract") and item.get("title")):
+                and (site/path).is_file() and item.get("abstract") and item.get("title")
+                and news.allowed_front_source(item.get("url"))):
             continue
         try:
             age=(now-dt.datetime.fromisoformat(item["published_at"].replace("Z","+00:00"))).total_seconds()/3600
