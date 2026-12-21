@@ -1,5 +1,9 @@
 """Late edition: independently written, source-attributed news, 15–16 Dec 2026.
 Fixed publication date; subsequent refreshes must not pretend these stories are new.
+Editorial headline preference: lead with a verified risk, cost, deadline, disruption,
+or consequence for UK readers where the facts support it. Use urgent, specific
+wording; distinguish likely effects from confirmed changes. Never invent a threat,
+misstate eligibility, or force a negative angle on a neutral source.
 """
 import json
 from datetime import date
@@ -832,7 +836,7 @@ PARKING_REPORT = {
 CHRISTMAS_REPORTS = [
     {
         "slug": "christmas-supermarket-price-war-1p-vegetables-turkey-meat-deals-2026",
-        "title": "Christmas supermarket price war: 1p vegetables, £6.87 turkey — where your money goes furthest",
+        "title": "Christmas supermarket price war: 1p veg and £6.87 turkey — the loyalty-card catch that could cost you more",
         "category": "UK News",
         "stamp": "2026-12-21T07:00:00Z",
         "abstract": "Aldi and Morrisons have cut selected vegetables to a penny. We compare the Christmas offers at Aldi, Lidl, Morrisons, Tesco, Asda and Sainsbury’s, including fresh turkey, pork, beef and lamb.",
@@ -919,7 +923,7 @@ CHRISTMAS_REPORTS = [
     },
     {
         "slug": "energy-bills-january-2027-100-payment-council-tax-bands",
-        "title": "Energy bills could rise by 26% in January — will your household get the £100 payment?",
+        "title": "January energy bill shock: 26% price cap rise — who could miss out on the £100 payment?",
         "category": "UK News",
         "stamp": "2026-12-21T06:59:00Z",
         "abstract": "The January energy price cap is set to climb to an annualised £2,166 for a typical dual-fuel direct-debit household. The separate £100 payment has a council tax eligibility test in England.",
@@ -970,7 +974,7 @@ CHRISTMAS_REPORTS = [
     },
     {
         "slug": "christmas-train-disruption-2026-redhill-gatwick-birmingham-paddington",
-        "title": "Christmas rail disruption: check your journey before travelling to Gatwick, Birmingham or Paddington",
+        "title": "Christmas rail disruption warning: closures threaten journeys to Gatwick, Birmingham and Paddington",
         "category": "UK News",
         "stamp": "2026-12-21T06:58:00Z",
         "abstract": "Major engineering work is already disrupting Redhill and Reigate, with Birmingham New Street and London Paddington affected later in the festive period. Here are the key dates.",
