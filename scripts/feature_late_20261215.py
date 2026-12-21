@@ -685,6 +685,8 @@ MEDIA_REPORT = {
 }
 
 def make_row(story,site):
+    if story is CHIEF_EDITOR:
+        return dict(title=story["title"],category=story["category"],source="UK Live Brief",url=story["sources"][0][0],article_path="stories/"+story["slug"]+".html",published_at=story["stamp"],abstract=story["abstract"],brief=story["abstract"],editorial_ready=True,kind="Chief Editor’s View · Opinion",opinion=True,byline=story["author"],image_url=HOST+CHIEF_EDITOR_ASSET,image_local=CHIEF_EDITOR_ASSET,image_alt="AI-generated conceptual illustration of a care worker outside a closed door",image_credit="UK Live Brief",image_license="Original AI-generated editorial illustration")
     photo=dict(story.get("photo") or FALLBACK_PHOTOS[story["category"]])
     local="assets/news-photos/"+identifier(photo["image_url"])+".webp"
     if (site/local).is_file():
@@ -764,22 +766,27 @@ def article(story,row):
     category=row["category"]
     href=HOST+row["article_path"]
     day=date.fromisoformat(row["published_at"][:10]).strftime("%d %B %Y")
+    opinion=story is CHIEF_EDITOR
+    visual=('<figure class="article-figure"><img src="../'+CHIEF_EDITOR_ASSET+'" alt="Conceptual image of an anonymous care worker outside a closed door" style="width:100%;height:auto;object-fit:contain" width="1440" height="810"><figcaption>UK Live Brief · AI-generated conceptual illustration. Not a photograph of an actual refusal.</figcaption></figure>' if opinion else news.photo_html(row))
     body=('<div class="container'+(' ilr-deadline-story' if story.get("eligibility_table") else '')+'"><nav class="story-breadcrumb"><a href="../">Home</a> › '
           '<a href="../categories/'+news.TOPICS[category]+'.html">'+e(category)+'</a></nav>'
-          '<header class="article-header"><div class="article-meta"><span>'+e(category.upper())+
+          '<header class="article-header"><div class="article-meta"><span>'+e("CHIEF EDITOR’S VIEW · OPINION" if opinion else category.upper())+
           '</span><span>'+day.upper()+' · UK LIVE BRIEF</span></div><h1>'+e(row["title"])+
           '</h1><p class="article-deck">'+e(row["abstract"])+'</p><p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · '+day+'</p></header>'+
-          news.photo_html(row)+'<div class="article-layout"><div class="article-body">'+
+          visual+'<div class="article-layout"><div class="article-body">'+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
           series_links(story)+
           '<h2>Sources and verification</h2><ul>'+
           ''.join('<li><a href="'+e(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for u,label in story["sources"])+
           '</ul><p>Source-based reporting, checked on '+day+'. For corrections, contact our <a href="../contact.html">newsroom</a>.</p></div></div>'+eligibility_table(story)+'</div>')
-    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":row["title"],
+    schema={"@context":"https://schema.org","@type":"OpinionNewsArticle" if opinion else "NewsArticle","headline":row["title"],
             "description":row["abstract"],"datePublished":row["published_at"],"dateModified":row["published_at"],
             "author":{"@type":"Person","name":story["author"]} if story.get("author") else {"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},
             "mainEntityOfPage":href,"image":row["image_url"],"isBasedOn":[u for u,_ in story["sources"]]}
     page=news.template(row["title"],row["abstract"],body,canonical=href,social_image=row["image_url"],article_schema=schema)
+    if opinion:
+        image=escape(HOST+CHIEF_EDITOR_ASSET,quote=True)
+        page=page.replace('<meta name="twitter:card" content="summary">','<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="'+image+'"><meta name="twitter:image" content="'+image+'">',1)
     if story.get("eligibility_table"):
         page=page.replace("</head>","<style>"+ILR_LAYOUT_CSS+"</style></head>",1)
     return page
@@ -1030,10 +1037,100 @@ CHRISTMAS_REPORTS = [
     }
 ]
 
+
+CHIEF_EDITOR = {
+    "slug": "chief-editors-view-ilr-care-workers-215-salary-trap",
+    "title": "Is Britain scamming its care workers? The £215.50 five-year ILR salary trap",
+    "category": "Immigration",
+    "stamp": "2026-12-21T08:39:00Z",
+    "author": "Adarsh Reni John, Chief Editor",
+    "abstract": "Editorial opinion: a £215.50 illustrative salary shortfall, a rolling twelve-month earnings requirement and a one-off settlement deadline raise difficult questions about whether the five-year protection is fair.",
+    "sections": [
+        [
+            "Five years of work. Five more years of uncertainty?",
+            "They have worked, paid taxes and cared for some of Britain’s most vulnerable people. For eligible overseas care workers who have built their lives around five-year settlement, the new rules raise an uncomfortable question: what is the value of a pathway if its salary and timing conditions make it difficult to use? This is my criticism of the policy’s practical fairness, not an accusation of established fraud."
+        ],
+        [
+            "The £215.50 shortfall",
+            "At 37.5 paid hours a week for 52 weeks, £12.21 an hour produces £23,809.50 gross; £12.71 produces £24,784.50. The latter is £215.50 below £25,000. Reaching £25,000 at those hours requires about £12.8205 an hour, or £12.83 when rounded up to a whole penny. This is an illustrative wage calculation, not evidence that a specific sponsored employee is lawfully paid at that rate. Current sponsorship guidance already requires at least £25,000 annually and £12.82 hourly for the relevant Health and Care visa sponsorship; some earlier grants were made under different thresholds."
+        ],
+        [
+            "The April pay rise may come too late",
+            "The government has announced £13.21 per hour for workers aged 21 and above from 1 April 2027. At 37.5 paid hours that annualises to £25,759.50. But the earnings test looks backwards: a hypothetical 52-week period made up of 44 weeks at £12.71 and eight weeks at £13.21 produces only £24,934.50. A worker may have a qualifying current salary yet fall £65.50 short on the historical calculation. A full year at the announced new rate clears the £25,000 general amount at these hours, so it would be inaccurate to claim that everyone reaching five years in 2027 or 2028 will fail. Occupation-specific going rates and other requirements still apply."
+        ],
+        [
+            "Two separate salary tests",
+            "HC 791, due to take effect on 27 January 2027, provides transitional five-year access for specified care workers and senior care workers who meet the conditions in SW 21.2, including the pre-12 May 2025 application requirement and qualifying work history. Under SW 23A.3 Row A, they must meet both the applicable salary and going-rate requirements AND show £25,000 of qualifying earnings from sponsored work in the preceding 12 months. The rules contain adjustments for specified unpaid or reduced-pay absences, including eligible maternity or sickness circumstances."
+        ],
+        [
+            "Can extra work rescue the application?",
+            "The rules cross-reference SW 14.2, which excludes fluctuating non-guaranteed pay, overtime, bonus and additional shift pay from the calculation. A night premium is therefore not a reliable solution, nor is income from unrelated supplementary work. A genuine increase in qualifying contractual basic pay is a different matter; check the precise pay arrangement with a qualified immigration adviser. The frustration is that a worker may have served extra hours without being able to count the extra pay in the relevant test."
+        ],
+        [
+            "The 28-day window — and the exceptions",
+            "For applicants subject to the one-time opportunity, SW 19.2(e) normally requires application within 28 days after completing five qualifying years. An important exception applies when the fifth anniversary falls within the permission held on 27 January 2027, or the applicant has already completed five years on that date: the applicable permission’s expiry date can instead be the deadline. Missing the applicable period, or a refusal of a Skilled Worker settlement application made on or after 27 January 2027, can prevent another application on this one-off pathway. Eligible transitional workers who lose that opportunity may have to complete ten qualifying years. Review or other legal remedies depend on individual circumstances; do not assume that every refusal is unchallengeable."
+        ],
+        [
+            "What the government has not answered",
+            "The Home Office says the earnings check is intended to demonstrate sustained contribution and genuine sponsored employment. I want to know how many workers on transitional arrangements are expected to meet the salary and historical earnings tests within their actual application period. What proportion could be excluded because of their pay history or employer circumstances? No verified data supports a claim that 90% will fail, or that any particular percentage will be refused. The government should publish the evidence, including how the risk differs across the 2027 and 2028 cohorts."
+        ],
+        [
+            "The Chief Editor’s view",
+            "Britain should measure five years of dedication with a system that is predictable, transparent and realistically achievable. A pay rise should not become a promise that arrives only after the clock has run out. Where employers control pay and hours, workers should not be left carrying all the consequences of changing eligibility rules. I call for a clear assessment of the affected workforce, a realistic opportunity for workers to correct a shortfall and fair transitional protections. The question is not whether everybody will fail; it is whether the government has made five-year settlement genuinely accessible to those it says it is protecting."
+        ],
+        [
+            "Important information for readers",
+            "This is commentary, not a finding of fraud or individual immigration advice. The example assumes 37.5 paid hours weekly for 52 weeks and the 2026 hourly minimum throughout; real qualifying pay and deadlines differ. Check your personal permission expiry, occupation code and pay history, and consult an appropriately regulated immigration adviser before submitting or delaying any settlement application."
+        ]
+    ],
+    "sources": [
+        [
+            "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible",
+            "Home Office explanatory memorandum, paragraphs 5.7–5.14"
+        ],
+        [
+            "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026-accessible",
+            "HC 791 — SW 19.2(e), SW 21.2 and SW 23A.3–23A.7"
+        ],
+        [
+            "https://www.gov.uk/national-minimum-wage-rates",
+            "Government National Minimum Wage and National Living Wage rates"
+        ],
+        [
+            "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker",
+            "Appendix Skilled Worker — SW 14.1 and SW 14.2"
+        ],
+        [
+            "https://www.gov.uk/government/publications/sponsor-a-skilled-worker/workers-and-temporary-workers-sponsor-a-skilled-worker-accessible",
+            "Home Office sponsorship guidance — SK4.38"
+        ],
+        [
+            "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-590-14-march-2024/statement-of-changes-to-the-immigration-rules-hc-590-14-march-2024-accessible-version",
+            "2024 Immigration Rules — historical salary thresholds"
+        ]
+    ]
+}
+CHIEF_EDITOR_ASSET = "assets/editorial/chief-editor-ilr-20261221.webp"
+
+def chief_editor_panel(row,prefix=""):
+    title=escape(row["title"])
+    href=prefix+escape(row["article_path"],quote=True)
+    return ('<section class="container newspaper-desks" id="chief-editors-view" aria-labelledby="chief-editor-heading">'
+            '<div class="newspaper-desks__heading"><div><span class="section-kicker">OPINION / UK LIVE BRIEF</span>'
+            '<h2 id="chief-editor-heading">Chief Editor’s <em>View.</em></h2></div></div>'
+            '<article class="newspaper-desks__card" style="max-width:100%;min-width:0">'
+            '<a href="'+href+'"><img src="'+prefix+CHIEF_EDITOR_ASSET+'" alt="Editorial concept showing an anonymous care worker outside a closed door" '
+            'width="1440" height="810" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto"></a>'
+            '<p class="section-kicker">EDITORIAL OPINION · ADARSH RENI JOHN · 21 DECEMBER 2026</p>'
+            '<h3><a href="'+href+'">'+title+'</a></h3><p>'+escape(row["abstract"])+'</p>'
+            '<p><a href="'+href+'">READ THE CHIEF EDITOR’S VIEW ↗</a></p>'
+            '<p>AI-generated conceptual illustration, not a photograph of an actual refusal.</p></article></section>')
+
+
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[*CHRISTMAS_REPORTS,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
+    reports=[*CHRISTMAS_REPORTS,CHIEF_EDITOR,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
     # Cache the verified subject photographs for this edition; preserve remote attribution on failure.
     try:
@@ -1066,7 +1163,7 @@ def publish(site=SITE):
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(article(story,row),encoding="utf-8")
     paths={r["article_path"] for r in rows}
-    sources={r["url"].rstrip("/") for r in rows}
+    sources={r["url"].rstrip("/") for r in rows if not r.get("opinion")}
     # Preserve existing article paths in the feed; avoid removing prior reports.
     data["items"]=rows+[r for r in data.get("items",[]) if r.get("article_path") not in paths and str(r.get("url","")).rstrip("/") not in sources]
     feed.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -1077,6 +1174,7 @@ def publish(site=SITE):
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
     christmas,rows=rows[:len(CHRISTMAS_REPORTS)],rows[len(CHRISTMAS_REPORTS):]
+    chief,rows=rows[0],rows[1:]
     parking,rows=rows[0],rows[1:]
     series,rows=rows[:len(BRITAIN)],rows[len(BRITAIN):]
     care,rows=rows[0],rows[1:]
@@ -1098,6 +1196,11 @@ def publish(site=SITE):
         marker='<section class="container category-results"'
         if item["article_path"] not in category_html:
             category_path.write_text(category_html.replace(marker,cards([item],"../",date.fromisoformat(item["published_at"][:10]).strftime("%d %B"))+"\n"+marker,1),encoding="utf-8")
+    opinion_category=site/"categories"/(news.TOPICS[chief["category"]]+".html")
+    opinion_html=opinion_category.read_text(encoding="utf-8")
+    opinion_marker='<section class="container category-results"'
+    if 'id="chief-editors-view"' not in opinion_html and opinion_marker in opinion_html:
+        opinion_category.write_text(opinion_html.replace(opinion_marker,chief_editor_panel(chief,"../")+"\n"+opinion_marker,1),encoding="utf-8")
     media,rows=rows[0],rows[1:]
     category_page=site/"categories"/(news.TOPICS[media["category"]]+".html")
     category_html=category_page.read_text(encoding="utf-8")
@@ -1108,6 +1211,11 @@ def publish(site=SITE):
     # Retain the existing public-interest investigation, but keep the morning
     # edition visible even before JS hydrates. Never duplicate the daily panel.
     html=home.read_text(encoding="utf-8")
+    chief_marker='<section class="container newspaper-desks" id="news-desks"'
+    if chief_marker in html and 'id="chief-editors-view"' not in html:
+        html=html.replace(chief_marker,chief_editor_panel(chief)+"\n"+chief_marker,1)
+        html=html.replace('<a href="./#latest">LATEST REPORTS</a>','<a href="./#chief-editors-view">CHIEF EDITOR’S VIEW</a><a href="./#latest">LATEST REPORTS</a>',1)
+        home.write_text(html,encoding="utf-8")
     marker='<section class="container evening-edition newspaper-desks"' if 'aria-label="15 December evening edition"' in html else '<section class="container newspaper-desks" id="news-desks"'
     if marker in html and 'aria-label="15 December late edition"' not in html:
         home.write_text(html.replace(marker,series_panel(series,"")+cards([care],"","18 December")+cards(new_rows,"","17 December")+cards(rows,"")+"\n"+marker,1),encoding="utf-8")

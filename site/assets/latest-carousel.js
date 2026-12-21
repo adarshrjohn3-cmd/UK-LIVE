@@ -33,7 +33,7 @@
     return node;
   };
   const safeLocal=(path)=>typeof path==='string'&&/^stories\/[a-z0-9-]+\.html$/.test(path);
-  const valid=(item)=>item&&item.editorial_ready===true&&safeLocal(item.article_path)&&
+  const valid=(item)=>item&&item.editorial_ready===true&&item.opinion!==true&&safeLocal(item.article_path)&&
     typeof item.title==='string'&&item.title.length>6&&
     typeof item.published_at==='string'&&Number.isFinite(Date.parse(item.published_at))&&
     typeof item.category==='string'&&Object.hasOwn(editorial,item.category);

@@ -71,7 +71,7 @@ def select_reports(data,terms,now,site):
     seen=set()
     for item in data.get("items",[]):
         path=item.get("article_path","")
-        if not (item.get("editorial_ready") is True and item.get("category")!="Traffic"
+        if not (item.get("editorial_ready") is True and item.get("category")!="Traffic" and item.get("opinion") is not True
                 and isinstance(path,str) and re.fullmatch(r"stories/[a-z0-9-]+\.html",path)
                 and (site/path).is_file() and item.get("abstract") and item.get("title")):
             continue

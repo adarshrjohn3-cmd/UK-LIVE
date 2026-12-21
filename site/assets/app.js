@@ -72,6 +72,9 @@ function attachPhoto(img,story){
   }
 }
 function storyPhotograph(story){
+  if(story.opinion===true && story.image_local==='assets/editorial/chief-editor-ilr-20261221.webp'){
+    const figure=make('figure',undefined,'story-photo');const image=make('img');image.src=story.image_local;image.alt=story.image_alt||'AI-generated editorial illustration';image.loading='lazy';figure.append(image,make('figcaption','AI-generated conceptual illustration · Editorial opinion','story-photo__credit'));return figure;
+  }
   if(!validPhoto(story))return null;
   const figure=make('figure',undefined,'story-photo');
   const image=make('img');
@@ -125,7 +128,7 @@ function filteredArticles() {
     (item.title.toLowerCase().includes(searchTerm) || item.source.toLowerCase().includes(searchTerm) || (item.abstract||'').toLowerCase().includes(searchTerm)));
   if(category==='All') items=removeBusinessDuplicates(items.filter(x=>x.editorial_ready===true));
   if(category !== 'All' || searchTerm) return items;
-  items=items.filter(available);
+  items=items.filter(x=>x.opinion!==true&&available(x));
   const grouped=['UK News','Politics','Immigration','Business','Rule Changes','Entertainment','Traffic'];
   const groups=grouped.map(c=>items.filter(x=>x.category===c));
   const out=[];let more=true;
@@ -135,7 +138,7 @@ function filteredArticles() {
 function renderCard(item, i) {
   const card = make('article', undefined, 'story-card');
   const meta = make('div', undefined, 'story-card__meta');
-  meta.append(make('span', item.category.toUpperCase(), 'story-card__category'),
+  meta.append(make('span', item.opinion===true?'CHIEF EDITOR’S VIEW · OPINION':item.category.toUpperCase(), 'story-card__category'),
               make('span', readableDate(item.published_at), 'story-card__date'));
   card.append(meta);
   const photo=storyPhotograph(item);
@@ -277,7 +280,7 @@ function headlineThumb(item){
   return thumb;
 }
 function isFeatureCandidate(item) {
-  return item.editorial_ready===true && item.category!=='Traffic' &&
+  return item.editorial_ready===true && item.opinion!==true && item.category!=='Traffic' &&
     !/^(Guidance:|Policy paper:|Form:|Collection:|Register of licensed sponsors|Immigration Rules$|HMRC manuals$)/i.test(item.title) &&
     !/\/\d{4}\/\d{4}$/.test(item.title);
 }
