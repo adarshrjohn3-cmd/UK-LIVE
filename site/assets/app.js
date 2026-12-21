@@ -72,7 +72,7 @@ function attachPhoto(img,story){
   }
 }
 function storyPhotograph(story){
-  if(story.opinion===true && story.image_local==='assets/editorial/chief-editor-ilr-20261221.webp'){
+  if(story.opinion===true && story.image_local==='assets/editorial/chief-editor-ilr-one-pound-20261221.webp'){
     const figure=make('figure',undefined,'story-photo');const image=make('img');image.src=story.image_local;image.alt=story.image_alt||'AI-generated editorial illustration';image.loading='lazy';figure.append(image,make('figcaption','AI-generated conceptual illustration · Editorial opinion','story-photo__credit'));return figure;
   }
   if(!validPhoto(story))return null;

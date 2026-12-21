@@ -465,7 +465,7 @@ CARE_REPORT = {
     "category": "Immigration",
     "stamp": "2026-12-18T07:11:07Z",
     "title": "Enough to pay British taxes, but not enough to settle?",
-    "abstract": "UK ILR 2027: How the £25,000 earnings test could turn five years into ten for some care workers. Overtime and night premiums can push gross pay above £31,000 and still leave a shortfall.",
+    "abstract": "UK ILR 2027: Even a £1 shortfall against the £25,000 earnings test could jeopardise five-year settlement for eligible care workers. Overtime and night premiums may still leave qualifying pay below the threshold.",
     "sources": [
         [
             "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible",
@@ -1043,18 +1043,22 @@ CHRISTMAS_REPORTS = [
 
 CHIEF_EDITOR = {
     "slug": "chief-editors-view-ilr-care-workers-215-salary-trap",
-    "title": "Is Britain scamming its care workers? The £215.50 five-year ILR salary trap",
+    "title": "Is Britain scamming its care workers? The £1 ILR salary trap that could cost five more years",
     "category": "Immigration",
     "stamp": "2026-12-21T08:39:00Z",
     "author": "Adarsh Reni John, Chief Editor",
-    "abstract": "Editorial opinion: a £215.50 illustrative salary shortfall, a rolling twelve-month earnings requirement and a one-off settlement deadline raise difficult questions about whether the five-year protection is fair.",
+    "abstract": "Editorial opinion: earning £24,999 instead of £25,000 could mean missing an earnings requirement by just £1. With a one-off settlement window, some care workers risk losing their five-year route.",
     "sections": [
         [
             "Five years of work. Five more years of uncertainty?",
             "They have worked, paid taxes and cared for some of Britain’s most vulnerable people. For eligible overseas care workers who have built their lives around five-year settlement, the new rules raise an uncomfortable question: what is the value of a pathway if its salary and timing conditions make it difficult to use? This is my criticism of the policy’s practical fairness, not an accusation of established fraud."
         ],
         [
-            "The £215.50 shortfall",
+            "The £1 salary trap: how one pound could put five years at risk",
+            "At £12.82 per hour for 37.5 paid hours a week over 52 weeks (1,950 hours), actual qualifying basic earnings would be £24,999 — exactly £1 below the £25,000 threshold. At £12.83, the same hours would produce £25,018.50. A payslip showing £12.82 as a rounded equivalent of a guaranteed £25,000 annual salary is not proof of a shortfall. The danger is where actual eligible earnings fall short and the applicant cannot meet the requirement within the applicable one-off window. Being £1 short does not by itself automatically extend settlement by five years; a missed deadline or refusal could close the route, subject to the rules and individual circumstances."
+        ],
+        [
+            "The wider pay gap: a £215.50 example",
             "At 37.5 paid hours a week for 52 weeks, £12.21 an hour produces £23,809.50 gross; £12.71 produces £24,784.50. The latter is £215.50 below £25,000. Reaching £25,000 at those hours requires about £12.8205 an hour, or £12.83 when rounded up to a whole penny. This is an illustrative wage calculation, not evidence that a specific sponsored employee is lawfully paid at that rate. Current sponsorship guidance already requires at least £25,000 annually and £12.82 hourly for the relevant Health and Care visa sponsorship; some earlier grants were made under different thresholds."
         ],
         [
@@ -1083,7 +1087,7 @@ CHIEF_EDITOR = {
         ],
         [
             "Important information for readers",
-            "This is commentary, not a finding of fraud or individual immigration advice. The example assumes 37.5 paid hours weekly for 52 weeks and the 2026 hourly minimum throughout; real qualifying pay and deadlines differ. Check your personal permission expiry, occupation code and pay history, and consult an appropriately regulated immigration adviser before submitting or delaying any settlement application."
+            "This is commentary, not a finding of fraud or individual immigration advice. The £1 example assumes actual eligible basic pay of £12.82 per hour over 1,950 paid hours; the separate £215.50 example uses the 2026 hourly minimum throughout. Real qualifying pay and deadlines differ. Check your personal permission expiry, occupation code and pay history, and consult an appropriately regulated immigration adviser before submitting or delaying any settlement application."
         ]
     ],
     "sources": [
@@ -1113,7 +1117,7 @@ CHIEF_EDITOR = {
         ]
     ]
 }
-CHIEF_EDITOR_ASSET = "assets/editorial/chief-editor-ilr-20261221.webp"
+CHIEF_EDITOR_ASSET = "assets/editorial/chief-editor-ilr-one-pound-20261221.webp"
 CHIEF_EDITOR_PORTRAIT = "assets/editorial/adarsh-reni-john.webp"
 
 def chief_editor_byline(prefix, day):
