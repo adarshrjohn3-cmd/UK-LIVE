@@ -41,6 +41,8 @@ class TrendingPageTests(unittest.TestCase):
     def test_trending_rejects_unapproved_sources_and_accepts_only_exact_interview(self):
         from scripts import build_articles as articles
         self.assertTrue(articles.allowed_front_source("https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html"))
+        self.assertTrue(articles.allowed_front_source("https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/"))
+        self.assertFalse(articles.allowed_front_source("https://www.wiltshire.police.uk/unverified-path/"))
         self.assertFalse(articles.allowed_front_source("https://www.aol.com/articles/another-story.html"))
         self.assertFalse(articles.allowed_front_source("https://www.bbc.co.uk/news/articles/abc"))
         with tempfile.TemporaryDirectory() as folder:

@@ -12,7 +12,7 @@ let feedLoaded = false;
 
 const byId = id => document.getElementById(id);
 function safeSource(url) {
-  try { const parsed = new URL(url); return parsed.protocol === 'https:' && (ACCEPTED_HOSTS.has(parsed.hostname) || parsed.href === 'https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html'); }
+  try { const parsed = new URL(url); return parsed.protocol === 'https:' && (ACCEPTED_HOSTS.has(parsed.hostname) || parsed.href === 'https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html' || parsed.href === 'https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/'); }
   catch { return false; }
 }
 function readableDate(value, long = false) {

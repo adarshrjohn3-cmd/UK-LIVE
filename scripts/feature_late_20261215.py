@@ -771,6 +771,8 @@ def article(story,row):
     day=date.fromisoformat(row["published_at"][:10]).strftime("%d %B %Y")
     opinion=story is CHIEF_EDITOR
     visual=('<figure class="article-figure"><img src="../'+CHIEF_EDITOR_ASSET+'" alt="Conceptual image of an anonymous care worker outside a closed door" style="width:100%;height:auto;object-fit:contain" width="1440" height="810"><figcaption>UK Live Brief · AI-generated conceptual illustration. Not a photograph of an actual refusal.</figcaption></figure>' if opinion else news.photo_html(row))
+    if story is YOUNG_REPORT:
+        visual=visual.replace('</figcaption>',' · Archive photograph, May 2022; resized for the web and may be cropped in previews. The reused image is licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>.</figcaption>',1)
     if story is REFORM_REPORT:
         visual=visual.replace('</figcaption>',' · Official archive portrait (2024), resized for web; homepage and thumbnail display may crop it. <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer" target="_blank">CC BY 3.0 licence</a>.</figcaption>',1)
     body=('<div class="container'+(' ilr-deadline-story' if story.get("eligibility_table") else '')+'"><nav class="story-breadcrumb"><a href="../">Home</a> › '
@@ -1046,6 +1048,70 @@ CHRISTMAS_REPORTS = [
 ]
 
 
+YOUNG_REPORT = {
+    "slug": "philip-young-life-sentence-24-year-minimum-december-2026",
+    "category": "UK News",
+    "title": "13 years of betrayal: Philip Young jailed for life for drugging and raping his wife",
+    "stamp": "2026-12-21T17:00:00Z",
+    "abstract": "The former husband of Joanne Young must serve at least 24 years after a life sentence at Winchester Crown Court. The case exposes prolonged sexual abuse within a marriage and the importance of consent.",
+    "photo": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Winchester_Crown_Court_from_Castle_Avenue_-_geograph.org.uk_-_7411342.jpg/960px-Winchester_Crown_Court_from_Castle_Avenue_-_geograph.org.uk_-_7411342.jpg",
+        "image_source": "https://commons.wikimedia.org/wiki/File:Winchester_Crown_Court_from_Castle_Avenue_-_geograph.org.uk_-_7411342.jpg",
+        "image_credit": "Winchester Crown Court from Castle Avenue by Oscar Taylor / Geograph (2022; resized)",
+        "image_license": "CC BY-SA 2.0",
+        "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "image_alt": "Winchester Crown Court viewed from Castle Avenue, archive photograph taken in May 2022, not the sentencing hearing"
+    },
+    "sources": [
+        [
+            "https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/",
+            "Wiltshire Police: official investigation and November 2026 conviction announcement"
+        ],
+        [
+            "https://www.cps.gov.uk/wessex/news/four-men-convicted-sexual-offences-against-joanne-young-legal-first-after-claiming-they",
+            "Crown Prosecution Service: convictions and the legal issue of consent, 19 November 2026"
+        ],
+        [
+            "https://www.reuters.com/legal/litigation/uk-man-pelicot-type-rape-case-presented-himself-perfect-husband-court-hears-2026-12-21/",
+            "Reuters: reporting from Winchester on the life sentence, 21 December 2026"
+        ],
+        [
+            "https://apnews.com/article/9d716f98d2a652986fb667d054e9fc7a",
+            "Associated Press: independent confirmation of the sentence, 21 December 2026"
+        ],
+        [
+            "https://www.gov.uk/leaving-prison/when-someone-can-leave-prison",
+            "GOV.UK: release arrangements and parole for life sentences"
+        ],
+        [
+            "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+            "NHS: confidential help after rape and sexual assault"
+        ]
+    ],
+    "sections": [
+        [
+            "A life sentence, not a fixed 24-year jail term",
+            "Philip Young, 50, received a life sentence at Winchester Crown Court on Monday, 21 December 2026, for offences including rape and sexual abuse of his former wife. Reuters and Associated Press reported that Mr Justice Saini set a minimum term of 24 years. Young cannot expect automatic release after that period; any eventual release would depend on a parole decision assessing public safety."
+        ],
+        [
+            "The abuse hidden behind a marriage",
+            "Wiltshire Police says Young admitted 56 offences in total. The investigation established that he had repeatedly sexually abused his wife, including while she was incapacitated, and arranged for other men to commit sexual offences against her. The abuse extended over more than 13 years. Joanne Young chose to waive her legal anonymity. Her choice to speak publicly does not lessen her right to privacy."
+        ],
+        [
+            "Four other men sentenced; one sentence remains due",
+            "The CPS confirmed four further men were convicted following a jury trial in November; a fifth had already admitted sexual offences. According to Reuters, four of those five men received prison terms of nine to 14 years on Monday. The remaining defendant, Mohammed Hassan, is due to be sentenced on Tuesday, 22 December. That sentence has not yet been imposed."
+        ],
+        [
+            "Why consent cannot be given by a partner",
+            "The prosecution said the other defendants could not substitute a husband's assurances for establishing whether the woman herself was consenting. Consent must be a person's own free choice. Marriage is not consent, and someone who is unconscious cannot give consent. The CPS described the convictions as an unprecedented case in England involving a jury finding multiple defendants guilty in an organised drug-facilitated sexual assault case."
+        ],
+        [
+            "Where survivors can find support",
+            "The responsibility for sexual abuse rests with the offender, never the survivor. Anyone affected by rape or sexual assault can seek confidential care and emotional support through an NHS sexual assault referral centre, including without first reporting to police. The NHS guidance linked below explains how to access support. Call 999 if you are in immediate danger."
+        ]
+    ]
+}
+
 REFORM_REPORT = {
     "slug": "reform-uk-farage-five-country-visa-ban-december-2026",
     "category": "Politics",
@@ -1219,14 +1285,14 @@ def chief_editor_panel(row,prefix=""):
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[REFORM_REPORT,*CHRISTMAS_REPORTS,CHIEF_EDITOR,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
+    reports=[YOUNG_REPORT,REFORM_REPORT,*CHRISTMAS_REPORTS,CHIEF_EDITOR,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
     # Cache the verified subject photographs for this edition; preserve remote attribution on failure.
     try:
         from .cache_news_photos import download_photo
     except ImportError:
         from cache_news_photos import download_photo
-    for row in rows[:1+len(CHRISTMAS_REPORTS)]:
+    for row in rows[:2+len(CHRISTMAS_REPORTS)]:
         try:
             _,local=download_photo(row["image_url"])
             if (site/local).is_file():
@@ -1262,6 +1328,7 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    young,rows=rows[0],rows[1:]
     reform,rows=rows[0],rows[1:]
     christmas,rows=rows[:len(CHRISTMAS_REPORTS)],rows[len(CHRISTMAS_REPORTS):]
     chief,rows=rows[0],rows[1:]
@@ -1286,6 +1353,16 @@ def publish(site=SITE):
         marker='<section class="container category-results"'
         if item["article_path"] not in category_html:
             category_path.write_text(category_html.replace(marker,cards([item],"../",date.fromisoformat(item["published_at"][:10]).strftime("%d %B"))+"\n"+marker,1),encoding="utf-8")
+    # The newest crime report is a single canonical article with a credited court photo.
+    young_category=site/"categories"/(news.TOPICS[young["category"]]+".html")
+    young_html=young_category.read_text(encoding="utf-8")
+    young_marker='<section class="container category-results"'
+    if young["article_path"] not in young_html and young_marker in young_html:
+        href="../"+young["article_path"]
+        panel=('<section class="container newspaper-desks" aria-label="Latest UK crime report"><div class="newspaper-desks__heading"><div><span class="section-kicker">UK NEWS</span><h2>Latest <em>report.</em></h2></div></div>'
+               '<article class="newspaper-desks__card" style="max-width:100%;min-width:0"><a href="'+escape(href,quote=True)+'"><img src="'+escape(news.photo_src(young,"../"),quote=True)+'" alt="'+escape(young["image_alt"],quote=True)+'" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto"></a>'
+               '<h3><a href="'+escape(href,quote=True)+'">'+escape(young["title"])+'</a></h3><p>'+escape(young["abstract"])+'</p>'+news.category_image_credit(young)+'</article></section>')
+        young_category.write_text(young_html.replace(young_marker,panel+"\n"+young_marker,1),encoding="utf-8")
     # One canonical report, accessible from both relevant desks; never duplicate the news feed row.
     for topic in ("politics","immigration"):
         category_path=site/"categories"/(topic+".html")
