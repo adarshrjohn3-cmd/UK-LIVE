@@ -1645,7 +1645,7 @@ def publish(site=SITE):
         html=home.read_text(encoding="utf-8")
         front_marker='<section class="latest-carousel" id="latest-carousel"'
         if front_marker in html and 'id="newsroom-sweep-21"' not in html:
-            panel='<section class="container newspaper-desks" id="newsroom-sweep-21" aria-label="Latest newsroom reports"><div class="newspaper-desks__heading"><div><span class="section-kicker">21 DECEMBER 2026</span><h2>From the <em>newsroom.</em></h2></div></div><div class="newspaper-desks__grid">'
+            panel='<section class="container fresh-newsroom newspaper-desks" id="newsroom-sweep-21" aria-label="Latest newsroom reports"><div class="newspaper-desks__heading"><div><span class="section-kicker">21 DECEMBER 2026</span><h2>From the <em>newsroom.</em></h2></div></div><div class="newspaper-desks__grid">'
             for item in sweep:
                 href=item["article_path"]
                 panel+=('<article class="newspaper-desks__card" style="max-width:100%;min-width:0"><a href="'+escape(href,quote=True)+'"><img src="'+escape(news.photo_src(item,""),quote=True)+'" alt="'+escape(item["image_alt"],quote=True)+'" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto"></a>'
