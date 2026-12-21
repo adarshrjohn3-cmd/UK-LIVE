@@ -1643,7 +1643,9 @@ def publish(site=SITE):
     # is no longer fresh. Keep the existing automatic latest and trending feeds.
     if date.today() <= date(2026,12,23):
         html=home.read_text(encoding="utf-8")
-        front_marker='<section class="latest-carousel" id="latest-carousel"'
+        front_marker='<section class="container chief-editor-section newspaper-desks" id="chief-editors-view"'
+        if front_marker not in html:
+            front_marker='<section class="container newspaper-desks" id="news-desks"'
         if front_marker in html and 'id="newsroom-sweep-21"' not in html:
             panel='<section class="container fresh-newsroom newspaper-desks" id="newsroom-sweep-21" aria-label="Latest newsroom reports"><div class="newspaper-desks__heading"><div><span class="section-kicker">21 DECEMBER 2026</span><h2>From the <em>newsroom.</em></h2></div></div><div class="newspaper-desks__grid">'
             for item in sweep:
