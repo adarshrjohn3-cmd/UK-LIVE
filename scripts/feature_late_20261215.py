@@ -681,7 +681,7 @@ MEDIA_REPORT = {
 }
 
 def make_row(story,site):
-    photo=dict(FALLBACK_PHOTOS[story["category"]])
+    photo=dict(story.get("photo") or FALLBACK_PHOTOS[story["category"]])
     local="assets/news-photos/"+identifier(photo["image_url"])+".webp"
     if (site/local).is_file():
         photo["image_local"]=local
@@ -829,11 +829,220 @@ PARKING_REPORT = {
     ]
 }
 
+CHRISTMAS_REPORTS = [
+    {
+        "slug": "christmas-supermarket-price-war-1p-vegetables-turkey-meat-deals-2026",
+        "title": "Christmas supermarket price war: 1p vegetables, £6.87 turkey — where your money goes furthest",
+        "category": "UK News",
+        "stamp": "2026-12-21T07:00:00Z",
+        "abstract": "Aldi and Morrisons have cut selected vegetables to a penny. We compare the Christmas offers at Aldi, Lidl, Morrisons, Tesco, Asda and Sainsbury’s, including fresh turkey, pork, beef and lamb.",
+        "photo": {
+            "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/VegetablesSupermarket.jpg/960px-VegetablesSupermarket.jpg",
+            "image_source": "https://commons.wikimedia.org/wiki/File:VegetablesSupermarket.jpg",
+            "image_credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+            "image_license": "CC0 1.0",
+            "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "image_alt": "Illustrative photograph of fresh vegetables in a supermarket display"
+        },
+        "sections": [
+            [
+                "The penny price war",
+                "With Christmas just four days away, the most dramatic savings are in the vegetable aisle. Three ordinary ingredients for a roast — carrots, sprouts and parsnips — can cost three pence in total at Aldi. Morrisons matches those prices for More Card members and includes swede. But a low price on a few vegetables does not automatically make an entire shopping basket cheaper."
+            ],
+            [
+                "Vegetables: Aldi — 1p",
+                "Aldi’s offer started on 19 December: 1kg carrots, 500g Brussels sprouts and 500g parsnips are each 1p. A 2kg bag of white potatoes and individual red or white cabbages cost 5p each. Four packs of each promotional item are allowed per customer. Offers run to Christmas Eve, subject to availability."
+            ],
+            [
+                "Vegetables: Morrisons — 1p",
+                "From 18 to 27 December, More Card members can buy 1kg carrots, 500g parsnips, 500g sprouts and a whole swede for 1p each, online or in shops. The limit is six of each item per customer. Its 1.5kg roasting potatoes are advertised at £1. This is the longest confirmed penny promotion in this comparison."
+            ],
+            [
+                "Vegetables: Lidl, Asda, Tesco and Sainsbury’s",
+                "Lidl’s 17 December corporate announcement listed festive vegetables at 5p, while trade publication The Grocer subsequently reported that Lidl had cut selected lines to 1p, with the promotion running from 18 to 24 December. Lidl’s earlier online leaflet showed a different price, so check the current shelf ticket before buying. Asda announced 7p packs including carrots, sprouts, parsnips, broccoli and Maris Piper potatoes from 19 to 24 December. Tesco advertises selected vegetables at 8p with Clubcard; Sainsbury’s seven 8p Nectar lines run through 24 December."
+            ],
+            [
+                "Best vegetable offers in this comparison",
+                "For carrots, parsnips and sprouts, Aldi and Morrisons have the lowest directly confirmed pack price, at 1p. Morrisons also offers a 1p swede. For plain white potatoes, Aldi’s published 5p for 2kg is 2.5p per kilogram; Asda’s 7p for 2kg is 3.5p per kilogram and Sainsbury’s 8p for 2kg is 4p per kilogram. These are specific promotions, not a ranking of every supermarket or every potato variety."
+            ],
+            [
+                "Meat: compare the turkey by weight",
+                "Aldi advertises a fresh 3kg whole turkey at £6.87 (£2.29/kg), available until 24 December while stocks remain. Tesco advertises £2.35/kg with Clubcard (£7.05 for 3kg). Sainsbury’s standard fresh British whole turkey is £3/kg with Nectar (£9 for 3kg), or £4.50/kg without that discount, between 19 and 24 December. Aldi is the cheapest of these three published whole-turkey prices; check actual pack weight and stock."
+            ],
+            [
+                "Meat: beef, lamb and pork",
+                "Asda’s seasonal announcement lists beef joints at £5.47/kg, whole lamb legs at £5.92/kg and pork leg joints at £2.87/kg. That would work out at £10.94, £11.84 and £5.74 respectively for a 2kg joint. These are useful advertised offers for shoppers who do not want turkey, but the press announcement does not establish the precise dates or availability of every meat promotion. Verify the live offer in your branch. We have not independently established a market-wide cheapest beef, lamb or pork retailer."
+            ],
+            [
+                "Trimmings and total dinner cost",
+                "Aldi calculates an £8.05 basic dinner for eight, including its £6.87 turkey, the listed vegetables, stuffing, gravy and Yorkshire puddings. Tesco’s reported comparable basket is £8.47 for eight. Sainsbury’s advertises a £11.51 basket for up to ten with Nectar; its 24-pack of pigs in blankets is £4 with Nectar until 24 December. These are retailer-defined baskets, not identical recipes; exclude travel, cooking energy, drinks and optional extras."
+            ],
+            [
+                "Before making a separate supermarket trip",
+                "If the nearest shop has the meat and vegetables you need, travelling elsewhere to save a few pence may cost more than it saves. Check loyalty-card requirements before checkout, buy only what you can use and check meat use-by dates. Prices are advertised UK offers, checked on 21 December, and may vary by store or availability."
+            ]
+        ],
+        "sources": [
+            [
+                "https://www.aldipresscentre.co.uk/product-news/aldi-announces-festive-super-six-deal-and-christmas-dinner-for-just-1-36-per-person-cheaper-than-any-other-supermarket/",
+                "Aldi UK press office — vegetable and turkey prices"
+            ],
+            [
+                "https://www.morrisons-corporate.com/media-centre/corporate-news/christmas-dinner-just-got-cheaper-morrisons-slashes-prices-on-four-british-festive-veg-favourites-to-just-1p/index.html",
+                "Morrisons — dates, More Card terms and pack limits"
+            ],
+            [
+                "https://corporate.lidl.co.uk/press-release-content/2026/lidl-gb-places-record-christmas-order-with-british-growers-as-festive-veg-demand-surges",
+                "Lidl GB — earlier 5p promotion announcement"
+            ],
+            [
+                "https://www.thegrocer.co.uk/news/aldi-lidl-and-morrisons-drop-christmas-veg-to-just-1p-in-new-low/727042.article",
+                "The Grocer — subsequent reported Lidl price reduction"
+            ],
+            [
+                "https://www.lidl.co.uk/c/store/pick-of-the-week/a10089839",
+                "Lidl — check current weekly offers"
+            ],
+            [
+                "https://corporate.asda.com/newsroom/2026-10-12/asda-to-offer-uks-lowest-priced-christmas-veg-at-just-7p-per-pack",
+                "Asda — published vegetable and meat deals"
+            ],
+            [
+                "https://www.tescoplc.com/tesco-unveils-a-cracker-of-a-christmas-dinner-deal-to-feed-the-family-for-just-over-1-a-head",
+                "Tesco — Christmas dinner comparison"
+            ],
+            [
+                "https://corporate.sainsburys.co.uk/news/press-releases/sainsbury-s-unwraps-great-christmas-value-with-13-off-british-turkey-and-festive-veg-for-8p-with-nectar/",
+                "Sainsbury’s — Nectar prices and conditions"
+            ]
+        ]
+    },
+    {
+        "slug": "energy-bills-january-2027-100-payment-council-tax-bands",
+        "title": "Energy bills could rise by 26% in January — will your household get the £100 payment?",
+        "category": "UK News",
+        "stamp": "2026-12-21T06:59:00Z",
+        "abstract": "The January energy price cap is set to climb to an annualised £2,166 for a typical dual-fuel direct-debit household. The separate £100 payment has a council tax eligibility test in England.",
+        "photo": {
+            "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Electric_meter_-Broomfield_Road%2C_Coventry%2C_England-16Jan2014.jpg/960px-Electric_meter_-Broomfield_Road%2C_Coventry%2C_England-16Jan2014.jpg",
+            "image_source": "https://commons.wikimedia.org/wiki/File:Electric_meter_-Broomfield_Road,_Coventry,_England-16Jan2014.jpg",
+            "image_credit": "Gwydion M. Williams (resized illustrative photo)",
+            "image_license": "CC BY 2.0",
+            "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+            "image_alt": "Illustrative photograph of a domestic electricity meter in Coventry"
+        },
+        "sections": [
+            [
+                "Why January matters",
+                "Ofgem’s new price cap applies from 1 January through 31 March 2027. Its annualised illustration for a typical gas-and-electricity customer paying by direct debit is £2,166, compared with £1,723 previously — a difference of £443 at equivalent usage if those rates remained in force for a full year. The increase affects default tariffs in Great Britain; it is not a maximum total bill, and the cap is reviewed quarterly."
+            ],
+            [
+                "The £100 payment has a different test",
+                "The government's separate one-off payment is directed at households in England whose main or only home falls within council tax bands A, B, C or D on 4 January 2027. Around 20 million households are expected to qualify. It is one payment per eligible property household, not £100 per resident. Wales, Scotland and Northern Ireland receive funding for equivalent support, but their arrangements are separate."
+            ],
+            [
+                "What to do if you pay by direct debit",
+                "The government says eligible households should generally receive the money directly from their council, using existing council tax direct-debit details. Those without a direct debit may be invited to give payment information. Check your council’s official website independently rather than trusting a text message or unsolicited link. If bank details are not provided by 1 March, the council can apply a credit to your council tax account."
+            ],
+            [
+                "What about higher council tax bands?",
+                "Properties in bands E to H are outside the main scheme. A separate £100 million discretionary fund is intended to help households in greatest need that do not qualify automatically. Some exempt households in qualifying bands can still receive support, including eligible student-only households. If your landlord is liable for council tax on a house in multiple occupation, the main payment is not made for that property; ask your council about discretionary support."
+            ],
+            [
+                "A £100 payment does not cancel a 26% cap rise",
+                "The annualised figures are a way of comparing rates, not a forecast of what every household will pay in 2027. Fixed-rate customers do not face this cap increase during their current fixed term. Check your actual tariff, unit rates, standing charges, usage and any exit fee before deciding whether to switch. Verify your council tax band and the official payment criteria now."
+            ]
+        ],
+        "sources": [
+            [
+                "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households",
+                "Government — Household Energy Payment eligibility and delivery"
+            ],
+            [
+                "https://www.gov.uk/government/news/millions-urged-to-take-steps-to-receive-100-household-energy-payment-from-government-they-are-entitled-to-this-winter",
+                "Government — 16 December payment announcement"
+            ],
+            [
+                "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027",
+                "Ofgem — January to March price cap and typical bill"
+            ]
+        ]
+    },
+    {
+        "slug": "christmas-train-disruption-2026-redhill-gatwick-birmingham-paddington",
+        "title": "Christmas rail disruption: check your journey before travelling to Gatwick, Birmingham or Paddington",
+        "category": "UK News",
+        "stamp": "2026-12-21T06:58:00Z",
+        "abstract": "Major engineering work is already disrupting Redhill and Reigate, with Birmingham New Street and London Paddington affected later in the festive period. Here are the key dates.",
+        "sections": [
+            [
+                "Redhill and Reigate: disruption is already under way",
+                "The Redhill engineering project began on Sunday 20 December and continues through 3 January. Services that would go through Redhill station itself are replaced by buses. Some services on the fast tracks between Purley and Earlswood continue. GWR’s Reigate to Gatwick and Reigate to Redhill journeys use replacement buses on specified dates; no GWR trains or replacement buses operate on 25 or 26 December."
+            ],
+            [
+                "Birmingham New Street: five days without trains",
+                "National Rail says New Street is scheduled to have no trains from 24 to 28 December inclusive. Passengers heading into Birmingham should check alternative stations and their operator’s special timetable, particularly if connecting to another train."
+            ],
+            [
+                "Paddington and Heathrow: after Christmas",
+                "Between 27 December and 3 January, engineering work near Slough will alter journeys to or from Paddington on routes including the Thames Valley, western England and South Wales. Services between Paddington and Heathrow are affected until 30 December. That is a disruption notice, not a blanket claim that all services to the airport will stop."
+            ],
+            [
+                "Waterloo and Liverpool Street",
+                "Waterloo has a reduced or changed timetable on 27 and 28 December. Greater Anglia services between Liverpool Street and Shenfield are affected from 27 December to 3 January, with alternative services and Elizabeth line changes."
+            ],
+            [
+                "What to check before leaving",
+                "Enter the date and destination in National Rail's journey planner rather than relying on your usual weekday train time. Airport passengers should allow additional transfer time, check whether buses accept their ticket and plan how to travel if the last train is cancelled. Recheck shortly before leaving because festive timetables can change."
+            ]
+        ],
+        "sources": [
+            [
+                "https://www.nationalrail.co.uk/travel-information/christmas/",
+                "National Rail — Christmas and New Year engineering dates"
+            ],
+            [
+                "https://www.nationalrail.co.uk/engineering-works/reigate-redhill-gatwick-20261219/",
+                "National Rail — detailed Redhill, Reigate and Gatwick replacement services"
+            ],
+            [
+                "https://www.nationalrail.co.uk/travel-information/christmas-eve-last-trains/",
+                "National Rail — Christmas Eve last direct trains"
+            ],
+            [
+                "https://www.nationalrail.co.uk/travel-information/airport-train-travel-on-bank-holidays/",
+                "National Rail — airport travel over the holidays"
+            ]
+        ],
+        "photo": {
+            "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/GWR_Hitachi_train_at_Paddington_Station%2C_London.jpg/960px-GWR_Hitachi_train_at_Paddington_Station%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "image_source": "https://commons.wikimedia.org/wiki/File:GWR_Hitachi_train_at_Paddington_Station,_London.jpg",
+            "image_credit": "Vouliagmeni",
+            "image_license": "CC BY-SA 4.0",
+            "image_alt": "Illustrative photograph: GWR Hitachi train at Paddington Station, London.jpg",
+            "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "image_label": "Illustrative photograph — not an actual image of this specific news event"
+        }
+    }
+]
+
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
+    reports=[*CHRISTMAS_REPORTS,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
+    # Cache the verified subject photographs for this edition; preserve remote attribution on failure.
+    try:
+        from .cache_news_photos import download_photo
+    except ImportError:
+        from cache_news_photos import download_photo
+    for row in rows[:len(CHRISTMAS_REPORTS)]:
+        try:
+            _,local=download_photo(row["image_url"])
+            if (site/local).is_file():
+                row["image_local"]=local
+        except (OSError,ValueError) as exc:
+            print("Verified remote photo retained:",row["title"],type(exc).__name__)
     # Match photos already fetched with attribution and a checked licence.
     subjects={"supermarket parking":"Traffic_on_Romney","social media":"The_phone_lying","on the bus":"Richmond_-_Traffic_Hub",
               "council housing":"Battersea_Park_Road","house of lords":"Houses_of_Parliament",
@@ -863,6 +1072,7 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    christmas,rows=rows[:len(CHRISTMAS_REPORTS)],rows[len(CHRISTMAS_REPORTS):]
     parking,rows=rows[0],rows[1:]
     series,rows=rows[:len(BRITAIN)],rows[len(BRITAIN):]
     care,rows=rows[0],rows[1:]
@@ -878,7 +1088,7 @@ def publish(site=SITE):
         if marker in html and 'aria-label="Britain 2036"' not in html:
             panel=series_panel([r for r in series if r["category"]==topic],"../")
             path.write_text(html.replace(marker,panel+"\n"+marker,1),encoding="utf-8")
-    for item in [parking,care,*new_rows]:
+    for item in [*christmas,parking,care,*new_rows]:
         category_path=site/"categories"/(news.TOPICS[item["category"]]+".html")
         category_html=category_path.read_text(encoding="utf-8")
         marker='<section class="container category-results"'
