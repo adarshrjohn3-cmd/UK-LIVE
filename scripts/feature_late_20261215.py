@@ -774,7 +774,7 @@ def article(story,row):
     if story is YOUNG_REPORT:
         visual=visual.replace('</figcaption>',' · Archive photograph, May 2022; resized for the web and may be cropped in previews. The reused image is licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>.</figcaption>',1)
     if story is REFORM_REPORT:
-        visual=visual.replace('</figcaption>',' · Official archive portrait (2024), resized for web; homepage and thumbnail display may crop it. <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer" target="_blank">CC BY 3.0 licence</a>.</figcaption>',1)
+        visual=visual.replace('</figcaption>',' · Archive photograph (June 2024), resized for web; homepage and thumbnail display may crop it. <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer" target="_blank">CC0 1.0 public domain dedication</a>.</figcaption>',1)
     body=('<div class="container'+(' ilr-deadline-story' if story.get("eligibility_table") else '')+'"><nav class="story-breadcrumb"><a href="../">Home</a> › '
           '<a href="../categories/'+news.TOPICS[category]+'.html">'+e(category)+'</a></nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e("CHIEF EDITOR’S VIEW · OPINION" if opinion else category.upper())+
@@ -788,7 +788,7 @@ def article(story,row):
           ''.join('<li><a href="'+e(u,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for u,label in story["sources"])+
           '</ul><p>Source-based reporting, checked on '+day+'. For corrections, contact our <a href="../contact.html">newsroom</a>.</p></div></div>'+eligibility_table(story)+'</div>')
     schema={"@context":"https://schema.org","@type":"OpinionNewsArticle" if opinion else "NewsArticle","headline":row["title"],
-            "description":row["abstract"],"datePublished":row["published_at"],"dateModified":row["published_at"],
+            "description":row["abstract"],"datePublished":story.get("original_stamp",row["published_at"]),"dateModified":row["published_at"],
             "author":{"@type":"Person","name":story["author"]} if story.get("author") else {"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},
             "mainEntityOfPage":href,"image":row["image_url"],"isBasedOn":[u for u,_ in story["sources"]]}
     if story.get("author","").startswith("Adarsh Reni John"):
@@ -1115,71 +1115,84 @@ YOUNG_REPORT = {
 REFORM_REPORT = {
     "slug": "reform-uk-farage-five-country-visa-ban-december-2026",
     "category": "Politics",
-    "title": "Farage’s five-country visa ban: work, study and family routes could be blocked if Reform wins",
-    "stamp": "2026-12-21T12:48:00Z",
-    "abstract": "Reform UK says it would stop new visa applications from five countries if it took power. The pledge is not a current visa ban, and the Ministry of Justice warns its conviction data cannot establish an individual’s risk of offending.",
+    "title": "Reform’s visa-ban pledges cover nine countries: Pakistan included, work and family routes could be blocked",
+    "stamp": "2026-12-21T18:48:00Z",
+    "original_stamp": "2026-12-21T12:48:00Z",
+    "abstract": "Separate Reform UK statements name nine countries in proposed visa restrictions, including Pakistan. The pledges are not current immigration law; the existing UK measure for Eritrea is limited to visit visas.",
     "photo": {
-        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Official_portrait_of_Nigel_Farage_MP_crop_1.jpg/960px-Official_portrait_of_Nigel_Farage_MP_crop_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240719172221",
-        "image_source": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Nigel_Farage_MP_crop_1.jpg",
-        "image_credit": "Laurie Noble / UK Parliament (11 July 2024; resized)",
-        "image_license": "CC BY 3.0",
-        "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
-        "image_alt": "Official 2024 parliamentary portrait of Nigel Farage MP, not a photograph of the December 2026 announcement"
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Zia_Yusuf_addresses_Reform_UK_30th_June_2024_-_Birmingham_NEC.jpg",
+        "image_source": "https://commons.wikimedia.org/wiki/File:Zia_Yusuf_addresses_Reform_UK_30th_June_2024_-_Birmingham_NEC.jpg",
+        "image_credit": "Z979 / Wikimedia Commons (30 June 2024; resized)",
+        "image_license": "CC0 1.0",
+        "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "image_alt": "Archive photograph of Zia Yusuf addressing a Reform UK event in Birmingham in June 2024, not a photograph of the December 2026 announcement"
     },
     "sources": [
         [
             "https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html",
-            "Nigel Farage’s 20 December interview with The Telegraph, available through its syndicated publication on AOL"
+            "Nigel Farage’s 20 December Telegraph interview, syndicated on AOL: five-country pledge"
         ],
         [
-            "https://www.reformparty.uk/news/labour-government-hides-migrant-crime-data",
-            "Reform UK’s own statement on the conviction release, 18 December 2026"
+            "https://reformparty.uk/news/zia-yusuf-eritrea-visa-ban-gaslighting-labour",
+            "Reform UK’s 11 December statement documenting Zia Yusuf’s six-country pledge"
+        ],
+        [
+            "https://x.com/ZiaYusufUK/status/2131028790587588956",
+            "Zia Yusuf’s 10 December post, embedded and reproduced in Reform UK’s official statement"
+        ],
+        [
+            "https://www.thesun.co.uk/news/41465024/visa-applications-ban-five-countries/",
+            "Independent reporting of the 20 December five-country announcement"
+        ],
+        [
+            "https://www.gov.uk/government/news/uk-suspends-eritrean-visit-visas-in-first-of-its-kind-action",
+            "Home Office: Eritrean visit visas suspended on 10 December 2026"
+        ],
+        [
+            "https://questions-statements.parliament.uk/written-questions/detail/2026-12-14/52719/",
+            "17 December parliamentary answer: restriction currently applies to visits only"
         ],
         [
             "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet",
-            "Ministry of Justice fact sheet: interpretation, nationality and coverage limitations"
+            "Ministry of Justice: data interpretation and limitations"
         ],
         [
             "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025",
-            "Ministry of Justice: original 2020–2025 data tables and methodology"
-        ],
-        [
-            "https://www.aol.co.uk/articles/nigel-farage-pledges-ban-visas-220000000.html",
-            "Daily Express reporting of the pledge, syndicated on AOL, 20 December 2026"
-        ],
-        [
-            "https://www.gov.uk/check-uk-visa",
-            "GOV.UK: check current visa requirements"
+            "Ministry of Justice: underlying dataset"
         ],
         [
             "https://www.gov.uk/guidance/immigration-rules",
             "Home Office: current Immigration Rules"
+        ],
+        [
+            "https://www.gov.uk/check-uk-visa",
+            "GOV.UK: check the rules for your visa route"
         ]
     ],
     "sections": [
         [
-            "What has Nigel Farage announced?",
-            "Reform UK leader Nigel Farage has pledged to stop accepting new visa applications from nationals of five countries if his party forms the next UK government. In comments reported by The Telegraph on 20 December, he linked the policy to concerns about crime and public safety. The proposed restriction would be wider than an action against people who have individually been convicted of offences. It is a political commitment, not a Home Office announcement or a new rule in force."
+            "Nine countries named across Reform’s visa-ban pledges",
+            "Reform UK’s immigration proposals cover nine countries when the lists put forward by Zia Yusuf and Nigel Farage are combined. On 10 December, Yusuf proposed ending visa issuance for nationals of six countries. The party published his announcement the next day. Farage’s five-country pledge, reported on 20 December, overlaps with that earlier list. A social-media graphic provided to UK Live Brief on 21 December combines the lists and attributes them to Yusuf. We could not independently retrieve the precise Instagram post; the nine names below are corroborated by the two separately documented announcements. These are party proposals, not changes to the Immigration Rules."
         ],
         [
-            "Which five countries could be affected?",
-            "The list reported for this particular pledge comprises Afghanistan, Albania, Iran, Iraq and Somalia. Applicants from those countries could face restrictions on regular immigration routes, including employment, education, family reunion and visits, depending on the final scope. Neither India nor Pakistan is named in this particular five-country list; that does not establish the outcome of other, separate immigration proposals."
+            "Which nine countries could face restrictions?",
+            "The combined list comprises Afghanistan, Albania, Pakistan, Somalia, Iran, Iraq, Eritrea, Sudan and Syria. Farage’s five-country list covered Afghanistan, Albania, Iran, Iraq and Somalia. Yusuf’s earlier pledge named Eritrea, Pakistan, Somalia, Syria, Afghanistan and Sudan. India was not named in either of these two visa-ban pledges. It would be inaccurate to conclude that India is exempt from all possible future immigration measures."
         ],
         [
-            "If a blanket ban were introduced, what would it mean?",
-            "An applicant with a university offer, a sponsored job or relatives in Britain could see a future application prevented solely because of the nationality covered by the proposed restriction. Employers recruiting internationally and universities enrolling overseas students could also be affected. The party's announcement does not establish an enacted start date, full exceptions, treatment of dual nationals or transitional arrangements for people who already hold permission. Those details would matter enormously."
+            "What could happen to workers, students and families?",
+            "If a future government introduced a blanket restriction that covered every visa category, an applicant from an affected country could be prevented from obtaining permission to come to Britain for a job, degree or family reunion even if they otherwise met the requirements. Employers, universities and relatives could face consequences. The exact exceptions, treatment of dual nationals, transitional arrangements and implementation timetable would depend on the final rules. The announcement itself does not cancel anyone’s existing immigration permission."
         ],
         [
-            "Why has Reform made this pledge?",
-            "The party points to newly published Ministry of Justice conviction data and argues that restrictions are necessary for public safety. Farage also described Labour and Conservative immigration policies as responsible for the problems he identified. These are the party's arguments. The statistics do not independently prove that any individual is dangerous because of nationality, and UK Live Brief does not endorse the party's interpretation."
+            "One restriction is already in force — but it is not the same policy",
+            "On 10 December the Home Office announced that it had suspended visit visa issuance to Eritrean nationals because of a dispute over returns cooperation. In a parliamentary answer on 17 December, the department confirmed this measure is currently confined to the visitor route; other visa routes could be considered if the dispute continues. Reform’s statements advocate wider restrictions. There is no enacted nine-country blanket visa ban established by the announcements cited here."
         ],
         [
-            "What the original crime data actually measures",
-            "On 18 December the Ministry of Justice published aggregated Police National Computer figures covering 2020–2025 in England and Wales. They count conviction events rather than distinct convicted individuals, so one person can appear repeatedly. Police-recorded nationality is not independently checked and can include dual citizens; the dataset also excludes some offences. The department specifically cautions against dividing the counts by population to compare nationalities. The figures therefore cannot support a conclusion about the likelihood that any particular nationality or individual will commit an offence."
+            "The crime figures have important limitations",
+            "Reform has argued that its policies would improve public safety and immigration compliance. The Ministry of Justice’s 18 December fact sheet says the Police National Computer data counts convictions, rather than unique people, and nationality recording is not independently verified. Some individuals recorded as foreign nationals may hold British citizenship. Not all convictions are covered. The figures cannot establish comparative conviction rates or demonstrate an individual’s risk of offending merely from their nationality."
         ],
         [
-            "Do people with valid UK visas need to act now?",
-            "No existing visa is cancelled merely because a political party announces a proposal. This pledge alone does not change the Immigration Rules or a person's current permission. Farage's reported remarks also raised separate proposals concerning pending asylum cases and refugee status; their implementation, legal safeguards and individual effects would require much more detail. Applicants should check current Home Office guidance and any official changes, rather than assume a party announcement is law. People concerned about their specific case can seek regulated immigration advice."
+            "For applicants already planning a move to Britain",
+            "Check the official Home Office rules relevant to the route and any new commencement or transitional provisions. Do not treat statements made by a party in opposition as a binding decision on an application. Anyone facing an individual immigration issue can seek advice from a regulated immigration adviser. UK Live Brief will update this report when a verifiable policy change or clarification is announced."
         ]
     ]
 }
@@ -1376,7 +1389,7 @@ def publish(site=SITE):
                    '<article class="newspaper-desks__card" style="max-width:100%;min-width:0"><a href="'+escape(href,quote=True)+'"><img src="'+escape(photo,quote=True)+'" alt="'+escape(reform["image_alt"],quote=True)+'" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto"></a>'
                    '<h3><a href="'+escape(href,quote=True)+'">'+escape(reform["title"])+'</a></h3><p>'+escape(reform["abstract"])+'</p>'
                    '<p><a href="'+escape(href,quote=True)+'">READ REPORT ↗</a></p>'+news.category_image_credit(reform)+
-                   '<p style="font-size:12px">Archive portrait · <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer" target="_blank">CC BY 3.0 licence</a>.</p></article></section>')
+                   '<p style="font-size:12px">Archive photograph · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer" target="_blank">CC0 1.0 public domain dedication</a>.</p></article></section>')
             if marker in category_html:
                 category_path.write_text(category_html.replace(marker,panel+"\n"+marker,1),encoding="utf-8")
     opinion_category=site/"categories"/(news.TOPICS[chief["category"]]+".html")
