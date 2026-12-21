@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate Python generators
-        run: python -m py_compile scripts/fetch_news.py scripts/politics_trends.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/cache_news_photos.py scripts/build_articles.py scripts/feature_earned_settlement.py scripts/feature_data_privacy_calls.py scripts/feature_morning_20261215.py scripts/feature_evening_20261215.py scripts/feature_late_20261215.py scripts/refresh_homepage_lead.py scripts/build_trending.py scripts/build_news_sitemap.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py scripts/stripe_checkout_gate.py
+        run: python -m py_compile scripts/fetch_news.py scripts/politics_trends.py scripts/update_all.py scripts/today_rules.py scripts/photo_enrich.py scripts/cache_news_photos.py scripts/build_articles.py scripts/feature_earned_settlement.py scripts/feature_data_privacy_calls.py scripts/feature_morning_20261215.py scripts/feature_evening_20261215.py scripts/feature_late_20261215.py scripts/refresh_homepage_lead.py scripts/build_trending.py scripts/build_news_sitemap.py scripts/editorial_headlines.py scripts/monetize_build.py scripts/sponsor_mailer.py scripts/daily_newsletter.py scripts/stripe_checkout_gate.py
       - name: Check browser scripts and subscriber security tests
         run: |
           node --check site/assets/app.js
@@ -70,6 +70,8 @@ jobs:
         run: python scripts/refresh_homepage_lead.py
       - name: Publish daily GB trending searches and political news
         run: python scripts/build_trending.py
+      - name: Apply evidence-checked consequence-first headline review
+        run: python scripts/editorial_headlines.py
       - name: Publish recent original reporting to Google News sitemap
         run: python scripts/build_news_sitemap.py
       - name: Refresh sponsor placements and RSS feed
