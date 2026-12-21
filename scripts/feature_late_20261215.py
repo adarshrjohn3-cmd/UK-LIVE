@@ -1639,6 +1639,18 @@ def publish(site=SITE):
     marker='<section class="container evening-edition newspaper-desks"' if 'aria-label="15 December evening edition"' in html else '<section class="container newspaper-desks" id="news-desks"'
     if marker in html and 'aria-label="15 December late edition"' not in html:
         home.write_text(html.replace(marker,series_panel(series,"")+cards([care],"","18 December")+cards(new_rows,"","17 December")+cards(rows,"")+"\n"+marker,1),encoding="utf-8")
+    # Give the fresh newsroom edition prominent home-page visibility until it
+    # is no longer fresh. Keep the existing automatic latest and trending feeds.
+    if date.today() <= date(2026,12,23):
+        html=home.read_text(encoding="utf-8")
+        front_marker='<section class="latest-carousel" id="latest-carousel"'
+        if front_marker in html and 'id="newsroom-sweep-21"' not in html:
+            panel='<section class="container newspaper-desks" id="newsroom-sweep-21" aria-label="Latest newsroom reports"><div class="newspaper-desks__heading"><div><span class="section-kicker">21 DECEMBER 2026</span><h2>From the <em>newsroom.</em></h2></div></div><div class="newspaper-desks__grid">'
+            for item in sweep:
+                href=item["article_path"]
+                panel+=('<article class="newspaper-desks__card" style="max-width:100%;min-width:0"><a href="'+escape(href,quote=True)+'"><img src="'+escape(news.photo_src(item,""),quote=True)+'" alt="'+escape(item["image_alt"],quote=True)+'" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto"></a>'
+                        '<span class="section-kicker">'+escape(item["category"].upper())+'</span><h3><a href="'+escape(href,quote=True)+'">'+escape(item["title"])+'</a></h3><p>'+escape(item["abstract"])+'</p>'+news.category_image_credit(item)+'</article>')
+            home.write_text(html.replace(front_marker,panel+'</div></section>\n'+front_marker,1),encoding="utf-8")
     for category in sorted({r['category'] for r in rows}):
         path=site/"categories"/(news.TOPICS[category]+".html")
         html=path.read_text(encoding="utf-8")
