@@ -1115,7 +1115,7 @@ CHIEF_EDITOR_ASSET = "assets/editorial/chief-editor-ilr-20261221.webp"
 def chief_editor_panel(row,prefix=""):
     title=escape(row["title"])
     href=prefix+escape(row["article_path"],quote=True)
-    return ('<section class="container newspaper-desks" id="chief-editors-view" aria-labelledby="chief-editor-heading">'
+    return ('<section class="container chief-editor-section newspaper-desks" id="chief-editors-view" aria-labelledby="chief-editor-heading">'
             '<div class="newspaper-desks__heading"><div><span class="section-kicker">OPINION / UK LIVE BRIEF</span>'
             '<h2 id="chief-editor-heading">Chief Editor’s <em>View.</em></h2></div></div>'
             '<article class="newspaper-desks__card" style="max-width:100%;min-width:0">'
