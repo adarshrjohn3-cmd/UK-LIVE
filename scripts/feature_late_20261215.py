@@ -771,6 +771,8 @@ def article(story,row):
     day=date.fromisoformat(row["published_at"][:10]).strftime("%d %B %Y")
     opinion=story is CHIEF_EDITOR
     visual=('<figure class="article-figure"><img src="../'+CHIEF_EDITOR_ASSET+'" alt="Conceptual image of an anonymous care worker outside a closed door" style="width:100%;height:auto;object-fit:contain" width="1440" height="810"><figcaption>UK Live Brief · AI-generated conceptual illustration. Not a photograph of an actual refusal.</figcaption></figure>' if opinion else news.photo_html(row))
+    if story in NEWS_SWEEP_21:
+        visual=visual.replace('</figcaption>',' · Archive photograph; resized for the web and may be cropped in previews. <a href="'+escape(row["image_license_url"],quote=True)+'" rel="noopener noreferrer" target="_blank">'+escape(row["image_license"])+'</a>.</figcaption>',1)
     if story is YOUNG_REPORT:
         visual=visual.replace('</figcaption>',' · Archive photograph, May 2022; resized for the web and may be cropped in previews. The reused image is licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>.</figcaption>',1)
     if story is REFORM_REPORT:
@@ -1048,6 +1050,213 @@ CHRISTMAS_REPORTS = [
 ]
 
 
+NEWS_SWEEP_21 = [
+    {
+        "slug": "uk-ilr-50271-salary-hurdle-academic-researchers-december-2026",
+        "category": "Immigration",
+        "title": "Britain’s £50,271 settlement hurdle: universities warn of losing international talent",
+        "stamp": "2026-12-21T19:02:00Z",
+        "abstract": "University leaders are challenging the new Skilled Worker settlement rules before 27 January 2027. Some researchers face a longer wait for permanent residence, with exceptions that depend on the immigration route and occupation.",
+        "photo": {
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Chemistry_Reseach_Laboratory_Entrance.JPG",
+            "image_source": "https://commons.wikimedia.org/wiki/File:Chemistry_Reseach_Laboratory_Entrance.JPG",
+            "image_credit": "Chemistry Research Laboratory entrance, University of Oxford by M stone / English Wikipedia (2005; resized)",
+            "image_license": "CC BY-SA 3.0",
+            "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "image_alt": "Archive photograph of an Oxford research laboratory entrance; illustrative, not a photograph of the signatories"
+        },
+        "sections": [
+            [
+                "Another five years of uncertainty?",
+                "A researcher planning a future in Britain could face a very different settlement timetable under the first phase of the government’s earned settlement framework. Universities warn that uncertainty over permanent status could make it harder to attract and retain academic workers, particularly those early in their careers."
+            ],
+            [
+                "What changes on 27 January 2027",
+                "The Home Office memorandum introducing HC 791 states that the usual Skilled Worker settlement period will become ten years. The five-year pathway remains available for workers paid at least £50,271 by their sponsor, subject to the other requirements and the applicable one-off application rules. Certain listed public service occupations at degree level or above can also retain a five-year route. Not every academic is subject to the same immigration conditions; other routes including Global Talent have separate requirements."
+            ],
+            [
+                "Universities ask for protection",
+                "A joint sector statement published by GuildHE calls for research and teaching professionals to be recognised among eligible public service occupations, for existing residents to receive transitional protection, for time on Student and Graduate visas to be reconsidered, and for a proper assessment of the impact on university recruitment. This is a request for changes, not a government concession."
+            ],
+            [
+                "What triggered the latest backlash?",
+                "The Guardian reported on 21 December that more than 60 Royal Society fellows planned to write to the Home Secretary, raising concerns over the impact on science. UK Live Brief has not independently obtained that letter; the earlier joint sector statement linked below is publicly available."
+            ],
+            [
+                "What readers should check now",
+                "The January changes are the first phase of a wider programme, not confirmation that every existing residence route changes on that date. Check your specific visa, occupation code, sponsored pay, relevant qualifying period and any transitional conditions. Seek regulated immigration advice before changing an application timetable."
+            ]
+        ],
+        "sources": [
+            [
+                "https://guildhe.ac.uk/news-and-policy-insights/guildhe-raises-concerns-around-earned-settlement-reforms-joint-sector",
+                "GuildHE: joint higher education sector statement requesting changes"
+            ],
+            [
+                "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible",
+                "Home Office: HC 791 explanatory memorandum, paragraphs 5.2–5.14"
+            ],
+            [
+                "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+                "Home Office: published statement of changes"
+            ],
+            [
+                "https://www.theguardian.com/science/2026/dec/21/uk-researchers-residency-rules-threat-science",
+                "The Guardian: reporting of planned Royal Society fellows’ letter, 21 December"
+            ]
+        ]
+    },
+    {
+        "slug": "burnham-christmas-rough-sleeping-5800-offers-december-2026",
+        "category": "Politics",
+        "title": "Burnham’s Christmas homelessness pledge: 5,800 offered help, but how many came off the streets?",
+        "stamp": "2026-12-21T19:02:00Z",
+        "abstract": "The latest official figures show a rise in people receiving offers of help in England. They do not yet prove that everyone sleeping rough will be housed by Christmas.",
+        "photo": {
+            "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Andy_Burnham_in_Belfast_-_geograph.org.uk_-_8393829.jpg/960px-Andy_Burnham_in_Belfast_-_geograph.org.uk_-_8393829.jpg",
+            "image_source": "https://commons.wikimedia.org/wiki/File:Andy_Burnham_in_Belfast_-_geograph.org.uk_-_8393829.jpg",
+            "image_credit": "Andy Burnham in Belfast by Rossographer / Geograph (27 August 2026; resized)",
+            "image_license": "CC BY-SA 2.0",
+            "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "image_alt": "Archive photograph of Andy Burnham in Belfast in August 2026, not today’s announcement"
+        },
+        "sections": [
+            [
+                "The Christmas promise faces its test",
+                "With Christmas just four days away, the latest figures for the government's rough sleeping programme offer a measure of progress — and a reminder of the difference between making an offer and securing a lasting home. The data published on 21 December covers programme-funded areas in England."
+            ],
+            [
+                "5,800 people received at least one offer",
+                "November recorded 5,800 people known to be sleeping rough who received help in the form of at least one offer to leave the streets. That was 75% higher than October. The 8,703 total offers recorded in November are a different measure: they include repeat offers and assistance to some people at risk of homelessness. The department also cautions that better recording may explain some of the increase."
+            ],
+            [
+                "Beds funded, beds occupied",
+                "On 30 November, 4,181 places were reported as funded by the programme, with 62% occupied at that point. Areas anticipated 6,399 funded bedspaces by Christmas Day. This is a forecast, not a confirmed Christmas Day result; bedspace numbers are also affected by flexible provision and recording practices."
+            ],
+            [
+                "What has the government promised?",
+                "The government's own explanation says the commitment is to make an offer of a route away from rough sleeping, not to guarantee that every person has a permanent home by 25 December. Programme areas said they were confident in meeting the offer pledge. The question for the next release is how many people accepted help, whether it was suitable, and how many remained safely accommodated."
+            ],
+            [
+                "What happens next",
+                "The government's factsheet says more complete information will be published in January. Until those outcomes are available, claims that every person has already been housed are premature."
+            ]
+        ],
+        "sources": [
+            [
+                "https://www.gov.uk/government/publications/rough-sleeping-programme-management-information-november-2026/rough-sleeping-programme-management-information-november-2026",
+                "MHCLG: official November 2026 programme figures"
+            ],
+            [
+                "https://www.gov.uk/government/news/rough-sleeping-programme-factsheet-and-mythbuster",
+                "MHCLG: scope and definition of the Christmas pledge"
+            ],
+            [
+                "https://www.theguardian.com/society/2026/dec/21/rough-sleepers-offered-route-off-streets-burnham-plan",
+                "The Guardian: 21 December reporting and reaction"
+            ]
+        ]
+    },
+    {
+        "slug": "ukraine-christmas-ceasefire-extension-uncertainty-december-2026",
+        "category": "UK News",
+        "title": "Three holiday truces, no lasting peace: Ukraine ceasefire extension remains uncertain",
+        "stamp": "2026-12-21T19:01:00Z",
+        "abstract": "Ukraine has announced agreements for three holiday pauses in the war, but Moscow says it is unaware of a formal request to extend them. A durable peace has not been secured.",
+        "photo": {
+            "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Volodymyr_Zelensky_Official_portrait.jpg/960px-Volodymyr_Zelensky_Official_portrait.jpg",
+            "image_source": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_Official_portrait.jpg",
+            "image_credit": "Official portrait of Volodymyr Zelenskyy by President.gov.ua (2019; resized)",
+            "image_license": "CC BY 4.0",
+            "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "image_alt": "Official archive portrait of Ukraine’s President Volodymyr Zelenskyy from 2019"
+        },
+        "sections": [
+            [
+                "The holiday agreement",
+                "Ukraine’s President Volodymyr Zelenskyy announced on 14 December that negotiations with the United States had produced agreement on three periods of temporary ceasefire covering Christmas, New Year and Christmas observed under the old calendar. He said further work was required to finalise arrangements. The announcement was not a peace treaty."
+            ],
+            [
+                "The next question: can it last?",
+                "On 21 December, Anadolu reported that Kremlin spokesman Dmitry Peskov said Moscow was unaware of a formal Ukrainian request to extend the holiday pauses. The Russian spokesman indicated that the agreed pauses were still expected and negotiations could resume after the New Year. That represents Moscow’s stated position, not independent confirmation of compliance."
+            ],
+            [
+                "Kyiv wants more than short pauses",
+                "Zelenskyy has publicly expressed a wish for the ceasefire to develop into a broader peace effort. Reuters reported on 18 December that he intended to continue seeking US support and hoped for an extension beyond the holiday periods."
+            ],
+            [
+                "What is still unknown",
+                "There is no confirmed agreement that fighting will end permanently once the holidays are over. Readers should distinguish the announced intention to pause hostilities from verified implementation and a sustainable political settlement."
+            ]
+        ],
+        "sources": [
+            [
+                "https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821",
+                "President of Ukraine: official address announcing the holiday agreement, 14 December"
+            ],
+            [
+                "https://www.aa.com.tr/en/russia-ukraine-war/russia-says-unaware-of-ukrainian-request-to-extend-holiday-ceasefires/4166074",
+                "Anadolu: Kremlin response reported on 21 December"
+            ],
+            [
+                "https://www.reuters.com/world/us/ukraines-zelenskiy-says-he-will-continue-push-us-support-2026-12-18/",
+                "Reuters: Zelenskyy’s remarks on US support and extending the pause, 18 December"
+            ],
+            [
+                "https://www.reuters.com/world/europe/russia-says-it-will-observe-ukraine-ceasefire-western-christmas-december-24-25-2026-12-14/",
+                "Reuters: Russian confirmation of Christmas pause, 14 December"
+            ]
+        ]
+    },
+    {
+        "slug": "nhs-62535-ae-twelve-hour-waits-winter-2026",
+        "category": "Politics",
+        "title": "NHS winter pressure: 62,535 waits exceeded 12 hours after doctors decided to admit",
+        "stamp": "2026-12-21T19:01:00Z",
+        "abstract": "Official NHS England figures confirm a sharp increase in November’s long admission delays. Liberal Democrats say the annual record has already been exceeded before December is counted.",
+        "photo": {
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Accident_and_Emergency_Entrance%2C_North_Manchester_General_Hospital_-_geograph.org.uk_-_3879654.jpg",
+            "image_source": "https://commons.wikimedia.org/wiki/File:Accident_and_Emergency_Entrance,_North_Manchester_General_Hospital_-_geograph.org.uk_-_3879654.jpg",
+            "image_credit": "Accident and Emergency Entrance, North Manchester General Hospital by David Dixon / Geograph (2014; resized)",
+            "image_license": "CC BY-SA 2.0",
+            "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "image_alt": "Archive photograph of North Manchester General Hospital A&E entrance; illustrative, not evidence of waits at this hospital"
+        },
+        "sections": [
+            [
+                "The pressure behind the numbers",
+                "England recorded 62,535 admission delays lasting more than 12 hours in November, according to NHS England’s official statistics. That is an average of 2,085 per day, 23.5% above the daily figure for November 2025. These are delays after a clinician has decided to admit a patient, rather than the time from their first arrival."
+            ],
+            [
+                "The four-hour performance figure is falling",
+                "England’s emergency departments recorded 2,470,936 attendances in November. Across all types of A&E department, 73% of attendances were dealt with within four hours, compared with 74.2% a year earlier. Attendance counts do not necessarily represent different people."
+            ],
+            [
+                "Liberal Democrats challenge the government",
+                "The party’s own analysis puts the number of post-decision delays lasting over 12 hours across January to November at 583,574, compared with 554,044 over the whole of 2025. UK Live Brief has cross-checked the November figure against NHS England, but has not independently recalculated the full annual series. Liberal Democrats call for action on corridor care and a £40 million community influenza vaccination programme; these are their proposals, not confirmed government policy."
+            ],
+            [
+                "What comes next",
+                "December figures are not yet published. An assessment of the full winter period must wait for official data. The numbers cover England and should not be treated as figures for the entire United Kingdom."
+            ]
+        ],
+        "sources": [
+            [
+                "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Statistical-commentary-November-2026-SQ21fr.pdf",
+                "NHS England: accredited official statistics commentary for November 2026, page 2"
+            ],
+            [
+                "https://www.libdems.org.uk/press/release/worst-year-ever-for-ae-trolley-waits-with-a-month-still-to-go",
+                "Liberal Democrats: party analysis, response and proposed actions"
+            ],
+            [
+                "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
+                "NHS England data series and methodology"
+            ]
+        ]
+    }
+]
+
 YOUNG_REPORT = {
     "slug": "philip-young-life-sentence-24-year-minimum-december-2026",
     "category": "UK News",
@@ -1298,14 +1507,14 @@ def chief_editor_panel(row,prefix=""):
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[YOUNG_REPORT,REFORM_REPORT,*CHRISTMAS_REPORTS,CHIEF_EDITOR,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
+    reports=[*NEWS_SWEEP_21,YOUNG_REPORT,REFORM_REPORT,*CHRISTMAS_REPORTS,CHIEF_EDITOR,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
     # Cache the verified subject photographs for this edition; preserve remote attribution on failure.
     try:
         from .cache_news_photos import download_photo
     except ImportError:
         from cache_news_photos import download_photo
-    for row in rows[:2+len(CHRISTMAS_REPORTS)]:
+    for row in rows[:len(NEWS_SWEEP_21)+2+len(CHRISTMAS_REPORTS)]:
         try:
             _,local=download_photo(row["image_url"])
             if (site/local).is_file():
@@ -1341,6 +1550,7 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    sweep,rows=rows[:len(NEWS_SWEEP_21)],rows[len(NEWS_SWEEP_21):]
     young,rows=rows[0],rows[1:]
     reform,rows=rows[0],rows[1:]
     christmas,rows=rows[:len(CHRISTMAS_REPORTS)],rows[len(CHRISTMAS_REPORTS):]
@@ -1366,6 +1576,20 @@ def publish(site=SITE):
         marker='<section class="container category-results"'
         if item["article_path"] not in category_html:
             category_path.write_text(category_html.replace(marker,cards([item],"../",date.fromisoformat(item["published_at"][:10]).strftime("%d %B"))+"\n"+marker,1),encoding="utf-8")
+    # Each new report has a single canonical page with a credited photo.
+    for topic in sorted({r["category"] for r in sweep}):
+        path=site/"categories"/(news.TOPICS[topic]+".html")
+        html=path.read_text(encoding="utf-8")
+        marker='<section class="container category-results"'
+        items=[r for r in sweep if r["category"]==topic and r["article_path"] not in html]
+        if not items or marker not in html:
+            continue
+        panel='<section class="container newspaper-desks" aria-label="21 December news desk"><div class="newspaper-desks__heading"><div><span class="section-kicker">21 DECEMBER / UK LIVE BRIEF</span><h2>Latest <em>reports.</em></h2></div></div><div class="newspaper-desks__grid">'
+        for item in items:
+            href="../"+item["article_path"]
+            panel+=('<article class="newspaper-desks__card" style="max-width:100%;min-width:0"><a href="'+escape(href,quote=True)+'"><img src="'+escape(news.photo_src(item,"../"),quote=True)+'" alt="'+escape(item["image_alt"],quote=True)+'" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto"></a>'
+                    '<h3><a href="'+escape(href,quote=True)+'">'+escape(item["title"])+'</a></h3><p>'+escape(item["abstract"])+'</p>'+news.category_image_credit(item)+'</article>')
+        path.write_text(html.replace(marker,panel+'</div></section>\n'+marker,1),encoding="utf-8")
     # The newest crime report is a single canonical article with a credited court photo.
     young_category=site/"categories"/(news.TOPICS[young["category"]]+".html")
     young_html=young_category.read_text(encoding="utf-8")

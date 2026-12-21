@@ -42,6 +42,12 @@ class TrendingPageTests(unittest.TestCase):
         from scripts import build_articles as articles
         self.assertTrue(articles.allowed_front_source("https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html"))
         self.assertTrue(articles.allowed_front_source("https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/"))
+        self.assertTrue(articles.allowed_front_source("https://guildhe.ac.uk/news-and-policy-insights/guildhe-raises-concerns-around-earned-settlement-reforms-joint-sector"))
+        self.assertTrue(articles.allowed_front_source("https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821"))
+        self.assertTrue(articles.allowed_front_source("https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Statistical-commentary-November-2026-SQ21fr.pdf"))
+        self.assertFalse(articles.allowed_front_source("https://www.president.gov.ua/en/news/unverified"))
+        self.assertFalse(articles.allowed_front_source("https://www.england.nhs.uk/unverified"))
+        self.assertFalse(articles.allowed_front_source("https://guildhe.ac.uk/unverified"))
         self.assertFalse(articles.allowed_front_source("https://www.wiltshire.police.uk/unverified-path/"))
         self.assertFalse(articles.allowed_front_source("https://www.aol.com/articles/another-story.html"))
         self.assertFalse(articles.allowed_front_source("https://www.bbc.co.uk/news/articles/abc"))

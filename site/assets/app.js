@@ -12,7 +12,7 @@ let feedLoaded = false;
 
 const byId = id => document.getElementById(id);
 function safeSource(url) {
-  try { const parsed = new URL(url); return parsed.protocol === 'https:' && (ACCEPTED_HOSTS.has(parsed.hostname) || parsed.href === 'https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html' || parsed.href === 'https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/'); }
+  try { const parsed = new URL(url); return parsed.protocol === 'https:' && (ACCEPTED_HOSTS.has(parsed.hostname) || parsed.href === 'https://guildhe.ac.uk/news-and-policy-insights/guildhe-raises-concerns-around-earned-settlement-reforms-joint-sector' || parsed.href === 'https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821' || parsed.href === 'https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Statistical-commentary-November-2026-SQ21fr.pdf' || parsed.href === 'https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html' || parsed.href === 'https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/'); }
   catch { return false; }
 }
 function readableDate(value, long = false) {
