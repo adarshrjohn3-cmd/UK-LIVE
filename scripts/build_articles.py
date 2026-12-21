@@ -403,6 +403,14 @@ def photo_src(e,prefix="../"):
     return str(e.get("image_url") or "")
 
 
+def signed_author_html(prefix="../", detail="Chief Editor", name_text="Adarsh Reni John"):
+    """The approved real portrait for personally signed editorials/reports only."""
+    return ('<div class="chief-editor-byline" style="display:flex;align-items:center;gap:14px;min-width:0;margin:16px 0;text-align:left">'
+            '<img src="'+escape(prefix,quote=True)+'assets/editorial/adarsh-reni-john.webp" alt="Adarsh Reni John, Chief Editor" width="88" height="88" '
+            'style="display:block;box-sizing:border-box;width:88px;height:88px;max-width:100%;object-fit:cover;object-position:center 30%;border-radius:50%;border:1px solid #d7d0c6;flex:0 0 88px">'
+            '<div style="min-width:0;line-height:1.4"><a href="https://adarshrenijohn.co.uk/" style="font-weight:700;color:inherit;text-decoration:none">'+escape(name_text)+'</a>'
+            '<span style="display:block;font-size:13px">'+escape(detail)+'</span></div></div>')
+
 def photo_html(e):
     e=display_photo(e)
     link=e.get("image_source","");img=e.get("image_url","")

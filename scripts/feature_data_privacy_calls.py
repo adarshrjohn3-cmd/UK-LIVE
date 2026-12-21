@@ -101,8 +101,7 @@ def report_html():
       '<h1>WHO IS BEHIND BRITAIN’S MYSTERY CALLS? Unverified SIM cards, '
       'personal data trading and questions for the Government</h1>'
       '<p class="article-deck"><strong>Two reader-reported caller IDs, no blanket UK identity-registration requirement for prepaid SIMs, and questions over data brokers. Who is accountable?</strong></p>'
-      '<div class="article-byline"><strong>Investigated and written by '
-      + escape(AUTHOR) + '</strong> · UK Live Brief · Published 13 December 2026 · Updated 14 December 2026</div>'
+      + news.signed_author_html("../","Chief Editor · Published 13 December 2026 · Updated 14 December 2026","Investigated and written by "+AUTHOR) +
       '</header>'
       + news.photo_html(PHOTO) + social_share_html() +
       '<div class="ilr-report__body">'
@@ -329,7 +328,7 @@ def story():
        "dateModified": UPDATED,
        "inLanguage": "en-GB",
        "mainEntityOfPage": URL,
-       "author": {"@type": "Person", "name": AUTHOR},
+       "author": {"@type": "Person", "name": AUTHOR, "jobTitle":"Chief Editor", "url":"https://adarshrenijohn.co.uk/", "image":"https://www.uklivebrief.co.uk/assets/editorial/adarsh-reni-john.webp"},
        "publisher": {"@type": "Organization", "name": "UK Live Brief",
                      "url": "https://www.uklivebrief.co.uk/"},
        "isBasedOn": [u for u, _ in SOURCES.values() if u.startswith(("https://ico.org.uk/", "https://www.ofcom.org.uk/", "https://questions-statements.parliament.uk/"))],

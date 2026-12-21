@@ -3,7 +3,10 @@ Fixed publication date; subsequent refreshes must not pretend these stories are 
 Editorial headline preference: lead with a verified risk, cost, deadline, disruption,
 or consequence for UK readers where the facts support it. Use urgent, specific
 wording; distinguish likely effects from confirmed changes. Never invent a threat,
-misstate eligibility, or force a negative angle on a neutral source.
+misstate eligibility, or force a negative angle on a neutral source. Prefer hard-hitting
+headlines about real consequences where the evidence warrants them, with clear
+conditional wording when a policy remains only a proposal. Apply the Chief Editor's
+real portrait to personally signed work, not routine desk reports.
 """
 import json
 from datetime import date
@@ -694,7 +697,7 @@ def make_row(story,site):
     return dict(title=story["title"],category=story["category"],source="UK Live Brief",
         url=story["sources"][0][0],article_path="stories/"+story["slug"]+".html",
         published_at=story.get("stamp",STAMP),abstract=story["abstract"],brief=story["abstract"],
-        editorial_ready=True,kind="Original source-checked news",**photo)
+        editorial_ready=True,kind="Original source-checked news",**({"byline":story["author"]} if story.get("author") else {}),**photo)
 
 ILR_LAYOUT_CSS = """
 .newspaper-edition:has(.ilr-deadline-story) .primary-nav__inner{min-width:0;max-width:100%;overflow-x:auto;justify-content:flex-start}
@@ -768,12 +771,14 @@ def article(story,row):
     day=date.fromisoformat(row["published_at"][:10]).strftime("%d %B %Y")
     opinion=story is CHIEF_EDITOR
     visual=('<figure class="article-figure"><img src="../'+CHIEF_EDITOR_ASSET+'" alt="Conceptual image of an anonymous care worker outside a closed door" style="width:100%;height:auto;object-fit:contain" width="1440" height="810"><figcaption>UK Live Brief · AI-generated conceptual illustration. Not a photograph of an actual refusal.</figcaption></figure>' if opinion else news.photo_html(row))
+    if story is REFORM_REPORT:
+        visual=visual.replace('</figcaption>',' · Official archive portrait (2024), resized for web; homepage and thumbnail display may crop it. <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer" target="_blank">CC BY 3.0 licence</a>.</figcaption>',1)
     body=('<div class="container'+(' ilr-deadline-story' if story.get("eligibility_table") else '')+'"><nav class="story-breadcrumb"><a href="../">Home</a> › '
           '<a href="../categories/'+news.TOPICS[category]+'.html">'+e(category)+'</a></nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e("CHIEF EDITOR’S VIEW · OPINION" if opinion else category.upper())+
           '</span><span>'+day.upper()+' · UK LIVE BRIEF</span></div><h1>'+e(row["title"])+
           '</h1><p class="article-deck">'+e(row["abstract"])+'</p>'+
-          (chief_editor_byline("../",day) if opinion else '<p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · '+day+'</p>')+'</header>'+
+          (chief_editor_byline("../",day) if story.get("author","").startswith("Adarsh Reni John") else '<p class="article-byline">'+e(story.get("author","UK Live Brief editorial desk"))+' · '+day+'</p>')+'</header>'+
           visual+'<div class="article-layout"><div class="article-body">'+
           ''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in story["sections"])+
           series_links(story)+
@@ -784,7 +789,7 @@ def article(story,row):
             "description":row["abstract"],"datePublished":row["published_at"],"dateModified":row["published_at"],
             "author":{"@type":"Person","name":story["author"]} if story.get("author") else {"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},
             "mainEntityOfPage":href,"image":row["image_url"],"isBasedOn":[u for u,_ in story["sources"]]}
-    if opinion:
+    if story.get("author","").startswith("Adarsh Reni John"):
         schema["author"].update({"name":"Adarsh Reni John","jobTitle":"Chief Editor","url":"https://adarshrenijohn.co.uk/","image":HOST+CHIEF_EDITOR_PORTRAIT})
     page=news.template(row["title"],row["abstract"],body,canonical=href,social_image=row["image_url"],article_schema=schema)
     if opinion:
@@ -1041,6 +1046,78 @@ CHRISTMAS_REPORTS = [
 ]
 
 
+REFORM_REPORT = {
+    "slug": "reform-uk-farage-five-country-visa-ban-december-2026",
+    "category": "Politics",
+    "title": "Farage’s five-country visa ban: work, study and family routes could be blocked if Reform wins",
+    "stamp": "2026-12-21T12:48:00Z",
+    "abstract": "Reform UK says it would stop new visa applications from five countries if it took power. The pledge is not a current visa ban, and the Ministry of Justice warns its conviction data cannot establish an individual’s risk of offending.",
+    "photo": {
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Official_portrait_of_Nigel_Farage_MP_crop_1.jpg/960px-Official_portrait_of_Nigel_Farage_MP_crop_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240719172221",
+        "image_source": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Nigel_Farage_MP_crop_1.jpg",
+        "image_credit": "Laurie Noble / UK Parliament (11 July 2024; resized)",
+        "image_license": "CC BY 3.0",
+        "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "image_alt": "Official 2024 parliamentary portrait of Nigel Farage MP, not a photograph of the December 2026 announcement"
+    },
+    "sources": [
+        [
+            "https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html",
+            "Nigel Farage’s 20 December interview with The Telegraph, available through its syndicated publication on AOL"
+        ],
+        [
+            "https://www.reformparty.uk/news/labour-government-hides-migrant-crime-data",
+            "Reform UK’s own statement on the conviction release, 18 December 2026"
+        ],
+        [
+            "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet",
+            "Ministry of Justice fact sheet: interpretation, nationality and coverage limitations"
+        ],
+        [
+            "https://www.gov.uk/government/publications/pnc-conviction-data-by-nationality-adhoc-2020-2025",
+            "Ministry of Justice: original 2020–2025 data tables and methodology"
+        ],
+        [
+            "https://www.aol.co.uk/articles/nigel-farage-pledges-ban-visas-220000000.html",
+            "Daily Express reporting of the pledge, syndicated on AOL, 20 December 2026"
+        ],
+        [
+            "https://www.gov.uk/check-uk-visa",
+            "GOV.UK: check current visa requirements"
+        ],
+        [
+            "https://www.gov.uk/guidance/immigration-rules",
+            "Home Office: current Immigration Rules"
+        ]
+    ],
+    "sections": [
+        [
+            "What has Nigel Farage announced?",
+            "Reform UK leader Nigel Farage has pledged to stop accepting new visa applications from nationals of five countries if his party forms the next UK government. In comments reported by The Telegraph on 20 December, he linked the policy to concerns about crime and public safety. The proposed restriction would be wider than an action against people who have individually been convicted of offences. It is a political commitment, not a Home Office announcement or a new rule in force."
+        ],
+        [
+            "Which five countries could be affected?",
+            "The list reported for this particular pledge comprises Afghanistan, Albania, Iran, Iraq and Somalia. Applicants from those countries could face restrictions on regular immigration routes, including employment, education, family reunion and visits, depending on the final scope. Neither India nor Pakistan is named in this particular five-country list; that does not establish the outcome of other, separate immigration proposals."
+        ],
+        [
+            "If a blanket ban were introduced, what would it mean?",
+            "An applicant with a university offer, a sponsored job or relatives in Britain could see a future application prevented solely because of the nationality covered by the proposed restriction. Employers recruiting internationally and universities enrolling overseas students could also be affected. The party's announcement does not establish an enacted start date, full exceptions, treatment of dual nationals or transitional arrangements for people who already hold permission. Those details would matter enormously."
+        ],
+        [
+            "Why has Reform made this pledge?",
+            "The party points to newly published Ministry of Justice conviction data and argues that restrictions are necessary for public safety. Farage also described Labour and Conservative immigration policies as responsible for the problems he identified. These are the party's arguments. The statistics do not independently prove that any individual is dangerous because of nationality, and UK Live Brief does not endorse the party's interpretation."
+        ],
+        [
+            "What the original crime data actually measures",
+            "On 18 December the Ministry of Justice published aggregated Police National Computer figures covering 2020–2025 in England and Wales. They count conviction events rather than distinct convicted individuals, so one person can appear repeatedly. Police-recorded nationality is not independently checked and can include dual citizens; the dataset also excludes some offences. The department specifically cautions against dividing the counts by population to compare nationalities. The figures therefore cannot support a conclusion about the likelihood that any particular nationality or individual will commit an offence."
+        ],
+        [
+            "Do people with valid UK visas need to act now?",
+            "No existing visa is cancelled merely because a political party announces a proposal. This pledge alone does not change the Immigration Rules or a person's current permission. Farage's reported remarks also raised separate proposals concerning pending asylum cases and refugee status; their implementation, legal safeguards and individual effects would require much more detail. Applicants should check current Home Office guidance and any official changes, rather than assume a party announcement is law. People concerned about their specific case can seek regulated immigration advice."
+        ]
+    ]
+}
+
 CHIEF_EDITOR = {
     "slug": "chief-editors-view-ilr-care-workers-215-salary-trap",
     "title": "The £1 Trap: Is Britain scamming its care workers?",
@@ -1121,11 +1198,7 @@ CHIEF_EDITOR_ASSET = "assets/editorial/chief-editor-ilr-the-one-pound-trap-20261
 CHIEF_EDITOR_PORTRAIT = "assets/editorial/adarsh-reni-john.webp"
 
 def chief_editor_byline(prefix, day):
-    return ('<div class="chief-editor-byline" style="display:flex;align-items:center;gap:14px;min-width:0;margin:16px 0;text-align:left">'
-            '<img src="'+prefix+CHIEF_EDITOR_PORTRAIT+'" alt="Adarsh Reni John, Chief Editor" width="88" height="88" '
-            'style="display:block;box-sizing:border-box;width:88px;height:88px;max-width:100%;object-fit:cover;object-position:center 30%;border-radius:50%;border:1px solid #d7d0c6;flex:0 0 88px">'
-            '<div style="min-width:0;line-height:1.4"><a href="https://adarshrenijohn.co.uk/" style="font-weight:700;color:inherit;text-decoration:none">Adarsh Reni John</a>'
-            '<span style="display:block;font-size:13px">Chief Editor · '+escape(day)+'</span></div></div>')
+    return news.signed_author_html(prefix,"Chief Editor · "+day)
 
 def chief_editor_panel(row,prefix=""):
     title=escape(row["title"])
@@ -1146,14 +1219,14 @@ def chief_editor_panel(row,prefix=""):
 def publish(site=SITE):
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
-    reports=[*CHRISTMAS_REPORTS,CHIEF_EDITOR,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
+    reports=[REFORM_REPORT,*CHRISTMAS_REPORTS,CHIEF_EDITOR,PARKING_REPORT,*BRITAIN,CARE_REPORT,*DECEMBER_17,MEDIA_REPORT,*STORIES]
     rows=[make_row(s,site) for s in reports]
     # Cache the verified subject photographs for this edition; preserve remote attribution on failure.
     try:
         from .cache_news_photos import download_photo
     except ImportError:
         from cache_news_photos import download_photo
-    for row in rows[:len(CHRISTMAS_REPORTS)]:
+    for row in rows[:1+len(CHRISTMAS_REPORTS)]:
         try:
             _,local=download_photo(row["image_url"])
             if (site/local).is_file():
@@ -1189,6 +1262,7 @@ def publish(site=SITE):
         url=HOST+row["article_path"]
         if url not in xml:xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
+    reform,rows=rows[0],rows[1:]
     christmas,rows=rows[:len(CHRISTMAS_REPORTS)],rows[len(CHRISTMAS_REPORTS):]
     chief,rows=rows[0],rows[1:]
     parking,rows=rows[0],rows[1:]
@@ -1212,6 +1286,22 @@ def publish(site=SITE):
         marker='<section class="container category-results"'
         if item["article_path"] not in category_html:
             category_path.write_text(category_html.replace(marker,cards([item],"../",date.fromisoformat(item["published_at"][:10]).strftime("%d %B"))+"\n"+marker,1),encoding="utf-8")
+    # One canonical report, accessible from both relevant desks; never duplicate the news feed row.
+    for topic in ("politics","immigration"):
+        category_path=site/"categories"/(topic+".html")
+        category_html=category_path.read_text(encoding="utf-8")
+        if reform["article_path"] not in category_html:
+            marker='<section class="container category-results"'
+            href="../"+reform["article_path"]
+            photo=news.photo_src(reform,"../")
+            panel=('<section class="container reform-news-feature newspaper-desks" aria-label="Latest immigration policy report">'
+                   '<div class="newspaper-desks__heading"><div><span class="section-kicker">POLITICS / IMMIGRATION</span><h2>Latest <em>report.</em></h2></div></div>'
+                   '<article class="newspaper-desks__card" style="max-width:100%;min-width:0"><a href="'+escape(href,quote=True)+'"><img src="'+escape(photo,quote=True)+'" alt="'+escape(reform["image_alt"],quote=True)+'" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto"></a>'
+                   '<h3><a href="'+escape(href,quote=True)+'">'+escape(reform["title"])+'</a></h3><p>'+escape(reform["abstract"])+'</p>'
+                   '<p><a href="'+escape(href,quote=True)+'">READ REPORT ↗</a></p>'+news.category_image_credit(reform)+
+                   '<p style="font-size:12px">Archive portrait · <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer" target="_blank">CC BY 3.0 licence</a>.</p></article></section>')
+            if marker in category_html:
+                category_path.write_text(category_html.replace(marker,panel+"\n"+marker,1),encoding="utf-8")
     opinion_category=site/"categories"/(news.TOPICS[chief["category"]]+".html")
     opinion_html=opinion_category.read_text(encoding="utf-8")
     opinion_marker='<section class="container category-results"'
