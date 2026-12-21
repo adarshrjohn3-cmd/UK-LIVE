@@ -1043,7 +1043,7 @@ CHRISTMAS_REPORTS = [
 
 CHIEF_EDITOR = {
     "slug": "chief-editors-view-ilr-care-workers-215-salary-trap",
-    "title": "Is Britain scamming its care workers? The £1 ILR salary trap that could cost five more years",
+    "title": "The £1 Trap: Is Britain scamming its care workers?",
     "category": "Immigration",
     "stamp": "2026-12-21T08:39:00Z",
     "author": "Adarsh Reni John, Chief Editor",
@@ -1054,7 +1054,7 @@ CHIEF_EDITOR = {
             "They have worked, paid taxes and cared for some of Britain’s most vulnerable people. For eligible overseas care workers who have built their lives around five-year settlement, the new rules raise an uncomfortable question: what is the value of a pathway if its salary and timing conditions make it difficult to use? This is my criticism of the policy’s practical fairness, not an accusation of established fraud."
         ],
         [
-            "The £1 salary trap: how one pound could put five years at risk",
+            "The £1 Trap: could one pound put five years at risk?",
             "At £12.82 per hour for 37.5 paid hours a week over 52 weeks (1,950 hours), actual qualifying basic earnings would be £24,999 — exactly £1 below the £25,000 threshold. At £12.83, the same hours would produce £25,018.50. A payslip showing £12.82 as a rounded equivalent of a guaranteed £25,000 annual salary is not proof of a shortfall. The danger is where actual eligible earnings fall short and the applicant cannot meet the requirement within the applicable one-off window. Being £1 short does not by itself automatically extend settlement by five years; a missed deadline or refusal could close the route, subject to the rules and individual circumstances."
         ],
         [
@@ -1117,7 +1117,7 @@ CHIEF_EDITOR = {
         ]
     ]
 }
-CHIEF_EDITOR_ASSET = "assets/editorial/chief-editor-ilr-one-pound-20261221.webp"
+CHIEF_EDITOR_ASSET = "assets/editorial/chief-editor-ilr-the-one-pound-trap-20261221.webp"
 CHIEF_EDITOR_PORTRAIT = "assets/editorial/adarsh-reni-john.webp"
 
 def chief_editor_byline(prefix, day):
