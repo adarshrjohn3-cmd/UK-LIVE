@@ -16,11 +16,9 @@ from urllib.parse import urlsplit
 try:
     from . import build_articles as news
     from .photo_enrich import FALLBACK_PHOTOS
-    from .cache_news_photos import identifier
 except ImportError:
     import build_articles as news
     from photo_enrich import FALLBACK_PHOTOS
-    from cache_news_photos import identifier
 
 SITE=Path(__file__).resolve().parents[1]/"site"
 DATE="2026-12-15"
@@ -695,6 +693,10 @@ def make_row(story,site):
         if not (site/photo["image_local"]).is_file():
             raise FileNotFoundError("Permitted Wiltshire Police photograph is missing")
     else:
+        try:
+            from .cache_news_photos import identifier
+        except ImportError:
+            from cache_news_photos import identifier
         local="assets/news-photos/"+identifier(photo["image_url"])+".webp"
         if (site/local).is_file():
             photo["image_local"]=local
