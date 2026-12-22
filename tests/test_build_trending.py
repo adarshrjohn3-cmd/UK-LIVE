@@ -80,6 +80,13 @@ class TrendingPageTests(unittest.TestCase):
                   "items":[story]}
             (site/"data/news.json").write_text(json.dumps(feed))
             trending.build(site,NOW)
+            rows=json.loads((site/"data/news.json").read_text())["items"]
+            for path in ("stories/uk-visa-sponsorship-32-occupations-january-2027.html",
+                         "stories/editorial-do-indians-own-london.html"):
+                row=next(item for item in rows if item["article_path"]==path)
+                self.assertTrue(trending.news.is_reviewed_photo(row))
+                self.assertIn(row["image_license_url"],(site/path).read_text())
+                self.assertIn('class="article-figure"',(site/path).read_text())
             home=(site/"index.html").read_text()
             page=(site/"categories/trending.html").read_text()
             self.assertIn("trending-today",home)
@@ -97,3 +104,4 @@ class TrendingPageTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+

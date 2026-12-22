@@ -109,6 +109,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
       - uses: actions/configure-pages@v5
+      - name: Check rights of final published news feed
+        run: python -c 'from scripts.refresh_homepage_lead import verify_publication; verify_publication()'
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
@@ -119,3 +121,4 @@ jobs:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
