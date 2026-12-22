@@ -384,8 +384,24 @@ def illustration_figure(e):
             'not a photograph or evidence of the event.</figcaption></figure>')
 
 
+# An exact, story-scoped exception to the Commons-only photo policy.
+# Direct permission from Wiltshire Police Press Office received 22 December 2026.
+CUSTODY_PHOTO_PATH = "assets/editorial/philip-young-wiltshire-police.jpg"
+CUSTODY_ARTICLE_PATH = "stories/philip-young-life-sentence-24-year-minimum-december-2026.html"
+CUSTODY_PHOTO_SOURCE = "https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/"
+
+def approved_custody_photo(e):
+    return (e.get("article_path") == CUSTODY_ARTICLE_PATH
+            and e.get("image_local") == CUSTODY_PHOTO_PATH
+            and e.get("image_url") == "https://www.uklivebrief.co.uk/" + CUSTODY_PHOTO_PATH
+            and e.get("image_source") == CUSTODY_PHOTO_SOURCE
+            and e.get("image_credit") == "Wiltshire Police"
+            and e.get("image_license") == "Used with permission")
+
 def display_photo(e):
     """Real source photo where valid, otherwise a licence-checked category photograph."""
+    if approved_custody_photo(e):
+        return e
     image=str(e.get("image_url") or "")
     source=str(e.get("image_source") or "")
     if (urllib.parse.urlsplit(image).hostname in ("upload.wikimedia.org","thumb.wikimedia.org")
@@ -397,6 +413,8 @@ def display_photo(e):
 
 def photo_src(e,prefix="../"):
     """Prefer the actual cached photograph, retaining Commons credit provenance."""
+    if approved_custody_photo(e):
+        return prefix+CUSTODY_PHOTO_PATH
     local=str(e.get("image_local") or "")
     if re.fullmatch(r"assets/news-photos/[a-f0-9]{16}\.webp",local):
         return prefix+local
@@ -425,6 +443,8 @@ def signed_author_html(prefix="../", detail="Chief Editor", name_text="Adarsh Re
             '<span style="display:block;font-size:13px">'+escape(detail)+'</span></div></div>')
 
 def photo_html(e):
+    if approved_custody_photo(e):
+        return ('<figure class="article-figure"><img src="../'+CUSTODY_PHOTO_PATH+'" alt="Official custody photograph of Philip Young supplied by Wiltshire Police" width="515" height="671" style="display:block;max-width:min(100%,515px);height:auto;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>Official custody photograph: Wiltshire Police — used with permission.</figcaption></figure>')
     e=display_photo(e)
     link=e.get("image_source","");img=e.get("image_url","")
     host=urllib.parse.urlsplit(img).hostname
@@ -630,6 +650,8 @@ def article(e,related=()):
 
 
 def thumbnail_html(e,href):
+    if approved_custody_photo(e):
+        return ('<a class="category-thumb category-thumb--UK-News" href="'+escape(href,quote=True)+'" aria-label="Read '+escape(text(e.get("title"),100),quote=True)+'"><img loading="lazy" src="'+escape(photo_src(e),quote=True)+'" alt="Official custody photograph of Philip Young"></a>')
     e=display_photo(e)
     category=text(e.get("category","UK News"),55)
     classname=re.sub(r"[^a-zA-Z0-9]+","-",category).strip("-")
@@ -644,6 +666,8 @@ def thumbnail_html(e,href):
             '" aria-label="Read '+escape(text(e.get("title"),100),quote=True)+'">'+visual+'</a>')
 
 def category_image_credit(e):
+    if approved_custody_photo(e):
+        return '<p class="category-image-credit">Official custody photograph: Wiltshire Police — used with permission.</p>'
     e=display_photo(e)
     image=str(e.get("image_url",""));origin=str(e.get("image_source",""))
     if (urllib.parse.urlsplit(image).hostname not in ("upload.wikimedia.org","thumb.wikimedia.org") or

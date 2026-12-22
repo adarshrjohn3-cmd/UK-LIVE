@@ -42,7 +42,9 @@ function addSourceLink(container, item, label = 'READ ARTICLE ON UK LIVE BRIEF')
 
 const PHOTO_HOSTS=new Set(['upload.wikimedia.org','thumb.wikimedia.org']);
 const RULE_HOSTS=new Set(['www.gov.uk','gov.uk','www.legislation.gov.uk','legislation.gov.uk','assets.publishing.service.gov.uk']);
+const approvedCustodyPhoto=(story)=>story?.article_path==='stories/philip-young-life-sentence-24-year-minimum-december-2026.html' && story.image_local==='assets/editorial/philip-young-wiltshire-police.jpg' && story.image_url==='https://www.uklivebrief.co.uk/assets/editorial/philip-young-wiltshire-police.jpg' && story.image_source==='https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/' && story.image_credit==='Wiltshire Police' && story.image_license==='Used with permission';
 function validPhoto(story){
+  if(approvedCustodyPhoto(story))return true;
   try{
     const u=new URL(story.image_url),s=new URL(story.image_source);
     return u.protocol==='https:'&&PHOTO_HOSTS.has(u.hostname)&&
@@ -59,10 +61,10 @@ function photoLocal(path){
   return typeof path==='string' && /^assets\/news-photos\/[0-9a-f]{16}\.webp$/.test(path) ? path : '';
 }
 function photoUrl(story){
-  return photoLocal(story.image_local) || (validPhoto(story) ? story.image_url : '');
+  return approvedCustodyPhoto(story)?story.image_local:(photoLocal(story.image_local) || (validPhoto(story) ? story.image_url : ''));
 }
 function attachPhoto(img,story){
-  const local=photoLocal(story.image_local);
+  const local=approvedCustodyPhoto(story)?story.image_local:photoLocal(story.image_local);
   const source=validPhoto(story)?story.image_url:'';
   img.src=local||source;
   if(local&&source&&local!==source){
@@ -82,8 +84,9 @@ function storyPhotograph(story){
   image.alt=story.image_alt||'Relevant licensed photograph illustrating this news topic, not necessarily the event.';
   image.loading='lazy';image.decoding='async';
   const caption=make('figcaption',undefined,'story-photo__credit');
-  caption.append(make('span','Illustrative photograph · '+story.image_credit+' · '+story.image_license+' · '));
-  const a=make('a','Photographer & licence ↗');a.href=story.image_source;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);
+  if(approvedCustodyPhoto(story))caption.append(make('span','Official custody photograph: Wiltshire Police — used with permission.'));
+  else {caption.append(make('span','Illustrative photograph · '+story.image_credit+' · '+story.image_license+' · '));
+  const a=make('a','Photographer & licence ↗');a.href=story.image_source;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);}
   figure.append(image,caption);
   return figure;
 }
@@ -311,9 +314,10 @@ function renderLead(paths) {
       img.decoding='async';
       heroArt.prepend(img);
       heroPanel.classList.add('lead-story--photo');
-      heroCredit.append(make('span','Illustrative · '+first.image_credit+' · '+first.image_license+' · '));
+      if(approvedCustodyPhoto(first))heroCredit.append(make('span','Official custody photograph: Wiltshire Police — used with permission.'));
+      else {heroCredit.append(make('span','Illustrative · '+first.image_credit+' · '+first.image_license+' · '));
       const a=make('a','Photo credits ↗');
-      a.href=first.image_source;a.target='_blank';a.rel='noopener noreferrer';heroCredit.append(a);
+      a.href=first.image_source;a.target='_blank';a.rel='noopener noreferrer';heroCredit.append(a);}
     }
   }
   const leadTitle=byId('lead-title');
@@ -346,9 +350,10 @@ function renderLead(paths) {
     inner.append(make('span',item.category.toUpperCase()+'  /  '+readableDate(item.published_at),'top-headline__meta'));
     const title=make('h3'),a=make('a',item.title);a.href=localArticle(item)||item.url;if(!localArticle(item)){a.target='_blank';a.rel='noopener noreferrer';}title.append(a);inner.append(title);
     if(validPhoto(item)){
-      const credit=make('small','Illustrative photo: '+item.image_credit+' · '+item.image_license+' · ','top-headline__image-credit');
+      if(approvedCustodyPhoto(item))inner.append(make('small','Official custody photograph: Wiltshire Police — used with permission.','top-headline__image-credit'));
+      else {const credit=make('small','Illustrative photo: '+item.image_credit+' · '+item.image_license+' · ','top-headline__image-credit');
       const source=make('a','Image licence ↗');source.href=item.image_source;
-      source.target='_blank';source.rel='noopener noreferrer';credit.append(source);inner.append(credit);
+      source.target='_blank';source.rel='noopener noreferrer';credit.append(source);inner.append(credit);}
     }
     box.append(inner);parent.append(box);
   });

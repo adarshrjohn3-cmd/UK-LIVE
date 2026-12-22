@@ -691,9 +691,13 @@ def make_row(story,site):
     if story is CHIEF_EDITOR:
         return dict(title=story["title"],category=story["category"],source="UK Live Brief",url=story["sources"][0][0],article_path="stories/"+story["slug"]+".html",published_at=story["stamp"],abstract=story["abstract"],brief=story["abstract"],editorial_ready=True,kind="Chief Editor’s View · Opinion",opinion=True,byline=story["author"],image_url=HOST+CHIEF_EDITOR_ASSET,image_local=CHIEF_EDITOR_ASSET,image_alt="AI-generated conceptual illustration of a care worker outside a closed door",image_credit="UK Live Brief",image_license="Original AI-generated editorial illustration")
     photo=dict(story.get("photo") or FALLBACK_PHOTOS[story["category"]])
-    local="assets/news-photos/"+identifier(photo["image_url"])+".webp"
-    if (site/local).is_file():
-        photo["image_local"]=local
+    if story is YOUNG_REPORT:
+        if not (site/photo["image_local"]).is_file():
+            raise FileNotFoundError("Permitted Wiltshire Police photograph is missing")
+    else:
+        local="assets/news-photos/"+identifier(photo["image_url"])+".webp"
+        if (site/local).is_file():
+            photo["image_local"]=local
     return dict(title=story["title"],category=story["category"],source="UK Live Brief",
         url=story["sources"][0][0],article_path="stories/"+story["slug"]+".html",
         published_at=story.get("stamp",STAMP),abstract=story["abstract"],brief=story["abstract"],
@@ -773,8 +777,6 @@ def article(story,row):
     visual=('<figure class="article-figure"><img src="../'+CHIEF_EDITOR_ASSET+'" alt="Conceptual image of an anonymous care worker outside a closed door" style="width:100%;height:auto;object-fit:contain" width="1440" height="810"><figcaption>UK Live Brief · AI-generated conceptual illustration. Not a photograph of an actual refusal.</figcaption></figure>' if opinion else news.photo_html(row))
     if story in NEWS_SWEEP_21:
         visual=visual.replace('</figcaption>',' · Archive photograph; resized for the web and may be cropped in previews. <a href="'+escape(row["image_license_url"],quote=True)+'" rel="noopener noreferrer" target="_blank">'+escape(row["image_license"])+'</a>.</figcaption>',1)
-    if story is YOUNG_REPORT:
-        visual=visual.replace('</figcaption>',' · Archive photograph, May 2022; resized for the web and may be cropped in previews. The reused image is licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>.</figcaption>',1)
     if story is REFORM_REPORT:
         visual=visual.replace('</figcaption>',' · Archive photograph (June 2024), resized for web; homepage and thumbnail display may crop it. <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer" target="_blank">CC0 1.0 public domain dedication</a>.</figcaption>',1)
     body=('<div class="container'+(' ilr-deadline-story' if story.get("eligibility_table") else '')+'"><nav class="story-breadcrumb"><a href="../">Home</a> › '
@@ -1264,12 +1266,14 @@ YOUNG_REPORT = {
     "stamp": "2026-12-21T17:00:00Z",
     "abstract": "The former husband of Joanne Young must serve at least 24 years after a life sentence at Winchester Crown Court. The case exposes prolonged sexual abuse within a marriage and the importance of consent.",
     "photo": {
-        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Winchester_Crown_Court_from_Castle_Avenue_-_geograph.org.uk_-_7411342.jpg/960px-Winchester_Crown_Court_from_Castle_Avenue_-_geograph.org.uk_-_7411342.jpg",
-        "image_source": "https://commons.wikimedia.org/wiki/File:Winchester_Crown_Court_from_Castle_Avenue_-_geograph.org.uk_-_7411342.jpg",
-        "image_credit": "Winchester Crown Court from Castle Avenue by Oscar Taylor / Geograph (2022; resized)",
-        "image_license": "CC BY-SA 2.0",
-        "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "image_alt": "Winchester Crown Court viewed from Castle Avenue, archive photograph taken in May 2022, not the sentencing hearing"
+        # Editorial reproduction permission supplied by Wiltshire Police Press Office, 22 December 2026.
+        # Restricted to this sentencing coverage and its editorial previews; not a general reuse licence.
+        "image_url": "https://www.uklivebrief.co.uk/assets/editorial/philip-young-wiltshire-police.jpg",
+        "image_local": "assets/editorial/philip-young-wiltshire-police.jpg",
+        "image_source": "https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/",
+        "image_credit": "Wiltshire Police",
+        "image_license": "Used with permission",
+        "image_alt": "Official custody photograph of Philip Young supplied by Wiltshire Police"
     },
     "sources": [
         [
@@ -1515,6 +1519,8 @@ def publish(site=SITE):
     except ImportError:
         from cache_news_photos import download_photo
     for row in rows[:len(NEWS_SWEEP_21)+2+len(CHRISTMAS_REPORTS)]:
+        if news.approved_custody_photo(row):
+            continue
         try:
             _,local=download_photo(row["image_url"])
             if (site/local).is_file():
@@ -1590,7 +1596,7 @@ def publish(site=SITE):
             panel+=('<article class="newspaper-desks__card" style="max-width:100%;min-width:0"><a href="'+escape(href,quote=True)+'"><img src="'+escape(news.photo_src(item,"../"),quote=True)+'" alt="'+escape(item["image_alt"],quote=True)+'" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto"></a>'
                     '<h3><a href="'+escape(href,quote=True)+'">'+escape(item["title"])+'</a></h3><p>'+escape(item["abstract"])+'</p>'+news.category_image_credit(item)+'</article>')
         path.write_text(html.replace(marker,panel+'</div></section>\n'+marker,1),encoding="utf-8")
-    # The newest crime report is a single canonical article with a credited court photo.
+    # The crime report uses the credited official custody photo under direct editorial permission.
     young_category=site/"categories"/(news.TOPICS[young["category"]]+".html")
     young_html=young_category.read_text(encoding="utf-8")
     young_marker='<section class="container category-results"'

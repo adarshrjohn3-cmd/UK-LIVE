@@ -46,7 +46,11 @@ def refresh(site=SITE, now=None):
     summary=e(lead.get("abstract") or lead.get("brief") or "")
     original=lead.get("image_url","")
     source=lead.get("image_source","")
-    if (urlsplit(original).scheme=="https" and urlsplit(original).hostname in ("upload.wikimedia.org","thumb.wikimedia.org")
+    if news.approved_custody_photo(lead) and (site/news.CUSTODY_PHOTO_PATH).is_file():
+        photo=news.CUSTODY_PHOTO_PATH
+        credit="Official custody photograph: Wiltshire Police — used with permission."
+        alt=e(lead.get("image_alt"))
+    elif (urlsplit(original).scheme=="https" and urlsplit(original).hostname in ("upload.wikimedia.org","thumb.wikimedia.org")
             and urlsplit(source).scheme=="https" and urlsplit(source).hostname=="commons.wikimedia.org" and lead.get("image_license")):
         local=lead.get("image_local","")
         photo=local if re.fullmatch(r"assets/news-photos/[0-9a-f]{16}\.webp",local) and (site/local).is_file() else original

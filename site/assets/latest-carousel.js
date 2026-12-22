@@ -60,8 +60,10 @@
   // collector. Cached local WebP images retain the Commons source credit.
   const photoLocal=(path)=>typeof path==='string' &&
     /^assets\/news-photos\/[0-9a-f]{16}[.]webp$/.test(path)?path:'';
+  const approvedCustodyPhoto=(item)=>item?.article_path==='stories/philip-young-life-sentence-24-year-minimum-december-2026.html' && item.image_local==='assets/editorial/philip-young-wiltshire-police.jpg' && item.image_url==='https://www.uklivebrief.co.uk/assets/editorial/philip-young-wiltshire-police.jpg' && item.image_source==='https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/' && item.image_credit==='Wiltshire Police' && item.image_license==='Used with permission';
   const trustedPhoto=(item)=>{
     if(!item)return null;
+    if(approvedCustodyPhoto(item))return {url:item.image_local,backup:item.image_url,source:item.image_source,artist:item.image_credit,license:item.image_license,alt:item.image_alt,officialCustody:true};
     try{
       const original=new URL(item.image_url),credit=new URL(item.image_source);
       if(original.protocol!=='https:' ||
@@ -110,7 +112,7 @@
     const image=imageFor(item);
     if(!i)image.loading='eager';
     picture.append(image);
-    const artLabel=el('span','latest-carousel__art-note',photoFor(item)?'ILLUSTRATIVE PHOTOGRAPH · NOT EVENT EVIDENCE':'EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
+    const artLabel=el('span','latest-carousel__art-note',photoFor(item)?.officialCustody?'OFFICIAL CUSTODY PHOTOGRAPH':photoFor(item)?'ILLUSTRATIVE PHOTOGRAPH · NOT EVENT EVIDENCE':'EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
     picture.append(artLabel);
     const body=el('div','latest-carousel__body');
     const meta=el('div','latest-carousel__meta');
@@ -138,7 +140,7 @@
       credit.hidden=!photo;
       if(photo){
         credit.href=photo.source;
-        credit.textContent='Illustrative photo: '+photo.artist+' · '+photo.license+' · Commons credit ↗';
+        credit.textContent=photo.officialCustody?'Official custody photograph: Wiltshire Police — used with permission.':'Illustrative photo: '+photo.artist+' · '+photo.license+' · Commons credit ↗';
       }else{
         credit.removeAttribute('href');
       }
