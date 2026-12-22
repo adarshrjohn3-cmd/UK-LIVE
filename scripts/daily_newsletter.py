@@ -114,7 +114,7 @@ def valid_story(row, now):
         u = urlparse(row.get("url", ""))
         when = datetime.fromisoformat(row.get("published_at", "").replace("Z", "+00:00"))
         age = now - when.astimezone(timezone.utc)
-        return u.scheme == "https" and u.hostname in HOSTS and timedelta(minutes=-5) <= age <= timedelta(hours=36)
+        return u.scheme == "https" and u.hostname in HOSTS and u.hostname not in {"film-news.co.uk","www.film-news.co.uk","filmoria.co.uk","www.filmoria.co.uk","theguardian.com","www.theguardian.com","bbc.co.uk","www.bbc.co.uk","bbc.com","www.bbc.com"} and timedelta(minutes=-5) <= age <= timedelta(hours=36)
     except (TypeError, ValueError):
         return False
 
@@ -136,12 +136,19 @@ def topics_from_metadata(customer):
     selected = set(piece.strip() for piece in text.split(","))
     return tuple(kind for kind in TOPICS if kind in selected)
 
+try:
+    from .photo_rights import is_reviewed_photo
+except ImportError:
+    from photo_rights import is_reviewed_photo
+
 def photo(row):
+    if not is_reviewed_photo(row):
+        return ""
     try:
         image, credit, licence = row["image_url"], row["image_credit"], row["image_license"]
         orig, url = row["image_source"], row["image_license_url"]
         u, o, l = urlparse(image), urlparse(orig), urlparse(url)
-        if (u.scheme == "https" and u.hostname == "upload.wikimedia.org" and
+        if (u.scheme == "https" and u.hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and
                 o.scheme == "https" and o.hostname == "commons.wikimedia.org" and
                 l.scheme in ("http", "https") and l.hostname == "creativecommons.org" and
                 any(licence.startswith(prefix) for prefix in ("CC BY ", "CC BY-SA ", "CC0")) and
@@ -151,7 +158,7 @@ def photo(row):
                     '" style="display:block;width:100%;max-width:480px;height:auto;border-radius:3px;margin:10px 0">'
                     '<p style="font-size:11px;color:#6b7684;margin:0 0 12px">Illustrative photo: ' +
                     escape(credit[:80]) + ' · <a href="' + escape(orig, quote=True) + '">Original photo</a>' +
-                    ' · <a href="' + escape(url.replace('http://creativecommons.org/', 'https://creativecommons.org/'), quote=True) + '">' + escape(licence) + '</a></p>')
+                    ' · <a href="' + escape(url.replace('http://creativecommons.org/', 'https://creativecommons.org/'), quote=True) + '">' + escape(licence) + '</a> · Archive photograph; resized for display.</p>')
     except (KeyError, TypeError, ValueError):
         pass
     return ""

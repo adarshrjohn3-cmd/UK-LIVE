@@ -45,7 +45,7 @@ def selected_photo(feed):
     photo = dict(FALLBACK_PHOTOS["Immigration"])
     for entry in feed.get("items", []):
         if (entry.get("image_url") == photo["image_url"] and
-                entry.get("image_local", "").startswith("assets/news-photos/")):
+                entry.get("image_local", "") == news.cached_path(photo["image_url"])):
             photo["image_local"] = entry["image_local"]
             break
     return photo
@@ -75,9 +75,7 @@ def feature_card(photo, prefix, category=False):
       'and other eligible groups retain a five-year route, while affected workers have '
       'raised concerns about changing expectations and family plans.</p>'
       '<p class="ilr-feature__credit">Illustrative photograph: '
-      + escape(photo["image_credit"]) + ' · ' + escape(photo["image_license"]) +
-      ' · <a href="' + escape(photo["image_source"], quote=True) +
-      '" target="_blank" rel="noopener noreferrer">Photo source and licence</a></p>'
+      + news.photo_credit_markup(photo) + '</p>'
       '<a class="ilr-feature__read" href="' + link + '">READ THE FULL EXPLANATION ↗</a>'
       '</div></section>'
     )

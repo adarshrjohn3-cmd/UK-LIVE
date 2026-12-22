@@ -453,6 +453,7 @@ def prepare_feature_photo():
     cached public-building image rather than a random human portrait.
     """
     from cache_news_photos import download_photo, OUT, identifier
+    from photo_rights import reviewed_photo
     OUT.mkdir(parents=True,exist_ok=True)
     candidates=[dict(PHOTO),{
         "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Smartphone_with_case_cover_on_table.jpg/960px-Smartphone_with_case_cover_on_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20170515162016",
@@ -464,11 +465,14 @@ def prepare_feature_photo():
         "image_label": "Illustrative device photograph; resized for web and cropped on front page",
     }]
     for candidate in candidates:
+        candidate=reviewed_photo(candidate)
+        if not candidate:continue
         try:
             _,local=download_photo(candidate["image_url"])
         except (OSError,ValueError) as exc:
             print("Object photo candidate not accessible:",type(exc).__name__)
             continue
+        PHOTO.clear()
         PHOTO.update(candidate)
         PHOTO["image_local"]=local
         print("Verified Commons object-only photo:",local,"|",PHOTO["image_credit"])
@@ -478,6 +482,7 @@ def prepare_feature_photo():
         fallback=FALLBACK_PHOTOS[category]
         local="assets/news-photos/"+identifier(fallback["image_url"])+".webp"
         if (SITE/local).is_file():
+            PHOTO.clear()
             PHOTO.update(fallback)
             PHOTO["image_local"]=local
             PHOTO["image_license_url"]=(

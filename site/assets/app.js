@@ -1,6 +1,6 @@
 'use strict';
 
-const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'assets.publishing.service.gov.uk', 'www.ofcom.org.uk', 'ofcom.org.uk', 'filmoria.co.uk', 'www.filmoria.co.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'film-news.co.uk', 'www.film-news.co.uk', 'tfl.gov.uk', 'www.tfl.gov.uk', 'www.ons.gov.uk', 'ons.gov.uk', 'ico.org.uk', 'www.ico.org.uk', 'www.theguardian.com', 'theguardian.com', 'www.parliament.uk', 'bills.parliament.uk', 'commonslibrary.parliament.uk', 'committees.parliament.uk']);
+const ACCEPTED_HOSTS = new Set(['gov.uk', 'www.gov.uk', 'assets.publishing.service.gov.uk', 'www.ofcom.org.uk', 'ofcom.org.uk', 'legislation.gov.uk', 'www.legislation.gov.uk', 'tfl.gov.uk', 'www.tfl.gov.uk', 'www.ons.gov.uk', 'ons.gov.uk', 'ico.org.uk', 'www.ico.org.uk', 'www.parliament.uk', 'bills.parliament.uk', 'commonslibrary.parliament.uk', 'committees.parliament.uk']);
 const MAX_PER_PAGE = 9;
 let articles = [];
 let category = 'All';
@@ -43,13 +43,26 @@ function addSourceLink(container, item, label = 'READ ARTICLE ON UK LIVE BRIEF')
 const PHOTO_HOSTS=new Set(['upload.wikimedia.org','thumb.wikimedia.org']);
 const RULE_HOSTS=new Set(['www.gov.uk','gov.uk','www.legislation.gov.uk','legislation.gov.uk','assets.publishing.service.gov.uk']);
 const approvedCustodyPhoto=(story)=>story?.article_path==='stories/philip-young-life-sentence-24-year-minimum-december-2026.html' && story.image_local==='assets/editorial/philip-young-wiltshire-police.jpg' && story.image_url==='https://www.uklivebrief.co.uk/assets/editorial/philip-young-wiltshire-police.jpg' && story.image_source==='https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/' && story.image_credit==='Wiltshire Police' && story.image_license==='Used with permission';
+function approvedLicence(story){
+  const match=/^CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)$/.exec(story.image_license||'');
+  const expected=match?'https://creativecommons.org/licenses/by'+(match[1]?'-sa':'')+'/'+match[2]+'/':story.image_license==='CC0 1.0'?'https://creativecommons.org/publicdomain/zero/1.0/':story.image_license==='Public domain'?story.image_source:'';
+  return !!expected&&story.image_license_url===expected;
+}
+function appendPhotoLinks(parent,story,label){
+  const original=make('a',label);original.href=story.image_source;original.target='_blank';original.rel='noopener noreferrer';parent.append(original);
+  if(story.image_license_url!==story.image_source){
+    const licence=make('a',' · Licence ↗');licence.href=story.image_license_url;licence.target='_blank';licence.rel='noopener noreferrer';parent.append(licence);
+  }
+  parent.append(make('span',' · Archive photo; resized/cropped for display.'));
+}
 function validPhoto(story){
   if(approvedCustodyPhoto(story))return true;
   try{
     const u=new URL(story.image_url),s=new URL(story.image_source);
     return u.protocol==='https:'&&PHOTO_HOSTS.has(u.hostname)&&
-       s.protocol==='https:'&&s.hostname==='commons.wikimedia.org'&&
-       typeof story.image_license==='string'&&typeof story.image_credit==='string';
+       s.protocol==='https:'&&s.hostname==='commons.wikimedia.org'&&s.pathname.startsWith('/wiki/File:')&&
+       story.image_rights_verified===true&&typeof story.image_credit==='string'&&story.image_credit.trim().length>0&&
+       approvedLicence(story);
   }catch{return false}
 }
 function safeRuleUrl(url){
@@ -61,10 +74,10 @@ function photoLocal(path){
   return typeof path==='string' && /^assets\/news-photos\/[0-9a-f]{16}\.webp$/.test(path) ? path : '';
 }
 function photoUrl(story){
-  return approvedCustodyPhoto(story)?story.image_local:(photoLocal(story.image_local) || (validPhoto(story) ? story.image_url : ''));
+  return validPhoto(story)?(approvedCustodyPhoto(story)?story.image_local:(photoLocal(story.image_local)||story.image_url)):'';
 }
 function attachPhoto(img,story){
-  const local=approvedCustodyPhoto(story)?story.image_local:photoLocal(story.image_local);
+  const local=validPhoto(story)?(approvedCustodyPhoto(story)?story.image_local:photoLocal(story.image_local)):'';
   const source=validPhoto(story)?story.image_url:'';
   img.src=local||source;
   if(local&&source&&local!==source){
@@ -86,7 +99,7 @@ function storyPhotograph(story){
   const caption=make('figcaption',undefined,'story-photo__credit');
   if(approvedCustodyPhoto(story))caption.append(make('span','Official custody photograph: Wiltshire Police — used with permission.'));
   else {caption.append(make('span','Illustrative photograph · '+story.image_credit+' · '+story.image_license+' · '));
-  const a=make('a','Photographer & licence ↗');a.href=story.image_source;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);}
+  appendPhotoLinks(caption,story,'Original image ↗');}
   figure.append(image,caption);
   return figure;
 }
@@ -316,8 +329,7 @@ function renderLead(paths) {
       heroPanel.classList.add('lead-story--photo');
       if(approvedCustodyPhoto(first))heroCredit.append(make('span','Official custody photograph: Wiltshire Police — used with permission.'));
       else {heroCredit.append(make('span','Illustrative · '+first.image_credit+' · '+first.image_license+' · '));
-      const a=make('a','Photo credits ↗');
-      a.href=first.image_source;a.target='_blank';a.rel='noopener noreferrer';heroCredit.append(a);}
+      appendPhotoLinks(heroCredit,first,'Original image ↗');}
     }
   }
   const leadTitle=byId('lead-title');
@@ -352,8 +364,7 @@ function renderLead(paths) {
     if(validPhoto(item)){
       if(approvedCustodyPhoto(item))inner.append(make('small','Official custody photograph: Wiltshire Police — used with permission.','top-headline__image-credit'));
       else {const credit=make('small','Illustrative photo: '+item.image_credit+' · '+item.image_license+' · ','top-headline__image-credit');
-      const source=make('a','Image licence ↗');source.href=item.image_source;
-      source.target='_blank';source.rel='noopener noreferrer';credit.append(source);inner.append(credit);}
+      appendPhotoLinks(credit,item,'Original image ↗');inner.append(credit);}
     }
     box.append(inner);parent.append(box);
   });

@@ -14,14 +14,14 @@ GitHub Actions is scheduled to run `scripts/update_all.py` every ten minutes (UT
 | Business | Department for Business and Trade and Innovate UK via GOV.UK; editor-curated founder spotlight, opportunities and reader pitches | Not a comprehensive commercial-news or grant listing. Submissions are public on GitHub and require editorial review before any UK Live Brief article. |
 | UK News | Cross-department GOV.UK official publications; Office for National Statistics published-release RSS | Official government news and ONS publication notices, not comprehensive coverage of every UK news event. New ONS releases are given reserved listing slots so they cannot all be crowded out. |
 | Rule Changes | legislation.gov.uk new legislation Atom feed | Publication is not commencement. UK, England, Wales, Scotland and Northern Ireland legislation can differ. |
-| Entertainment | Film-News.co.uk RSS headline feed | Headlines and direct links only, no photos, full text or copied articles. Subject to publisher feed terms and availability. |
+| Entertainment | Original reporting only | Film-News.co.uk and Filmoria feeds paused pending documented commercial-use permission. |
 | Traffic & Transport | Transport for London open road-disruption and line-status APIs | London only; for major roads elsewhere in England follow National Highways. |
 
 **Official traffic link:** https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/
 
 **Legislation feed documentation:** https://legislation.github.io/data-documentation/api/search.html
 
-**Film-News.co.uk syndication terms:** https://www.film-news.co.uk/rss-feeds . This site displays linked titles only, attributes Film-News.co.uk, and links straight to the publisher. If the permission changes, stop using that feed.
+**Editorial copyright gate:** Automated imports from Film-News.co.uk and Filmoria are disabled. The reviewed Commons photo register in `scripts/photo_rights.py` binds the verified file, creator, licence, original and exact licence link. Only registered photos or a narrowly scoped direct permission are eligible. Every release validates the final feed before deployment; review new photos manually before adding them to the register.
 
 **GOV.UK reuse licence:** https://www.gov.uk/help/reuse-govuk-content
 
@@ -61,3 +61,4 @@ Static files: `site/index.html`, `site/assets/app.js`, `site/assets/styles.css`,
 The domain was purchased at IONOS. Configure `www.uklivebrief.co.uk` under GitHub repository Settings → Pages → Custom domain; this is an Actions-based site so a `CNAME` file in the code is ignored. At IONOS, create CNAME host `www` to `adarshrjohn3-cmd.github.io`, and four A records at `@` for `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Remove only conflicting root/www web-routing records, not MX/TXT mail records. Once DNS resolves and GitHub issues its certificate, enable Enforce HTTPS. The main canonical address is https://www.uklivebrief.co.uk/ and the apex should redirect there.
 
 Current status of the DNS and GitHub Pages settings must be confirmed; code changes alone do not connect it.
+

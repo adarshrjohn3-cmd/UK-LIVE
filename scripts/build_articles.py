@@ -19,8 +19,10 @@ import urllib.parse
 import urllib.request
 try:
     from .photo_enrich import FALLBACK_PHOTOS
+    from .photo_rights import reviewed_photo, is_reviewed_photo, replace_photo, cached_path, source_file
 except ImportError:
     from photo_enrich import FALLBACK_PHOTOS
+    from photo_rights import reviewed_photo, is_reviewed_photo, replace_photo, cached_path, source_file
 
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -89,6 +91,8 @@ def _informative_source_paragraph(value, lead=""):
     """Choose useful facts, not navigation, geographic indexes or editor boilerplate."""
     value=text(value,680)
     low=value.lower()
+    if any(mark in value for mark in ("“","”",chr(34))) or re.search(r"\b(copyright|all rights reserved|quoted from|permission of)\b",low):
+        return False
     if len(value)<78 or (lead and low==text(lead,680).lower()):
         return False
     if low.startswith(("the metropolitan boroughs within","the counties of ","the districts of ",
@@ -399,31 +403,40 @@ def approved_custody_photo(e):
             and e.get("image_license") == "Used with permission")
 
 def display_photo(e):
-    """Real source photo where valid, otherwise a licence-checked category photograph."""
+    """Replace all photo metadata together, never mix credits with another file."""
     if approved_custody_photo(e):
         return e
-    image=str(e.get("image_url") or "")
-    source=str(e.get("image_source") or "")
-    if (urllib.parse.urlsplit(image).hostname in ("upload.wikimedia.org","thumb.wikimedia.org")
-            and urllib.parse.urlsplit(source).hostname=="commons.wikimedia.org"
-            and e.get("image_license") and e.get("image_credit")):
-        return e
-    return {**e,**FALLBACK_PHOTOS.get(e.get("category"),FALLBACK_PHOTOS["UK News"])}
-
+    photo=reviewed_photo(e) or FALLBACK_PHOTOS.get(e.get("category"),FALLBACK_PHOTOS["UK News"])
+    return replace_photo(dict(e),photo)
 
 def photo_src(e,prefix="../"):
-    """Prefer the actual cached photograph, retaining Commons credit provenance."""
     if approved_custody_photo(e):
         return prefix+CUSTODY_PHOTO_PATH
-    local=str(e.get("image_local") or "")
-    if re.fullmatch(r"assets/news-photos/[a-f0-9]{16}\.webp",local):
-        return prefix+local
-    return str(e.get("image_url") or "")
+    e=display_photo(e)
+    if e.get("image_local")==cached_path(e["image_url"]):
+        return prefix+e["image_local"]
+    return e["image_url"]
 
+def photo_credit_markup(e):
+    e=display_photo(e)
+    if approved_custody_photo(e):
+        return "Official custody photograph: Wiltshire Police — used with permission."
+    artist=escape(e["image_credit"])
+    licence=escape(e["image_license"])
+    source=escape(e["image_source"],quote=True)
+    terms=escape(e["image_license_url"],quote=True)
+    name=escape(source_file(e['image_source']).replace('_',' '))
+    return ('Illustrative photograph · '+artist+' · <a href="'+terms+'" rel="noopener noreferrer" target="_blank">'+licence+
+            '</a> · <a href="'+source+'" rel="noopener noreferrer" target="_blank">image source and licence</a> · '+name+' · '+escape(e["image_changes"]))
+
+def restricted_publisher(e):
+    host=urllib.parse.urlsplit(str(e.get("url") or "")).hostname or ""
+    return host in {"film-news.co.uk","www.film-news.co.uk","filmoria.co.uk","www.filmoria.co.uk",
+                    "theguardian.com","www.theguardian.com","bbc.co.uk","www.bbc.co.uk","bbc.com","www.bbc.com"} or str(e.get("source") or "").casefold() in {"film-news.co.uk","filmoria"}
 
 # Keep source selection aligned with app.js's front-page allowlist. An original
 # interview available through syndication is approved only at its exact URL.
-FRONT_SOURCE_HOSTS=frozenset(["gov.uk","www.gov.uk","assets.publishing.service.gov.uk","www.ofcom.org.uk","ofcom.org.uk","filmoria.co.uk","www.filmoria.co.uk","legislation.gov.uk","www.legislation.gov.uk","film-news.co.uk","www.film-news.co.uk","tfl.gov.uk","www.tfl.gov.uk","www.ons.gov.uk","ons.gov.uk","ico.org.uk","www.ico.org.uk","www.theguardian.com","theguardian.com","www.parliament.uk","bills.parliament.uk","commonslibrary.parliament.uk","committees.parliament.uk"])
+FRONT_SOURCE_HOSTS=frozenset(["gov.uk","www.gov.uk","assets.publishing.service.gov.uk","www.ofcom.org.uk","ofcom.org.uk","legislation.gov.uk","www.legislation.gov.uk","tfl.gov.uk","www.tfl.gov.uk","www.ons.gov.uk","ons.gov.uk","ico.org.uk","www.ico.org.uk","www.parliament.uk","bills.parliament.uk","commonslibrary.parliament.uk","committees.parliament.uk"])
 FRONT_EXACT_SOURCES=frozenset(["https://guildhe.ac.uk/news-and-policy-insights/guildhe-raises-concerns-around-earned-settlement-reforms-joint-sector","https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821","https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Statistical-commentary-November-2026-SQ21fr.pdf","https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html","https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/"])
 
 def allowed_front_source(url):
@@ -452,11 +465,11 @@ def photo_html(e):
     if host not in ("upload.wikimedia.org","thumb.wikimedia.org") or origin!="commons.wikimedia.org" or not e.get("image_license"):
         return ""
     title=escape(text(e.get("image_alt"),180),quote=True)
-    artist=escape(text(e.get("image_credit"),120))
-    lic=escape(text(e.get("image_license"),50))
-    return f'<figure class="article-figure"><img src="{escape(photo_src(e),quote=True)}" alt="{title}" loading="lazy"><figcaption>Illustrative photograph — not necessarily the event. {artist} · {lic}. <a href="{escape(link,quote=True)}" rel="noopener noreferrer" target="_blank">View licence and original image ↗</a></figcaption></figure>'
+    return f'<figure class="article-figure"><img src="{escape(photo_src(e),quote=True)}" alt="{title}" loading="lazy"><figcaption>{photo_credit_markup(e)}.</figcaption></figure>'
 def article(e,related=()):
     """Readable, source-backed news narrative — never a templated assignment."""
+    if restricted_publisher(e):
+        return template("Publication withheld","Publisher permission requires review.","<p>Publication withheld pending copyright permission.</p>",indexable=False)
     title=text(e.get("title"),180)
     category=e.get("category","UK News")
     if category=="Traffic" and "westbury avenue" in title.lower() and "a1080" in title.lower():
@@ -666,18 +679,7 @@ def thumbnail_html(e,href):
             '" aria-label="Read '+escape(text(e.get("title"),100),quote=True)+'">'+visual+'</a>')
 
 def category_image_credit(e):
-    if approved_custody_photo(e):
-        return '<p class="category-image-credit">Official custody photograph: Wiltshire Police — used with permission.</p>'
-    e=display_photo(e)
-    image=str(e.get("image_url",""));origin=str(e.get("image_source",""))
-    if (urllib.parse.urlsplit(image).hostname not in ("upload.wikimedia.org","thumb.wikimedia.org") or
-        urllib.parse.urlsplit(origin).hostname!="commons.wikimedia.org" or
-        not e.get("image_license") or not e.get("image_credit")):
-        return '<p class="category-image-credit">AI-generated editorial illustration · Not an event photograph</p>'
-    return ('<p class="category-image-credit">Illustrative image: '+
-            escape(text(e["image_credit"],90))+' · '+escape(text(e["image_license"],60))+
-            ' · <a href="'+escape(origin,quote=True)+
-            '" target="_blank" rel="noopener noreferrer">image source and licence ↗</a></p>')
+    return '<p class="category-image-credit">'+photo_credit_markup(e)+'</p>'
 
 IMMIGRATION_GUIDES = """<section class="immigration-hub container" id="visa-guides" aria-labelledby="visa-guides-heading">
   <div class="immigration-hub__header"><div><span class="section-kicker">IMMIGRATION / GUIDES</span><h2 id="visa-guides-heading">Visa &amp; settlement guides</h2></div><p>Choose your route. Each guide links to official UK government information; check eligibility and effective dates before acting.</p></div>
@@ -726,6 +728,7 @@ def westbury_guide(rows):
 
 def category_page(category,rows):
     """Separate actual reporting from notices and third-party source listings."""
+    rows=[e for e in rows if not restricted_publisher(e)]
     title=TITLES[category]
     news=[e for e in rows if editorial_ready(e)]
     sources=[e for e in rows if not editorial_ready(e)]
@@ -949,7 +952,7 @@ def prerender_front_page(entries):
              '<div class="lead-story__art" id="lead-story-art" aria-hidden="true">'+image+'</div>')
         html=html.replace('<article class="lead-story" id="lead-story">',
                           '<article class="lead-story lead-story--photo" id="lead-story">',1)
-        credit='Illustrative photograph · '+escape(text(lead.get("image_credit","Credit supplied by source"),100))
+        credit=photo_credit_markup(lead)
         html=html.replace('<div id="lead-photo-credit" class="lead-photo-credit"></div>',
                           '<div id="lead-photo-credit" class="lead-photo-credit">'+credit+'</div>',1)
     else:
@@ -1050,10 +1053,10 @@ def sitemap(entries):
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(u)+'</loc></url>\n' for u in urls)+'</urlset>\n'
 def main():
     data=json.loads(FEED.read_text())
-    entries=[e for e in data.get("items",[]) if e.get("category") in TOPICS and e.get("url") and e.get("title")]
+    entries=[e for e in data.get("items",[]) if e.get("category") in TOPICS and e.get("url") and e.get("title") and not restricted_publisher(e)]
     # Give featured rule changes their own on-site short brief before the original document.
     for rule in data.get("today_rule_changes",[]):
-        if not isinstance(rule,dict) or not rule.get("title") or not rule.get("url"):continue
+        if not isinstance(rule,dict) or not rule.get("title") or not rule.get("url") or restricted_publisher(rule):continue
         category=rule.get("category") if rule.get("category") in TOPICS else "Rule Changes"
         matching=next((e for e in entries if e.get("url")==rule["url"] and e.get("title")==rule["title"]),None)
         if matching is None:
@@ -1066,7 +1069,9 @@ def main():
         matching["rule_status"]=rule.get("status","")
         matching["rule_detail"]=rule.get("detail","")
         rule["article_path"]="stories/"+slug(matching)+".html"
+    data["items"]=entries
     if not entries:
+        FEED.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print("No verified stories; rendering safe permanent news sections and topics")
         CATS.mkdir(exist_ok=True,parents=True)
         for category,path in TOPICS.items():
@@ -1076,6 +1081,7 @@ def main():
         return
     load_evidence(entries)
     for e in entries:
+        replace_photo(e,reviewed_photo(e) or FALLBACK_PHOTOS.get(e.get("category"),FALLBACK_PHOTOS["UK News"]))
         e["article_path"]="stories/"+slug(e)+".html"
         e["editorial_ready"]=editorial_ready(e)
         e["abstract"]=snippet(e)
@@ -1097,3 +1103,4 @@ def main():
           sum(1 for e in entries if e["editorial_ready"]),"evidence-backed indexable news articles;",
           len(TOPICS),"category pages and quality-filtered sitemap")
 if __name__=="__main__":main()
+

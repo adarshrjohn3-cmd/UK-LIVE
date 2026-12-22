@@ -19,26 +19,16 @@ def row(category, source, url):
 
 
 class ContentRightsTests(unittest.TestCase):
-    def test_film_news_explicit_source_cta_in_article_and_listing(self):
-        e=row("Entertainment","Film-News.co.uk",
-              "https://www.film-news.co.uk/news/UK/12345/Example")
-        page=pages.article(e)
-        listing=pages.category_page("Entertainment",[e])
-        self.assertIn("Read the full article at Film-News.co.uk",page)
-        self.assertIn("Read the full article at Film-News.co.uk",listing)
-        self.assertIn(e["url"],page)
-        self.assertNotIn('rel="nofollow"',page)
-
-    def test_filmoria_story_has_followed_original_story_link(self):
-        e=row("Entertainment","Filmoria",
-              "https://www.filmoria.co.uk/example-movie-story/")
-        page=pages.article(e)
-        listing=pages.category_page("Entertainment",[e])
-        self.assertIn("Read the full story at Filmoria:",page)
-        self.assertIn("Read the full story at Filmoria",listing)
-        self.assertIn(e["url"],page)
-        self.assertNotIn('rel="nofollow"',page)
-        self.assertNotIn('rel="sponsored"',page)
+    def test_restricted_entertainment_feeds_are_withheld(self):
+        for publisher,url in (("Film-News.co.uk","https://www.film-news.co.uk/news/UK/12345/Example"),
+                              ("Filmoria","https://www.filmoria.co.uk/example-movie-story/")):
+            e=row("Entertainment",publisher,url)
+            self.assertTrue(pages.restricted_publisher(e))
+            page=pages.article(e)
+            listing=pages.category_page("Entertainment",[e])
+            self.assertIn("Publication withheld",page)
+            self.assertNotIn(e["brief"],page)
+            self.assertNotIn(url,listing)
 
     def test_tfl_credit_on_article_and_category(self):
         e=row("Traffic","Transport for London",
@@ -53,16 +43,15 @@ class ContentRightsTests(unittest.TestCase):
         e["abstract"]="An official government department has released a detailed public announcement with substantive background and verified dates."
         e["official_extracts"]=["The department published a substantive statement explaining the specific policy and the timetable for its implementation after its consultation."]
         self.assertTrue(pages.editorial_ready(e))
-        e.update({"image_url":"https://upload.wikimedia.org/wikipedia/commons/a/a1/image.jpg",
-                  "image_source":"https://commons.wikimedia.org/wiki/File:Image.jpg",
-                  "image_credit":"Example Photographer",
-                  "image_license":"CC BY-SA 4.0"})
+        from scripts.photo_rights import registered_photo
+        e.update(registered_photo("Royal_Courts_of_Justice_exterior_-_05.jpg"))
         article=pages.article(e)
         category=pages.category_page("UK News",[e])
         for html in (article,category):
-            self.assertIn("Example Photographer",html)
+            self.assertIn("The wub",html)
             self.assertIn("CC BY-SA 4.0",html)
             self.assertIn(e["image_source"],html)
+            self.assertIn(e["image_license_url"],html)
 
     def test_rights_page_and_front_page_link(self):
         policy=(ROOT/"site/sources.html").read_text(encoding="utf-8")
@@ -75,3 +64,4 @@ class ContentRightsTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+

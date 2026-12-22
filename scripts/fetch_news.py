@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 DEST=Path(__file__).resolve().parents[1]/'site'/'data'/'news.json'
 UTC=dt.timezone.utc
 KEYWORDS=('immigration','visa','visas','ukvi','settlement','indefinite leave','skilled worker','sponsor','sponsorship','dependant','dependent','evisa','asylum','right to work','entry clearance','student visa','graduate visa','graduate route','post-study','study visa','student sponsor','international student')
-ALLOWED=('www.gov.uk','gov.uk','filmoria.co.uk','www.filmoria.co.uk')
+ALLOWED=('www.gov.uk','gov.uk')
 def fetch(url):
     req=urllib.request.Request(url,headers={'User-Agent':'UK-Live-Brief/1.0 source-linked website','Accept':'application/json,application/atom+xml,application/rss+xml'})
     with urllib.request.urlopen(req,timeout=20) as response:return response.read(2000000)
@@ -58,17 +58,8 @@ def atom(url):
         out.append(dict(title=title,url=url,source='GOV.UK',category='Immigration',published_at=updated,kind='Official government update',note='Read the government source for eligibility and effective dates.'))
     return out
 def entertainment():
-    key=os.environ.get('FILMORIA_FEED_KEY','').strip()
-    if not key:return []
-    out=[]
-    for section in ('movies','ott'):
-        url='https://www.filmoria.co.uk/'+section+'/feed/?'+urllib.parse.urlencode({'filmoria_key':key})
-        root=ET.fromstring(fetch(url))
-        for node in root.findall('./channel/item')[:25]:
-            title=tidy(node.findtext('title'));link=(node.findtext('link') or '').strip();published=date(node.findtext('pubDate'))
-            if title and safe(link) and published:
-                out.append(dict(title=title,url=link,source='Filmoria',category='Entertainment',published_at=published,kind='Film and streaming',note='Headline and link only. Full coverage at the original publisher.'))
-    return out
+    # Paused pending written permission that covers this commercial website.
+    return []
 def main():
     sources=[
         ('Rules',lambda:gov('immigration rules')),
@@ -79,7 +70,7 @@ def main():
         ('Graduate Route',lambda:gov('Graduate visa')),
         ('Home Office',lambda:atom('https://www.gov.uk/government/organisations/home-office.atom')),
         ('UKVI',lambda:atom('https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom')),
-        ('Licensed films',entertainment)]
+        ]
     entries=[];errors=[]
     for name,fn in sources:
         try:
@@ -102,8 +93,9 @@ def main():
             entry['published_at']=published
             unique[entry['url'].rstrip('/')]=entry
     final=sorted(unique.values(),key=lambda x:x['published_at'],reverse=True)[:90]
-    payload=dict(generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),status='ok' if final else 'source_unavailable',sources_warning=bool(errors),entertainment_enabled=bool(os.getenv('FILMORIA_FEED_KEY')),items=final)
+    payload=dict(generated_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),status='ok' if final else 'source_unavailable',sources_warning=bool(errors),entertainment_enabled=False,items=final)
     DEST.parent.mkdir(parents=True,exist_ok=True)
     DEST.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
     print('Saved',len(final),'source-linked headlines')
 if __name__=='__main__':main()
+

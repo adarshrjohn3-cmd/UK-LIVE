@@ -28,18 +28,13 @@ USER_AGENT="UKLiveBrief/1.0 (https://www.uklivebrief.co.uk/; licensed press phot
 LOCAL_RE=re.compile(r"^assets/news-photos/[a-f0-9]{16}\.webp$")
 
 
+try:
+    from .photo_rights import is_reviewed_photo, replace_photo
+except ImportError:
+    from photo_rights import is_reviewed_photo, replace_photo
+
 def permitted(photo):
-    url=str(photo.get("image_url") or "")
-    source=str(photo.get("image_source") or "")
-    lic=str(photo.get("image_license") or "")
-    credit=str(photo.get("image_credit") or "")
-    u=urllib.parse.urlsplit(url)
-    origin=urllib.parse.urlsplit(source)
-    return (u.scheme=="https" and u.hostname in
-            ("upload.wikimedia.org","thumb.wikimedia.org") and
-            origin.scheme=="https" and origin.hostname=="commons.wikimedia.org"
-            and source.startswith("https://commons.wikimedia.org/wiki/File:")
-            and bool(lic.strip()) and bool(credit.strip()))
+    return is_reviewed_photo(photo)
 
 
 def identifier(url):
@@ -95,21 +90,16 @@ def main():
                 cached[url]=local
             except (OSError,ValueError,UnidentifiedImageError) as exc:
                 errors.append((url,type(exc).__name__))
-    backup_paths={
-        cat:cached.get(photo["image_url"],"")
-        for cat,photo in FALLBACK_PHOTOS.items()
-    }
     count=0
     for entry in entries:
+        entry.pop("image_local",None)
+        entry.pop("image_backup_local",None)
         chosen=cached.get(entry.get("image_url",""))
         if not chosen:
             fallback=FALLBACK_PHOTOS.get(entry.get("category"),FALLBACK_PHOTOS["UK News"])
             chosen=cached.get(fallback["image_url"])
             if chosen:
-                entry.update(fallback)
-        backup=backup_paths.get(entry.get("category")) or backup_paths.get("UK News")
-        if backup and LOCAL_RE.fullmatch(backup):
-            entry["image_backup_local"]=backup
+                replace_photo(entry,fallback)
         if chosen and LOCAL_RE.fullmatch(chosen):
             entry["image_local"]=chosen
             count+=1
@@ -125,3 +115,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

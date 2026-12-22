@@ -16,9 +16,11 @@ from urllib.parse import urlsplit
 try:
     from . import build_articles as news
     from .photo_enrich import FALLBACK_PHOTOS
+    from .photo_rights import reviewed_photo, replace_photo, is_reviewed_photo
 except ImportError:
     import build_articles as news
     from photo_enrich import FALLBACK_PHOTOS
+    from photo_rights import reviewed_photo, replace_photo, is_reviewed_photo
 
 SITE=Path(__file__).resolve().parents[1]/"site"
 DATE="2026-12-15"
@@ -693,6 +695,7 @@ def make_row(story,site):
         if not (site/photo["image_local"]).is_file():
             raise FileNotFoundError("Permitted Wiltshire Police photograph is missing")
     else:
+        photo=reviewed_photo(photo) or dict(FALLBACK_PHOTOS[story["category"]])
         try:
             from .cache_news_photos import identifier
         except ImportError:
@@ -1540,8 +1543,8 @@ def publish(site=SITE):
         keyword=next((v for k,v in subjects.items() if k in row["title"].lower()),None)
         if not keyword:continue
         for pic in data["items"]:
-            if keyword in str(pic.get("image_source")) and pic.get("image_license") and pic.get("image_credit") and pic.get("image_local") and (site/pic["image_local"]).is_file():
-                row.update({k:v for k,v in pic.items() if k.startswith("image_")})
+            if keyword in str(pic.get("image_source")) and is_reviewed_photo(pic) and pic.get("image_local") and (site/pic["image_local"]).is_file():
+                replace_photo(row,reviewed_photo(pic))
                 break
     for story,row in zip(reports,rows):
         path=site/row["article_path"]

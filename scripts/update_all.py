@@ -9,8 +9,7 @@ import fetch_news as core
 import politics_trends as discovery
 
 UTC=dt.timezone.utc
-extra_hosts=('www.legislation.gov.uk','legislation.gov.uk','www.film-news.co.uk',
-             'film-news.co.uk','tfl.gov.uk','www.tfl.gov.uk',
+extra_hosts=('www.legislation.gov.uk','legislation.gov.uk','tfl.gov.uk','www.tfl.gov.uk',
              'www.ons.gov.uk','ons.gov.uk',
              )
 core.ALLOWED=tuple(set(core.ALLOWED+extra_hosts))
@@ -165,19 +164,9 @@ def ons_releases():
     return out
 
 def entertainment():
-    root=ET.fromstring(core.fetch('https://www.film-news.co.uk/rss/UK/news'))
-    out=[]
-    for n in root.findall('./channel/item')[:60]:
-        e=entry(n.findtext('title'),(n.findtext('link') or '').strip(),
-                'Film-News.co.uk','Entertainment',n.findtext('pubDate'),
-                'Film news headline','Film-News.co.uk: follow the source for the full article; text and photos not reproduced.')
-        if e:
-            # Film-News only permits the title and first complete sentence with direct attribution.
-            raw=core.tidy(n.findtext('description') or '')
-            match=re.search(r'^(.{12,350}?[.!?])(?:\s|$)',raw)
-            if match:e['brief']=match.group(1)
-            out.append(e)
-    return out
+    # Film-News RSS conditions do not permit unrestricted syndication.
+    # Do not republish until the newsroom has documented commercial permission.
+    return []
 def london():
     out=[];timestamp=now.strftime('%Y-%m-%dT%H:%M:%SZ')
     roads=json.loads(core.fetch('https://api.tfl.gov.uk/Road/all/Disruption'))
@@ -223,7 +212,6 @@ def main():
           ('DWP benefits and pensions',dwp_news),
           ('UK official foreign affairs',foreign_affairs_news),
           ('UK transport department',national_transport_news),
-          ('Entertainment news',entertainment),
           ('London road traffic',london),('London transport',london_lines)]
     data=[x for x in saved.get('items',[]) if x.get('category')!='Traffic']
     for name,fn in jobs:
@@ -314,3 +302,4 @@ def main():
     core.DEST.write_text(json.dumps(saved,indent=2,ensure_ascii=False)+'\n')
     print('News categories:',count,'Source failures:',errors)
 if __name__=='__main__':main()
+

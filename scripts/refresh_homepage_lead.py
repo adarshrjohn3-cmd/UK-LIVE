@@ -32,6 +32,35 @@ def latest_report(rows, site, now=None):
         candidates.append((published,row))
     return max(candidates,key=lambda item:item[0])[1] if candidates else None
 
+def verify_publication(site=SITE):
+    """Fail the deployment before export if any publisher or photo fails rights checks."""
+    path=site/"data/news.json"
+    data=json.loads(path.read_text(encoding="utf-8"))
+    counts={"registered_photo_records":0,"direct_permission_records":0,"original_ai_illustrations":0,"no_photo_records":0}
+    for row in data.get("items",[]):
+        if news.restricted_publisher(row):
+            raise RuntimeError("Restricted publisher in release: "+str(row.get("source")))
+        if news.approved_custody_photo(row):
+            if not (site/news.CUSTODY_PHOTO_PATH).is_file():
+                raise RuntimeError("Permission-scoped photo absent")
+            counts["direct_permission_records"]+=1
+        elif (row.get("opinion") is True and row.get("image_local")=="assets/editorial/chief-editor-ilr-the-one-pound-trap-20261221.webp"
+              and row.get("image_license")=="Original AI-generated editorial illustration" and (site/row["image_local"]).is_file()):
+            counts["original_ai_illustrations"]+=1
+        elif not row.get("image_url") and not row.get("image_local"):
+            counts["no_photo_records"]+=1
+        elif news.is_reviewed_photo(row):
+            if row.get("image_local") and not (site/row["image_local"]).is_file():
+                raise RuntimeError("Cached image missing: "+row["image_local"])
+            counts["registered_photo_records"]+=1
+        else:
+            raise RuntimeError("Unreviewed image, licence mismatch or stale cache reference: "+str(row.get("title")))
+    # No legacy Film-News or Filmoria records are allowed to survive a refresh.
+    data["entertainment_enabled"]=any(r.get("category")=="Entertainment" for r in data.get("items",[]))
+    data["rights_audit"]={"status":"passed","photo_register_review":"2026-12-22","restricted_feeds":"paused",**counts}
+    path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Publication rights check passed:",counts)
+
 def refresh(site=SITE, now=None):
     feed=json.loads((site/"data/news.json").read_text(encoding="utf-8"))
     lead=latest_report(feed.get("items",[]),site,now)
@@ -44,6 +73,7 @@ def refresh(site=SITE, now=None):
     title=e(lead["title"])
     date=e(news.date_label(lead["published_at"]).upper())
     summary=e(lead.get("abstract") or lead.get("brief") or "")
+    lead=news.display_photo(lead)
     original=lead.get("image_url","")
     source=lead.get("image_source","")
     if news.approved_custody_photo(lead) and (site/news.CUSTODY_PHOTO_PATH).is_file():
@@ -54,7 +84,7 @@ def refresh(site=SITE, now=None):
             and urlsplit(source).scheme=="https" and urlsplit(source).hostname=="commons.wikimedia.org" and lead.get("image_license")):
         local=lead.get("image_local","")
         photo=local if re.fullmatch(r"assets/news-photos/[0-9a-f]{16}\.webp",local) and (site/local).is_file() else original
-        credit='Illustrative photograph · '+e(lead.get("image_credit"))+' · '+e(lead["image_license"])+' · <a href="'+e(source)+'" rel="noopener noreferrer" target="_blank">Image credit ↗</a>'
+        credit=news.photo_credit_markup(lead)
         alt=e(lead.get("image_alt") or "Illustrative photograph")
     else:
         photo="assets/editorial/"+news.editorial_illustration(lead)+".svg"
@@ -78,4 +108,5 @@ def refresh(site=SITE, now=None):
     print("Latest-news homepage lead:",lead["article_path"],lead["published_at"])
 
 if __name__=="__main__":
+    verify_publication()
     refresh()

@@ -1,0 +1,114 @@
+"""Editorial photo register: only independently reviewed Commons files are allowed.
+
+A filename, author, copyright licence and review date are one record. Automated
+search results and expired cache metadata cannot add photos to this register.
+Expand it only after inspecting the original file page and relevant rights.
+"""
+from hashlib import md5, sha256
+from urllib.parse import quote, unquote, urlsplit
+import re
+
+CHECKED = "2026-12-22"
+COMMONS = "https://commons.wikimedia.org/wiki/File:"
+# Original Commons file pages inspected on the review date. The photo of a
+# passport is an archive illustration of its design, not a current document.
+REGISTER = {
+    "British_biometric_passport.jpg": ("Stratforder", "Public domain"),
+    "City_of_London_skyline_1.jpg": ("Dimitri Hon", "CC BY-SA 3.0"),
+    "Westminster_palace.jpg": ("DaniKauf", "CC BY-SA 3.0"),
+    "Royal_Courts_of_Justice_exterior_-_05.jpg": ("The wub", "CC BY-SA 4.0"),
+    "Electric_Cinema,_Notting_Hill.jpg": ("Alexander White", "CC BY-SA 4.0"),
+    "GWR_Hitachi_train_at_Paddington_Station,_London.jpg": ("Vouliagmeni", "CC BY-SA 4.0"),
+    "Traffic_on_Romney_Road_in_Greenwich,_London.jpg": ("Daniel Case", "CC BY-SA 3.0"),
+    "Coolkeeragh_Power_Station_-_geograph.org.uk_-_414768.jpg": ("Kenneth Allen / Geograph", "CC BY-SA 2.0"),
+    "Sir_John_Moore_School_classroom_-_geograph.org.uk_-_1970303.jpg": ("John Vigar / Geograph", "CC BY-SA 2.0"),
+    "Battersea_Park_Road,_junction_with_Queenstown_Road,_London_SW8_-_geograph.org.uk_-_666248.jpg": ("Stacey Harris / Geograph", "CC BY-SA 2.0"),
+    "Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006.jpg": ("Diliff", "CC BY 2.5"),
+    "Royal_Courts_of_Justice._Strand.JPG": ("Dhowes9", "CC BY-SA 3.0"),
+    "The_phone_lying_on_the_desk.jpg": ("Ibrohim Toxirov", "CC BY-SA 4.0"),
+    "Smartphone_with_case_cover_on_table.jpg": ("Santeri Viinamäki", "CC BY-SA 4.0"),
+    "VegetablesSupermarket.jpg": ("Raysonho @ Open Grid Scheduler / Grid Engine", "CC0 1.0"),
+    "Electric_meter_-Broomfield_Road,_Coventry,_England-16Jan2014.jpg": ("Gwydion M. Williams", "CC BY 2.0"),
+    "Chemistry_Reseach_Laboratory_Entrance.JPG": ("M stone / English Wikipedia", "CC BY-SA 3.0"),
+    "Andy_Burnham_in_Belfast_-_geograph.org.uk_-_8393829.jpg": ("Rossographer / Geograph", "CC BY-SA 2.0"),
+    "Volodymyr_Zelensky_Official_portrait.jpg": ("President.gov.ua", "CC BY 4.0"),
+    "Accident_and_Emergency_Entrance,_North_Manchester_General_Hospital_-_geograph.org.uk_-_3879654.jpg": ("David Dixon / Geograph", "CC BY-SA 2.0"),
+    "Zia_Yusuf_addresses_Reform_UK_30th_June_2024_-_Birmingham_NEC.jpg": ("Z979 / Wikimedia Commons", "CC0 1.0"),
+}
+
+def licence_url(licence, source):
+    match = re.fullmatch(r"CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)", str(licence))
+    if match:
+        return "https://creativecommons.org/licenses/by" + ("-sa" if match[1] else "") + "/" + match[2] + "/"
+    if licence == "CC0 1.0":
+        return "https://creativecommons.org/publicdomain/zero/1.0/"
+    if licence == "Public domain":
+        return source
+    return ""
+
+def source_file(source):
+    try:
+        u = urlsplit(str(source))
+        if u.scheme == "https" and u.hostname == "commons.wikimedia.org" and u.path.startswith("/wiki/File:"):
+            return unquote(u.path[len("/wiki/File:"):]).replace(" ", "_")
+    except ValueError:
+        pass
+    return ""
+
+def file_url_matches(url, name):
+    """Only a Commons original or thumbnail of this exact registered file."""
+    try:
+        u = urlsplit(str(url))
+        if u.scheme != "https" or u.hostname not in ("upload.wikimedia.org", "thumb.wikimedia.org"):
+            return False
+        h = md5(name.encode("utf-8")).hexdigest()
+        p = unquote(u.path).split("/")
+        return (p[:3] == ["", "wikipedia", "commons"] and (
+            p[3:] == [h[0],h[:2],name] or
+            (len(p)==8 and p[3:7] == ["thumb",h[0],h[:2],name] and re.fullmatch(r"[0-9]+px-"+re.escape(name),p[7]))
+        ))
+    except (ValueError, TypeError):
+        return False
+
+def cached_path(url):
+    return "assets/news-photos/" + sha256(str(url).encode("utf-8")).hexdigest()[:16] + ".webp"
+
+def registered_photo(name, url=None):
+    credit, licence = REGISTER[name]
+    h = md5(name.encode("utf-8")).hexdigest()
+    # Use original (not another file or derivative with different authorship).
+    source = COMMONS + quote(name, safe="_,()-.'")
+    url = url or "https://upload.wikimedia.org/wikipedia/commons/" + h[0] + "/" + h[:2] + "/" + quote(name, safe="_,()-.'")
+    if not file_url_matches(url, name):
+        raise ValueError("Photo URL does not match the reviewed Commons file")
+    return dict(image_url=url, image_source=source, image_credit=credit,
+                image_license=licence, image_license_url=licence_url(licence,source),
+                image_alt="Illustrative archive photograph: " + name.replace("_"," "),
+                image_label="Illustrative archive photograph — not event evidence",
+                image_changes="Resized or converted for web; previews may crop the photograph.",
+                image_rights_verified=True, image_rights_checked=CHECKED)
+
+def reviewed_photo(row):
+    """Return definitive registered rights; discard stale backup, licence or local path."""
+    name=source_file(row.get("image_source"))
+    url=row.get("image_url")
+    if name not in REGISTER or not file_url_matches(url,name):
+        return None
+    info=registered_photo(name,url)
+    if row.get("image_local")==cached_path(url):
+        info["image_local"]=row["image_local"]
+    return info
+
+def replace_photo(row, photo):
+    for key in list(row):
+        if key.startswith("image_"):
+            row.pop(key)
+    row.update(photo)
+    return row
+
+def is_reviewed_photo(row):
+    verified=reviewed_photo(row)
+    return bool(verified and all(row.get(k)==verified[k] for k in (
+        "image_credit","image_license","image_license_url","image_rights_verified","image_rights_checked"))
+        and (not row.get("image_local") or row["image_local"]==cached_path(row["image_url"]))
+        and not row.get("image_backup_local"))
