@@ -30,5 +30,6 @@ class PSNIEditionTests(unittest.TestCase):
                 edition.publish(site)
             self.assertEqual(len(json.loads((site/"data/news.json").read_text())["items"]),2)
             self.assertEqual((site/"index.html").read_text().count('id="psni-23-december"'),1)
+            self.assertEqual((site/"index.html").read_text().count('<section class="container newspaper-desks"'),1)
             self.assertEqual((site/"categories/uk-news.html").read_text().count('id="psni-23-december"'),1)
             self.assertEqual((site/"sitemap.xml").read_text().count("<loc>"),2)

@@ -83,7 +83,7 @@ def article(story, row):
                          social_image=row["image_url"],article_schema=schema)
 
 def panel(rows, prefix):
-    return ('<section class="container newspaper-desks" id="psni-23-december" aria-label="Northern Ireland reports, 23 December">'
+    return ('<section class="container psni-edition newspaper-desks" id="psni-23-december" aria-label="Northern Ireland reports, 23 December">'
             '<div class="newspaper-desks__heading"><div><span class="section-kicker">23 DECEMBER 2026 / NORTHERN IRELAND</span>'
             '<h2>Northern Ireland <em>news.</em></h2></div></div><div class="newspaper-desks__grid">'+
             ''.join('<article class="newspaper-desks__card"><h3><a href="'+prefix+escape(row["article_path"])+
