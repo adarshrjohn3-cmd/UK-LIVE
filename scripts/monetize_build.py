@@ -174,9 +174,9 @@ def build_review_pages(active):
             'Reply to approve or request corrections. This page contains no private account information.</p>'
             +ad_html(entry)+
             '<div class="ad-review-actions">'
-            '<a href="mailto:adarshrjohn3@gmail.com?subject='+approval_subject+'&body='+approval_body+'">'
+            '<a href="mailto:uklivebrief@gmail.com?subject='+approval_subject+'&body='+approval_body+'">'
             'APPROVE THIS ADVERTISEMENT ↗</a>'
-            '<a href="mailto:adarshrjohn3@gmail.com?subject='+revision_subject+'&body='+revision_body+'">'
+            '<a href="mailto:uklivebrief@gmail.com?subject='+revision_subject+'&body='+revision_body+'">'
             'REQUEST AN EDIT ↗</a></div>'
             '<p>Reasonable corrections are included during your agreed booking. '
             'Substantial changes may need a further suitability review.</p>'

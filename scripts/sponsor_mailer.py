@@ -22,7 +22,7 @@ PAYMENTS = os.path.join(ROOT, "config", "payment-links.json")
 STRIPE_API = "https://api.stripe.com"
 SITE = "https://www.uklivebrief.co.uk"
 EXPECTED_ACCOUNT = "acct_1UlRVeP0Rdk9gRQx"
-SUPPORT = "adarshrjohn3@gmail.com"
+SUPPORT = "uklivebrief@gmail.com"
 PRICES = {
     ("category", 7): 900, ("category", 28): 2500,
     ("home", 7): 1500, ("home", 28): 3900,

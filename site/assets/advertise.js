@@ -69,8 +69,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       '',
       'I understand this is an enquiry, not an advertisement booking or payment.'
     ].join('\n');
-    const url='mailto:adarshrjohn3@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+    const url='mailto:uklivebrief@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
     window.location.href=url;
-    if(status)status.textContent='Your email app should open with a prepared message. Please review and send it. If it does not open, email adarshrjohn3@gmail.com directly.';
+    if(status)status.textContent='Your email app should open with a prepared message. Please review and send it. If it does not open, email uklivebrief@gmail.com directly.';
   });
 });

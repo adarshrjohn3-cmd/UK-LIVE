@@ -12,7 +12,7 @@ let feedLoaded = false;
 
 const byId = id => document.getElementById(id);
 function safeSource(url) {
-  try { const parsed = new URL(url); return parsed.protocol === 'https:' && (ACCEPTED_HOSTS.has(parsed.hostname) || parsed.href === 'https://guildhe.ac.uk/news-and-policy-insights/guildhe-raises-concerns-around-earned-settlement-reforms-joint-sector' || parsed.href === 'https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821' || parsed.href === 'https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Statistical-commentary-November-2026-SQ21fr.pdf' || parsed.href === 'https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html' || parsed.href === 'https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/'); }
+  try { const parsed = new URL(url); return parsed.protocol === 'https:' && (ACCEPTED_HOSTS.has(parsed.hostname) || parsed.href === 'https://www.psni.police.uk/latest-news/man-aged-60s-sadly-dies-following-carrickfergus-collision' || parsed.href === 'https://www.psni.police.uk/latest-news/man-charged-following-reports-armed-men-coalisland' || parsed.href === 'https://guildhe.ac.uk/news-and-policy-insights/guildhe-raises-concerns-around-earned-settlement-reforms-joint-sector' || parsed.href === 'https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821' || parsed.href === 'https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Statistical-commentary-November-2026-SQ21fr.pdf' || parsed.href === 'https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html' || parsed.href === 'https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/'); }
   catch { return false; }
 }
 function readableDate(value, long = false) {
@@ -98,7 +98,7 @@ function storyPhotograph(story){
   image.loading='lazy';image.decoding='async';
   const caption=make('figcaption',undefined,'story-photo__credit');
   if(approvedCustodyPhoto(story))caption.append(make('span','Official custody photograph: Wiltshire Police — used with permission.'));
-  else {caption.append(make('span','Illustrative photograph · '+story.image_credit+' · '+story.image_license+' · '));
+  else {caption.append(make('span','Illustrative photo — not the actual event · '+story.image_credit+' · '+story.image_license+' · '));
   appendPhotoLinks(caption,story,'Original image ↗');}
   figure.append(image,caption);
   return figure;
@@ -328,7 +328,7 @@ function renderLead(paths) {
       heroArt.prepend(img);
       heroPanel.classList.add('lead-story--photo');
       if(approvedCustodyPhoto(first))heroCredit.append(make('span','Official custody photograph: Wiltshire Police — used with permission.'));
-      else {heroCredit.append(make('span','Illustrative · '+first.image_credit+' · '+first.image_license+' · '));
+      else {heroCredit.append(make('span','Illustrative — not the actual event · '+first.image_credit+' · '+first.image_license+' · '));
       appendPhotoLinks(heroCredit,first,'Original image ↗');}
     }
   }
@@ -363,7 +363,7 @@ function renderLead(paths) {
     const title=make('h3'),a=make('a',item.title);a.href=localArticle(item)||item.url;if(!localArticle(item)){a.target='_blank';a.rel='noopener noreferrer';}title.append(a);inner.append(title);
     if(validPhoto(item)){
       if(approvedCustodyPhoto(item))inner.append(make('small','Official custody photograph: Wiltshire Police — used with permission.','top-headline__image-credit'));
-      else {const credit=make('small','Illustrative photo: '+item.image_credit+' · '+item.image_license+' · ','top-headline__image-credit');
+      else {const credit=make('small','Illustrative photo (not the actual event): '+item.image_credit+' · '+item.image_license+' · ','top-headline__image-credit');
       appendPhotoLinks(credit,item,'Original image ↗');inner.append(credit);}
     }
     box.append(inner);parent.append(box);

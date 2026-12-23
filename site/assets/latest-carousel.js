@@ -146,7 +146,7 @@
       const old=credit.parentElement.querySelector('.carousel-direct-licence');if(old)old.remove();
       if(photo){
         credit.href=photo.source;
-        credit.textContent=photo.officialCustody?'Official custody photograph: Wiltshire Police — used with permission.':'Illustrative photo: '+photo.artist+' · '+photo.license+' · Original archive photo ↗ (resized/cropped)';
+        credit.textContent=photo.officialCustody?'Official custody photograph: Wiltshire Police — used with permission.':'Illustrative photo (not the actual event): '+photo.artist+' · '+photo.license+' · Original archive photo ↗ (resized/cropped)';
         if(!photo.officialCustody&&photo.licenseUrl!==photo.source){
           const licence=el('a','carousel-direct-licence',' · Licence ↗'); licence.href=photo.licenseUrl;licence.target='_blank';licence.rel='noopener noreferrer';credit.after(licence);
         }

@@ -13,6 +13,9 @@ COMMONS = "https://commons.wikimedia.org/wiki/File:"
 # Original Commons file pages inspected on the review date. The photo of a
 # passport is an archive illustration of its design, not a current document.
 REGISTER = {
+    # These two archive images were independently reviewed on 2026-12-23.
+    "Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg": ("Dean Molyneaux / Geograph", "CC BY-SA 2.0"),
+    "Coalisland_heading_south.jpg": ("Kenneth Allen / Geograph", "CC BY-SA 2.0"),
     "British_biometric_passport.jpg": ("Stratforder", "Public domain"),
     "City_of_London_skyline_1.jpg": ("Dimitri Hon", "CC BY-SA 3.0"),
     "Westminster_palace.jpg": ("DaniKauf", "CC BY-SA 3.0"),
@@ -86,7 +89,7 @@ def registered_photo(name, url=None):
                 image_alt="Illustrative archive photograph: " + name.replace("_"," "),
                 image_label="Illustrative archive photograph — not event evidence",
                 image_changes="Resized or converted for web; previews may crop the photograph.",
-                image_rights_verified=True, image_rights_checked=CHECKED)
+                image_rights_verified=True, image_rights_checked=("2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
 
 def reviewed_photo(row):
     """Return definitive registered rights; discard stale backup, licence or local path."""

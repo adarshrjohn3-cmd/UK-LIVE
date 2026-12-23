@@ -23,7 +23,7 @@ class AdvertisingConversionTests(unittest.TestCase):
         self.assertIn('Clearly labelled adverts', HOME)
         self.assertIn('no views, clicks, leads or sales are guaranteed', ADVERTISE)
         self.assertIn('No card payment is taken', ADVERTISE)
-        self.assertIn('mailto:adarshrjohn3@gmail.com?', ADVERTISE)
+        self.assertIn('mailto:uklivebrief@gmail.com?', ADVERTISE)
         self.assertIn('ad-enquiry__direct', ADVERTISE)
         self.assertIn('window.location.href=url;', FORM)
 

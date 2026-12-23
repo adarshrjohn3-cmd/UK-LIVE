@@ -10,7 +10,7 @@ class NewsroomContact(unittest.TestCase):
         self.assertIn('subject=UK%20Live%20Brief%20News%20Tip%20or%20Correction',page)
         self.assertIn('subject=UK%20Live%20Brief%20Advertising%20Enquiry',page)
         self.assertIn('subject=UK%20Live%20Brief%20General%20Enquiry',page)
-        self.assertEqual(page.count('href="mailto:adarshrjohn3@gmail.com?subject='),3)
+        self.assertEqual(page.count('href="mailto:uklivebrief@gmail.com?subject='),3)
         self.assertNotIn('issues/new?template=',page)
         self.assertNotIn('OPEN PUBLIC MESSAGE',page)
         self.assertIn('not guaranteed to be end-to-end encrypted',page)

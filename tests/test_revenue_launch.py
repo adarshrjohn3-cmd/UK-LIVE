@@ -26,7 +26,7 @@ class RevenueLaunch(unittest.TestCase):
             self.assertIn(marker.lower(),html.lower())
         self.assertIn("media-kit.html",pages.sitemap([]))
         self.assertIn('rel="canonical"',html)
-        self.assertIn("mailto:adarshrjohn3@gmail.com",html)
+        self.assertIn("mailto:uklivebrief@gmail.com",html)
 
     def test_paid_fulfilment_requires_explicit_activation(self):
         yml=(ROOT/".github/workflows/paid-fulfilment.yml").read_text(encoding="utf-8")

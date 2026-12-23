@@ -15,7 +15,7 @@ class OriginalNewsIntakeTests(unittest.TestCase):
         html=(ROOT/"site/submit-news.html").read_text(encoding="utf-8")
         for marker in ('rel="canonical" href="https://www.uklivebrief.co.uk/submit-news.html"',
                        'name="description"','name="viewport"',
-                       'mailto:adarshrjohn3@gmail.com?subject=UK%20Live%20Brief',
+                       'mailto:uklivebrief@gmail.com?subject=UK%20Live%20Brief',
                        'href="privacy.html"','href="advertise.html"',
                        'Original', 'verified', 'correction', 'founder'):
             self.assertIn(marker.lower(),html.lower())

@@ -426,7 +426,7 @@ def photo_credit_markup(e):
     source=escape(e["image_source"],quote=True)
     terms=escape(e["image_license_url"],quote=True)
     name=escape(source_file(e['image_source']).replace('_',' '))
-    return ('Illustrative photograph · '+artist+' · <a href="'+terms+'" rel="noopener noreferrer" target="_blank">'+licence+
+    return ('Illustrative photograph — not a photograph of this incident · '+artist+' · <a href="'+terms+'" rel="noopener noreferrer" target="_blank">'+licence+
             '</a> · <a href="'+source+'" rel="noopener noreferrer" target="_blank">image source and licence</a> · '+name+' · '+escape(e["image_changes"]))
 
 def restricted_publisher(e):
@@ -437,7 +437,7 @@ def restricted_publisher(e):
 # Keep source selection aligned with app.js's front-page allowlist. An original
 # interview available through syndication is approved only at its exact URL.
 FRONT_SOURCE_HOSTS=frozenset(["gov.uk","www.gov.uk","assets.publishing.service.gov.uk","www.ofcom.org.uk","ofcom.org.uk","legislation.gov.uk","www.legislation.gov.uk","tfl.gov.uk","www.tfl.gov.uk","www.ons.gov.uk","ons.gov.uk","ico.org.uk","www.ico.org.uk","www.parliament.uk","bills.parliament.uk","commonslibrary.parliament.uk","committees.parliament.uk"])
-FRONT_EXACT_SOURCES=frozenset(["https://guildhe.ac.uk/news-and-policy-insights/guildhe-raises-concerns-around-earned-settlement-reforms-joint-sector","https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821","https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Statistical-commentary-November-2026-SQ21fr.pdf","https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html","https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/"])
+FRONT_EXACT_SOURCES=frozenset(["https://www.psni.police.uk/latest-news/man-aged-60s-sadly-dies-following-carrickfergus-collision","https://www.psni.police.uk/latest-news/man-charged-following-reports-armed-men-coalisland","https://guildhe.ac.uk/news-and-policy-insights/guildhe-raises-concerns-around-earned-settlement-reforms-joint-sector","https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821","https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Statistical-commentary-November-2026-SQ21fr.pdf","https://www.aol.com/articles/reform-ban-visas-migrant-crime-220000000.html","https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/"])
 
 def allowed_front_source(url):
     if not isinstance(url,str):return False
