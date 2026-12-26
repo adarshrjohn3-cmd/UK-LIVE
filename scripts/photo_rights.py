@@ -12,8 +12,10 @@ CHECKED = "2026-12-22"
 COMMONS = "https://commons.wikimedia.org/wiki/File:"
 # Original Commons file pages inspected on the review date. The photo of a
 # passport is an archive illustration of its design, not a current document.
-DEC26_PHOTOS = {"Close-up_of_the_key_with_house_keychain.jpg", "Lower_Addiscombe_Road,_Croydon_-_geograph.org.uk_-_1347219.jpg", "Hayes_Lane,_Beckenham,_Kent_-_geograph.org.uk_-_1234568.jpg", "Inner_London_Crown_Court_-_geograph.org.uk_-_3117455.jpg", "FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_(50615352046).jpg", "Clint_Eastwood_at_2010_New_York_Film_Festival.jpg"}
+DEC26_PHOTOS = {"View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg", "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg", "Close-up_of_the_key_with_house_keychain.jpg", "Lower_Addiscombe_Road,_Croydon_-_geograph.org.uk_-_1347219.jpg", "Hayes_Lane,_Beckenham,_Kent_-_geograph.org.uk_-_1234568.jpg", "Inner_London_Crown_Court_-_geograph.org.uk_-_3117455.jpg", "FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_(50615352046).jpg", "Clint_Eastwood_at_2010_New_York_Film_Festival.jpg"}
 REGISTER = {
+    "View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg": ("Eric Jones / Geograph", "CC BY-SA 2.0"),
+    "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg": ("Kenneth Allen / Geograph", "CC BY-SA 2.0"),
     # Original file pages and licence terms checked on 26 December 2026.
     "Close-up_of_the_key_with_house_keychain.jpg": ("Nenad Stojković (Shixart1985) / Wikimedia Commons", "CC BY 2.0"),
     "Lower_Addiscombe_Road,_Croydon_-_geograph.org.uk_-_1347219.jpg": ("Dr Neil Clifton / Geograph", "CC BY-SA 2.0"),

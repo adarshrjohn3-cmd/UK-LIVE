@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
+from hashlib import sha256
 try:
     from . import build_articles as news
     from .photo_rights import registered_photo
@@ -225,13 +226,80 @@ STORIES = json.loads(r'''[
       "2": "Academy Award-winning filmmaking"
     }
   }
+  ,{
+  "slug": "hilltown-fatal-collision-christmas-day-december-2026",
+  "title": "Motocross rider dies in Christmas Day collision near Hilltown",
+  "abstract": "Police have confirmed that a man died following a single-vehicle collision on the Sandbank Road in County Down. Investigators are appealing for witnesses.",
+  "url": "https://reporting.psni.police.uk/appeals",
+  "publisher": "Police Service of Northern Ireland",
+  "released": "26 December 2026",
+  "region": "Northern Ireland",
+  "stamp": "2026-12-26T10:44:19Z",
+  "source_description": "Police Service of Northern Ireland · official public media statement issued at 10.39am on 26 December 2026 and received directly by UK Live Brief. The link below is the police witness appeal form, not a separate online account of the collision.",
+  "source_link_label": "PSNI witness appeal form",
+  "paragraphs": [
+    "A man died following a road traffic collision in the Sandbank Road area of Hilltown, County Down, on Christmas Day, the Police Service of Northern Ireland confirmed on Boxing Day.",
+    "Police received a report of a single-vehicle collision at approximately 2.35pm on Friday, 25 December. Police officers attended with Northern Ireland Ambulance Service personnel. The man, who was riding a motocross bike, died at the scene.",
+    "The road was temporarily closed following the collision. In its public media statement issued on the morning of 26 December, the force confirmed that the road had fully reopened. The Collision Investigation Unit continues to investigate the circumstances.",
+    "The police statement did not name the man or give his age, and no cause of the collision has been established in the information released. Detectives are seeking evidence from witnesses or anyone with recordings that could assist their enquiries.",
+    "Anyone who witnessed the collision, or holds dashcam or other relevant footage, can submit information through the PSNI witness appeal form or telephone police on 101, quoting reference 561 25/12/26."
+  ],
+  "subheads": {
+    "2": "Police confirm road has reopened",
+    "4": "Witnesses and footage sought"
+  },
+  "photo": "View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg",
+  "caption": "Sandbank Road, County Down, photographed in March 2013 looking towards Leitrim Lodge Wood. Archive location photograph; it does not show the collision or its exact scene."
+},
+  {
+  "slug": "northern-ireland-boxing-day-wet-roads-december-2026",
+  "title": "Boxing Day travel warning as heavy rain leaves standing water on Northern Ireland roads",
+  "abstract": "The PSNI advised motorists to slow down and leave more space between vehicles following overnight rain. TrafficWatchNI also reported difficult driving conditions.",
+  "url": "https://trafficwatchni.com/twni/traffic-news",
+  "publisher": "Police Service of Northern Ireland and TrafficWatchNI",
+  "released": "26 December 2026",
+  "region": "Northern Ireland",
+  "stamp": "2026-12-26T08:40:32Z",
+  "source_description": "Police Service of Northern Ireland · public media advisory issued at 8.37am on 26 December 2026 and received directly by UK Live Brief; corroborated by TrafficWatchNI's 8.43am traffic bulletin. TrafficWatchNI is a rolling update and may show newer information.",
+  "source_link_label": "TrafficWatchNI — latest traffic reports",
+  "paragraphs": [
+    "Drivers in Northern Ireland were urged to take particular care on Boxing Day morning after heavy rain overnight left water collecting on roads across the region. The Police Service of Northern Ireland issued advice to travellers on Saturday, 26 December.",
+    "The force asked people on the move to reduce their speed and allow a larger gap behind vehicles ahead. Standing water can reduce tyre grip, while rain and spray can make it harder to see other vehicles and obstacles.",
+    "TrafficWatchNI, the public travel information service managed by the Department for Infrastructure, also reported the wet-road conditions in its morning bulletin. The advisory did not specify every affected road or indicate how long the difficult conditions would persist.",
+    "The Northern Ireland Highway Code advises that wet roads can require at least twice the stopping distance needed in dry conditions. Drivers should leave sufficient space, adjust speed to conditions and use headlights when visibility is seriously reduced. These are general road-safety recommendations, not a forecast of conditions on individual routes.",
+    "Motorists planning journeys should consult the current TrafficWatchNI reports before setting off. The morning warning reflects conditions reported at that time; road conditions can change throughout the day."
+  ],
+  "subheads": {
+    "2": "Travelling in wet weather",
+    "4": "Check current traffic conditions"
+  },
+  "links": [
+    [
+      "Northern Ireland Highway Code: adverse weather conditions",
+      "https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237"
+    ],
+    [
+      "About TrafficWatchNI",
+      "https://trafficwatchni.com/twni/about-twni"
+    ]
+  ],
+  "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
+  "caption": "Wet conditions on Drumbarley Road in Fermanagh and Omagh, photographed on 1 October 2026. Archive illustration, not a photograph taken on Boxing Day."
+}
 ]''')
 OLD_CARRICK = "https://www.psni.police.uk/latest-news/man-aged-60s-sadly-dies-following-carrickfergus-collision"
+CARRICK_PHOTO = "assets/editorial/james-mcdowell-psni.jpg"
+CARRICK_PHOTO_SHA256 = "0d6e013e3572b1dd1e4167d9f8b65ab68de338c729ca96e27f3d76ae714eda73"
+
+def verify_carrick_photo(site):
+    photo = site / CARRICK_PHOTO
+    if not photo.is_file() or sha256(photo.read_bytes()).hexdigest() != CARRICK_PHOTO_SHA256:
+        raise RuntimeError("The specific PSNI-supplied McDowell photograph is missing or has changed")
 
 def row_for(s):
     row = dict(title=s["title"], category=s.get("category","UK News"), source="UK Live Brief",
                url=s["url"], article_path="stories/"+s["slug"]+".html",
-               published_at=s.get("published",STAMP), date_modified=MODIFIED,
+               published_at=s.get("published",s.get("stamp",STAMP)), date_modified=MODIFIED,
                abstract=s["abstract"], brief=s["abstract"], editorial_ready=True,
                kind="Original source-checked news", region=s["region"])
     if "photo" in s:
@@ -245,7 +313,11 @@ def article(s,row):
     cat=row["category"]
     category_path="entertainment" if cat=="Entertainment" else "uk-news"
     image=news.photo_html(row) if row.get('image_url') else ''
-    if image:
+    if s["slug"] == "carrickfergus-fatal-road-collision-december-2026":
+        # PSNI supplied this photograph directly with its public, story-specific
+        # 24 Dec media release. Use only in this matching article; no syndication.
+        image=('<figure class="article-figure"><img src="../'+CARRICK_PHOTO+'" alt="James McDowell, photograph supplied by PSNI" width="503" height="1283" style="display:block;width:auto;max-width:100%;height:auto;max-height:600px;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>James McDowell. Photograph supplied by the Police Service of Northern Ireland with its 24 December 2026 media release.</figcaption></figure>')
+    elif image:
         image=image.replace("<figcaption>","<figcaption>"+e(s["caption"])+" ",1)
         image=re.sub(r' alt="[^"]*"', ' alt="'+e(s["caption"],quote=True)+'"', image, count=1)
     publication="Originally published 23 December 2026 · Updated "+DATE if s.get("published") else "Published "+DATE
@@ -255,14 +327,16 @@ def article(s,row):
           '</span><span>'+DATE.upper()+'</span></div><h1>'+e(row["title"])+'</h1><p class="article-deck">'+e(row["abstract"])+
           '</p><p class="article-byline">UK Live Brief editorial desk · '+publication+'</p></header>'+image+
           '<div class="article-layout"><div class="article-body">'+''.join(('<h2>'+e(s['subheads'][str(i)])+'</h2>' if str(i) in s.get('subheads',{}) else '')+'<p>'+e(p)+'</p>' for i,p in enumerate(s['paragraphs']))+
-          '<section class="article-source-citation"><h2>Sources</h2><p>'+e(s["publisher"])+
-          ' · published '+e(s["released"])+'. Independently written by UK Live Brief.</p><p><a href="'+e(row["url"],quote=True)+
-          '" rel="noopener noreferrer">Read the source report ↗</a></p>'+
+          '<section class="article-source-citation"><h2>Sources</h2><p>'+e(s.get("source_description",s["publisher"]+" · published "+s["released"]+". Independently written by UK Live Brief."))+'</p><p><a href="'+e(row["url"],quote=True)+
+          '" rel="noopener noreferrer">'+e(s.get("source_link_label","Read the source report"))+' ↗</a></p>'+
           ''.join('<p><a href="'+e(url,quote=True)+'" rel="noopener noreferrer">'+e(label)+' ↗</a></p>' for label,url in s.get("links",[]))+
           '</section><p>For corrections, please <a href="../contact.html">contact the newsroom</a>.</p></div></div></div>')
     schema={"@context":"https://schema.org","@type":"NewsArticle","headline":row["title"],"description":row["abstract"],
             "datePublished":row["published_at"],"dateModified":MODIFIED,"mainEntityOfPage":canonical,"isBasedOn":row["url"],
             "author":{"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"}}
+    if s.get("source_description") and s["slug"].startswith("hilltown-"):
+        # The witness form is not the original emailed statement.
+        schema.pop("isBasedOn", None)
     if row.get("image_url"):
         schema["image"]=row["image_url"]
     return news.template(row["title"],row["abstract"],body,canonical=canonical,social_image=row.get("image_url"),article_schema=schema)
@@ -293,6 +367,7 @@ def cache_edition_photos(rows):
         list(pool.map(cache_one, rows))
 
 def publish(site=SITE):
+    verify_carrick_photo(site)
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
     rows=[row_for(s) for s in STORIES]
@@ -300,7 +375,7 @@ def publish(site=SITE):
         cache_edition_photos(rows)
     paths={r["article_path"] for r in rows}
     urls={r["url"].rstrip("/") for r in rows}|{OLD_CARRICK}
-    data["items"]=rows+[r for r in data.get("items",[]) if r.get("article_path") not in paths and
+    data["items"]=sorted(rows,key=lambda r:r["published_at"],reverse=True)+[r for r in data.get("items",[]) if r.get("article_path") not in paths and
                        str(r.get("url","")).rstrip("/") not in urls]
     for s,row in zip(STORIES,rows):
         dest=site/row["article_path"]
@@ -315,8 +390,8 @@ def publish(site=SITE):
             xml=xml.replace("</urlset>","<url><loc>"+escape(url)+"</loc></url>\n</urlset>",1)
     sitemap.write_text(xml,encoding="utf-8")
     for path,prefix,marker,selected,ident,label in (
-        (site/"index.html","","<section class=\"container newspaper-desks\" id=\"news-desks\"",rows[1:],"dec26-news-desk","Latest reports"),
-        (site/"categories/uk-news.html","../","<section class=\"container category-results\"",[r for r in rows[1:] if r["category"]=="UK News"],"dec26-uk-news-desk","UK news reports"),
+        (site/"index.html","","<section class=\"container newspaper-desks\" id=\"news-desks\"",sorted(rows[1:],key=lambda r:r["published_at"],reverse=True),"dec26-news-desk","Latest reports"),
+        (site/"categories/uk-news.html","../","<section class=\"container category-results\"",sorted([r for r in rows[1:] if r["category"]=="UK News"],key=lambda r:r["published_at"],reverse=True),"dec26-uk-news-desk","UK news reports"),
         (site/"categories/entertainment.html","../","<section class=\"container category-results\"",[r for r in rows if r["category"]=="Entertainment"],"dec26-entertainment-desk","Entertainment reports"),
     ):
         html=path.read_text(encoding="utf-8")
@@ -329,7 +404,7 @@ def publish(site=SITE):
                 raise RuntimeError("Could not find edition marker in "+str(path))
             html=html.replace(marker,panel(selected,prefix,ident,label)+"\n"+marker,1)
         path.write_text(html,encoding="utf-8")
-    print("Published 7 original reports and updated existing Carrickfergus article.")
+    print("Published 9 original reports and updated existing Carrickfergus article with PSNI-supplied photograph.")
 
 if __name__ == "__main__":
     publish()
