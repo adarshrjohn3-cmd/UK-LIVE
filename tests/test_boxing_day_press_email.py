@@ -25,6 +25,7 @@ class PressEmailTests(unittest.TestCase):
         self.assertIn("561 25/12/26",edition.article(edition.STORIES[-2],fresh[0]))
     def test_specific_press_photo_with_scoped_use(self):
         edition.verify_carrick_photo(ROOT/"site")
+        edition.verify_met_press_photos(ROOT/"site")
         for story in edition.STORIES:
             row=edition.row_for(story)
             page=edition.article(story,row)
@@ -34,3 +35,11 @@ class PressEmailTests(unittest.TestCase):
                 self.assertNotIn(edition.CARRICK_PHOTO,str(row))
             else:
                 self.assertNotIn(edition.CARRICK_PHOTO,page)
+            for slug, (path, _, _, _, _, source) in edition.MET_PRESS_PHOTOS.items():
+                if story['slug']==slug:
+                    self.assertIn(path,page)
+                    self.assertIn(source,page)
+                    self.assertIn('Media Use licence and source',page)
+                else:
+                    self.assertNotIn(path,page)
+                self.assertNotIn(path,str(row))

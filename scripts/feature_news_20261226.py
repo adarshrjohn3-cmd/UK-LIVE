@@ -290,6 +290,18 @@ STORIES = json.loads(r'''[
 OLD_CARRICK = "https://www.psni.police.uk/latest-news/man-aged-60s-sadly-dies-following-carrickfergus-collision"
 CARRICK_PHOTO = "assets/editorial/james-mcdowell-psni.jpg"
 CARRICK_PHOTO_SHA256 = "0d6e013e3572b1dd1e4167d9f8b65ab68de338c729ca96e27f3d76ae714eda73"
+# Each official media photograph is confined to its own original report.
+MET_PRESS_PHOTOS = {
+    "croydon-fatal-collision-shakera-donegan-december-2026": ("assets/editorial/shakera-donegan-met.png", "93e28d31870d2441ab5a4e281ab9b467bdc966d23b2130835bb5f7da851befa8", "Shakera Donegan", 513, 513, "https://news.met.police.uk/images/shakera-donegan-dot-png-3603281"),
+    "greenwich-archie-cruxton-murder-investigation-december-2026": ("assets/editorial/archie-cruxton-met.jpeg", "9e33703d459530a56d4c8f13592789eb48091cc2506c358baad5d69cb28a25be", "Archie Cruxton", 1079, 2334, "https://news.met.police.uk/images/archie-cruxton-dot-jpeg-3603284"),
+}
+
+def verify_met_press_photos(site):
+    for path, digest, _, _, _, _ in MET_PRESS_PHOTOS.values():
+        photo = site / path
+        if not photo.is_file() or sha256(photo.read_bytes()).hexdigest() != digest:
+            raise RuntimeError("Original Met photo missing or altered: "+path)
+
 
 def verify_carrick_photo(site):
     photo = site / CARRICK_PHOTO
@@ -317,6 +329,9 @@ def article(s,row):
         # PSNI supplied this photograph directly with its public, story-specific
         # 24 Dec media release. Use only in this matching article; no syndication.
         image=('<figure class="article-figure"><img src="../'+CARRICK_PHOTO+'" alt="James McDowell, photograph supplied by PSNI" width="503" height="1283" style="display:block;width:auto;max-width:100%;height:auto;max-height:600px;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>James McDowell. Photograph supplied by the Police Service of Northern Ireland with its 24 December 2026 media release.</figcaption></figure>')
+    elif s["slug"] in MET_PRESS_PHOTOS:
+        path, _, name, width, height, source = MET_PRESS_PHOTOS[s["slug"]]
+        image=('<figure class="article-figure"><img src="../'+e(path,quote=True)+'" alt="'+e(name+" — photograph supplied by Metropolitan Police",quote=True)+'" width="'+str(width)+'" height="'+str(height)+'" style="display:block;width:auto;max-width:100%;height:auto;max-height:600px;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>'+e(name)+'. Photograph supplied by Metropolitan Police · <a href="'+e(source,quote=True)+'" rel="noopener noreferrer">Media Use licence and source</a>. Original file, displayed without cropping.</figcaption></figure>')
     elif image:
         image=image.replace("<figcaption>","<figcaption>"+e(s["caption"])+" ",1)
         image=re.sub(r' alt="[^"]*"', ' alt="'+e(s["caption"],quote=True)+'"', image, count=1)
@@ -368,6 +383,7 @@ def cache_edition_photos(rows):
 
 def publish(site=SITE):
     verify_carrick_photo(site)
+    verify_met_press_photos(site)
     feed=site/"data/news.json"
     data=json.loads(feed.read_text(encoding="utf-8"))
     rows=[row_for(s) for s in STORIES]
@@ -404,7 +420,7 @@ def publish(site=SITE):
                 raise RuntimeError("Could not find edition marker in "+str(path))
             html=html.replace(marker,panel(selected,prefix,ident,label)+"\n"+marker,1)
         path.write_text(html,encoding="utf-8")
-    print("Published 9 original reports and updated existing Carrickfergus article with PSNI-supplied photograph.")
+    print("Published 9 original reports and updated Carrickfergus, Croydon and Greenwich photographs with source-specific official files.")
 
 if __name__ == "__main__":
     publish()
