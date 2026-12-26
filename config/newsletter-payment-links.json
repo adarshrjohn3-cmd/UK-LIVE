@@ -10,16 +10,16 @@
       "amount_pence": 299,
       "interval": "month",
       "active": false,
-      "url": null,
-      "stripe_link_id": null
+      "url": "https://buy.stripe.com/14A14n9t7ezv6rng9o9AA03",
+      "stripe_link_id": "plink_1UqrblHReTULE3kYWubvvGtF"
     },
     "complete": {
       "currency": "GBP",
       "amount_pence": 399,
       "interval": "month",
       "active": false,
-      "url": null,
-      "stripe_link_id": null
+      "url": "https://buy.stripe.com/5kQ28r48Nbnjg1Xf5k9AA04",
+      "stripe_link_id": "plink_1UqrbmHReTULE3kYE4iyOkUd"
     }
   }
 }
