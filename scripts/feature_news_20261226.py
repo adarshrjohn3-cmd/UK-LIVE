@@ -202,7 +202,7 @@ def article(s,row):
     return news.template(row["title"],row["abstract"],body,canonical=canonical,social_image=row.get("image_url"),article_schema=schema)
 
 def panel(rows,prefix,ident,label):
-    return ('<section class="container newspaper-desks" id="'+ident+'" aria-label="'+escape(label)+'">'
+    return ('<section class="container holiday-edition newspaper-desks" id="'+ident+'" aria-label="'+escape(label)+'">'
             '<div class="newspaper-desks__heading"><div><span class="section-kicker">26 DECEMBER 2026 / REPORTING DESK</span>'
             '<h2>'+escape(label)+'<em>.</em></h2></div></div><div class="newspaper-desks__grid">'+
             ''.join('<article class="newspaper-desks__card"><h3><a href="'+prefix+escape(row["article_path"])+

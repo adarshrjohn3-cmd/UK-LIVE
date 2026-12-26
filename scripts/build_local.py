@@ -47,12 +47,47 @@ def named(place,title):
     if place=='London' and 'london, ontario' in title.lower():return False
     if place=='Newcastle upon Tyne':return bool(re.search(r'\bnewcastle\b(?![- ]under)',title,re.I))
     return bool(re.search(r'\b'+re.escape(place)+r'\b',title,re.I))
+# Source-checked local assignment for hand-written police reports. Roll up only.
+POLICE_LOCAL_AREAS={
+  "stories/carrickfergus-fatal-road-collision-december-2026.html": [
+    "County Antrim"
+  ],
+  "stories/coalisland-man-charged-december-2026.html": [
+    "Tyrone"
+  ],
+  "stories/met-kidnap-gang-sentencing-december-2026.html": [
+    "London",
+    "Derby"
+  ],
+  "stories/croydon-fatal-collision-shakera-donegan-december-2026.html": [
+    "Croydon"
+  ],
+  "stories/psni-christmas-home-security-december-2026.html": [
+    "Northern Ireland"
+  ],
+  "stories/bromley-beckenham-police-car-fatal-collision-december-2026.html": [
+    "Bromley"
+  ],
+  "stories/greenwich-archie-cruxton-murder-investigation-december-2026.html": [
+    "Greenwich"
+  ],
+  "stories/dunmurry-house-fire-december-2026.html": [
+    "Belfast"
+  ]
+}
+
 def local_rows():
     # Publish only existing original reports from the newsroom feed.
     rows=[]
     data=json.loads((SITE/'data/news.json').read_text())
     for item in data['items']:
         if not item.get('article_path') or not item.get('editorial_ready') or not (SITE/item['article_path']).is_file():continue
+        if item.get('source')=='UK Live Brief' and item['article_path'] in POLICE_LOCAL_AREAS and news.allowed_front_source(item.get('url')):
+            if 0 <= (NOW-dt.datetime.fromisoformat(item['published_at'].replace('Z','+00:00'))).total_seconds()<7*86400:
+                for area in POLICE_LOCAL_AREAS[item['article_path']]:
+                    if area in places:
+                        rows.append([area,item['title'],'/'+item['article_path'],item['published_at'],'UK Live Brief'])
+            continue
         host=(urllib.parse.urlsplit(item.get('url','')).hostname or '').lower()
         if not (host=='gov.uk' or host.endswith('.gov.uk') or host in ('parliament.uk','www.parliament.uk','legislation.gov.uk','www.legislation.gov.uk','ons.gov.uk','www.ons.gov.uk','tfl.gov.uk','www.tfl.gov.uk','ofcom.org.uk','www.ofcom.org.uk')):continue
         title=item['title']
