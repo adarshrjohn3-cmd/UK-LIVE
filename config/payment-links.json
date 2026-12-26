@@ -7,5 +7,27 @@
     "stripe_link_id": "plink_EXAMPLE_DO_NOT_USE",
     "active": false
   },
-  "links": []
+  "links": [
+    {
+      "package": "home",
+      "days": 7,
+      "url": "https://buy.stripe.com/dRmbJ1gVz2QN8zv1eu9AA00",
+      "stripe_link_id": "plink_1UqrbdHReTULE3kYLvLz8aVa",
+      "active": false
+    },
+    {
+      "package": "category",
+      "days": 7,
+      "url": "https://buy.stripe.com/5kQbJ19t71MJ4jf5uK9AA01",
+      "stripe_link_id": "plink_1UqrbhHReTULE3kYnxKpPDy2",
+      "active": false
+    },
+    {
+      "package": "articles",
+      "days": 7,
+      "url": "https://buy.stripe.com/28EdR9fRvcrncPL2iy9AA02",
+      "stripe_link_id": "plink_1UqrbiHReTULE3kYIJsYER2U",
+      "active": false
+    }
+  ]
 }
