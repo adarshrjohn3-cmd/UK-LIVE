@@ -32,6 +32,10 @@ PROFILES=[
     "https://bsky.app/profile/uklivebrief.bsky.social"
   ],
   [
+    "YouTube",
+    "https://www.youtube.com/@uklivebrief"
+  ],
+  [
     "WhatsApp",
     "https://wa.me/447440611650"
   ]
