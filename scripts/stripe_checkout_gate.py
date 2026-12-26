@@ -22,7 +22,7 @@ NEWS=SITE/"data/newsletter-links.json"
 NEWS_SOURCE=ROOT/"config/newsletter-payment-links.json"
 ADS=SITE/"data/payment-links.json"
 AD_SOURCE=ROOT/"config/payment-links.json"
-MERCHANT="acct_1UlRVeP0Rdk9gRQx"
+MERCHANT="acct_1Uqq3NHReTULE3kY"
 PRICE_BY_PLAN={"personalised":299,"complete":399}
 AD_PRICES={("category",7):900,("category",28):2500,
            ("home",7):1500,("home",28):3900,
