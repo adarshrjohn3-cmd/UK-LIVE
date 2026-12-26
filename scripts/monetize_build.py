@@ -9,6 +9,13 @@ import re
 from urllib.parse import urlsplit, quote
 from xml.etree import ElementTree as ET
 from email.utils import format_datetime
+try:
+    from .photo_rights import is_reviewed_photo
+except ImportError:
+    from photo_rights import is_reviewed_photo
+
+MEDIA_NS="http://search.yahoo.com/mrss/"
+ET.register_namespace("media", MEDIA_NS)
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/"site"
@@ -212,6 +219,19 @@ def make_rss():
                     ("category",str(row.get("category",""))[:50])):
             ET.SubElement(item,k).text=v
         ET.SubElement(item,"guid",isPermaLink="true").text=url
+        # Media RSS is additive: stable GUIDs and original publication dates stay unchanged.
+        # Only add verified, attributable image records, never unreviewed feed media.
+        if is_reviewed_photo(row):
+            media_url=row["image_url"]
+            local=row.get("image_local","")
+            if local and (SITE/local).is_file():
+                media_url=HOST+local
+                ET.SubElement(item,"enclosure",url=media_url,type="image/webp",length=str((SITE/local).stat().st_size))
+            content=ET.SubElement(item,"{"+MEDIA_NS+"}content",url=media_url,medium="image")
+            ET.SubElement(content,"{"+MEDIA_NS+"}credit",role="photographer").text=row["image_credit"]
+            ET.SubElement(content,"{"+MEDIA_NS+"}description",type="plain").text=(row.get("editorial_photo_caption") or "Illustrative archive photograph, not event evidence.")+" Photo: "+row["image_credit"]+" · "+row["image_license"]+" · "+row["image_source"]
+            ET.SubElement(content,"{"+MEDIA_NS+"}license",href=row["image_license_url"]).text=row["image_license"]
+            ET.SubElement(item,"{"+MEDIA_NS+"}thumbnail",url=media_url)
         try:
             date=dt.datetime.fromisoformat(row["published_at"].replace("Z","+00:00"))
             ET.SubElement(item,"pubDate").text=format_datetime(date)

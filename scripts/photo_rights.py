@@ -12,7 +12,14 @@ CHECKED = "2026-12-22"
 COMMONS = "https://commons.wikimedia.org/wiki/File:"
 # Original Commons file pages inspected on the review date. The photo of a
 # passport is an archive illustration of its design, not a current document.
+DEC26_PHOTOS = {"Close-up_of_the_key_with_house_keychain.jpg", "Lower_Addiscombe_Road,_Croydon_-_geograph.org.uk_-_1347219.jpg", "Hayes_Lane,_Beckenham,_Kent_-_geograph.org.uk_-_1234568.jpg", "Inner_London_Crown_Court_-_geograph.org.uk_-_3117455.jpg", "FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_(50615352046).jpg", "Clint_Eastwood_at_2010_New_York_Film_Festival.jpg"}
 REGISTER = {
+    # Original file pages and licence terms checked on 26 December 2026.
+    "Close-up_of_the_key_with_house_keychain.jpg": ("Nenad Stojković (Shixart1985) / Wikimedia Commons", "CC BY 2.0"),
+    "Lower_Addiscombe_Road,_Croydon_-_geograph.org.uk_-_1347219.jpg": ("Dr Neil Clifton / Geograph", "CC BY-SA 2.0"),
+    "Hayes_Lane,_Beckenham,_Kent_-_geograph.org.uk_-_1234568.jpg": ("Stacey Harris / Geograph", "CC BY-SA 2.0"),
+    "Inner_London_Crown_Court_-_geograph.org.uk_-_3117455.jpg": ("Stephen Craven / Geograph", "CC BY-SA 2.0"),
+    "FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_(50615352046).jpg": ("William Murphy / Wikimedia Commons", "CC BY-SA 2.0"),
     # These two archive images were independently reviewed on 2026-12-23.
     "Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg": ("Dean Molyneaux / Geograph", "CC BY-SA 2.0"),
     "Coalisland_heading_south.jpg": ("Kenneth Allen / Geograph", "CC BY-SA 2.0"),
@@ -90,7 +97,7 @@ def registered_photo(name, url=None):
                 image_alt="Illustrative archive photograph: " + name.replace("_"," "),
                 image_label="Illustrative archive photograph — not event evidence",
                 image_changes="Resized or converted for web; previews may crop the photograph.",
-                image_rights_verified=True, image_rights_checked=("2026-12-26" if name == "Clint_Eastwood_at_2010_New_York_Film_Festival.jpg" else "2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
+                image_rights_verified=True, image_rights_checked=("2026-12-26" if name in DEC26_PHOTOS else "2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
 
 def reviewed_photo(row):
     """Return definitive registered rights; discard stale backup, licence or local path."""
