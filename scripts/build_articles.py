@@ -272,7 +272,8 @@ def template(title,description,body,css="../assets/",canonical=None,social_image
     og_url=f'<meta property="og:url" content="{escape(canonical,quote=True)}">' if canonical else ""
     og_type="article" if canonical and "/stories/" in canonical else "website"
     image_meta=""
-    if isinstance(social_image,str) and urllib.parse.urlsplit(social_image).hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and social_image.startswith("https://"):
+    approved_editorial_preview = (canonical == BASE + FAMILY_AI_ARTICLE and social_image == BASE + FAMILY_AI_PATH)
+    if approved_editorial_preview or (isinstance(social_image,str) and urllib.parse.urlsplit(social_image).hostname in ("upload.wikimedia.org","thumb.wikimedia.org") and social_image.startswith("https://")):
         image_meta='<meta property="og:image" content="'+escape(social_image,quote=True)+'"><meta name="twitter:image" content="'+escape(social_image,quote=True)+'">'
     card="summary_large_image" if image_meta else "summary"
     robots="index,follow,max-image-preview:large" if indexable else "noindex,follow"
