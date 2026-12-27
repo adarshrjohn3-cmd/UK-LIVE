@@ -171,21 +171,21 @@ STORIES = json.loads(r'''[
   },
   {
     "slug": "dunmurry-house-fire-december-2026",
-    "title": "One person taken to hospital after Dunmurry house fire",
-    "abstract": "Police and other emergency services attended a house fire in the Glasvey Crescent area on Christmas Eve.",
+    "title": "Man dies after Christmas Eve house fire in Dunmurry",
+    "abstract": "Police have confirmed that a man in his 30s has died in hospital following a fire in the Glasvey Crescent area on Christmas Eve. The cause remains under investigation.",
     "url": "https://www.psni.police.uk/latest-news/police-scene-dunmurry-house-fire",
     "publisher": "Police Service of Northern Ireland",
-    "released": "24 December 2026",
+    "released": "27 December 2026",
     "region": "Northern Ireland",
     "paragraphs": [
-      "One person was taken to hospital after emergency services responded to a house fire in Dunmurry on the afternoon of Christmas Eve, the Police Service of Northern Ireland has confirmed.",
-      "Police attended the Glasvey Crescent area on Thursday, 24 December, alongside other emergency services. In its statement, the force said no one else was inside the property at the time of the fire.",
-      "The PSNI said enquiries were continuing. It did not disclose the injured person's age or condition, the cause of the fire or the extent of damage. There is no confirmed basis in the release to attribute the incident to any particular cause.",
-      "Separately, the Northern Ireland Fire & Rescue Service offers general guidance on reducing fire risk at home. Residents are encouraged to have a smoke alarm on every floor, test alarms each week, check for obvious hazards and plan an escape route that household members know. The service also offers an online home fire safety check, with home visits available to people identified as being more at risk.",
-      "If a fire breaks out, get outside, stay outside and call 999. These are general safety recommendations, not a statement about the cause of the Dunmurry fire."
+      "A man in his 30s has died in hospital after a house fire in Dunmurry on Christmas Eve, the Police Service of Northern Ireland confirmed in a public statement issued on Sunday, 27 December.",
+      "The fire occurred at a home in the Glasvey Crescent area on Thursday, 24 December. Detective Inspector Michelle Griffin said police received a report shortly after 3.55pm that Northern Ireland Fire & Rescue Service crews were at the scene.",
+      "The man was taken to hospital for treatment but has since died. No other person was in the home when the fire occurred. Police have not released his name in the latest statement.",
+      "Police and fire service investigators are working together to establish how the fire started. Enquiries remain ongoing and a post-mortem examination is expected to take place in due course. No cause has been established in the police release.",
+      "The PSNI expressed its sympathy to those affected by the fire. The force's new statement updates its initial announcement on Christmas Eve, when it reported that one person had been taken to hospital."
     ],
     "subheads": {
-      "3": "General home fire safety advice"
+      "3": "Investigation into the cause continues"
     },
     "links": [
       [
@@ -195,7 +195,13 @@ STORIES = json.loads(r'''[
     ],
     "photo": "FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_(50615352046).jpg",
     "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_%2850615352046%29.jpg/1280px-FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_%2850615352046%29.jpg",
-    "caption": "A Northern Ireland Fire & Rescue Service appliance in Belfast in May 2015. Archive photograph of a different call-out, unrelated to the Dunmurry fire."
+    "caption": "A Northern Ireland Fire & Rescue Service appliance in Belfast in May 2015. Archive photograph of a different call-out, unrelated to the Dunmurry fire.",
+    "stamp": "2026-12-27T12:24:27Z",
+    "original_published": "2026-12-26T06:50:10Z",
+    "update_date": "27 December 2026",
+    "date_modified": "2026-12-27",
+    "source_description": "Police Service of Northern Ireland · official public media statement issued at 12.24pm on 27 December 2026, received directly by UK Live Brief. The linked report is the original police statement of 24 December; the latest confirmation was supplied by email.",
+    "source_link_label": "PSNI initial statement, 24 December 2026"
   },
   {
     "slug": "clint-eastwood-dies-aged-96-december-2026",
@@ -311,7 +317,7 @@ def verify_carrick_photo(site):
 def row_for(s):
     row = dict(title=s["title"], category=s.get("category","UK News"), source="UK Live Brief",
                url=s["url"], article_path="stories/"+s["slug"]+".html",
-               published_at=s.get("published",s.get("stamp",STAMP)), date_modified=MODIFIED,
+               published_at=s.get("published",s.get("stamp",STAMP)), date_modified=s.get("date_modified", MODIFIED),
                abstract=s["abstract"], brief=s["abstract"], editorial_ready=True,
                kind="Original source-checked news", region=s["region"])
     if "photo" in s:
@@ -335,11 +341,12 @@ def article(s,row):
     elif image:
         image=image.replace("<figcaption>","<figcaption>"+e(s["caption"])+" ",1)
         image=re.sub(r' alt="[^"]*"', ' alt="'+e(s["caption"],quote=True)+'"', image, count=1)
-    publication="Originally published 23 December 2026 · Updated "+DATE if s.get("published") else "Published "+DATE
+    story_date=s.get("update_date",DATE)
+    publication=("Originally published 26 December 2026 · Updated "+story_date if s.get("original_published") else ("Originally published 23 December 2026 · Updated "+story_date if s.get("published") else "Published "+story_date))
     body=('<div class="article-shell container"><nav class="story-breadcrumb"><a href="../">Home</a> › '
           '<a href="../categories/'+category_path+'.html">'+e(cat)+'</a> › '+e(s["region"])+'</nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e(s["region"].upper())+
-          '</span><span>'+DATE.upper()+'</span></div><h1>'+e(row["title"])+'</h1><p class="article-deck">'+e(row["abstract"])+
+          '</span><span>'+e(story_date.upper())+'</span></div><h1>'+e(row["title"])+'</h1><p class="article-deck">'+e(row["abstract"])+
           '</p><p class="article-byline">UK Live Brief editorial desk · '+publication+'</p></header>'+image+
           '<div class="article-layout"><div class="article-body">'+''.join(('<h2>'+e(s['subheads'][str(i)])+'</h2>' if str(i) in s.get('subheads',{}) else '')+'<p>'+e(p)+'</p>' for i,p in enumerate(s['paragraphs']))+
           '<section class="article-source-citation"><h2>Sources</h2><p>'+e(s.get("source_description",s["publisher"]+" · published "+s["released"]+". Independently written by UK Live Brief."))+'</p><p><a href="'+e(row["url"],quote=True)+
@@ -347,7 +354,7 @@ def article(s,row):
           ''.join('<p><a href="'+e(url,quote=True)+'" rel="noopener noreferrer">'+e(label)+' ↗</a></p>' for label,url in s.get("links",[]))+
           '</section><p>For corrections, please <a href="../contact.html">contact the newsroom</a>.</p></div></div></div>')
     schema={"@context":"https://schema.org","@type":"NewsArticle","headline":row["title"],"description":row["abstract"],
-            "datePublished":row["published_at"],"dateModified":MODIFIED,"mainEntityOfPage":canonical,"isBasedOn":row["url"],
+            "datePublished":s.get("original_published",row["published_at"]),"dateModified":s.get("date_modified",MODIFIED),"mainEntityOfPage":canonical,"isBasedOn":row["url"],
             "author":{"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"}}
     if s.get("source_description") and s["slug"].startswith("hilltown-"):
         # The witness form is not the original emailed statement.
