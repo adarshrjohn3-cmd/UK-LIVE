@@ -66,8 +66,10 @@
     return !!expected&&item.image_license_url===expected;
   }
   const approvedCustodyPhoto=(item)=>item?.article_path==='stories/philip-young-life-sentence-24-year-minimum-december-2026.html' && item.image_local==='assets/editorial/philip-young-wiltshire-police.jpg' && item.image_url==='https://www.uklivebrief.co.uk/assets/editorial/philip-young-wiltshire-police.jpg' && item.image_source==='https://www.wiltshire.police.uk/news/wiltshire/news/2026/november-2026/four-men-found-guilty-of-raping-or-sexually-assaulting-joanne-young/' && item.image_credit==='Wiltshire Police' && item.image_license==='Used with permission';
+  const approvedFamilyAI=(item)=>item?.article_path==="stories/uk-spouse-visa-income-credibility-january-2027.html" && item.image_local==="assets/editorial/uk-spouse-visa-credibility-20261227.jpg" && item.image_url==="https://www.uklivebrief.co.uk/assets/editorial/uk-spouse-visa-credibility-20261227.jpg" && item.image_source==="https://www.uklivebrief.co.uk/assets/editorial/uk-spouse-visa-credibility-20261227.jpg" && item.image_credit==='UK Live Brief' && item.image_license==='Original AI-generated editorial illustration' && item.image_ai_generated===true && item.image_rights_verified===true;
   const trustedPhoto=(item)=>{
     if(!item)return null;
+    if(approvedFamilyAI(item))return {url:item.image_local,backup:item.image_url,source:item.image_source,artist:item.image_credit,license:item.image_license,alt:item.image_alt,generated:true};
     if(approvedCustodyPhoto(item))return {url:item.image_local,backup:item.image_url,source:item.image_source,artist:item.image_credit,license:item.image_license,alt:item.image_alt,officialCustody:true};
     try{
       const original=new URL(item.image_url),credit=new URL(item.image_source);
@@ -117,7 +119,7 @@
     const image=imageFor(item);
     if(!i)image.loading='eager';
     picture.append(image);
-    const artLabel=el('span','latest-carousel__art-note',photoFor(item)?.officialCustody?'OFFICIAL CUSTODY PHOTOGRAPH':photoFor(item)?'ILLUSTRATIVE PHOTOGRAPH · NOT EVENT EVIDENCE':'EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
+    const artLabel=el('span','latest-carousel__art-note',photoFor(item)?.officialCustody?'OFFICIAL CUSTODY PHOTOGRAPH':photoFor(item)?.generated?'AI-GENERATED EDITORIAL ILLUSTRATION':photoFor(item)?'ILLUSTRATIVE PHOTOGRAPH · NOT EVENT EVIDENCE':'EDITORIAL ILLUSTRATION · NOT EVENT PHOTOGRAPHY');
     picture.append(artLabel);
     const body=el('div','latest-carousel__body');
     const meta=el('div','latest-carousel__meta');
@@ -146,8 +148,8 @@
       const old=credit.parentElement.querySelector('.carousel-direct-licence');if(old)old.remove();
       if(photo){
         credit.href=photo.source;
-        credit.textContent=photo.officialCustody?'Official custody photograph: Wiltshire Police — used with permission.':'Illustrative photo (not the actual event): '+photo.artist+' · '+photo.license+' · Original archive photo ↗ (resized/cropped)';
-        if(!photo.officialCustody&&photo.licenseUrl!==photo.source){
+        credit.textContent=photo.officialCustody?'Official custody photograph: Wiltshire Police — used with permission.':photo.generated?'AI-generated editorial illustration · UK Live Brief · Not event photography.':'Illustrative photo (not the actual event): '+photo.artist+' · '+photo.license+' · Original archive photo ↗ (resized/cropped)';
+        if(!photo.officialCustody&&!photo.generated&&photo.licenseUrl!==photo.source){
           const licence=el('a','carousel-direct-licence',' · Licence ↗'); licence.href=photo.licenseUrl;licence.target='_blank';licence.rel='noopener noreferrer';credit.after(licence);
         }
       }else{

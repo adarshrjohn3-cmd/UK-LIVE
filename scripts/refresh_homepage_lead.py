@@ -44,6 +44,10 @@ def verify_publication(site=SITE):
             if not (site/news.CUSTODY_PHOTO_PATH).is_file():
                 raise RuntimeError("Permission-scoped photo absent")
             counts["direct_permission_records"]+=1
+        elif news.approved_family_ai(row):
+            if not (site/news.FAMILY_AI_PATH).is_file():
+                raise RuntimeError("Approved family visa illustration absent")
+            counts["original_ai_illustrations"]+=1
         elif (row.get("opinion") is True and row.get("image_local")=="assets/editorial/chief-editor-ilr-the-one-pound-trap-20261221.webp"
               and row.get("image_license")=="Original AI-generated editorial illustration" and (site/row["image_local"]).is_file()):
             counts["original_ai_illustrations"]+=1
@@ -79,6 +83,10 @@ def refresh(site=SITE, now=None):
     if news.approved_custody_photo(lead) and (site/news.CUSTODY_PHOTO_PATH).is_file():
         photo=news.CUSTODY_PHOTO_PATH
         credit="Official custody photograph: Wiltshire Police — used with permission."
+        alt=e(lead.get("image_alt"))
+    elif news.approved_family_ai(lead) and (site/news.FAMILY_AI_PATH).is_file():
+        photo=news.FAMILY_AI_PATH
+        credit=news.photo_credit_markup(lead)
         alt=e(lead.get("image_alt"))
     elif (urlsplit(original).scheme=="https" and urlsplit(original).hostname in ("upload.wikimedia.org","thumb.wikimedia.org")
             and urlsplit(source).scheme=="https" and urlsplit(source).hostname=="commons.wikimedia.org" and lead.get("image_license")):

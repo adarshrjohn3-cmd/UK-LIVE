@@ -24,8 +24,7 @@ FM = "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-f
 FMSE = "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-se-family-members-specified-evidence"
 WORK = "https://www.gov.uk/skilled-worker-visa/your-partner-and-children"
 ILR = "https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa/family-members"
-PHOTO = "Home_Office,_2_Marsham_Street.jpg"
-CAPTION = "The Home Office headquarters at 2 Marsham Street, Westminster, London, photographed on 3 September 2010. Archive photograph, not a present-day application or decision."
+CAPTION = "AI-generated editorial illustration of passports, wedding rings and financial documents, with a fictional couple in London. Not a documentary photograph or evidence of any visa decision."
 
 SECTIONS = [
     ("What is changing, and when?", [
@@ -77,16 +76,19 @@ def row_for():
                date_modified="2026-12-27", abstract=DECK, brief=DECK,
                editorial_ready=True, kind="Original source-checked news",
                region="United Kingdom")
-    row.update(registered_photo(PHOTO))
+    row.update(image_local=news.FAMILY_AI_PATH, image_url=news.BASE+news.FAMILY_AI_PATH,
+               image_source=news.BASE+news.FAMILY_AI_PATH, image_credit="UK Live Brief",
+               image_license="Original AI-generated editorial illustration",
+               image_alt=CAPTION, image_label="AI-generated editorial illustration",
+               image_rights_verified=True, image_rights_checked="2026-12-27", image_ai_generated=True)
     row["editorial_photo_caption"] = CAPTION
     return row
 
 def article(row):
     e = escape
-    photo = news.photo_html(row).replace("<figcaption>", "<figcaption>"+e(CAPTION)+" ", 1)
+    photo = news.photo_html(row)
     if not photo:
-        raise RuntimeError("Reviewed Home Office photograph unavailable")
-    photo = re.sub(r' alt="[^"]*"', ' alt="'+e(CAPTION, quote=True)+'"', photo, count=1)
+        raise RuntimeError("Approved editorial illustration unavailable")
     sections = "".join("<h2>"+e(h)+"</h2>"+"".join("<p>"+e(p)+"</p>" for p in ps) for h, ps in SECTIONS)
     sources = "".join('<p><a href="'+e(url,quote=True)+'" rel="noopener noreferrer">'+e(label)+' ↗</a></p>' for label,url in LINKS)
     body = ('<div class="article-shell container"><nav class="story-breadcrumb"><a href="../">Home</a> › '
@@ -115,21 +117,13 @@ def panel(row, prefix):
             '" alt="'+e(CAPTION,quote=True)+'" loading="lazy" decoding="async"></a>'
             '<div class="ilr-feature__copy"><span class="ilr-feature__kicker">IMMIGRATION / FAMILY VISAS · 27 DECEMBER 2026</span>'
             '<h2 id="family-finance-heading"><a href="'+link+'">'+e(TITLE)+'</a></h2><p>'+e(DECK)+
-            '</p><p class="ilr-feature__credit">'+e(CAPTION)+' '+news.photo_credit_markup(row)+'</p>'
+            '</p><p class="ilr-feature__credit">'+news.photo_credit_markup(row)+'</p>'
             '<a class="ilr-feature__read" href="'+link+'">READ THE FULL REPORT ↗</a></div></section>')
 
 def publish(site=SITE):
     row = row_for()
-    if site == SITE:
-        try:
-            from .cache_news_photos import download_photo, OUT
-        except ImportError:
-            from cache_news_photos import download_photo, OUT
-        OUT.mkdir(parents=True, exist_ok=True)
-        try:
-            _, row["image_local"] = download_photo(row["image_url"])
-        except Exception as exc:
-            print("Home Office photo cache unavailable; using verified Commons original:",str(exc)[:140])
+    if not (site/news.FAMILY_AI_PATH).is_file():
+        raise RuntimeError("Approved editorial illustration missing")
     feed = site/"data/news.json"
     data = json.loads(feed.read_text(encoding="utf-8"))
     data["items"] = [row] + [r for r in data.get("items",[]) if r.get("article_path")!=PATH]

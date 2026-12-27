@@ -55,8 +55,9 @@ function appendPhotoLinks(parent,story,label){
   }
   parent.append(make('span',' · Archive photo; resized/cropped for display.'));
 }
+const approvedFamilyAI=(story)=>story?.article_path==="stories/uk-spouse-visa-income-credibility-january-2027.html" && story.image_local==="assets/editorial/uk-spouse-visa-credibility-20261227.jpg" && story.image_url==="https://www.uklivebrief.co.uk/assets/editorial/uk-spouse-visa-credibility-20261227.jpg" && story.image_source==="https://www.uklivebrief.co.uk/assets/editorial/uk-spouse-visa-credibility-20261227.jpg" && story.image_credit==='UK Live Brief' && story.image_license==='Original AI-generated editorial illustration' && story.image_ai_generated===true && story.image_rights_verified===true;
 function validPhoto(story){
-  if(approvedCustodyPhoto(story))return true;
+  if(approvedCustodyPhoto(story)||approvedFamilyAI(story))return true;
   try{
     const u=new URL(story.image_url),s=new URL(story.image_source);
     return u.protocol==='https:'&&PHOTO_HOSTS.has(u.hostname)&&
@@ -74,10 +75,10 @@ function photoLocal(path){
   return typeof path==='string' && /^assets\/news-photos\/[0-9a-f]{16}\.webp$/.test(path) ? path : '';
 }
 function photoUrl(story){
-  return validPhoto(story)?(approvedCustodyPhoto(story)?story.image_local:(photoLocal(story.image_local)||story.image_url)):'';
+  return validPhoto(story)?((approvedCustodyPhoto(story)||approvedFamilyAI(story))?story.image_local:(photoLocal(story.image_local)||story.image_url)):'';
 }
 function attachPhoto(img,story){
-  const local=validPhoto(story)?(approvedCustodyPhoto(story)?story.image_local:photoLocal(story.image_local)):'';
+  const local=validPhoto(story)?((approvedCustodyPhoto(story)||approvedFamilyAI(story))?story.image_local:photoLocal(story.image_local)):'';
   const source=validPhoto(story)?story.image_url:'';
   img.src=local||source;
   if(local&&source&&local!==source){
@@ -98,6 +99,7 @@ function storyPhotograph(story){
   image.loading='lazy';image.decoding='async';
   const caption=make('figcaption',undefined,'story-photo__credit');
   if(approvedCustodyPhoto(story))caption.append(make('span','Official custody photograph: Wiltshire Police — used with permission.'));
+  else if(approvedFamilyAI(story))caption.append(make('span','AI-generated editorial illustration · UK Live Brief · Not event photography.'));
   else {caption.append(make('span','Illustrative photo — not the actual event · '+story.image_credit+' · '+story.image_license+' · '));
   appendPhotoLinks(caption,story,'Original image ↗');}
   figure.append(image,caption);
@@ -328,6 +330,7 @@ function renderLead(paths) {
       heroArt.prepend(img);
       heroPanel.classList.add('lead-story--photo');
       if(approvedCustodyPhoto(first))heroCredit.append(make('span','Official custody photograph: Wiltshire Police — used with permission.'));
+      else if(approvedFamilyAI(first))heroCredit.append(make('span','AI-generated editorial illustration · UK Live Brief · Not event photography.'));
       else {heroCredit.append(make('span','Illustrative — not the actual event · '+first.image_credit+' · '+first.image_license+' · '));
       appendPhotoLinks(heroCredit,first,'Original image ↗');}
     }
@@ -363,6 +366,7 @@ function renderLead(paths) {
     const title=make('h3'),a=make('a',item.title);a.href=localArticle(item)||item.url;if(!localArticle(item)){a.target='_blank';a.rel='noopener noreferrer';}title.append(a);inner.append(title);
     if(validPhoto(item)){
       if(approvedCustodyPhoto(item))inner.append(make('small','Official custody photograph: Wiltshire Police — used with permission.','top-headline__image-credit'));
+      else if(approvedFamilyAI(item))inner.append(make('small','AI-generated editorial illustration · UK Live Brief','top-headline__image-credit'));
       else {const credit=make('small','Illustrative photo (not the actual event): '+item.image_credit+' · '+item.image_license+' · ','top-headline__image-credit');
       appendPhotoLinks(credit,item,'Original image ↗');inner.append(credit);}
     }

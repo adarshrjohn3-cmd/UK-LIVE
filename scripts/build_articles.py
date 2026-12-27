@@ -402,14 +402,30 @@ def approved_custody_photo(e):
             and e.get("image_credit") == "Wiltshire Police"
             and e.get("image_license") == "Used with permission")
 
+FAMILY_AI_PATH = "assets/editorial/uk-spouse-visa-credibility-20261227.jpg"
+FAMILY_AI_ARTICLE = "stories/uk-spouse-visa-income-credibility-january-2027.html"
+FAMILY_AI_CREDIT = "AI-generated editorial illustration of passports, wedding rings and financial documents, with a fictional couple in London. Not a documentary photograph or evidence of any visa decision. Illustration: UK Live Brief."
+
+def approved_family_ai(e):
+    return (e.get("article_path") == FAMILY_AI_ARTICLE
+            and e.get("image_local") == FAMILY_AI_PATH
+            and e.get("image_url") == BASE + FAMILY_AI_PATH
+            and e.get("image_source") == BASE + FAMILY_AI_PATH
+            and e.get("image_credit") == "UK Live Brief"
+            and e.get("image_license") == "Original AI-generated editorial illustration"
+            and e.get("image_ai_generated") is True
+            and e.get("image_rights_verified") is True)
+
 def display_photo(e):
     """Replace all photo metadata together, never mix credits with another file."""
-    if approved_custody_photo(e):
+    if approved_custody_photo(e) or approved_family_ai(e):
         return e
     photo=reviewed_photo(e) or FALLBACK_PHOTOS.get(e.get("category"),FALLBACK_PHOTOS["UK News"])
     return replace_photo(dict(e),photo)
 
 def photo_src(e,prefix="../"):
+    if approved_family_ai(e):
+        return prefix+FAMILY_AI_PATH
     if approved_custody_photo(e):
         return prefix+CUSTODY_PHOTO_PATH
     e=display_photo(e)
@@ -418,6 +434,8 @@ def photo_src(e,prefix="../"):
     return e["image_url"]
 
 def photo_credit_markup(e):
+    if approved_family_ai(e):
+        return escape(FAMILY_AI_CREDIT)
     e=display_photo(e)
     if approved_custody_photo(e):
         return "Official custody photograph: Wiltshire Police — used with permission."
@@ -456,6 +474,8 @@ def signed_author_html(prefix="../", detail="Chief Editor", name_text="Adarsh Re
             '<span style="display:block;font-size:13px">'+escape(detail)+'</span></div></div>')
 
 def photo_html(e):
+    if approved_family_ai(e):
+        return ('<figure class="article-figure article-figure--ai"><img src="../'+FAMILY_AI_PATH+'" alt="'+escape(e["image_alt"],quote=True)+'" width="1672" height="941" loading="lazy"><figcaption>'+photo_credit_markup(e)+'</figcaption></figure>')
     if approved_custody_photo(e):
         return ('<figure class="article-figure"><img src="../'+CUSTODY_PHOTO_PATH+'" alt="Official custody photograph of Philip Young supplied by Wiltshire Police" width="515" height="671" style="display:block;max-width:min(100%,515px);height:auto;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>Official custody photograph: Wiltshire Police — used with permission.</figcaption></figure>')
     e=display_photo(e)
