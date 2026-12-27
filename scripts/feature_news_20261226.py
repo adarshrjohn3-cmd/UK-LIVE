@@ -150,30 +150,39 @@ STORIES = json.loads(r'''[
   },
   {
     "slug": "greenwich-archie-cruxton-murder-investigation-december-2026",
-    "title": "Police announce arrest in investigation into death of Greenwich teenager",
-    "abstract": "The Metropolitan Police named 17-year-old Archie Cruxton and said a 19-year-old man had been arrested on suspicion of murder.",
-    "url": "https://news.met.police.uk/news/arrest-made-in-greenwich-murder-investigation-516538",
+    "title": "19-year-old charged with murder after teenager’s death in Eltham",
+    "abstract": "The Metropolitan Police says a 19-year-old has been charged with murder following the death of 17-year-old Archie Cruxton. He is due before Bromley Magistrates’ Court on Monday.",
+    "url": "https://news.met.police.uk/news/teenager-charged-following-eltham-murder-516540",
     "publisher": "Metropolitan Police",
-    "released": "24 December 2026",
+    "released": "27 December 2026",
     "region": "London",
     "paragraphs": [
-      "The Metropolitan Police has named the teenager who died in Greenwich on 22 December as Archie Cruxton, aged 17. Detectives announced on Christmas Eve that a 19-year-old man had been arrested on suspicion of murder.",
-      "Police said officers were called at around 12.35am on Tuesday, 22 December, to a report of a road collision near the Yorkshire Grey roundabout on Eltham Road, SE12. Officers and London Ambulance Service attended. Archie was found with stab wounds and died at the scene despite efforts to help him.",
-      "His family has been informed and specialist officers are supporting them. The investigation into the circumstances of his death is continuing.",
-      "The Met said the arrested man remained in custody when the 24 December statement was issued. No charge or court finding was announced in that update. An arrest on suspicion of an offence does not establish guilt.",
-      "Detectives are seeking information from anyone who can assist the investigation. Witnesses and people with relevant information are asked to call 101, quoting CAD162/22DEC. Those who prefer to remain anonymous can contact Crimestoppers on 0800 555 111."
+      "A 19-year-old man has been charged with murder following the death of a teenager in Eltham, south-east London, the Metropolitan Police confirmed on Sunday, 27 December.",
+      "The charge follows an investigation into the death of 17-year-old Archie Cruxton. Police had previously announced on Christmas Eve that a man had been arrested in connection with the investigation.",
+      "The force said the accused is due to appear in custody at Bromley Magistrates’ Court on Monday, 28 December. The court appearance is the next announced stage in the proceedings; no determination of guilt has been made.",
+      "Specialist officers are supporting Archie’s family, police said. As criminal proceedings are active, UK Live Brief is reporting the confirmed procedural developments without speculation about the evidence or the accused."
     ],
     "subheads": {
-      "3": "Arrest and appeal for information"
+      "2": "Next stage of court proceedings"
     },
     "photo": "Traffic_on_Romney_Road_in_Greenwich,_London.jpg",
-    "caption": "Archive street scene on Romney Road, Greenwich. It is a different location from Eltham Road and does not show the reported incident or anyone connected to it."
+    "caption": "Archive street scene on Romney Road, Greenwich. It is a different location from Eltham Road and does not show the reported incident or anyone connected to it.",
+    "links": [
+      [
+        "Metropolitan Police: earlier arrest announcement, 24 December",
+        "https://news.met.police.uk/news/arrest-made-in-greenwich-murder-investigation-516538"
+      ]
+    ],
+    "stamp": "2026-12-27T21:44:25Z",
+    "original_published": "2026-12-26T06:50:10Z",
+    "update_date": "27 December 2026",
+    "date_modified": "2026-12-27"
   },
   {
     "slug": "dunmurry-house-fire-december-2026",
     "title": "Man dies after Christmas Eve house fire in Dunmurry",
     "abstract": "Police have confirmed that a man in his 30s has died in hospital following a fire in the Glasvey Crescent area on Christmas Eve. The cause remains under investigation.",
-    "url": "https://www.psni.police.uk/latest-news/police-scene-dunmurry-house-fire",
+    "url": "https://www.psni.police.uk/latest-news/man-dies-following-house-fire-dunmurry",
     "publisher": "Police Service of Northern Ireland",
     "released": "27 December 2026",
     "region": "Northern Ireland",
@@ -189,6 +198,10 @@ STORIES = json.loads(r'''[
     },
     "links": [
       [
+        "PSNI initial statement, 24 December",
+        "https://www.psni.police.uk/latest-news/police-scene-dunmurry-house-fire"
+      ],
+      [
         "Northern Ireland Fire & Rescue Service: home fire safety",
         "https://www.nifrs.org/home/staying-safe/community-safety/home-fire-safety/"
       ]
@@ -200,8 +213,8 @@ STORIES = json.loads(r'''[
     "original_published": "2026-12-26T06:50:10Z",
     "update_date": "27 December 2026",
     "date_modified": "2026-12-27",
-    "source_description": "Police Service of Northern Ireland · official public media statement issued at 12.24pm on 27 December 2026, received directly by UK Live Brief. The linked report is the original police statement of 24 December; the latest confirmation was supplied by email.",
-    "source_link_label": "PSNI initial statement, 24 December 2026"
+    "source_description": "Police Service of Northern Ireland · public update issued on 27 December 2026, also received directly by UK Live Brief. Independently written by UK Live Brief.",
+    "source_link_label": "PSNI fatality confirmation, 27 December 2026"
   },
   {
     "slug": "clint-eastwood-dies-aged-96-december-2026",
@@ -231,67 +244,160 @@ STORIES = json.loads(r'''[
       "1": "From Westerns to Hollywood stardom",
       "2": "Academy Award-winning filmmaking"
     }
-  }
-  ,{
-  "slug": "hilltown-fatal-collision-christmas-day-december-2026",
-  "title": "Motocross rider dies in Christmas Day collision near Hilltown",
-  "abstract": "Police have confirmed that a man died following a single-vehicle collision on the Sandbank Road in County Down. Investigators are appealing for witnesses.",
-  "url": "https://reporting.psni.police.uk/appeals",
-  "publisher": "Police Service of Northern Ireland",
-  "released": "26 December 2026",
-  "region": "Northern Ireland",
-  "stamp": "2026-12-26T10:44:19Z",
-  "source_description": "Police Service of Northern Ireland · official public media statement issued at 10.39am on 26 December 2026 and received directly by UK Live Brief. The link below is the police witness appeal form, not a separate online account of the collision.",
-  "source_link_label": "PSNI witness appeal form",
-  "paragraphs": [
-    "A man died following a road traffic collision in the Sandbank Road area of Hilltown, County Down, on Christmas Day, the Police Service of Northern Ireland confirmed on Boxing Day.",
-    "Police received a report of a single-vehicle collision at approximately 2.35pm on Friday, 25 December. Police officers attended with Northern Ireland Ambulance Service personnel. The man, who was riding a motocross bike, died at the scene.",
-    "The road was temporarily closed following the collision. In its public media statement issued on the morning of 26 December, the force confirmed that the road had fully reopened. The Collision Investigation Unit continues to investigate the circumstances.",
-    "The police statement did not name the man or give his age, and no cause of the collision has been established in the information released. Detectives are seeking evidence from witnesses or anyone with recordings that could assist their enquiries.",
-    "Anyone who witnessed the collision, or holds dashcam or other relevant footage, can submit information through the PSNI witness appeal form or telephone police on 101, quoting reference 561 25/12/26."
-  ],
-  "subheads": {
-    "2": "Police confirm road has reopened",
-    "4": "Witnesses and footage sought"
   },
-  "photo": "View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg",
-  "caption": "Sandbank Road, County Down, photographed in March 2013 looking towards Leitrim Lodge Wood. Archive location photograph; it does not show the collision or its exact scene."
-},
   {
-  "slug": "northern-ireland-boxing-day-wet-roads-december-2026",
-  "title": "Boxing Day travel warning as heavy rain leaves standing water on Northern Ireland roads",
-  "abstract": "The PSNI advised motorists to slow down and leave more space between vehicles following overnight rain. TrafficWatchNI also reported difficult driving conditions.",
-  "url": "https://trafficwatchni.com/twni/traffic-news",
-  "publisher": "Police Service of Northern Ireland and TrafficWatchNI",
-  "released": "26 December 2026",
-  "region": "Northern Ireland",
-  "stamp": "2026-12-26T08:40:32Z",
-  "source_description": "Police Service of Northern Ireland · public media advisory issued at 8.37am on 26 December 2026 and received directly by UK Live Brief; corroborated by TrafficWatchNI's 8.43am traffic bulletin. TrafficWatchNI is a rolling update and may show newer information.",
-  "source_link_label": "TrafficWatchNI — latest traffic reports",
-  "paragraphs": [
-    "Drivers in Northern Ireland were urged to take particular care on Boxing Day morning after heavy rain overnight left water collecting on roads across the region. The Police Service of Northern Ireland issued advice to travellers on Saturday, 26 December.",
-    "The force asked people on the move to reduce their speed and allow a larger gap behind vehicles ahead. Standing water can reduce tyre grip, while rain and spray can make it harder to see other vehicles and obstacles.",
-    "TrafficWatchNI, the public travel information service managed by the Department for Infrastructure, also reported the wet-road conditions in its morning bulletin. The advisory did not specify every affected road or indicate how long the difficult conditions would persist.",
-    "The Northern Ireland Highway Code advises that wet roads can require at least twice the stopping distance needed in dry conditions. Drivers should leave sufficient space, adjust speed to conditions and use headlights when visibility is seriously reduced. These are general road-safety recommendations, not a forecast of conditions on individual routes.",
-    "Motorists planning journeys should consult the current TrafficWatchNI reports before setting off. The morning warning reflects conditions reported at that time; road conditions can change throughout the day."
-  ],
-  "subheads": {
-    "2": "Travelling in wet weather",
-    "4": "Check current traffic conditions"
-  },
-  "links": [
-    [
-      "Northern Ireland Highway Code: adverse weather conditions",
-      "https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237"
+    "slug": "hilltown-fatal-collision-christmas-day-december-2026",
+    "title": "Motocross rider dies in Christmas Day collision near Hilltown",
+    "abstract": "Police have confirmed that a man died following a single-vehicle collision on the Sandbank Road in County Down. Investigators are appealing for witnesses.",
+    "url": "https://reporting.psni.police.uk/appeals",
+    "publisher": "Police Service of Northern Ireland",
+    "released": "26 December 2026",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-26T10:44:19Z",
+    "source_description": "Police Service of Northern Ireland · official public media statement issued at 10.39am on 26 December 2026 and received directly by UK Live Brief. The link below is the police witness appeal form, not a separate online account of the collision.",
+    "source_link_label": "PSNI witness appeal form",
+    "paragraphs": [
+      "A man died following a road traffic collision in the Sandbank Road area of Hilltown, County Down, on Christmas Day, the Police Service of Northern Ireland confirmed on Boxing Day.",
+      "Police received a report of a single-vehicle collision at approximately 2.35pm on Friday, 25 December. Police officers attended with Northern Ireland Ambulance Service personnel. The man, who was riding a motocross bike, died at the scene.",
+      "The road was temporarily closed following the collision. In its public media statement issued on the morning of 26 December, the force confirmed that the road had fully reopened. The Collision Investigation Unit continues to investigate the circumstances.",
+      "The police statement did not name the man or give his age, and no cause of the collision has been established in the information released. Detectives are seeking evidence from witnesses or anyone with recordings that could assist their enquiries.",
+      "Anyone who witnessed the collision, or holds dashcam or other relevant footage, can submit information through the PSNI witness appeal form or telephone police on 101, quoting reference 561 25/12/26."
     ],
-    [
-      "About TrafficWatchNI",
-      "https://trafficwatchni.com/twni/about-twni"
-    ]
-  ],
-  "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
-  "caption": "Wet conditions on Drumbarley Road in Fermanagh and Omagh, photographed on 1 October 2026. Archive illustration, not a photograph taken on Boxing Day."
-}
+    "subheads": {
+      "2": "Police confirm road has reopened",
+      "4": "Witnesses and footage sought"
+    },
+    "photo": "View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg",
+    "caption": "Sandbank Road, County Down, photographed in March 2013 looking towards Leitrim Lodge Wood. Archive location photograph; it does not show the collision or its exact scene."
+  },
+  {
+    "slug": "northern-ireland-boxing-day-wet-roads-december-2026",
+    "title": "Boxing Day travel warning as heavy rain leaves standing water on Northern Ireland roads",
+    "abstract": "The PSNI advised motorists to slow down and leave more space between vehicles following overnight rain. TrafficWatchNI also reported difficult driving conditions.",
+    "url": "https://trafficwatchni.com/twni/traffic-news",
+    "publisher": "Police Service of Northern Ireland and TrafficWatchNI",
+    "released": "26 December 2026",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-26T08:40:32Z",
+    "source_description": "Police Service of Northern Ireland · public media advisory issued at 8.37am on 26 December 2026 and received directly by UK Live Brief; corroborated by TrafficWatchNI's 8.43am traffic bulletin. TrafficWatchNI is a rolling update and may show newer information.",
+    "source_link_label": "TrafficWatchNI — latest traffic reports",
+    "paragraphs": [
+      "Drivers in Northern Ireland were urged to take particular care on Boxing Day morning after heavy rain overnight left water collecting on roads across the region. The Police Service of Northern Ireland issued advice to travellers on Saturday, 26 December.",
+      "The force asked people on the move to reduce their speed and allow a larger gap behind vehicles ahead. Standing water can reduce tyre grip, while rain and spray can make it harder to see other vehicles and obstacles.",
+      "TrafficWatchNI, the public travel information service managed by the Department for Infrastructure, also reported the wet-road conditions in its morning bulletin. The advisory did not specify every affected road or indicate how long the difficult conditions would persist.",
+      "The Northern Ireland Highway Code advises that wet roads can require at least twice the stopping distance needed in dry conditions. Drivers should leave sufficient space, adjust speed to conditions and use headlights when visibility is seriously reduced. These are general road-safety recommendations, not a forecast of conditions on individual routes.",
+      "Motorists planning journeys should consult the current TrafficWatchNI reports before setting off. The morning warning reflects conditions reported at that time; road conditions can change throughout the day."
+    ],
+    "subheads": {
+      "2": "Travelling in wet weather",
+      "4": "Check current traffic conditions"
+    },
+    "links": [
+      [
+        "Northern Ireland Highway Code: adverse weather conditions",
+        "https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237"
+      ],
+      [
+        "About TrafficWatchNI",
+        "https://trafficwatchni.com/twni/about-twni"
+      ]
+    ],
+    "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
+    "caption": "Wet conditions on Drumbarley Road in Fermanagh and Omagh, photographed on 1 October 2026. Archive illustration, not a photograph taken on Boxing Day."
+  },
+  {
+    "released": "27 December 2026",
+    "update_date": "27 December 2026",
+    "date_modified": "2026-12-27",
+    "stamp": "2026-12-27T21:44:25Z",
+    "slug": "mallusk-robbery-arrest-december-2026",
+    "title": "Man arrested after reported robbery at Mallusk business",
+    "abstract": "A man in his 40s has been arrested following a reported robbery in the Mallusk Road area on Boxing Day. Police are appealing for information.",
+    "url": "https://www.psni.police.uk/latest-news/police-make-arrest-following-robbery-mallusk",
+    "publisher": "Police Service of Northern Ireland",
+    "region": "Northern Ireland",
+    "paragraphs": [
+      "Police have arrested a man in his 40s following a report of a robbery at a business in the Mallusk Road area of County Antrim. The Police Service of Northern Ireland announced the arrest on Sunday, 27 December.",
+      "Officers received the report on the evening of Boxing Day. Police said cash and other items were reported stolen, and that no injuries were reported.",
+      "The force said the man had been arrested on suspicion of robbery, aggravated burglary and non-fatal strangulation. He remained in custody when the police update was released. No charge was announced, and an arrest is not a finding of guilt.",
+      "Detectives are asking witnesses and anyone with relevant information to contact police on 101, quoting reference 1037 of 26/12/26. Information can also be submitted through the PSNI appeals portal or anonymously through Crimestoppers on 0800 555 111."
+    ],
+    "subheads": {
+      "2": "Police investigation continues",
+      "3": "How to provide information"
+    },
+    "links": [
+      [
+        "PSNI online appeals portal",
+        "https://reporting.psni.police.uk/appeals"
+      ]
+    ],
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle, taken in November 2023. It does not depict the Mallusk incident."
+  },
+  {
+    "released": "27 December 2026",
+    "update_date": "27 December 2026",
+    "date_modified": "2026-12-27",
+    "stamp": "2026-12-27T21:44:25Z",
+    "slug": "south-belfast-burglary-appeal-december-2026",
+    "title": "Police appeal after Christmas burglary in south Belfast",
+    "abstract": "Police say cash, jewellery and a laptop were reported stolen from a home in the Old Coach Avenue area between Christmas Day and Boxing Day.",
+    "url": "https://www.psni.police.uk/latest-news/appeal-witnesses-following-burglary-south-belfast",
+    "publisher": "Police Service of Northern Ireland",
+    "region": "Northern Ireland",
+    "paragraphs": [
+      "Detectives are appealing for information after a burglary was reported at a house in the Old Coach Avenue area of south Belfast over the Christmas period.",
+      "The Police Service of Northern Ireland said it received the report shortly after 11am on Saturday, 26 December. Investigators believe the burglary occurred between 9am on Christmas Day and 10am on Boxing Day.",
+      "Police said entry had been forced and the property had been ransacked. Cash, jewellery and a laptop were reported stolen. Enquiries remain ongoing.",
+      "Anyone who witnessed suspicious activity in the area or has information that could assist the investigation is asked to contact police on 101, quoting reference 402 of 26/12/26. Information can also be submitted anonymously to Crimestoppers on 0800 555 111."
+    ],
+    "subheads": {
+      "2": "Items reported stolen",
+      "3": "Police appeal for witnesses"
+    },
+    "links": [
+      [
+        "PSNI online appeals portal",
+        "https://reporting.psni.police.uk/appeals"
+      ]
+    ],
+    "photo": "Close-up_of_the_key_with_house_keychain.jpg",
+    "caption": "Illustrative photograph of a house key. It does not show the property or evidence connected with the investigation."
+  },
+  {
+    "released": "27 December 2026",
+    "update_date": "27 December 2026",
+    "date_modified": "2026-12-27",
+    "stamp": "2026-12-27T21:44:25Z",
+    "slug": "small-boat-activity-in-the-english-channel-bf8eae9816",
+    "title": "Home Office records no small-boat arrivals in seven days to Boxing Day",
+    "abstract": "Provisional Home Office figures record no people arriving in the UK by small boat from 20 to 26 December. The Christmas timetable delays the next weekly summary.",
+    "url": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/migrants-detected-crossing-the-english-channel-in-small-boats-last-7-days",
+    "publisher": "Home Office",
+    "category": "Immigration",
+    "region": "United Kingdom",
+    "original_published": "2026-12-27T08:26:18Z",
+    "original_date": "27 December 2026",
+    "paragraphs": [
+      "No people were recorded arriving in the UK after crossing the English Channel in small boats between 20 and 26 December 2026, according to the latest provisional daily figures published by the Home Office on 27 December.",
+      "The figures cover detected arrivals and may be revised. They do not establish that no crossing attempts took place, nor do they measure every form of irregular migration.",
+      "The most recent published weekly summary recorded 27,079 arrivals in the rolling 365 days ending 13 December 2026, 35% lower than the corresponding period a year earlier. The daily and rolling-year series cover different periods, so they should not be directly compared as if they were equivalent.",
+      "The Home Office has announced a revised publication timetable over Christmas and New Year. The next weekly summary is scheduled for 29 December, with a further scheduled release on 4 January 2027. Readers should consult the official statistics for subsequent changes."
+    ],
+    "subheads": {
+      "2": "How the figures compare",
+      "3": "Next statistics release"
+    },
+    "links": [
+      [
+        "Home Office weekly summary of small-boat arrivals and preventions",
+        "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions"
+      ]
+    ],
+    "photo": "Home_Office,_2_Marsham_Street.jpg",
+    "caption": "Archive photograph of the Home Office building at 2 Marsham Street, London. It does not depict Channel crossing activity."
+  }
 ]''')
 OLD_CARRICK = "https://www.psni.police.uk/latest-news/man-aged-60s-sadly-dies-following-carrickfergus-collision"
 CARRICK_PHOTO = "assets/editorial/james-mcdowell-psni.jpg"
@@ -329,20 +435,20 @@ def article(s,row):
     e=escape
     canonical=news.BASE+row["article_path"]
     cat=row["category"]
-    category_path="entertainment" if cat=="Entertainment" else "uk-news"
+    category_path={"Entertainment":"entertainment","Immigration":"immigration"}.get(cat,"uk-news")
     image=news.photo_html(row) if row.get('image_url') else ''
     if s["slug"] == "carrickfergus-fatal-road-collision-december-2026":
         # PSNI supplied this photograph directly with its public, story-specific
         # 24 Dec media release. Use only in this matching article; no syndication.
         image=('<figure class="article-figure"><img src="../'+CARRICK_PHOTO+'" alt="James McDowell, photograph supplied by PSNI" width="503" height="1283" style="display:block;width:auto;max-width:100%;height:auto;max-height:600px;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>James McDowell. Photograph supplied by the Police Service of Northern Ireland with its 24 December 2026 media release.</figcaption></figure>')
-    elif s["slug"] in MET_PRESS_PHOTOS:
+    elif s["slug"] in MET_PRESS_PHOTOS and not s["slug"].startswith("greenwich-"):
         path, _, name, width, height, source = MET_PRESS_PHOTOS[s["slug"]]
         image=('<figure class="article-figure"><img src="../'+e(path,quote=True)+'" alt="'+e(name+" — photograph supplied by Metropolitan Police",quote=True)+'" width="'+str(width)+'" height="'+str(height)+'" style="display:block;width:auto;max-width:100%;height:auto;max-height:600px;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>'+e(name)+'. Photograph supplied by Metropolitan Police · <a href="'+e(source,quote=True)+'" rel="noopener noreferrer">Media Use licence and source</a>. Original file, displayed without cropping.</figcaption></figure>')
     elif image:
         image=image.replace("<figcaption>","<figcaption>"+e(s["caption"])+" ",1)
         image=re.sub(r' alt="[^"]*"', ' alt="'+e(s["caption"],quote=True)+'"', image, count=1)
     story_date=s.get("update_date",DATE)
-    publication=("Originally published 26 December 2026 · Updated "+story_date if s.get("original_published") else ("Originally published 23 December 2026 · Updated "+story_date if s.get("published") else "Published "+story_date))
+    publication=("Originally published "+s.get("original_date","26 December 2026")+" · Updated "+story_date if s.get("original_published") else ("Originally published 23 December 2026 · Updated "+story_date if s.get("published") else "Published "+story_date))
     body=('<div class="article-shell container"><nav class="story-breadcrumb"><a href="../">Home</a> › '
           '<a href="../categories/'+category_path+'.html">'+e(cat)+'</a> › '+e(s["region"])+'</nav>'
           '<header class="article-header"><div class="article-meta"><span>'+e(s["region"].upper())+
@@ -365,7 +471,7 @@ def article(s,row):
 
 def panel(rows,prefix,ident,label):
     return ('<section class="container holiday-edition newspaper-desks" id="'+ident+'" aria-label="'+escape(label)+'">'
-            '<div class="newspaper-desks__heading"><div><span class="section-kicker">26 DECEMBER 2026 / REPORTING DESK</span>'
+            '<div class="newspaper-desks__heading"><div><span class="section-kicker">LATEST REPORTS / REPORTING DESK</span>'
             '<h2>'+escape(label)+'<em>.</em></h2></div></div><div class="newspaper-desks__grid">'+
             ''.join('<article class="newspaper-desks__card"><a href="'+prefix+escape(row["article_path"])+'" aria-label="'+escape(row["title"],quote=True)+'"><img src="'+escape(news.photo_src(row,prefix),quote=True)+'" alt="'+escape(row.get("editorial_photo_caption","Archive photograph"),quote=True)+'" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:0.55rem"></a><p style="font-size:0.72rem;line-height:1.35">'+escape(row["image_credit"])+' · <a href="'+escape(row["image_license_url"],quote=True)+'">'+escape(row["image_license"])+'</a> · <a href="'+escape(row["image_source"],quote=True)+'">Archive image – not event evidence</a></p><h3><a href="'+prefix+escape(row["article_path"])+
                     '">'+escape(row["title"])+'</a></h3><p>'+escape(row["abstract"])+'</p><p><a href="'+
@@ -397,7 +503,7 @@ def publish(site=SITE):
     if site == SITE:
         cache_edition_photos(rows)
     paths={r["article_path"] for r in rows}
-    urls={r["url"].rstrip("/") for r in rows}|{OLD_CARRICK}
+    urls={r["url"].rstrip("/") for r in rows}|{OLD_CARRICK,"https://news.met.police.uk/news/arrest-made-in-greenwich-murder-investigation-516538","https://www.psni.police.uk/latest-news/police-scene-dunmurry-house-fire","https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats"}
     data["items"]=sorted(rows,key=lambda r:r["published_at"],reverse=True)+[r for r in data.get("items",[]) if r.get("article_path") not in paths and
                        str(r.get("url","")).rstrip("/") not in urls]
     for s,row in zip(STORIES,rows):
@@ -427,7 +533,7 @@ def publish(site=SITE):
                 raise RuntimeError("Could not find edition marker in "+str(path))
             html=html.replace(marker,panel(selected,prefix,ident,label)+"\n"+marker,1)
         path.write_text(html,encoding="utf-8")
-    print("Published 9 original reports and updated Carrickfergus, Croydon and Greenwich photographs with source-specific official files.")
+    print("Published original reports and current updates with verified photo attribution.")
 
 if __name__ == "__main__":
     publish()
