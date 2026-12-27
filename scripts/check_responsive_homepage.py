@@ -39,6 +39,15 @@ try:
             page.goto(base,wait_until="domcontentloaded")
             page.wait_for_selector("#fresh-carousel .latest-carousel__slide",timeout=20000)
             page.evaluate("document.fonts.ready")
+            brand=page.evaluate("""() => ({
+                link:document.querySelectorAll('link[data-uklb-brand]').length,
+                header:getComputedStyle(document.querySelector('.site-header')).backgroundColor,
+                paper:getComputedStyle(document.body).backgroundColor,
+                card:getComputedStyle(document.querySelector('#fresh-carousel .latest-carousel__body')).backgroundColor,
+                photo:getComputedStyle(document.querySelector('#fresh-carousel .latest-carousel__media')).position
+            })""")
+            if brand != {"link":1,"header":"rgb(19, 34, 56)","paper":"rgb(247, 245, 239)","card":"rgb(255, 253, 248)","photo":"relative"}:
+                errors.append(f"{name}: brand theme not applied correctly {brand}")
             data=page.evaluate("""() => {
                 const rect = id => { const r=document.querySelector(id).getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}; };
                 const slide=document.querySelector('.latest-carousel__slide');
@@ -142,9 +151,9 @@ try:
                 check=page.evaluate("""() => {
                     const nodes=[...document.querySelectorAll('#main .article-header,#main .article-figure,#main .article-body,#main .ilr-report__body')];
                     const viewport=document.documentElement.clientWidth;
-                    return {viewport,width:document.documentElement.scrollWidth,heading:!!document.querySelector('#main h1'),overflow:nodes.filter(n=>{const r=n.getBoundingClientRect();return r.left< -2||r.right>viewport+2}).map(n=>n.className)};
+                    return {viewport,width:document.documentElement.scrollWidth,heading:!!document.querySelector('#main h1'),brand:document.querySelectorAll('link[data-uklb-brand]').length===1&&getComputedStyle(document.body).backgroundColor==='rgb(247, 245, 239)',overflow:nodes.filter(n=>{const r=n.getBoundingClientRect();return r.left< -2||r.right>viewport+2}).map(n=>n.className)};
                 }""")
-                if check["width"]>w+2 or check["overflow"] or not check["heading"]:
+                if check["width"]>w+2 or check["overflow"] or not check["heading"] or not check["brand"]:
                     failures.append((story_path,check))
             result["article_pages_checked"]=len(sample)
             result["article_failures"]=failures
