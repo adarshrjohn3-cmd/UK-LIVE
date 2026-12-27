@@ -246,66 +246,6 @@ STORIES = json.loads(r'''[
     }
   },
   {
-    "slug": "hilltown-fatal-collision-christmas-day-december-2026",
-    "title": "Motocross rider dies in Christmas Day collision near Hilltown",
-    "abstract": "Police have confirmed that a man died following a single-vehicle collision on the Sandbank Road in County Down. Investigators are appealing for witnesses.",
-    "url": "https://reporting.psni.police.uk/appeals",
-    "publisher": "Police Service of Northern Ireland",
-    "released": "26 December 2026",
-    "region": "Northern Ireland",
-    "stamp": "2026-12-26T10:44:19Z",
-    "source_description": "Police Service of Northern Ireland · official public media statement issued at 10.39am on 26 December 2026 and received directly by UK Live Brief. The link below is the police witness appeal form, not a separate online account of the collision.",
-    "source_link_label": "PSNI witness appeal form",
-    "paragraphs": [
-      "A man died following a road traffic collision in the Sandbank Road area of Hilltown, County Down, on Christmas Day, the Police Service of Northern Ireland confirmed on Boxing Day.",
-      "Police received a report of a single-vehicle collision at approximately 2.35pm on Friday, 25 December. Police officers attended with Northern Ireland Ambulance Service personnel. The man, who was riding a motocross bike, died at the scene.",
-      "The road was temporarily closed following the collision. In its public media statement issued on the morning of 26 December, the force confirmed that the road had fully reopened. The Collision Investigation Unit continues to investigate the circumstances.",
-      "The police statement did not name the man or give his age, and no cause of the collision has been established in the information released. Detectives are seeking evidence from witnesses or anyone with recordings that could assist their enquiries.",
-      "Anyone who witnessed the collision, or holds dashcam or other relevant footage, can submit information through the PSNI witness appeal form or telephone police on 101, quoting reference 561 25/12/26."
-    ],
-    "subheads": {
-      "2": "Police confirm road has reopened",
-      "4": "Witnesses and footage sought"
-    },
-    "photo": "View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg",
-    "caption": "Sandbank Road, County Down, photographed in March 2013 looking towards Leitrim Lodge Wood. Archive location photograph; it does not show the collision or its exact scene."
-  },
-  {
-    "slug": "northern-ireland-boxing-day-wet-roads-december-2026",
-    "title": "Boxing Day travel warning as heavy rain leaves standing water on Northern Ireland roads",
-    "abstract": "The PSNI advised motorists to slow down and leave more space between vehicles following overnight rain. TrafficWatchNI also reported difficult driving conditions.",
-    "url": "https://trafficwatchni.com/twni/traffic-news",
-    "publisher": "Police Service of Northern Ireland and TrafficWatchNI",
-    "released": "26 December 2026",
-    "region": "Northern Ireland",
-    "stamp": "2026-12-26T08:40:32Z",
-    "source_description": "Police Service of Northern Ireland · public media advisory issued at 8.37am on 26 December 2026 and received directly by UK Live Brief; corroborated by TrafficWatchNI's 8.43am traffic bulletin. TrafficWatchNI is a rolling update and may show newer information.",
-    "source_link_label": "TrafficWatchNI — latest traffic reports",
-    "paragraphs": [
-      "Drivers in Northern Ireland were urged to take particular care on Boxing Day morning after heavy rain overnight left water collecting on roads across the region. The Police Service of Northern Ireland issued advice to travellers on Saturday, 26 December.",
-      "The force asked people on the move to reduce their speed and allow a larger gap behind vehicles ahead. Standing water can reduce tyre grip, while rain and spray can make it harder to see other vehicles and obstacles.",
-      "TrafficWatchNI, the public travel information service managed by the Department for Infrastructure, also reported the wet-road conditions in its morning bulletin. The advisory did not specify every affected road or indicate how long the difficult conditions would persist.",
-      "The Northern Ireland Highway Code advises that wet roads can require at least twice the stopping distance needed in dry conditions. Drivers should leave sufficient space, adjust speed to conditions and use headlights when visibility is seriously reduced. These are general road-safety recommendations, not a forecast of conditions on individual routes.",
-      "Motorists planning journeys should consult the current TrafficWatchNI reports before setting off. The morning warning reflects conditions reported at that time; road conditions can change throughout the day."
-    ],
-    "subheads": {
-      "2": "Travelling in wet weather",
-      "4": "Check current traffic conditions"
-    },
-    "links": [
-      [
-        "Northern Ireland Highway Code: adverse weather conditions",
-        "https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237"
-      ],
-      [
-        "About TrafficWatchNI",
-        "https://trafficwatchni.com/twni/about-twni"
-      ]
-    ],
-    "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
-    "caption": "Wet conditions on Drumbarley Road in Fermanagh and Omagh, photographed on 1 October 2026. Archive illustration, not a photograph taken on Boxing Day."
-  },
-  {
     "released": "27 December 2026",
     "update_date": "27 December 2026",
     "date_modified": "2026-12-27",
@@ -397,6 +337,66 @@ STORIES = json.loads(r'''[
     ],
     "photo": "Home_Office,_2_Marsham_Street.jpg",
     "caption": "Archive photograph of the Home Office building at 2 Marsham Street, London. It does not depict Channel crossing activity."
+  },
+  {
+    "slug": "hilltown-fatal-collision-christmas-day-december-2026",
+    "title": "Motocross rider dies in Christmas Day collision near Hilltown",
+    "abstract": "Police have confirmed that a man died following a single-vehicle collision on the Sandbank Road in County Down. Investigators are appealing for witnesses.",
+    "url": "https://reporting.psni.police.uk/appeals",
+    "publisher": "Police Service of Northern Ireland",
+    "released": "26 December 2026",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-26T10:44:19Z",
+    "source_description": "Police Service of Northern Ireland · official public media statement issued at 10.39am on 26 December 2026 and received directly by UK Live Brief. The link below is the police witness appeal form, not a separate online account of the collision.",
+    "source_link_label": "PSNI witness appeal form",
+    "paragraphs": [
+      "A man died following a road traffic collision in the Sandbank Road area of Hilltown, County Down, on Christmas Day, the Police Service of Northern Ireland confirmed on Boxing Day.",
+      "Police received a report of a single-vehicle collision at approximately 2.35pm on Friday, 25 December. Police officers attended with Northern Ireland Ambulance Service personnel. The man, who was riding a motocross bike, died at the scene.",
+      "The road was temporarily closed following the collision. In its public media statement issued on the morning of 26 December, the force confirmed that the road had fully reopened. The Collision Investigation Unit continues to investigate the circumstances.",
+      "The police statement did not name the man or give his age, and no cause of the collision has been established in the information released. Detectives are seeking evidence from witnesses or anyone with recordings that could assist their enquiries.",
+      "Anyone who witnessed the collision, or holds dashcam or other relevant footage, can submit information through the PSNI witness appeal form or telephone police on 101, quoting reference 561 25/12/26."
+    ],
+    "subheads": {
+      "2": "Police confirm road has reopened",
+      "4": "Witnesses and footage sought"
+    },
+    "photo": "View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg",
+    "caption": "Sandbank Road, County Down, photographed in March 2013 looking towards Leitrim Lodge Wood. Archive location photograph; it does not show the collision or its exact scene."
+  },
+  {
+    "slug": "northern-ireland-boxing-day-wet-roads-december-2026",
+    "title": "Boxing Day travel warning as heavy rain leaves standing water on Northern Ireland roads",
+    "abstract": "The PSNI advised motorists to slow down and leave more space between vehicles following overnight rain. TrafficWatchNI also reported difficult driving conditions.",
+    "url": "https://trafficwatchni.com/twni/traffic-news",
+    "publisher": "Police Service of Northern Ireland and TrafficWatchNI",
+    "released": "26 December 2026",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-26T08:40:32Z",
+    "source_description": "Police Service of Northern Ireland · public media advisory issued at 8.37am on 26 December 2026 and received directly by UK Live Brief; corroborated by TrafficWatchNI's 8.43am traffic bulletin. TrafficWatchNI is a rolling update and may show newer information.",
+    "source_link_label": "TrafficWatchNI — latest traffic reports",
+    "paragraphs": [
+      "Drivers in Northern Ireland were urged to take particular care on Boxing Day morning after heavy rain overnight left water collecting on roads across the region. The Police Service of Northern Ireland issued advice to travellers on Saturday, 26 December.",
+      "The force asked people on the move to reduce their speed and allow a larger gap behind vehicles ahead. Standing water can reduce tyre grip, while rain and spray can make it harder to see other vehicles and obstacles.",
+      "TrafficWatchNI, the public travel information service managed by the Department for Infrastructure, also reported the wet-road conditions in its morning bulletin. The advisory did not specify every affected road or indicate how long the difficult conditions would persist.",
+      "The Northern Ireland Highway Code advises that wet roads can require at least twice the stopping distance needed in dry conditions. Drivers should leave sufficient space, adjust speed to conditions and use headlights when visibility is seriously reduced. These are general road-safety recommendations, not a forecast of conditions on individual routes.",
+      "Motorists planning journeys should consult the current TrafficWatchNI reports before setting off. The morning warning reflects conditions reported at that time; road conditions can change throughout the day."
+    ],
+    "subheads": {
+      "2": "Travelling in wet weather",
+      "4": "Check current traffic conditions"
+    },
+    "links": [
+      [
+        "Northern Ireland Highway Code: adverse weather conditions",
+        "https://www.nidirect.gov.uk/articles/driving-adverse-weather-conditions-226-237"
+      ],
+      [
+        "About TrafficWatchNI",
+        "https://trafficwatchni.com/twni/about-twni"
+      ]
+    ],
+    "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
+    "caption": "Wet conditions on Drumbarley Road in Fermanagh and Omagh, photographed on 1 October 2026. Archive illustration, not a photograph taken on Boxing Day."
   }
 ]''')
 OLD_CARRICK = "https://www.psni.police.uk/latest-news/man-aged-60s-sadly-dies-following-carrickfergus-collision"
@@ -441,7 +441,7 @@ def article(s,row):
         # PSNI supplied this photograph directly with its public, story-specific
         # 24 Dec media release. Use only in this matching article; no syndication.
         image=('<figure class="article-figure"><img src="../'+CARRICK_PHOTO+'" alt="James McDowell, photograph supplied by PSNI" width="503" height="1283" style="display:block;width:auto;max-width:100%;height:auto;max-height:600px;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>James McDowell. Photograph supplied by the Police Service of Northern Ireland with its 24 December 2026 media release.</figcaption></figure>')
-    elif s["slug"] in MET_PRESS_PHOTOS and not s["slug"].startswith("greenwich-"):
+    elif s["slug"] in MET_PRESS_PHOTOS:
         path, _, name, width, height, source = MET_PRESS_PHOTOS[s["slug"]]
         image=('<figure class="article-figure"><img src="../'+e(path,quote=True)+'" alt="'+e(name+" — photograph supplied by Metropolitan Police",quote=True)+'" width="'+str(width)+'" height="'+str(height)+'" style="display:block;width:auto;max-width:100%;height:auto;max-height:600px;object-fit:contain;margin-inline:auto" loading="lazy"><figcaption>'+e(name)+'. Photograph supplied by Metropolitan Police · <a href="'+e(source,quote=True)+'" rel="noopener noreferrer">Media Use licence and source</a>. Original file, displayed without cropping.</figcaption></figure>')
     elif image:
