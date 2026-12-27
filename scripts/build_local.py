@@ -71,6 +71,8 @@ POLICE_LOCAL_AREAS={
   "stories/greenwich-archie-cruxton-murder-investigation-december-2026.html": [
     "Greenwich"
   ],
+  "stories/mallusk-robbery-arrest-december-2026.html": ["County Antrim"],
+  "stories/south-belfast-burglary-appeal-december-2026.html": ["Belfast"],
   "stories/dunmurry-house-fire-december-2026.html": [
     "Belfast"
   ]
