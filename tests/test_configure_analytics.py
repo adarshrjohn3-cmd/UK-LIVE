@@ -6,6 +6,7 @@ import unittest
 from scripts.configure_analytics import configure
 
 SOURCE = "<!doctype html><html><head><title>Example</title></head><body><main></main></body></html>"
+HASH = "a" * 32
 SID = "G-TEST999999"  # Test fixture only; no external requests.
 
 
@@ -58,6 +59,30 @@ class AnalyticsBuildTests(unittest.TestCase):
             self.assertIn(f'href="{rel}assets/analytics.css"', contents)
             self.assertNotIn("googletagmanager.com", contents)
             self.assertEqual("Optional website analytics" in contents, filename == "site/privacy.html")
+
+    def test_metricool_and_ga_share_one_consent_script(self):
+        self.assertEqual(configure(self.site, SID, HASH), len(self.tree))
+        for filename, contents in self.tree.items():
+            self.assertEqual(contents.count('assets/analytics.js'), 1)
+            self.assertIn(f'data-measurement-id="{SID}" data-metricool-hash="{HASH}"', contents)
+            self.assertNotIn('tracker.metricool.com', contents)
+            self.assertEqual('Metricool says its visit tracker' in contents, filename == 'site/privacy.html')
+        before = self.tree.copy()
+        with self.assertRaises(ValueError):
+            configure(self.site, SID, HASH)
+        self.assertEqual(self.tree, before)
+
+    def test_metricool_can_run_even_without_ga(self):
+        self.assertEqual(configure(self.site, '', HASH), len(self.tree))
+        for contents in self.tree.values():
+            self.assertIn(f'data-metricool-hash="{HASH}"', contents)
+            self.assertNotIn('data-measurement-id=', contents)
+
+    def test_invalid_metricool_hash_fails_without_changes(self):
+        before = self.tree.copy()
+        with self.assertRaises(ValueError):
+            configure(self.site, SID, 'invalid')
+        self.assertEqual(self.tree, before)
 
     def test_bad_id_fails_without_changes(self):
         before = self.tree.copy()
