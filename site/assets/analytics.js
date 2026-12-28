@@ -2,14 +2,18 @@
   'use strict';
   const owner = document.currentScript;
   const id = owner && owner.dataset.measurementId;
-  if (!/^G-[A-Z0-9]{6,20}$/.test(id || '') ||
+  const metricoolHash = owner && owner.dataset.metricoolHash;
+  const hasGA = /^G-[A-Z0-9]{6,20}$/.test(id || '');
+  const hasMetricool = /^[a-f0-9]{32}$/.test(metricoolHash || '');
+  if ((!hasGA && !hasMetricool) ||
       location.protocol !== 'https:' ||
       !['www.uklivebrief.co.uk', 'uklivebrief.co.uk'].includes(location.hostname)) return;
 
-  const key = 'uklivebrief.analytics.v1';
+  // A new provider needs a new, informed choice; GA-only consent never enables Metricool.
+  const key = hasMetricool ? 'uklivebrief.analytics.v2' : 'uklivebrief.analytics.v1';
   const maxAge = 180 * 24 * 60 * 60 * 1000;
   const disable = 'ga-disable-' + id;
-  window[disable] = true;
+  if (hasGA) window[disable] = true;
   let started = false;
   let localChoice = null;
   const advertising = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'};
@@ -160,9 +164,36 @@
     }
   }
 
+  function beginMetricool() {
+    if (!hasMetricool || preference() !== 'accept') return;
+    // Never pass arbitrary query strings to the external visit counter. Preserve
+    // public campaign attribution only on recognised, safe campaign parameters.
+    const allowed = {
+      utm_source: /^(facebook|instagram|tiktok|youtube|threads|bluesky|linkedin|whatsapp|reddit|newsletter|x|twitter|email)$/,
+      utm_medium: /^(social|email|referral|organic_social)$/,
+      utm_campaign: /^(daily_news|breaking_news|weekly_digest|newsletter|editorial|launch|dec26_top10|animated_news)$/
+    };
+    for (const [name,value] of new URLSearchParams(location.search)) {
+      if (!Object.hasOwn(allowed, name) || !allowed[name].test(value)) return;
+    }
+    if (location.hash && !/^#[a-zA-Z][a-zA-Z0-9_-]{0,59}$/.test(location.hash)) return;
+    const sdk = document.createElement('script');
+    sdk.async = true;
+    sdk.referrerPolicy = 'no-referrer';
+    sdk.src = 'https://tracker.metricool.com/resources/be.js';
+    sdk.onload = () => {
+      if (preference() === 'accept' && window.beTracker && typeof window.beTracker.t === 'function') {
+        window.beTracker.t({hash:metricoolHash});
+      }
+    };
+    document.head.append(sdk);
+  }
+
   function begin() {
     if (started || preference() !== 'accept') return;
     started = true;
+    beginMetricool();
+    if (!hasGA) return;
     window[disable] = false;
     window.dataLayer = window.dataLayer || [];
     function tag() { window.dataLayer.push(arguments); }
@@ -214,8 +245,10 @@
   panel.className = 'analytics-choice';
   panel.setAttribute('aria-labelledby', 'analytics-heading');
   panel.innerHTML = '<h2 id="analytics-heading">Optional analytics</h2>' +
-    '<p>May we use Google Analytics to count readers and see which stories are read? ' +
-    'It uses cookies. Rejecting does not change what you can read.</p>' +
+    '<p>May we use ' + (hasGA && hasMetricool ? 'Google Analytics and Metricool' : hasGA ? 'Google Analytics' : 'Metricool') +
+    ' to count readers and see which stories are read? ' + (hasGA ? 'Google Analytics uses cookies. ' : '') +
+    (hasMetricool ? 'Metricool measures visits without cookies, using the visitor’s IP address to identify country and the page viewed. ' : '') +
+    'Rejecting does not change what you can read.</p>' +
     '<p><a href="' + new URL('../privacy.html#website-analytics', owner.src).href + '">Read our analytics notice</a></p>' +
     '<div><button type="button" data-choice="accept">Accept analytics</button> ' +
     '<button type="button" data-choice="reject">Reject analytics</button></div>';
@@ -228,9 +261,9 @@
     settings.setAttribute('aria-expanded', String(open));
   }
   function rejectTracking() {
-    window[disable] = true;
+    if (hasGA) window[disable] = true;
+    if (hasGA) clearAnalyticsCookies();
     if (!started) return;
-    clearAnalyticsCookies();
     // Leave the SDK entirely on a fresh document rather than sending a denial ping.
     location.reload();
   }
