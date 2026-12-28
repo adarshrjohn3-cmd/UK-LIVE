@@ -100,6 +100,7 @@ jobs:
       - name: Configure optional analytics
         env:
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID || 'G-6PXBJ4KTPX' }}
+          METRICOOL_TRACKING_HASH: '10c1af66e4b90ee176244afadd044b9d'
         run: python scripts/configure_analytics.py
       - name: Add confirmed social profiles to generated pages
         run: python scripts/publish_social_links.py
