@@ -14,7 +14,10 @@ COMMONS = "https://commons.wikimedia.org/wiki/File:"
 # passport is an archive illustration of its design, not a current document.
 DEC26_PHOTOS = {"View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg", "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg", "Close-up_of_the_key_with_house_keychain.jpg", "Lower_Addiscombe_Road,_Croydon_-_geograph.org.uk_-_1347219.jpg", "Hayes_Lane,_Beckenham,_Kent_-_geograph.org.uk_-_1234568.jpg", "Inner_London_Crown_Court_-_geograph.org.uk_-_3117455.jpg", "FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_(50615352046).jpg", "Clint_Eastwood_at_2010_New_York_Film_Festival.jpg"}
 DEC27_PHOTOS = {"Home_Office,_2_Marsham_Street.jpg", "PSNI_Skoda_Octavia.jpg"}
+DEC28_PHOTOS = {"McDonald's_drive-through_fast_food_-_geograph.org.uk_-_5615560.jpg"}
 REGISTER = {
+    # Commons file page and Geograph licence checked on 28 December 2026.
+    "McDonald's_drive-through_fast_food_-_geograph.org.uk_-_5615560.jpg": ("David Smith / Geograph", "CC BY-SA 2.0"),
     "PSNI_Skoda_Octavia.jpg": ("KeysAMX / Wikimedia Commons", "CC BY-SA 4.0"),
     # Original file page and CC BY-SA 2.0 licence inspected on 27 December 2026.
     "Home_Office,_2_Marsham_Street.jpg": ("Steph Gray / Wikimedia Commons", "CC BY-SA 2.0"),
@@ -103,7 +106,7 @@ def registered_photo(name, url=None):
                 image_alt="Illustrative archive photograph: " + name.replace("_"," "),
                 image_label="Illustrative archive photograph — not event evidence",
                 image_changes="Resized or converted for web; previews may crop the photograph.",
-                image_rights_verified=True, image_rights_checked=("2026-12-27" if name in DEC27_PHOTOS else "2026-12-26" if name in DEC26_PHOTOS else "2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
+                image_rights_verified=True, image_rights_checked=("2026-12-28" if name in DEC28_PHOTOS else "2026-12-27" if name in DEC27_PHOTOS else "2026-12-26" if name in DEC26_PHOTOS else "2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
 
 def reviewed_photo(row):
     """Return definitive registered rights; discard stale backup, licence or local path."""
