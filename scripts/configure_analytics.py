@@ -41,8 +41,9 @@ def configure(site: Path, measurement_id: str, metricool_hash: str = "") -> int:
             raise ValueError(f"Analytics already configured: {page.name}")
         rel = "../" * (len(page.relative_to(site).parts) - 1)
         attrs = (f' {TAG}="{measurement_id}"' if measurement_id else "") + (f' {METRICOOL_TAG}="{metricool_hash}"' if metricool_hash else "")
+        cache_version = "?v=2" if metricool_hash else ""
         tags = (f'<link rel="stylesheet" href="{rel}assets/analytics.css">\n'
-                f'<script defer src="{rel}assets/analytics.js"{attrs}></script>\n')
+                f'<script defer src="{rel}assets/analytics.js{cache_version}"{attrs}></script>\n')
         rendered, hits = re.subn(r"</head\s*>", lambda m: tags + m.group(), src, count=1, flags=re.I)
         if not hits:
             raise ValueError(f"Cannot locate the head in {page.name}")
