@@ -63,7 +63,7 @@ class AnalyticsBuildTests(unittest.TestCase):
     def test_metricool_and_ga_share_one_consent_script(self):
         self.assertEqual(configure(self.site, SID, HASH), len(self.tree))
         for filename, contents in self.tree.items():
-            self.assertEqual(contents.count('assets/analytics.js'), 1)
+            self.assertEqual(contents.count('assets/analytics.js?v=2'), 1)
             self.assertIn(f'data-measurement-id="{SID}" data-metricool-hash="{HASH}"', contents)
             self.assertNotIn('tracker.metricool.com', contents)
             self.assertEqual('Metricool says its visit tracker' in contents, filename == 'site/privacy.html')
