@@ -45,6 +45,23 @@ STYLE = '''<style id="uklb-social-style">
 .uklb-watch a.uklb-video-cta{display:inline-flex;align-items:center;background:#e3bc72;color:#101b2b!important;font-weight:800;text-decoration:none;padding:12px 16px;border-radius:3px;min-height:44px;max-width:100%;overflow-wrap:anywhere}
 .uklb-watch .uklb-watch-note{font-size:.8rem;color:#c5d0db;margin-top:10px}.uklb-platform-options{border-top:1px solid #3c4a5d;margin-top:20px;padding-top:16px}.uklb-platform-options h3{font-size:1rem;font-family:inherit;color:#fff;margin:0 0 8px}.uklb-platform-links{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.uklb-platform-links a{display:inline-flex;align-items:center;min-height:42px;background:#1b2b40;border:1px solid #52627a;color:#f8f7f3!important;border-radius:3px;padding:8px 12px;text-decoration:none;font-size:.88rem;overflow-wrap:anywhere}.uklb-watch a:hover,.uklb-play:hover{filter:brightness(1.15)}.uklb-watch a:focus-visible,.uklb-play:focus-visible{outline:3px solid #e3bc72;outline-offset:3px}
 @media(max-width:600px){.uklb-watch-grid{grid-template-columns:minmax(0,1fr);gap:18px}.uklb-player{max-width:230px}.uklb-watch{margin:20px 0}.uklb-watch .uklb-video-cta{width:100%;justify-content:center}}
+ 
+/* Compact editorial video strip; expanded only on request. */
+.uklb-watch{margin:14px 0;padding:8px 12px;border-top-width:2px}
+.uklb-watch details{min-width:0;margin:0}
+.uklb-watch summary{cursor:pointer;color:#fff;font-size:.92rem;font-weight:700;padding:8px 0;line-height:1.4}
+.uklb-watch summary:focus-visible{outline:2px solid #e3bc72;outline-offset:2px}
+.uklb-watch-grid{grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:12px;padding:10px 0}
+.uklb-player{max-width:180px}
+.uklb-watch h2{font-size:1rem;margin:0 0 6px}
+.uklb-watch p{font-size:.85rem;margin:0 0 8px}
+.uklb-watch .uklb-watch-kicker{display:none}
+.uklb-platform-options{margin:0;padding:0;border:0}
+.uklb-platform-links{padding:4px 0 8px}
+.uklb-platform-links a{min-height:36px;padding:6px 9px}
+.uklb-watch a.uklb-video-cta{font-size:.85rem;padding:8px 12px;min-height:36px}
+.uklb-watch-grid--pending{padding:6px 0}
+@media(max-width:600px){.uklb-watch{margin:12px 0;padding:6px 10px}.uklb-watch-grid{grid-template-columns:minmax(0,1fr)}.uklb-player{max-width:180px}}
 </style>'''
 SCRIPT = '''(() => { 'use strict'; document.addEventListener('click', (event) => {
   const button = event.target.closest('.uklb-play[data-youtube-id]');
@@ -58,6 +75,8 @@ SCRIPT = '''(() => { 'use strict'; document.addEventListener('click', (event) =>
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   button.replaceWith(iframe); iframe.focus();
+  const details = iframe.closest('details');
+  if (details) details.addEventListener('toggle', () => { if (!details.open && iframe.isConnected) iframe.replaceWith(button); });
 }); })();\n'''
 
 def href(url, label, css=''):
@@ -86,7 +105,8 @@ def video_panel(record):
         if label in ('YouTube','WhatsApp'): continue
         post = safe_post_url(label,direct.get(label))
         buttons.append(href(post or url, ('Watch on ' if post else 'Follow on ')+label+' ↗'))
-    return '<section id="uklb-watch-news" class="uklb-watch" aria-labelledby="uklb-watch-title">'+primary+'<div class="uklb-platform-options"><h3>More video and news platforms</h3><div class="uklb-platform-links">'+''.join(buttons)+'</div></div></section>'
+    heading = 'Watch this news report' if verified else 'Browse UKLB video news'
+    return '<section id="uklb-watch-news" class="uklb-watch" aria-label="UKLB video news"><details class="uklb-video-details"><summary>'+heading+'</summary>'+primary+'</details><details class="uklb-platform-options"><summary>More platforms</summary><div class="uklb-platform-links">'+''.join(buttons)+'</div></details></section>'
 
 def publish(site=SITE, manifest=MANIFEST):
     videos = json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else {}
