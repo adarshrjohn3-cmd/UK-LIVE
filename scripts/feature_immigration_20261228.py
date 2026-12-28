@@ -84,7 +84,7 @@ def publish(site=SITE):
         if not path.is_file(): continue
         html=path.read_text(encoding="utf-8")
         if marker in html and 'id="immigration-28-dec"' not in html:
-            cards='<section class="container newspaper-desks" id="immigration-28-dec"><div class="newspaper-desks__heading"><h2>January immigration rules</h2></div><div class="newspaper-desks__grid">'+''.join('<article class="newspaper-desks__card"><span class="section-kicker">IMMIGRATION</span><h3><a href="'+prefix+escape(r["article_path"])+'">'+escape(r["title"])+'</a></h3><p>'+escape(r["abstract"])+'</p></article>' for r in rows)+'</div></section>'
+            cards='<section class="container immigration-edition newspaper-desks" id="immigration-28-dec"><div class="newspaper-desks__heading"><h2>January immigration rules</h2></div><div class="newspaper-desks__grid">'+''.join('<article class="newspaper-desks__card"><span class="section-kicker">IMMIGRATION</span><h3><a href="'+prefix+escape(r["article_path"])+'">'+escape(r["title"])+'</a></h3><p>'+escape(r["abstract"])+'</p></article>' for r in rows)+'</div></section>'
             path.write_text(html.replace(marker,cards+"\n"+marker,1),encoding="utf-8")
     print("Immigration explainers published:",len(rows))
 
