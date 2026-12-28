@@ -35,8 +35,8 @@ STYLE = '''<style id="uklb-social-style">
 .uklb-social strong{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
 .uklb-social a{font-size:.85rem;color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
 .uklb-social a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.uklb-watch{margin:14px 0;max-width:100%}
-.uklb-player{position:relative;width:100%;max-width:420px;aspect-ratio:16/9;background:#111;overflow:hidden}
+.uklb-watch{display:block;clear:both;width:100%;max-width:100%;margin:16px auto;box-sizing:border-box;grid-column:1/-1}
+.uklb-player{position:relative;display:block;margin:0 auto;width:100%;max-width:420px;aspect-ratio:16/9;background:#111;overflow:hidden}
 .uklb-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .uklb-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;cursor:pointer;display:grid;place-items:center}
 .uklb-play-icon{display:grid;place-items:center;background:#ff0033;color:#fff;border-radius:12px;width:68px;height:46px;font-size:25px}
