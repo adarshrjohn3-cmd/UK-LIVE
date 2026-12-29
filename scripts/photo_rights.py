@@ -15,8 +15,11 @@ COMMONS = "https://commons.wikimedia.org/wiki/File:"
 DEC26_PHOTOS = {"View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg", "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg", "Close-up_of_the_key_with_house_keychain.jpg", "Lower_Addiscombe_Road,_Croydon_-_geograph.org.uk_-_1347219.jpg", "Hayes_Lane,_Beckenham,_Kent_-_geograph.org.uk_-_1234568.jpg", "Inner_London_Crown_Court_-_geograph.org.uk_-_3117455.jpg", "FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_(50615352046).jpg", "Clint_Eastwood_at_2010_New_York_Film_Festival.jpg"}
 DEC27_PHOTOS = {"Home_Office,_2_Marsham_Street.jpg", "PSNI_Skoda_Octavia.jpg"}
 DEC28_PHOTOS = {"McDonald's_drive-through_fast_food_-_geograph.org.uk_-_5615560.jpg"}
-DEC29_FILM_PHOTOS = {"Robert_Downey_Jr_2014_Comic_Con.jpg","Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal_new_song_launch_'Beech_Beech_Mein'.jpg","Greta_Gerwig_at_the_2024_Cannes_Film_Festival.jpg"}
+DEC29_FILM_PHOTOS = {"Police_van_on_Cathedral_Square,_Peterborough_-_geograph.org.uk_-_6276919.jpg", "Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg","Robert_Downey_Jr_2014_Comic_Con.jpg","Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal_new_song_launch_'Beech_Beech_Mein'.jpg","Greta_Gerwig_at_the_2024_Cannes_Film_Festival.jpg"}
 REGISTER = {
+    # Original file pages checked 29 December 2026.
+    "Police_van_on_Cathedral_Square,_Peterborough_-_geograph.org.uk_-_6276919.jpg": ("Paul Bryan / Geograph", "CC BY-SA 2.0"),
+    "Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg": ("Anna Hanks / Wikimedia Commons", "CC BY 2.0"),
     # File pages, authors and licences reviewed on 29 December 2026.
     "Robert_Downey_Jr_2014_Comic_Con.jpg": ("Gage Skidmore", "CC BY-SA 2.0"),
     "Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal_new_song_launch_'Beech_Beech_Mein'.jpg": ("Bollywood Hungama", "CC BY 3.0"),
