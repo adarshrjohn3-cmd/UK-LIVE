@@ -15,7 +15,12 @@ COMMONS = "https://commons.wikimedia.org/wiki/File:"
 DEC26_PHOTOS = {"View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geograph.org.uk_-_3377018.jpg", "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg", "Close-up_of_the_key_with_house_keychain.jpg", "Lower_Addiscombe_Road,_Croydon_-_geograph.org.uk_-_1347219.jpg", "Hayes_Lane,_Beckenham,_Kent_-_geograph.org.uk_-_1234568.jpg", "Inner_London_Crown_Court_-_geograph.org.uk_-_3117455.jpg", "FIRE_BRIGADE_ON_CALL_OUT_-BELFAST_MAY_2015--167917_(50615352046).jpg", "Clint_Eastwood_at_2010_New_York_Film_Festival.jpg"}
 DEC27_PHOTOS = {"Home_Office,_2_Marsham_Street.jpg", "PSNI_Skoda_Octavia.jpg"}
 DEC28_PHOTOS = {"McDonald's_drive-through_fast_food_-_geograph.org.uk_-_5615560.jpg"}
+DEC29_FILM_PHOTOS = {"Robert_Downey_Jr_2014_Comic_Con.jpg","Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal_new_song_launch_'Beech_Beech_Mein'.jpg","Greta_Gerwig_at_the_2024_Cannes_Film_Festival.jpg"}
 REGISTER = {
+    # File pages, authors and licences reviewed on 29 December 2026.
+    "Robert_Downey_Jr_2014_Comic_Con.jpg": ("Gage Skidmore", "CC BY-SA 2.0"),
+    "Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal_new_song_launch_'Beech_Beech_Mein'.jpg": ("Bollywood Hungama", "CC BY 3.0"),
+    "Greta_Gerwig_at_the_2024_Cannes_Film_Festival.jpg": ("Frank Sun / WikiPortraits", "CC BY-SA 4.0"),
     # Commons file page and Geograph licence checked on 28 December 2026.
     "McDonald's_drive-through_fast_food_-_geograph.org.uk_-_5615560.jpg": ("David Smith / Geograph", "CC BY-SA 2.0"),
     "PSNI_Skoda_Octavia.jpg": ("KeysAMX / Wikimedia Commons", "CC BY-SA 4.0"),
@@ -106,7 +111,7 @@ def registered_photo(name, url=None):
                 image_alt="Illustrative archive photograph: " + name.replace("_"," "),
                 image_label="Illustrative archive photograph — not event evidence",
                 image_changes="Resized or converted for web; previews may crop the photograph.",
-                image_rights_verified=True, image_rights_checked=("2026-12-28" if name in DEC28_PHOTOS else "2026-12-27" if name in DEC27_PHOTOS else "2026-12-26" if name in DEC26_PHOTOS else "2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
+                image_rights_verified=True, image_rights_checked=("2026-12-29" if name in DEC29_FILM_PHOTOS else "2026-12-28" if name in DEC28_PHOTOS else "2026-12-27" if name in DEC27_PHOTOS else "2026-12-26" if name in DEC26_PHOTOS else "2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
 
 def reviewed_photo(row):
     """Return definitive registered rights; discard stale backup, licence or local path."""
