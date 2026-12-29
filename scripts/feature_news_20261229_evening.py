@@ -1,0 +1,94 @@
+"""29 December evening edition, from public Met releases and original film-industry reporting."""
+import json
+from html import escape
+from pathlib import Path
+try:
+    from . import feature_news_20261229 as morning
+except ImportError:
+    import feature_news_20261229 as morning
+SITE=Path(__file__).resolve().parents[1]/'site'
+CANARY='https://news.met.police.uk/news/appeal-after-multiple-women-sexually-assaulted-in-canary-wharf-516563'
+DULWICH='https://news.met.police.uk/news/arrest-after-woman-found-dead-in-dulwich-village-516559'
+W='https://www.wmagazine.com/culture/dune-part-three-costumes-jacqueline-west-interview-photos'
+AP='https://abcnews.com/International/wireStory/china-cancels-dune-part-premiere-screenings-139057289'
+REUTERS='https://www.marketscreener.com/news/dune-part-three-previews-cut-in-china-over-tibet-costume-inspiration-ce7850d3da8ef022'
+CPS='https://www.cps.gov.uk/prosecution-guidance/contempt-court'
+HMCTS='https://www.gov.uk/government/publications/guidance-to-staff-on-supporting-media-access-to-courts-and-tribunals/hmcts-media-guidance-accessible-version'
+STORIES=[
+{
+'slug':'canary-wharf-sexual-assaults-police-appeal-december-2026',
+'title':'Police seek four women after reported sexual assaults in Canary Wharf',
+'abstract':'The Metropolitan Police has renewed an appeal over four incidents in the Canada Place shopping area on 1 December. A man arrested in connection with the investigation has been released on bail.',
+'category':'UK News','region':'London','stamp':'2026-12-29T15:53:40Z','url':CANARY,
+'photo':'Canary_Wharf_-_40_Bank_Street.jpg',
+'caption':'Canary Wharf near Jubilee Park in November 2011. Archive photograph of the wider district, not the site of the reported incidents or evidence of the case.',
+'sections':[
+('Police want to hear from four women','Detectives investigating a series of reported sexual assaults in Canary Wharf are appealing for women who may have experienced the incidents to speak with officers. The Metropolitan Police issued the appeal on Tuesday 29 December, following reports of four incidents at the Canada Place shopping mall and One Canada Square concourse on the evening of 1 December.'),
+('What police have confirmed','Police said the four incidents included reported unwanted contact and an attempted sexual assault. Security staff alerted officers after reviewing CCTV. A 28-year-old man was arrested on suspicion of sexual assault and was subsequently released on bail while enquiries continue. The release does not announce a conviction or charge in relation to the reported assaults. An arrest is not a finding of guilt.'),
+('Witnesses and support','Detectives are seeking anyone who was in the shopping area between 8:30pm and 8:40pm that evening and saw something that could assist. The force said specialist officers are available to support those who come forward. The appeal is about gathering information for an ongoing investigation; it is not evidence of a continuing threat in the area.'),
+('How to contact police','Anyone who may have information can call 101 and quote CAD 6590/01DEC. Information can also be submitted anonymously to Crimestoppers on 0800 555 111. People who experienced an assault can contact the police directly. Please do not post names, photographs or potentially identifying details publicly. UK Live Brief has not reproduced CCTV or attempted to identify the women.')],
+'sources':[('Metropolitan Police: official appeal, 29 December 2026',CANARY),('HMCTS media guidance: reporting restrictions and anonymity',HMCTS),('CPS: contempt of court guidance',CPS)],
+'note':'Original reporting based on the Metropolitan Police public release received through our press email. Proceedings may be active after arrest; we report only attributed facts, do not identify potential complainants, and do not speculate about guilt or character.'},
+{
+'slug':'dulwich-woman-death-murder-investigation-december-2026',
+'title':'Woman found dead in Dulwich: police arrest man on suspicion of murder',
+'abstract':'A woman in her 60s was found dead after officers responded to a welfare concern on 28 December. Police say a 43-year-old man remains in custody and assess the incident as isolated.',
+'category':'UK News','region':'London','stamp':'2026-12-29T15:53:39Z','url':DULWICH,
+'photo':'Dulwich_Village_-_geograph.org.uk_-_1182802.jpg',
+'caption':'Dulwich Village street scene, February 2009. Archive photograph of the wider area, not the residence or investigation.',
+'sections':[
+('What happened','The Metropolitan Police launched a murder investigation after a woman was found dead at a property in Dulwich on Monday 28 December. Officers attended following a concern about her welfare. The force confirmed in its Tuesday morning statement that the woman was in her 60s, her next of kin had been informed, and specialist officers were supporting them.'),
+('Arrest and ongoing investigation','Police said they arrested a 43-year-old man at the scene on suspicion of murder. He remained in custody at the time of the 29 December release. Officers have not given a cause of death or a motive in that statement, and no charge was announced. The arrest must not be treated as proof of guilt.'),
+('Police assessment of public safety','Detective Chief Inspector Lucie Card said investigators were continuing enquiries and currently considered the incident isolated, with no wider danger to members of the public. That assessment is attributed to police and may be updated if their enquiries develop.'),
+('Appeal for information','The Met asks anyone with relevant information to call 101, quoting reference 3363/28DEC. The family has already been notified. We are not publishing personal details of the deceased or the arrested man, or images of the property, and will distinguish any future police update from speculation on social media.')],
+'sources':[('Metropolitan Police: official statement, 29 December 2026',DULWICH),('CPS: contempt of court guidance',CPS)],
+'note':'Original UK Live Brief reporting from the official Metropolitan Police release received by email and verified on its newsroom. The investigation is ongoing; no conclusion about the cause of death or criminal responsibility is drawn.'},
+{
+'slug':'dune-part-three-china-release-costume-controversy-december-2026',
+'title':'Dune: Part Three faces uncertainty in China after cancelled premieres — what is confirmed',
+'abstract':'A costume designer’s Dalai Lama-inspired garment became the subject of controversy after reported cancellations of preview events in China. The film’s planned 31 December release has not been confirmed as cancelled.',
+'category':'Entertainment','region':'International cinema','stamp':'2026-12-29T15:53:38Z','url':AP,
+'photo':'Timothée_Chalamet_2024.jpg',
+'caption':'Timothée Chalamet at the Paris premiere of Dune: Part Two in February 2024. Archive portrait, not a photograph from Part Three or any of the cancelled events.',
+'sections':[
+('Why the release is in the spotlight','With two days remaining before the originally scheduled 31 December release in China, UK Live Brief examines a controversy surrounding Denis Villeneuve’s Dune: Part Three. Earlier in December, the film’s planned premiere and several advance screenings in China were cancelled. Associated Press reporting on 19 December and Reuters reporting on 21 December distinguished the cancelled events from the wider theatrical release.'),
+('The wardrobe comment that drew attention','In an interview published by W Magazine on 10 December, costume designer Jacqueline West described how she developed a garment for Timothée Chalamet’s character. Among her references was a design she had seen the Dalai Lama wear. Her explanation concerned costume development and other visual influences, rather than announcing a political campaign by the filmmakers.'),
+('What was actually cancelled','According to the Associated Press, the film’s official Chinese social media account announced changes to the premiere and screening arrangements. Some cinemas and the China National Film Museum also cancelled previews. The report did not establish a publicly confirmed reason for every cancellation, and the Chinese release date had originally been set for 31 December. Reuters subsequently reported that the full release had not at that point been called off.'),
+('Why China matters to film distributors','China is a major cinema market. A cancelled promotional event can affect marketing and audience awareness, but it is not equivalent to a complete prohibition on showing the film. A box-office effect cannot be calculated from cancelled previews alone. As of this report, we have not located a newer authoritative confirmation that the nationwide release has been banned or that it will definitely proceed.'),
+('What viewers should watch for','This is a dated explainer, not a report that a new cancellation was announced today. British cinema availability is separate from release arrangements in China. The relevant next development would be a new distributor or cinema announcement confirming whether the 31 December Chinese opening can proceed.')],
+'sources':[('W Magazine: original interview with Jacqueline West, 10 December',W),('Associated Press via ABC News: report of cancelled events, 19 December',AP),('Reuters via MarketScreener: release status reported 21 December',REUTERS)],
+'note':'Original film-industry explainer, compiled on 29 December. The exact causes of cancellations and the final China-wide release status remain unconfirmed; this is not a claim that the film is banned. Licensed archive photograph only; no movie footage or promotional artwork reproduced.'}
+]
+def publish(site=SITE):
+    f=site/'data/news.json';data=json.loads(f.read_text(encoding='utf-8'))
+    rows=[morning.row_for(s,site) for s in STORIES]
+    if site==SITE:
+        try: from .feature_news_20261226 import cache_edition_photos
+        except ImportError: from feature_news_20261226 import cache_edition_photos
+        cache_edition_photos(rows)
+    paths={r['article_path'] for r in rows};urls={r['url'].rstrip('/') for r in rows}
+    for s,r in zip(STORIES,rows):
+        dest=site/r['article_path'];dest.parent.mkdir(parents=True,exist_ok=True)
+        html=morning.article(s,r)
+        if s['category']=='Entertainment':
+            html=html.replace('categories/uk-news.html','categories/entertainment.html').replace('Official sources and verification','Sources and verification')
+        dest.write_text(html,encoding='utf-8')
+    data['items']=rows+[r for r in data.get('items',[]) if r.get('article_path') not in paths and str(r.get('url','')).rstrip('/') not in urls]
+    f.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    sm=site/'sitemap.xml';xml=sm.read_text(encoding='utf-8')
+    for r in rows:
+        u=morning.news.BASE+r['article_path']
+        if u not in xml:xml=xml.replace('</urlset>','<url><loc>'+escape(u)+'</loc></url>\n</urlset>',1)
+    sm.write_text(xml,encoding='utf-8')
+    for file,prefix,marker,ident,title,selected in [
+        ('index.html','','<section class="container newspaper-desks" id="news-desks"','evening-edition-29-dec','29 December evening news',rows),
+        ('categories/uk-news.html','../','<section class="container category-results"','evening-uk-29-dec','London news · 29 December',rows[:2]),
+        ('categories/entertainment.html','../','<section class="container category-results"','evening-film-29-dec','Film desk · 29 December',rows[2:])]:
+        p=site/file
+        if not p.exists():continue
+        h=p.read_text(encoding='utf-8')
+        if marker in h and 'id="'+ident+'"' not in h:
+            panel=morning.panel(selected,prefix,ident,title).replace('object-fit:cover;','object-fit:contain;background:#10161f;')
+            p.write_text(h.replace(marker,panel+'\n'+marker,1),encoding='utf-8')
+    print('Published three source-checked evening reports.')
+if __name__=='__main__':publish()

@@ -16,7 +16,13 @@ DEC26_PHOTOS = {"View_North_along_Sandbank_Road_towards_Leitrim_Lodge_Wood_-_geo
 DEC27_PHOTOS = {"Home_Office,_2_Marsham_Street.jpg", "PSNI_Skoda_Octavia.jpg"}
 DEC28_PHOTOS = {"McDonald's_drive-through_fast_food_-_geograph.org.uk_-_5615560.jpg"}
 DEC29_FILM_PHOTOS = {"Police_van_on_Cathedral_Square,_Peterborough_-_geograph.org.uk_-_6276919.jpg", "Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg","Robert_Downey_Jr_2014_Comic_Con.jpg","Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal_new_song_launch_'Beech_Beech_Mein'.jpg","Greta_Gerwig_at_the_2024_Cannes_Film_Festival.jpg"}
+DEC29_FILM_PHOTOS.update({'Dulwich_Village_-_geograph.org.uk_-_1182802.jpg', 'Timothée_Chalamet_2024.jpg', 'Canary_Wharf_-_40_Bank_Street.jpg'})
 REGISTER = {
+    # Original Commons pages and licences reviewed on 29 December 2026.
+    'Canary_Wharf_-_40_Bank_Street.jpg': ('ell brown / Wikimedia Commons', 'CC BY 2.0'),
+    'Dulwich_Village_-_geograph.org.uk_-_1182802.jpg': ('Peter Trimming / Geograph', 'CC BY-SA 2.0'),
+    'Timothée_Chalamet_2024.jpg': ('ManoSolo13241324 / Wikimedia Commons', 'CC0 1.0'),
+
     # Original file pages checked 29 December 2026.
     "Police_van_on_Cathedral_Square,_Peterborough_-_geograph.org.uk_-_6276919.jpg": ("Paul Bryan / Geograph", "CC BY-SA 2.0"),
     "Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg": ("Anna Hanks / Wikimedia Commons", "CC BY 2.0"),
@@ -140,3 +146,4 @@ def is_reviewed_photo(row):
         "image_credit","image_license","image_license_url","image_rights_verified","image_rights_checked"))
         and (not row.get("image_local") or row["image_local"]==cached_path(row["image_url"]))
         and not row.get("image_backup_local"))
+
