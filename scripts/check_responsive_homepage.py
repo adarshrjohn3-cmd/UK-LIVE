@@ -132,6 +132,32 @@ try:
             page.locator(".ilr-comparison").scroll_into_view_if_needed()
             page.screenshot(path=str(OUT/(name+"-ilr-comparison.png")),full_page=False)
             print("ILR RESPONSIVE",name,w,h,"document",article["documentWidth"],"comparison",article["tableDisplay"])
+            # The portraits must not use a centre crop that cuts off the subjects' heads.
+            film_paths = [
+                "stories/avengers-doomsday-jumanji-christmas-box-office-december-2026.html",
+                "stories/shah-rukh-khan-king-350-crore-box-office-december-2026.html",
+                "stories/narnia-starfighter-2027-film-release-guide-december-2026.html",
+            ]
+            page.goto(base+"categories/entertainment.html",wait_until="domcontentloaded")
+            film_cards=page.locator("#film-entertainment-29-dec .newspaper-desks__card img")
+            crop=film_cards.evaluate_all("""nodes=>nodes.map(i=>{
+                const r=i.getBoundingClientRect(),s=getComputedStyle(i);
+                return {width:r.width,height:r.height,position:s.objectPosition,fit:s.objectFit,
+                    within:r.left>=-2&&r.right<=innerWidth+2};
+            })""")
+            if len(crop)!=3 or any(not c["within"] or c["height"]<=0 or abs(c["width"]/c["height"]-4/3)>.025 or c["position"]!="50% 0%" or c["fit"]!="cover" for c in crop):
+                errors.append(f"{name}: film desk face-safe frames failed: {crop}")
+            result["film_card_frames"]=crop
+            for path in film_paths:
+                page.goto(base+path,wait_until="domcontentloaded")
+                figure=page.locator("#main .article-figure img").first
+                framed=figure.evaluate("""i=>{const r=i.getBoundingClientRect(),f=i.closest('figure').getBoundingClientRect(),s=getComputedStyle(i);return {
+                    width:r.width,height:r.height,position:s.objectPosition,fit:s.objectFit,
+                    centered:Math.abs((r.left+r.right)-(f.left+f.right))<4,
+                    within:r.left>=-2&&r.right<=innerWidth+2};}""")
+                if not framed["centered"] or not framed["within"] or framed["height"]<=0 or abs(framed["width"]/framed["height"]-4/3)>.025 or framed["position"]!="50% 0%" or framed["fit"]!="cover":
+                    errors.append(f"{name}: film article frame failed: {path} {framed}")
+            print("FILM PORTRAIT FRAMING",name,crop)
             # Sample each article category plus every original special report at every width.
             # At phone width also validate every generated story, with local assets only.
             feed=json.loads((SITE/"data/news.json").read_text(encoding="utf-8"))

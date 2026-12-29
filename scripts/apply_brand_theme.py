@@ -10,9 +10,9 @@ import re
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 ASSET = "assets/brand-edition.css"
-VERSION = "20261227"
+VERSION = "20261229-portrait1"
 COLOUR = "#132238"
-MARKER = 'data-uklb-brand="20261227"'
+MARKER = 'data-uklb-brand="20261229-portrait1"'
 LINK_RE = re.compile(r'<link\b[^>]*\bdata-uklb-brand\s*=\s*["\'][^"\']*["\'][^>]*>\s*', re.I)
 THEME_RE = re.compile(r'<meta\b[^>]*\bname\s*=\s*["\']theme-color["\'][^>]*>', re.I)
 HEAD_END = re.compile(r'</head\s*>', re.I)

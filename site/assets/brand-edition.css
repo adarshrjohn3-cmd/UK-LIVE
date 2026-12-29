@@ -283,3 +283,43 @@ body:not(.newspaper-edition){background:var(--uklb-paper);color:var(--uklb-ink)}
 body:not(.newspaper-edition) main>h1{font-family:var(--uklb-serif);color:var(--uklb-ink)}
 body:not(.newspaper-edition) main>small{color:var(--uklb-action)}
 body:not(.newspaper-edition) main>a{background:var(--uklb-navy);color:white}
+
+/* Face-safe editorial photography: the centre of a vertical portrait is often
+   the torso. Keep the actual licensed source and caption, but frame the face.
+   Both the local cached asset and original Commons URL receive the same rule.
+   Future verified portrait images may opt in with data-uklb-photo-focus="face". */
+#main img:is([src*="Robert_Downey_Jr_2014_Comic_Con"],[src*="cb7b0ca92d45b798.webp"],[src*="Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal"],[src*="c00ffd3c1ae24532.webp"],[src*="Greta_Gerwig_at_the_2024_Cannes_Film_Festival"],[src*="b0f5ed7b231f36bb.webp"],[data-uklb-photo-focus="face"]){
+  object-position:50% 0% !important;
+}
+#main img:is([src*="Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal"],[src*="c00ffd3c1ae24532.webp"],[src*="Greta_Gerwig_at_the_2024_Cannes_Film_Festival"],[src*="b0f5ed7b231f36bb.webp"],[data-uklb-photo-focus="face"]){
+  object-fit:contain !important;
+  background:var(--uklb-credit,#edeae3);
+}
+/* A consistent, less panoramic ratio lets the three film cards show the
+   complete head rather than slicing through it. Keep all cards aligned. */
+#main :is(#film-desk-29-dec,#film-entertainment-29-dec) .newspaper-desks__grid{
+  gap:clamp(12px,1.4vw,20px);
+}
+#main :is(#film-desk-29-dec,#film-entertainment-29-dec) .newspaper-desks__card{
+  min-width:0;
+}
+#main :is(#film-desk-29-dec,#film-entertainment-29-dec) .newspaper-desks__card img{
+  display:block;
+  width:100%;
+  height:auto !important;
+  aspect-ratio:4/3 !important;
+  object-fit:cover !important;
+  object-position:50% 0% !important;
+}
+/* Article photography: a centred, responsive 4:3 editorial frame. The
+   dimensions cap the image, not the article text or attribution strip. */
+body.news-story-page #main .article-figure img:is([src*="Robert_Downey_Jr_2014_Comic_Con"],[src*="cb7b0ca92d45b798.webp"],[src*="Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal"],[src*="c00ffd3c1ae24532.webp"],[src*="Greta_Gerwig_at_the_2024_Cannes_Film_Festival"],[src*="b0f5ed7b231f36bb.webp"],[data-uklb-photo-focus="face"]){
+  display:block;
+  width:min(100%,576px) !important;
+  height:auto !important;
+  max-height:432px;
+  aspect-ratio:4/3;
+  object-fit:cover !important;
+  object-position:50% 0% !important;
+  margin-inline:auto;
+}
