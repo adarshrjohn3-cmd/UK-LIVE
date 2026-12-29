@@ -16,6 +16,54 @@ CPS='https://www.cps.gov.uk/prosecution-guidance/contempt-court'
 HMCTS='https://www.gov.uk/government/publications/guidance-to-staff-on-supporting-media-access-to-courts-and-tribunals/hmcts-media-guidance-accessible-version'
 STORIES=[
 {
+  "slug": "scotland-council-tax-debt-63-days-april-2027",
+  "title": "Scotland plans 63-day breathing space for missed council tax payments",
+  "abstract": "A Scottish Government proposal would extend the period before households lose instalment rights and face enforcement from 14 to 63 days, from 1 April 2027 if approved by MSPs.",
+  "category": "UK News",
+  "region": "Scotland",
+  "stamp": "2026-12-29T21:19:00Z",
+  "url": "https://www.gov.scot/news/more-time-for-households-to-manage-council-tax-debt/",
+  "photo": "Edinburgh_,_Scottish_Parliament_Building_-_geograph.org.uk_-_4960135.jpg",
+  "caption": "The Scottish Parliament building in Edinburgh, photographed in April 2016. Archive image; it does not depict the current proceedings.",
+  "sections": [
+    [
+      "What would change?",
+      "Scottish households that fall behind on council tax could gain another seven weeks before enforcement action can begin. The Scottish Government announced on 29 December that regulations laid before the Scottish Parliament on 14 December would extend the period following a missed instalment from 14 to 63 days, subject to approval. The intended start date is 1 April 2027."
+    ],
+    [
+      "What the extra time means",
+      "The proposal would postpone the point at which a household loses the right to pay by instalments and enforcement can start. It aims to give residents longer to speak to their council, arrange payment or seek debt advice. It does not cancel the bill, write off arrears or create an automatic 63-day payment holiday."
+    ],
+    [
+      "Wider changes are being considered",
+      "A consultation is planned for 2027 on how councils collect arrears, including more consistent repayment arrangements and notices, and safeguards for people affected by domestic abuse. These wider measures are separate proposals and have not yet become law. The Scottish Government says additional funding has been provided to Citizens Advice Scotland for debt support."
+    ],
+    [
+      "What households can do now",
+      "The announcement applies to Scotland, not automatically to England, Wales or Northern Ireland. Until any new rules take effect, people who are struggling to pay should contact their council promptly, check whether they qualify for Council Tax Reduction and seek free independent debt advice. Do not assume the proposed deadline already applies to an existing bill or enforcement action."
+    ],
+    [
+      "What happens next",
+      "The Scottish Parliament must consider the regulations. UK Live Brief will distinguish confirmed commencement from proposals and will update this report if the planned date or rules change."
+    ]
+  ],
+  "sources": [
+    [
+      "Scottish Government: announcement, 29 December 2026",
+      "https://www.gov.scot/news/more-time-for-households-to-manage-council-tax-debt/"
+    ],
+    [
+      "Scottish Government: review of council tax debt and proposed reforms, 3 November 2026",
+      "https://www.gov.scot/publications/joint-several-liability-review-statement-action-engagement-summary/"
+    ],
+    [
+      "Council Tax (Administration and Enforcement) (Scotland) Amendment Regulations 2026, linked by the government",
+      "https://www.legislation.gov.uk/ssi/2026/371/introduction/made"
+    ]
+  ],
+  "note": "Original UK Live Brief report based on the Scottish Government's public announcement and its November review. The 63-day period and commencement date are conditional on parliamentary approval; the text of the legislation link was not retrievable during this check. The official announcement confirms the proposed change."
+},
+{
 'slug':'canary-wharf-sexual-assaults-police-appeal-december-2026',
 'title':'Police seek four women after reported sexual assaults in Canary Wharf',
 'abstract':'The Metropolitan Police has renewed an appeal over four incidents in the Canada Place shopping area on 1 December. A man arrested in connection with the investigation has been released on bail.',
@@ -82,13 +130,13 @@ def publish(site=SITE):
     sm.write_text(xml,encoding='utf-8')
     for file,prefix,marker,ident,title,selected in [
         ('index.html','','<section class="container newspaper-desks" id="news-desks"','evening-edition-29-dec','29 December evening news',rows),
-        ('categories/uk-news.html','../','<section class="container category-results"','evening-uk-29-dec','London news · 29 December',rows[:2]),
-        ('categories/entertainment.html','../','<section class="container category-results"','evening-film-29-dec','Film desk · 29 December',rows[2:])]:
+        ('categories/uk-news.html','../','<section class="container category-results"','evening-uk-29-dec','UK news · 29 December',[r for r in rows if r['category']=='UK News']),
+        ('categories/entertainment.html','../','<section class="container category-results"','evening-film-29-dec','Film desk · 29 December',[r for r in rows if r['category']=='Entertainment'])]:
         p=site/file
         if not p.exists():continue
         h=p.read_text(encoding='utf-8')
         if marker in h and 'id="'+ident+'"' not in h:
             panel=morning.panel(selected,prefix,ident,title).replace('object-fit:cover;','object-fit:contain;background:#10161f;')
             p.write_text(h.replace(marker,panel+'\n'+marker,1),encoding='utf-8')
-    print('Published three source-checked evening reports.')
+    print('Published four source-checked evening reports.')
 if __name__=='__main__':publish()
