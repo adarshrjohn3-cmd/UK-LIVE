@@ -49,6 +49,8 @@ def named(place,title):
     return bool(re.search(r'\b'+re.escape(place)+r'\b',title,re.I))
 # Source-checked local assignment for hand-written police reports. Roll up only.
 POLICE_LOCAL_AREAS={
+  "stories/vincent-carberry-missing-person-appeal-derry-december-2026.html": ["Derry"],
+  "stories/paddington-heathrow-rail-disruption-new-year-2026.html": ["London", "Slough", "Reading"],
   "stories/carrickfergus-fatal-road-collision-december-2026.html": [
     "County Antrim"
   ],
