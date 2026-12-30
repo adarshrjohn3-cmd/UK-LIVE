@@ -18,8 +18,10 @@ DEC28_PHOTOS = {"McDonald's_drive-through_fast_food_-_geograph.org.uk_-_5615560.
 DEC29_FILM_PHOTOS = {"Police_van_on_Cathedral_Square,_Peterborough_-_geograph.org.uk_-_6276919.jpg", "Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg","Robert_Downey_Jr_2014_Comic_Con.jpg","Shah_Rukh_Khan_at_Jab_Harry_Met_Sejal_new_song_launch_'Beech_Beech_Mein'.jpg","Greta_Gerwig_at_the_2024_Cannes_Film_Festival.jpg"}
 DEC29_FILM_PHOTOS.update({'Dulwich_Village_-_geograph.org.uk_-_1182802.jpg', 'Timothée_Chalamet_2024.jpg', 'Canary_Wharf_-_40_Bank_Street.jpg'})
 DEC29_FILM_PHOTOS.add("Edinburgh_,_Scottish_Parliament_Building_-_geograph.org.uk_-_4960135.jpg")
-DEC30_PHOTOS = {'Baked_sliced_potatoes.jpg', 'Poundstretcher_-_geograph.org.uk_-_3813628.jpg', 'Dileep_2016.jpg', 'Leyhill_prison_-_geograph.org.uk_-_343694.jpg'}
+DEC30_PHOTOS = {'Cambridge-TL-cab-2.jpg', 'Baked_sliced_potatoes.jpg', 'Poundstretcher_-_geograph.org.uk_-_3813628.jpg', 'Dileep_2016.jpg', 'Leyhill_prison_-_geograph.org.uk_-_343694.jpg'}
 REGISTER = {
+    # Commons original file reviewed 30 December 2026; dedicated to public domain by its author.
+    'Cambridge-TL-cab-2.jpg': ('Benjah-bmm27 / Wikimedia Commons', 'Public domain'),
     # Original Commons file pages, authors and licences reviewed 30 December 2026.
     'Poundstretcher_-_geograph.org.uk_-_3813628.jpg': ('N Chadwick / Geograph', 'CC BY-SA 2.0'),
     'Dileep_2016.jpg': ('Arunmohanpavi / Wikimedia Commons', 'CC BY-SA 4.0'),
