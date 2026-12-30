@@ -10,6 +10,82 @@ except ImportError:
 
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
+{
+    "slug": "strangford-suspected-arson-police-appeal-december-2026",
+    "title": "Police appeal after suspected arson causes extensive damage in Strangford",
+    "abstract": "Police say an unoccupied property in the Downpatrick Road area was extensively damaged by a fire on Wednesday morning. Officers are seeking witnesses and footage.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-30T11:17:10Z",
+    "url": "https://www.uklivebrief.co.uk/stories/strangford-suspected-arson-police-appeal-december-2026.html",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI police vehicle; it does not show the Strangford incident or any person connected with it.",
+    "sections": [
+      [
+        "Police investigation",
+        "The Police Service of Northern Ireland is investigating a fire at an unoccupied property in Strangford, County Down, on Wednesday 30 December. Firefighters were at the scene in the Downpatrick Road area when they contacted police. In its statement to UK Live Brief, the force described the damage as extensive and said it was treating the fire as arson."
+      ],
+      [
+        "Witness appeal",
+        "Local policing Sergeant Reid asked people who were in the area at around 1am on Wednesday to come forward if they noticed suspicious activity. Police also want any relevant CCTV or dashcam material."
+      ],
+      [
+        "How to help",
+        "Anyone with information can use the official PSNI witness appeal form or call police on 101, quoting reference 75 of 30/12/2026. Information can also be passed anonymously to Crimestoppers on 0800 555 111. The investigation is ongoing; no suspect or motive was confirmed in the release."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official witness appeal reporting form",
+        "https://reporting.psni.police.uk/appeals"
+      ],
+      [
+        "PSNI: latest public news and appeals",
+        "https://www.psni.police.uk/latest-news"
+      ],
+      [
+        "Crimestoppers: report information anonymously",
+        "https://crimestoppers-uk.org/"
+      ]
+    ],
+    "note": "Primary source: PSNI official public media statement received directly by UK Live Brief at 10:42am on Wednesday 30 December 2026. No incident-specific public release URL was located at publication; the official reporting and news pages are linked. The canonical story URL is used for this direct-email report rather than treating the general appeal form as a unique source."
+  },
+  {
+    "slug": "leverington-building-fire-cambridgeshire-december-2026",
+    "title": "More than 20 firefighters tackle blaze in derelict Leverington building",
+    "abstract": "Cambridgeshire Fire and Rescue Service says no injuries were reported after a fire spread to the roof of a vacant building on Roman Court. The cause is being investigated.",
+    "category": "UK News",
+    "region": "Cambridgeshire",
+    "stamp": "2026-12-30T11:17:10Z",
+    "url": "https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-29-building-fire-leverington",
+    "photo": "Cambridge-TL-cab-2.jpg",
+    "caption": "Cambridgeshire Fire and Rescue Service vehicle photographed in September 2006. Clearly labelled archive image, not an image of the Leverington incident.",
+    "sections": [
+      [
+        "Emergency response",
+        "Fire crews responded to a building fire on Roman Court in Leverington, near Wisbech, on the evening of Tuesday 29 December. Cambridgeshire Fire and Rescue Service said more than 20 firefighters were involved, with personnel from Wisbech, March and Chatteris supported by colleagues from King's Lynn in Norfolk."
+      ],
+      [
+        "Building damaged; no injuries reported",
+        "The fire service described the property as a derelict single-storey building and said the fire had reached its roof by the time crews arrived. Firefighters brought the blaze under control and extinguished it. The service reported no injuries, and crews had returned to their stations by 11:30pm."
+      ],
+      [
+        "Cause under investigation",
+        "An investigation is planned to establish what caused the fire. The incident update did not identify a cause, so it would be premature to speculate. UK Live Brief will update this report if a verified material development is released."
+      ]
+    ],
+    "sources": [
+      [
+        "Cambridgeshire Fire and Rescue Service: official incident report",
+        "https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-29-building-fire-leverington"
+      ],
+      [
+        "Cambridgeshire Fire and Rescue Service: December incidents",
+        "https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026/12/"
+      ]
+    ],
+    "note": "Primary source: Cambridgeshire Fire and Rescue Service public incident bulletin received by email at 10:01am on 30 December, independently checked against the service's official incident report. No incident photograph was supplied; the image is a public-domain archive photograph."
+  },
   {
     "slug": "poundstretcher-administration-risk-jobs-december-2026",
     "title": "Poundstretcher faces administration with around 3,000 jobs at risk",
@@ -186,6 +262,13 @@ def publish(site=SITE):
     for old in data.get('items',[]):
         path=old.get('article_path')
         target=targets.get(str(old.get('url','')).rstrip('/'))
+        old_title=str(old.get('title','')).lower()
+        old_date=str(old.get('published_at',''))[:10]
+        if old_date in ('2026-12-29','2026-12-30'):
+            if 'strangford' in old_title and ('fire' in old_title or 'arson' in old_title):
+                target='stories/strangford-suspected-arson-police-appeal-december-2026.html'
+            elif 'leverington' in old_title and ('fire' in old_title or 'blaze' in old_title):
+                target='stories/leverington-building-fire-cambridgeshire-december-2026.html'
         if target and path and path!=target:
             redirect(site,path,target)
             redundant.add(path)
@@ -195,7 +278,7 @@ def publish(site=SITE):
         if s['category'] in ('Entertainment','Business'):
             h=h.replace('› <a href="../categories/uk-news.html">', '› <a href="../categories/'+s['category'].lower()+'.html">', 1).replace('Official sources and verification','Sources and verification')
         dest.write_text(h,encoding='utf-8')
-    data['items']=sorted(rows,key=lambda r:r['published_at'],reverse=True)+[r for r in data.get('items',[]) if r.get('article_path') not in paths and str(r.get('url','')).rstrip('/') not in targets]
+    data['items']=sorted(rows,key=lambda r:r['published_at'],reverse=True)+[r for r in data.get('items',[]) if r.get('article_path') not in paths and r.get('article_path') not in redundant and str(r.get('url','')).rstrip('/') not in targets]
     feed.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     sm=site/'sitemap.xml';xml=sm.read_text(encoding='utf-8')
     for path in redundant:
@@ -220,5 +303,5 @@ def publish(site=SITE):
             panel=morning.panel(selected,prefix,ident,title).replace('object-fit:cover;','object-fit:contain;background:#10161f;')
             h=h.replace(marker,panel+'\n'+marker,1)
         p.write_text(h,encoding='utf-8')
-    print('Published four original news-desk reports and consolidated duplicate official listings.')
+    print('Published six original news-desk reports and consolidated duplicate official listings.')
 if __name__=='__main__':publish()
