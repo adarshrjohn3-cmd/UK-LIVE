@@ -11,6 +11,131 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
 {
+    "slug": "lisburn-woman-charged-police-craigavon-court-december-2026",
+    "title": "Police charge woman following Lisburn incident; court appearance due",
+    "abstract": "The PSNI confirmed that a 33-year-old woman faces charges and was scheduled to appear at Craigavon Magistrates’ Court on Wednesday 30 December.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-30T11:23:43Z",
+    "url": "https://www.uklivebrief.co.uk/stories/lisburn-woman-charged-police-craigavon-court-december-2026.html",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive picture of a PSNI vehicle. It is unrelated to the incident and does not depict anyone involved.",
+    "sections": [
+      [
+        "Police statement",
+        "The Police Service of Northern Ireland announced on Wednesday 30 December that a 33-year-old woman had been charged in connection with an incident in Lisburn on the evening of Monday 28 December. The charges include attempted grievous bodily harm, assault occasioning actual bodily harm and criminal damage, according to the force."
+      ],
+      [
+        "Court proceedings",
+        "Police said the woman was due to appear before Craigavon Magistrates’ Court on 30 December. The force also noted that the Public Prosecution Service reviews the charges in the usual way. UK Live Brief has not independently confirmed the outcome of the scheduled hearing."
+      ],
+      [
+        "Presumption of innocence",
+        "The announcement concerns allegations, not convictions. No finding of guilt is implied. We have not named the person, repeated unverified accounts or included footage or other material concerning the alleged incident."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: public news and updates",
+        "https://www.psni.police.uk/latest-news"
+      ],
+      [
+        "Attorney General for Northern Ireland: caution when reporting on active criminal proceedings",
+        "https://www.attorneygeneralni.gov.uk/news/attorney-general-northern-ireland-issues-reminder-need-caution-around-commentary-active"
+      ]
+    ],
+    "note": "Primary source: PSNI official public media statement received by UK Live Brief at 11:14am on 30 December 2026. No specific public release URL was located at publication; the official news page is linked. This report is limited to the charging statement and scheduled court appearance."
+  },
+  {
+    "slug": "russ-winstanley-northern-soul-dj-wigan-casino-dies-december-2026",
+    "title": "Northern Soul pioneer Russ Winstanley dies aged 74",
+    "abstract": "Tributes have been paid to the DJ who helped establish Wigan Casino’s renowned all-night soul music sessions. His family announced his death on 29 December.",
+    "category": "Entertainment",
+    "region": "Wigan, Greater Manchester",
+    "stamp": "2026-12-30T11:23:43Z",
+    "url": "https://www.wigantoday.net/news/people/northern-soul-dj-dies-9531293",
+    "photo": "Grand_Arcade,_Wigan_-_geograph.org.uk_-_1414203.jpg",
+    "caption": "Wigan’s Grand Arcade, photographed in 2009; the later development is associated with the former Casino site. This is an archive location photograph, not a portrait of Winstanley.",
+    "sections": [
+      [
+        "Family announces death",
+        "Northern Soul DJ and broadcaster Russ Winstanley has died at the age of 74. His death was announced on his social media page on 29 December, as reported by Wigan Today and The Guardian. His family has requested privacy while grieving. No verified medical cause has been reported."
+      ],
+      [
+        "A musical legacy",
+        "Winstanley was central to launching Wigan Casino’s all-night music events in 1973. They became a landmark of Britain’s Northern Soul culture, attracting fans of rare soul and Motown records and helping establish Wigan as an important centre of the scene. The events continued until the venue closed in 1981."
+      ],
+      [
+        "Beyond Wigan Casino",
+        "The DJ continued sharing soul music through promotions, live events and radio, including BBC local stations. Music colleagues and fans have paid tribute to his contribution to the scene. We are reporting the announcement and public career, not sharing private details about his death."
+      ]
+    ],
+    "sources": [
+      [
+        "Wigan Today: local reporting of the family announcement",
+        "https://www.wigantoday.net/news/people/northern-soul-dj-dies-9531293"
+      ],
+      [
+        "The Guardian: tribute and career history",
+        "https://www.theguardian.com/music/2026/dec/30/russ-winstanley-pioneering-northern-soul-dj-wigan-casino-dies"
+      ],
+      [
+        "Northern Soul Foundation: biography and memorial",
+        "https://northernsoul.foundation/people/russ-winstanley/"
+      ]
+    ],
+    "note": "Original reporting compiled from the family announcement as reported by established outlets and biographical context from the Northern Soul Foundation. No family photograph or recording has been reproduced."
+  },
+  {
+    "slug": "small-boat-activity-in-the-english-channel-bf8eae9816",
+    "title": "France plans new Normandy police unit as Channel crossings remain under scrutiny",
+    "abstract": "A new French police unit is being established in Normandy, according to reports citing the Home Office. The latest verified seven-day UK figures in our previous update recorded no detected arrivals through 28 December.",
+    "category": "UK News",
+    "region": "United Kingdom",
+    "stamp": "2026-12-27T00:00:00Z",
+    "updated": "2026-12-30T11:23:43Z",
+    "url": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
+    "photo": "Home_Office,_2_Marsham_Street.jpg",
+    "caption": "Archive photograph of the Home Office building in London. It does not depict Channel crossing activity or French police operations.",
+    "sections": [
+      [
+        "30 December update: new French unit",
+        "A dedicated police unit is being established in Normandy with the aim of disrupting human-smuggling activity on the French coast, according to reports by the Press Association and The Guardian citing the Home Office. The new deployment forms part of wider cooperation between Britain and France. Details such as exact personnel numbers have not been confirmed in the reports, and the announcement does not itself establish the unit’s effectiveness."
+      ],
+      [
+        "Earlier seven-day update",
+        "The official daily statistics available on 29 December recorded zero detected UK arrivals by small boat between 22 and 28 December inclusive. The separate weekly summary updated on 29 December recorded zero UK arrivals and five people prevented from crossing for the week ending 20 December. These are different reporting periods."
+      ],
+      [
+        "The longer-term picture",
+        "The rolling-year chart cited in our 29 December report recorded 25,653 arrivals during the preceding 365 days ending 20 December, 41% below the equivalent period a year earlier. The figure is not the final calendar-year total. Home Office operational data are provisional and may be revised."
+      ],
+      [
+        "What the figures do and do not show",
+        "The statistics include people detected after reaching the UK or intercepted by UK authorities and brought to the UK. They do not establish that nobody attempted a crossing, count all undetected arrivals or cover other migration routes. A police deployment is not a change to visa or asylum eligibility. The official quarterly immigration statistics provide the more thoroughly checked totals."
+      ]
+    ],
+    "sources": [
+      [
+        "Press Association, via The Independent: announcement of new Normandy police unit",
+        "https://www.independent.co.uk/news/uk/home-news/home-office-french-shabana-mahmood-hampshire-chris-philp-b3109875.html"
+      ],
+      [
+        "The Guardian: new French unit, citing the Home Office",
+        "https://www.theguardian.com/uk-news/2026/dec/30/french-police-unit-normandy-intercept-people-smuggling-taxi-boats-channel-uk"
+      ],
+      [
+        "Home Office: official small-boat statistics and methodology",
+        "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats"
+      ],
+      [
+        "Home Office: official weekly summary updated 29 December",
+        "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions"
+      ]
+    ],
+    "note": "Originally published 27 December and updated 29 December. Updated again on 30 December to include the confirmed media reporting of the Normandy unit, retaining the statistical context and original article address. The Home Office announcement is attributed to media reports; figures are provisional."
+  },
+{
     "slug": "strangford-suspected-arson-police-appeal-december-2026",
     "title": "Police appeal after suspected arson causes extensive damage in Strangford",
     "abstract": "Police say an unoccupied property in the Downpatrick Road area was extensively damaged by a fire on Wednesday morning. Officers are seeking witnesses and footage.",
@@ -249,6 +374,12 @@ def redirect(site,path,target):
 
 def publish(site=SITE):
     feed=site/'data/news.json'; data=json.loads(feed.read_text(encoding='utf-8'))
+    channel_path='stories/small-boat-activity-in-the-english-channel-bf8eae9816.html'
+    existing_channel=next((r for r in data.get('items',[]) if r.get('article_path')==channel_path),None)
+    if existing_channel and existing_channel.get('published_at'):
+        for item in STORIES:
+            if item['slug']=='small-boat-activity-in-the-english-channel-bf8eae9816':
+                item['stamp']=existing_channel['published_at']
     rows=[morning.row_for(s,site) for s in STORIES]
     if site==SITE:
         try: from .feature_news_20261226 import cache_edition_photos
@@ -269,6 +400,10 @@ def publish(site=SITE):
                 target='stories/strangford-suspected-arson-police-appeal-december-2026.html'
             elif 'leverington' in old_title and ('fire' in old_title or 'blaze' in old_title):
                 target='stories/leverington-building-fire-cambridgeshire-december-2026.html'
+            elif 'lisburn' in old_title and 'woman' in old_title and ('charg' in old_title or 'court' in old_title):
+                target='stories/lisburn-woman-charged-police-craigavon-court-december-2026.html'
+            elif 'russ winstanley' in old_title and ('die' in old_title or 'death' in old_title or 'tribute' in old_title):
+                target='stories/russ-winstanley-northern-soul-dj-wigan-casino-dies-december-2026.html'
         if target and path and path!=target:
             redirect(site,path,target)
             redundant.add(path)
@@ -277,6 +412,8 @@ def publish(site=SITE):
         h=morning.article(s,r).replace('29 DECEMBER 2026</span>','30 DECEMBER 2026</span>').replace('editorial desk · 29 December 2026','editorial desk · 30 December 2026')
         if s['category'] in ('Entertainment','Business'):
             h=h.replace('› <a href="../categories/uk-news.html">', '› <a href="../categories/'+s['category'].lower()+'.html">', 1).replace('Official sources and verification','Sources and verification')
+        if r['article_path']==channel_path:
+            h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Originally published 27 December 2026 · Updated 30 December 2026')
         dest.write_text(h,encoding='utf-8')
     data['items']=sorted(rows,key=lambda r:r['published_at'],reverse=True)+[r for r in data.get('items',[]) if r.get('article_path') not in paths and r.get('article_path') not in redundant and str(r.get('url','')).rstrip('/') not in targets]
     feed.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -303,5 +440,5 @@ def publish(site=SITE):
             panel=morning.panel(selected,prefix,ident,title).replace('object-fit:cover;','object-fit:contain;background:#10161f;')
             h=h.replace(marker,panel+'\n'+marker,1)
         p.write_text(h,encoding='utf-8')
-    print('Published six original news-desk reports and consolidated duplicate official listings.')
+    print('Published updated news desk and consolidated duplicate official listings.')
 if __name__=='__main__':publish()
