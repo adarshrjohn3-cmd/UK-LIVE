@@ -14,12 +14,13 @@ except ImportError:
 SITE = Path(__file__).resolve().parents[1] / "site"
 PATH = "stories/uk-spouse-visa-income-credibility-january-2027.html"
 TITLE = "UK spouse visa rules change on 4 January 2027: whose income will face new checks?"
-DECK = "A new financial credibility test for family visas will affect eligible new applications, extensions, switches and some settlement applications. It is not a new £29,000 rule for work-visa dependants."
+DECK = "A dependant earning £25,000 does not personally need £29,000 to stay on an eligible work-dependant route. A switch to a spouse Family Visa is different: qualifying combined income normally must reach £29,000. The 4 January 2027 income checks also matter."
 STAMP = "2026-12-27T06:30:00Z"
 DATE = "27 December 2026"
 STATEMENT = "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026-accessible"
 MEMO = "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible"
 PARTNER = "https://www.gov.uk/uk-family-visa/proof-income-partner"
+PARTNER_APPLY = "https://www.gov.uk/uk-family-visa/partner-spouse"
 FM = "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-family-members"
 FMSE = "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-se-family-members-specified-evidence"
 WORK = "https://www.gov.uk/skilled-worker-visa/your-partner-and-children"
@@ -35,6 +36,13 @@ SECTIONS = [
     ("Does the £29,000 spouse visa threshold change?", [
         "No new minimum income figure is introduced by these particular amendments. The usual minimum for new partner applications remains £29,000 a year. The difference is how confidently the Home Office can establish that the money or employment claimed under the relevant financial rules is real.",
         "For some people who first applied under the partner route before 11 April 2024 and meet its transitional conditions, the earlier £18,600 starting figure remains relevant, with additional amounts for certain children up to a £29,000 cap. The new in-country credibility provision expressly references that transitional financial rule too. People who qualify for the adequate-maintenance alternative because their sponsor receives a specified benefit, or who rely on eligible cash savings, should check the distinct requirements for those routes. This change is about the credibility of employment or income relied on under the cited provisions; it does not abolish those alternatives."
+    ]),
+    ("A dependant earning £25,000: is this enough to switch after their partner gets ILR?", [
+        "There are two different immigration routes. Someone lawfully working in Britain on a Skilled Worker or Health and Care Worker dependant visa does not need to earn £29,000 personally just to hold or extend that dependant permission. Their own £25,000 annual wage is not, by itself, a reason for their work-dependant visa to fail. Other eligibility requirements still apply.",
+        "If the main Skilled Worker or Health and Care Worker obtains indefinite leave to remain (ILR), an existing eligible dependant partner can normally continue on the work-dependant route and extend permission. That partner is not automatically required to switch to a spouse Family Visa. Work-dependant settlement has separate qualifying-residence, relationship, and maintenance requirements.",
+        "If the person instead chooses and qualifies to switch to a spouse Family Visa sponsored by a British citizen or a qualifying settled partner, the usual financial test is a combined gross annual income of £29,000. Illustration: the dependant legally earns £25,000 a year in the UK and their settled partner earns £4,000 a year in qualifying income. The total is £29,000 and may meet the numerical threshold. But neither figure guarantees approval: income must be eligible, genuine and evidenced under the correct calculation category, and every other visa requirement must be satisfied. Applicants overseas cannot simply assume their overseas employment income counts.",
+        "Switching routes can also affect the settlement clock. The usual five-year spouse Family Visa settlement route requires five continuous qualifying years on a family visa as a partner. Previous time on a Skilled Worker dependant visa does not normally count towards that five-year family-partner period. Eligible people who remain on their work-dependant route can preserve already accrued dependant-route residence. Costs and evidence rules differ, so switching should not be treated as compulsory or automatically beneficial.",
+        "The Home Office is also bringing in additional financial credibility checks on 4 January 2027 for certain Appendix FM family visa applications, including eligible switches. This is separate from the £29,000 combined-income threshold, and it does not create a personal £29,000 requirement for existing work-dependant permission. The Skilled Worker ILR changes scheduled for 27 January 2027 are a separate set of rules."
     ]),
     ("Who is affected: new applications, extensions and switches?", [
         "The new rules apply to relevant Appendix FM family applications: partners seeking entry to the UK under the family route; partners applying from inside the UK, including eligible switches from another immigration route; and existing family-route partners seeking an extension. Related child family applications under Appendix FM also receive parallel credibility provisions. The relevant paragraphs are E-ECP.3.5, E-LTRP.3.10, E-ECC.2.8 and E-LTRC.2.8.",
@@ -64,6 +72,7 @@ LINKS = [
     ("Home Office: HC 791, implementation and APP FM1–FM4", STATEMENT),
     ("Home Office: explanatory memorandum, paragraphs 5.33–5.34", MEMO),
     ("GOV.UK: partner or spouse family visa financial requirements", PARTNER),
+    ("GOV.UK: family partner visa and five-year settlement period", PARTNER_APPLY),
     ("Immigration Rules: Appendix FM, including E-ILRP.1.3(1A)", FM),
     ("Immigration Rules: Appendix FM-SE, specified evidence", FMSE),
     ("GOV.UK: Skilled Worker partner and children", WORK),
@@ -73,7 +82,7 @@ LINKS = [
 def row_for():
     row = dict(title=TITLE, category="Immigration", source="UK Live Brief",
                url=STATEMENT, article_path=PATH, published_at=STAMP,
-               date_modified="2026-12-27", abstract=DECK, brief=DECK,
+               date_modified="2026-12-30", abstract=DECK, brief=DECK,
                editorial_ready=True, kind="Original source-checked news",
                region="United Kingdom")
     row.update(image_local=news.FAMILY_AI_PATH, image_url=news.BASE+news.FAMILY_AI_PATH,
@@ -95,15 +104,15 @@ def article(row):
             '<a href="../categories/immigration.html">Immigration</a> › UK visa rules</nav>'
             '<header class="article-header"><div class="article-meta"><span>UNITED KINGDOM / IMMIGRATION</span><span>'+DATE.upper()+'</span></div>'
             '<h1>'+e(TITLE)+'</h1><p class="article-deck">'+e(DECK)+'</p>'
-            '<p class="article-byline">UK Live Brief editorial desk · '+DATE+'</p></header>'+photo+
+            '<p class="article-byline">UK Live Brief editorial desk · Published '+DATE+' · Updated 30 December 2026</p></header>'+photo+
             '<div class="article-layout"><div class="article-body">'+sections+
             '<section class="article-source-citation"><h2>Official sources and verification</h2>'
-            '<p>Independently written and verified against the published Home Office changes and official guidance on 27 December 2026.</p>'+sources+
+            '<p>Independently written and verified against published Home Office changes and GOV.UK guidance; originally published 27 December and updated 30 December 2026.</p>'+sources+
             '<p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>, except where otherwise stated.</p></section>'
             '<p>For corrections, <a href="../contact.html">contact the UK Live Brief newsroom</a>.</p></div></div></div>')
     canonical = news.BASE+PATH
     schema = {"@context":"https://schema.org","@type":"NewsArticle","headline":TITLE,"description":DECK,
-              "datePublished":STAMP,"dateModified":STAMP,"inLanguage":"en-GB","mainEntityOfPage":canonical,
+              "datePublished":STAMP,"dateModified":"2026-12-30T21:00:00Z","inLanguage":"en-GB","mainEntityOfPage":canonical,
               "image":row["image_url"],"isBasedOn":[u for _,u in LINKS],
               "author":{"@type":"Organization","name":"UK Live Brief"},
               "publisher":{"@type":"Organization","name":"UK Live Brief"}}
@@ -115,7 +124,7 @@ def panel(row, prefix):
     return ('<section class="container ilr-feature" id="family-finance-feature" aria-labelledby="family-finance-heading">'
             '<a class="ilr-feature__photo" href="'+link+'"><img src="'+e(news.photo_src(row,prefix),quote=True)+
             '" alt="'+e(CAPTION,quote=True)+'" loading="lazy" decoding="async"></a>'
-            '<div class="ilr-feature__copy"><span class="ilr-feature__kicker">IMMIGRATION / FAMILY VISAS · 27 DECEMBER 2026</span>'
+            '<div class="ilr-feature__copy"><span class="ilr-feature__kicker">IMMIGRATION / FAMILY VISAS · UPDATED 30 DECEMBER 2026</span>'
             '<h2 id="family-finance-heading"><a href="'+link+'">'+e(TITLE)+'</a></h2><p>'+e(DECK)+
             '</p><p class="ilr-feature__credit">'+news.photo_credit_markup(row)+'</p>'
             '<a class="ilr-feature__read" href="'+link+'">READ THE FULL REPORT ↗</a></div></section>')
