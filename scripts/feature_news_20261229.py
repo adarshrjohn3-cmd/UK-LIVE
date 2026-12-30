@@ -14,20 +14,22 @@ DATE="29 December 2026"
 STORIES=[
 {
 "slug":"uk-new-year-weather-snow-ice-rain-december-2026",
-"title":"New Year travel could face snow, ice and strong winds as UK turns colder",
-"abstract":"The Met Office’s Tuesday morning forecast points to colder weather from Wednesday, a risk of icy surfaces and possible disruptive rain, wind and snow on New Year’s Day.",
+"title":"Cold-health alert across England from 8pm as New Year weather turns colder",
+"abstract":"The UK Health Security Agency has issued a yellow cold-health alert across every English region from 8pm on 30 December. The Met Office’s earlier outlook warns of a colder New Year with possible travel disruption.",
 "category":"UK News","region":"United Kingdom","stamp":"2026-12-29T07:15:00Z",
 "url":"https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
 "photo":"Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
 "caption":"Wet conditions on Drumbarley Road, Northern Ireland, in October 2026. Archive illustration, not today's weather or a forecast map.",
+"updated":"2026-12-30T07:22:00Z",
 "sections":[
+("30 December update: nationwide cold-health alert in England","The UK Health Security Agency’s 29 December update announces a yellow cold-health alert for every region of England from 8pm on Wednesday 30 December. This is a health alert rather than a guarantee of widespread snowfall. UKHSA says cold conditions can particularly affect people aged 65 and over and those with existing health conditions. The agency urges people to check on vulnerable friends, relatives and neighbours. The published statement contains an inconsistent end-date label, so check the live alert dashboard for the latest expiry rather than relying on a fixed end time here."),
 ("A colder end to 2026","The Met Office’s national outlook issued at 4am on Tuesday 29 December indicates a change in conditions as the country approaches New Year. Tuesday is expected to bring intermittent sunshine and showers, with northern areas experiencing the more frequent rain and some snowfall on higher ground. Central parts of the UK could see a period of heavier rain later in the day as winds strengthen."),
 ("When conditions could deteriorate","Rain is forecast to move towards southern areas overnight into Wednesday, accompanied by stronger winds. Temperatures are expected to fall by morning. Wednesday’s outlook is colder, with showers turning wintry over northern hills and a possibility of frost and ice; western coastal areas may remain windy."),
 ("New Year’s Day: a risk, not a certainty","The three-to-five-day outlook includes the possibility of very wet and windy conditions on Friday 1 January, with significant snowfall and disruption in some places. The forecast does not establish which individual towns will experience snow or guarantee disruption. The position of any rain or snowfall can change as forecasts develop."),
 ("Before making a journey","People planning celebrations, airport trips or long drives should check the latest local forecast and official weather warnings immediately before departure. Build extra time into journeys if conditions deteriorate. Check the rail operator and road authority for actual disruption rather than assuming that a forecast amounts to a cancelled service. This is a dated forecast report, not a live warning service.")
 ],
-"sources":[("Met Office national outlook, issued 04:00 UTC on 29 December","https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001"),("Met Office live weather warnings","https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"),("Environment Agency: live flooding information for England","https://check-for-flooding.service.gov.uk/"),("National Rail: journey and service information","https://www.nationalrail.co.uk/")],
-"note":"Forecast checked on the morning of 29 December. Official rolling forecast and warnings may have changed since this report."
+"sources":[("UKHSA: official cold-health alert updated 29 December","https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627"),("UKHSA: live weather-health alert dashboard","https://ukhsa-dashboard.data.gov.uk/weather-health-alerts"),("Met Office national outlook, issued 04:00 UTC on 29 December","https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001"),("Met Office live weather warnings","https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"),("Environment Agency: live flooding information for England","https://check-for-flooding.service.gov.uk/"),("National Rail: journey and service information","https://www.nationalrail.co.uk/")],
+"note":"Originally published 29 December; updated 30 December with the UKHSA cold-health alert. Forecast and alert status may change. Check the latest official information before travel."
 },
 {
 "slug":"paddington-heathrow-rail-disruption-new-year-2026",
@@ -70,6 +72,7 @@ def row_for(s,site):
     p=registered_photo(s["photo"])
     loc=cached_path(p["image_url"])
     if (site/loc).is_file():p["image_local"]=loc
+    if s.get("updated"):p["updated_at"]=s["updated"]
     return dict(title=s["title"],category=s["category"],region=s["region"],source="UK Live Brief",
         url=s["url"],article_path="stories/"+s["slug"]+".html",published_at=s["stamp"],
         abstract=s["abstract"],brief=s["abstract"],editorial_ready=True,kind="Original source-checked news",
@@ -83,7 +86,9 @@ def article(s,r):
         '<header class="article-header"><div class="article-meta"><span>'+e(s["region"].upper())+'</span><span>29 DECEMBER 2026</span></div><h1>'+e(r["title"])+'</h1><p class="article-deck">'+e(r["abstract"])+'</p><p class="article-byline">UK Live Brief editorial desk · 29 December 2026</p></header>'+img+
         '<div class="article-layout"><div class="article-body">'+''.join('<h2>'+e(h)+'</h2><p>'+e(p)+'</p>' for h,p in s["sections"])+
         '<section class="article-source-citation"><h2>Official sources and verification</h2><p>'+e(s["note"])+'</p><ul>'+''.join('<li><a href="'+e(url,quote=True)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></li>' for label,url in s["sources"])+'</ul></section><p>For corrections contact the <a href="../contact.html">newsroom</a>.</p></div></div></div>')
-    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":r["title"],"description":r["abstract"],"datePublished":r["published_at"],"dateModified":r["published_at"],"mainEntityOfPage":href,"author":{"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},"image":r["image_url"],"isBasedOn":[u for _,u in s["sources"]]}
+    schema={"@context":"https://schema.org","@type":"NewsArticle","headline":r["title"],"description":r["abstract"],"datePublished":r["published_at"],"dateModified":r.get("updated_at",r["published_at"]),"mainEntityOfPage":href,"author":{"@type":"Organization","name":"UK Live Brief"},"publisher":{"@type":"Organization","name":"UK Live Brief"},"image":r["image_url"],"isBasedOn":[u for _,u in s["sources"]]}
+    if s.get("updated"):
+        body=body.replace("UK Live Brief editorial desk · 29 December 2026","UK Live Brief editorial desk · Published 29 December 2026 · Updated 30 December 2026")
     return news.template(r["title"],r["abstract"],body,canonical=href,social_image=r["image_url"],article_schema=schema)
 def panel(rows,prefix,ident,title):
     e=escape
