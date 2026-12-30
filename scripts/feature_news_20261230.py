@@ -10,7 +10,7 @@ except ImportError:
 
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
-{
+  {
     "slug": "lisburn-woman-charged-police-craigavon-court-december-2026",
     "title": "Police charge woman following Lisburn incident; court appearance due",
     "abstract": "The PSNI confirmed that a 33-year-old woman faces charges and was scheduled to appear at Craigavon Magistrates’ Court on Wednesday 30 December.",
@@ -89,11 +89,11 @@ STORIES=json.loads(r'''[
   {
     "slug": "small-boat-activity-in-the-english-channel-bf8eae9816",
     "title": "France plans new Normandy police unit as Channel crossings remain under scrutiny",
-    "abstract": "A new French police unit is being established in Normandy, according to reports citing the Home Office. The latest verified seven-day UK figures in our previous update recorded no detected arrivals through 28 December.",
+    "abstract": "A French police unit is being established in Normandy, according to reports citing the Home Office. Updated official figures show no detected small-boat arrivals in the UK from 23 to 29 December.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-27T00:00:00Z",
-    "updated": "2026-12-30T11:23:43Z",
+    "updated": "2026-12-30T13:06:00Z",
     "url": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
     "photo": "Home_Office,_2_Marsham_Street.jpg",
     "caption": "Archive photograph of the Home Office building in London. It does not depict Channel crossing activity or French police operations.",
@@ -103,8 +103,8 @@ STORIES=json.loads(r'''[
         "A dedicated police unit is being established in Normandy with the aim of disrupting human-smuggling activity on the French coast, according to reports by the Press Association and The Guardian citing the Home Office. The new deployment forms part of wider cooperation between Britain and France. Details such as exact personnel numbers have not been confirmed in the reports, and the announcement does not itself establish the unit’s effectiveness."
       ],
       [
-        "Earlier seven-day update",
-        "The official daily statistics available on 29 December recorded zero detected UK arrivals by small boat between 22 and 28 December inclusive. The separate weekly summary updated on 29 December recorded zero UK arrivals and five people prevented from crossing for the week ending 20 December. These are different reporting periods."
+        "Latest seven-day figures",
+        "The Home Office and Border Security Command’s 30 December update records zero people arriving by small boat, zero arriving boats and zero boats involved in uncontrolled landings on each date from 23 to 29 December inclusive. The previous daily release covered 22 to 28 December; the new release adds 29 December, also with zero detected arrivals. The separate weekly summary released on 29 December recorded zero UK arrivals and five people prevented from crossing for the week ending 20 December. The two reports cover different periods."
       ],
       [
         "The longer-term picture",
@@ -129,13 +129,17 @@ STORIES=json.loads(r'''[
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats"
       ],
       [
+        "Home Office: daily figures, updated 30 December 2026",
+        "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/migrants-detected-crossing-the-english-channel-in-small-boats-last-7-days"
+      ],
+      [
         "Home Office: official weekly summary updated 29 December",
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions"
       ]
     ],
-    "note": "Originally published 27 December and updated 29 December. Updated again on 30 December to include the confirmed media reporting of the Normandy unit, retaining the statistical context and original article address. The Home Office announcement is attributed to media reports; figures are provisional."
+    "note": "Originally published 27 December and updated 29 December. Updated on 30 December with media reporting about the Normandy unit and the subsequent Home Office daily statistics issued at 1:06pm. The police unit announcement is attributed to media reports; the figures are provisional. Original article address retained."
   },
-{
+  {
     "slug": "strangford-suspected-arson-police-appeal-december-2026",
     "title": "Police appeal after suspected arson causes extensive damage in Strangford",
     "abstract": "Police say an unoccupied property in the Downpatrick Road area was extensively damaged by a fire on Wednesday morning. Officers are seeking witnesses and footage.",
