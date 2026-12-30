@@ -159,7 +159,8 @@ WEATHER_PATH='stories/uk-new-year-weather-snow-ice-rain-december-2026.html'
 COLD_URL='https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627'
 
 def redirect(site,path,target):
-    # Keep any previously indexed automated URL usable, but do not publish a second article.
+    # Keep any previously indexed automated URL usable via an explicit canonical link.
+    # Avoid timed navigations while responsive checks or assistive technology read the page.
     if path==target or not re.fullmatch(r'stories/[a-z0-9-]+\.html',path or ''):
         return
     if not (site/path).is_file():
@@ -168,7 +169,6 @@ def redirect(site,path,target):
     relative=escape(target.split('/')[-1],quote=True)
     body=f'<div class="article-shell container"><h1>Report updated</h1><p>Read the <a href="{relative}">updated UK Live Brief report</a>.</p></div>'
     page=morning.news.template("Report updated","This story has been consolidated into our updated report.",body,canonical=morning.news.BASE+target,indexable=False)
-    page=page.replace('</head>',f'<meta http-equiv="refresh" content="0; url={relative}"></head>',1)
     (site/path).write_text(page,encoding='utf-8')
 
 def publish(site=SITE):
