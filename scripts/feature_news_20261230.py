@@ -11,6 +11,122 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "england-bus-fares-disabled-pass-2027-transport-plan",
+    "title": "£2 bus fares from January and all-day disabled bus passes from April: DfT sets out 2027 plans",
+    "abstract": "The Department for Transport’s new equality plan confirms how previously announced measures are intended to reduce transport barriers in England, alongside a planned accessibility charter.",
+    "category": "UK News",
+    "region": "England",
+    "stamp": "2026-12-30T15:26:32Z",
+    "url": "https://www.gov.uk/government/publications/department-for-transport-equality-objectives-2026-to-2030",
+    "photo": "Redhill_bus_station_-_geograph.org.uk_-_1799270.jpg",
+    "caption": "Archive photograph of buses at Redhill bus station in Surrey, April 2010. It is not a photograph of the 2027 scheme or proof of a particular operator’s participation.",
+    "sections": [
+      [
+        "Two dates for passengers",
+        "The Department for Transport published its 2026–2030 equality objectives on 29 December. The plan reiterates that eligible single fares on participating bus services in England outside London are due to be capped at £2 between 1 January and 31 December 2027. From 1 April, the department says eligible disabled bus-pass holders will be able to use their concession at any time of day across England."
+      ],
+      [
+        "Why access matters",
+        "The report cites the 2024 National Travel Survey: disabled adults in England averaged 712 trips a year compared with 999 for non-disabled adults. The department says its 2025 rail research also found that disabled users more commonly experienced travel difficulties. It intends to publish an Accessible Travel Charter and work with operators and passenger groups to improve consistency and assistance."
+      ],
+      [
+        "What remains unchanged today",
+        "These measures were originally announced in July and August 2026; the new report sets out the delivery objectives and how progress will be assessed. The January and April start dates are distinct. The £2 scheme only covers eligible fares on participating services and does not include London. The all-day concession is for eligible disabled pass holders, not every older-person pass holder. Check current operator and council rules before travelling."
+      ],
+      [
+        "What the plan does not promise",
+        "The department says the fare and concession measures address cost and time restrictions, not every problem with service frequency, reliability or physical accessibility. The charter is a planned measure and is not a substitute for existing duties."
+      ]
+    ],
+    "sources": [
+      [
+        "Department for Transport: equality objectives, 29 December",
+        "https://www.gov.uk/government/publications/department-for-transport-equality-objectives-2026-to-2030/department-for-transport-equality-objectives-2026-to-2030"
+      ],
+      [
+        "Written statement to Parliament: £2 bus fares from January 2027",
+        "https://www.gov.uk/government/speeches/2-bus-fares-from-january-2027"
+      ],
+      [
+        "Government announcement: all-day free bus travel for eligible disabled pass holders",
+        "https://www.gov.uk/government/news/free-bus-travel-247-for-disabled-people-as-prime-minister-takes-further-action-to-ease-cost-of-living"
+      ]
+    ],
+    "note": "Original UK Live Brief report based on the Department for Transport’s 29 December publication and its linked primary announcements. The dates were previously announced; this is a report on the new delivery plan, not a newly enacted fare rule."
+  },
+  {
+    "slug": "coleraine-attempted-murder-investigation-december-2026",
+    "title": "Police appeal for witnesses in Coleraine attempted murder investigation",
+    "abstract": "The PSNI says a man was seriously injured in a shooting on 27 December. Detectives have appealed for information and are treating the incident as attempted murder.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-30T15:26:31Z",
+    "url": "https://www.psni.police.uk/latest-news/attempted-murder-investigation-launched-coleraine",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Illustrative archive photograph of a PSNI vehicle, unrelated to the Coleraine incident.",
+    "sections": [
+      [
+        "Police statement",
+        "The Police Service of Northern Ireland confirmed on 28 December that detectives are investigating a shooting in Coleraine on Sunday 27 December as attempted murder. Police said a man in his late forties was in hospital receiving treatment for injuries described at the time as serious but not life-threatening."
+      ],
+      [
+        "Witness appeal",
+        "The force is asking anyone with relevant information to get in touch using its official witness appeal form or by calling 101 and quoting reference 1173 of 27/12/26. People can also contact Crimestoppers anonymously on 0800 555 111."
+      ],
+      [
+        "Investigation continues",
+        "Police have not established the outcome of the investigation in the two statements linked below. The classification of the incident is the police’s assessment, not a finding of guilt. We are not identifying suspects or speculating about motivation. Check the latest official information before sharing an appeal."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: attempted murder investigation, 28 December",
+        "https://www.psni.police.uk/latest-news/attempted-murder-investigation-launched-coleraine"
+      ],
+      [
+        "PSNI: initial appeal, 27 December",
+        "https://www.psni.police.uk/latest-news/detectives-investigate-report-shooting-coleraine"
+      ],
+      [
+        "Official PSNI witness appeal form",
+        "https://reporting.psni.police.uk/appeals"
+      ]
+    ],
+    "note": "Primary source: PSNI official public media release received on 28 December 2026; matched against the published official appeal and initial statement. This single report covers both statements, not two separate incidents."
+  },
+  {
+    "slug": "scotland-swinney-year-end-family-support-bus-fares-2026",
+    "title": "Scotland’s First Minister sets out family support and sporting priorities for 2027",
+    "abstract": "John Swinney’s year-end statement points to cumulative family payments, a regional £2 bus fare cap and investment in sport. The figures are attributed to the Scottish Government.",
+    "category": "UK News",
+    "region": "Scotland",
+    "stamp": "2026-12-30T15:26:30Z",
+    "url": "https://www.gov.scot/news/first-minister-hails-remarkable-2026/",
+    "photo": "First_Minister_John_Swinney.jpg",
+    "caption": "First Minister John Swinney photographed on 19 May 2026; archive portrait, not a photograph of the December statement.",
+    "sections": [
+      [
+        "Year-end review",
+        "In a statement published on 27 December, First Minister John Swinney highlighted Scotland’s Commonwealth Games in Glasgow, the men’s national football team’s return to the World Cup and the government’s £20 million Summer of Sport programme for young people."
+      ],
+      [
+        "Support for households",
+        "Swinney said the Scottish Government’s five family payments had collectively delivered more than £2 billion since they were introduced. That is a cumulative figure across the schemes, not an announcement of £2 billion in additional payments for 2027. He also said more than seven million journeys had been made under the partially introduced £2 fare cap in the Highlands and Islands and Strathclyde. This is not a Scotland-wide fare cap."
+      ],
+      [
+        "Looking towards 2027",
+        "The First Minister identified family support, improved living standards and opportunities across Scotland as priorities for the coming year. His statement summarises the administration’s assessment of its own record; it does not announce new individual payment entitlements, a national extension of the bus cap or specific new funding for every household."
+      ]
+    ],
+    "sources": [
+      [
+        "Scottish Government: First Minister’s year-end statement, 27 December",
+        "https://www.gov.scot/news/first-minister-hails-remarkable-2026/"
+      ]
+    ],
+    "note": "Original report of the Scottish Government’s statement, received via its daily news email on 28 December. Claims about spending and journeys are attributed to the First Minister; they are not an independent audit."
+  },
+  {
     "slug": "lisburn-woman-charged-police-craigavon-court-december-2026",
     "title": "Police charge woman following Lisburn incident; court appearance due",
     "abstract": "The PSNI confirmed that a 33-year-old woman faces charges and was scheduled to appear at Craigavon Magistrates’ Court on Wednesday 30 December.",
@@ -408,6 +524,13 @@ def publish(site=SITE):
                 target='stories/lisburn-woman-charged-police-craigavon-court-december-2026.html'
             elif 'russ winstanley' in old_title and ('die' in old_title or 'death' in old_title or 'tribute' in old_title):
                 target='stories/russ-winstanley-northern-soul-dj-wigan-casino-dies-december-2026.html'
+        if old_date in ('2026-12-27','2026-12-28','2026-12-29','2026-12-30'):
+            if ('coleraine' in old_title and ('shooting' in old_title or 'attempted murder' in old_title)) or str(old.get('url','')).rstrip('/') in ('https://www.psni.police.uk/latest-news/detectives-investigate-report-shooting-coleraine','https://www.psni.police.uk/latest-news/attempted-murder-investigation-launched-coleraine'):
+                target='stories/coleraine-attempted-murder-investigation-december-2026.html'
+            elif 'department for transport equality objectives' in old_title:
+                target='stories/england-bus-fares-disabled-pass-2027-transport-plan.html'
+            elif 'first minister hails remarkable 2026' in old_title:
+                target='stories/scotland-swinney-year-end-family-support-bus-fares-2026.html'
         if target and path and path!=target:
             redirect(site,path,target)
             redundant.add(path)
