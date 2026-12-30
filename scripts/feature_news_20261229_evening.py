@@ -16,6 +16,46 @@ CPS='https://www.cps.gov.uk/prosecution-guidance/contempt-court'
 HMCTS='https://www.gov.uk/government/publications/guidance-to-staff-on-supporting-media-access-to-courts-and-tribunals/hmcts-media-guidance-accessible-version'
 STORIES=[
 {
+  "slug": "air-fryer-recipe-rankings-boulangere-potatoes-2026",
+  "title": "Potato side dish tops one air-fryer website’s UK recipe chart for 2026",
+  "abstract": "Boulangère potatoes led Airfryerkogebogen.dk’s provisional UK landing-page rankings with 5.41% of visits, ahead of a brookie and côte de bœuf. The figures measure website visits, not what households cooked.",
+  "category": "UK News",
+  "region": "UK consumer trends",
+  "stamp": "2026-12-30T07:20:00Z",
+  "url": "https://airfryerkogebogen.dk/airfryer-indekset/united-kingdom.html",
+  "photo": "Baked_sliced_potatoes.jpg",
+  "caption": "Illustrative photograph of oven-baked sliced potatoes from 2010. This is not the recipe website’s own dish or an air-fryer photograph.",
+  "sections": [
+    [
+      "A potato dish takes first place",
+      "A Danish recipe website has disclosed its provisional 2026 rankings for UK visitors. Its recipe for boulangère potatoes, a dish built around layers of potato and onion, came first: 5.41% of recorded UK sessions began on that page. The site’s press briefing, dated 21 December and emailed to UK Live Brief on 30 December, lists a brookie (a brownie-cookie bake) at 2.82% and côte de bœuf at 2.64%. The leading recipe was just 0.05 percentage points behind the two runners-up combined."
+    ],
+    [
+      "Autumn figures tell a similar story",
+      "During September to November the potato recipe accounted for 6.47% of visits, compared with 2.81% for côte de bœuf and 2.60% for the brookie. On the longer-period chart, moussaka was fourth at 1.82%, followed by salmon en croûte at 1.64%. Welsh tea bread, bara brith, shared seventh place with chocolate courgette cake at 1.32% each."
+    ],
+    [
+      "How the website measured interest",
+      "Airfryerkogebogen.dk says it used Microsoft Clarity to identify UK visits, including Northern Ireland, between 1 January and 13 December 2026 and excluded bot traffic. It ranked English-language recipe pages by their share of all recorded UK sessions on the site across all language versions, using the first page of each visit. The same person could return several times. The report is provisional because the measurement period ends before the last days of December."
+    ],
+    [
+      "What the ranking cannot prove",
+      "The figures are specific to this website and its audience, not an independent poll of the British public or a measure of national air-fryer ownership, supermarket purchases or meals actually prepared. The briefing does not give the total number of UK visits, so the report cannot establish the number of UK households behind the percentage. The website’s recipe catalogue and traffic sources may also influence the ranking."
+    ]
+  ],
+  "sources": [
+    [
+      "Airfryerkogebogen.dk: UK Air Fryer Index, full chart and methodology",
+      "https://airfryerkogebogen.dk/airfryer-indekset/united-kingdom.html"
+    ],
+    [
+      "Airfryerkogebogen.dk: English recipe website",
+      "https://www.airfryerkogebogen.dk/en/"
+    ]
+  ],
+  "note": "Original UK Live Brief reporting based on the self-reported Airfryerkogebogen.dk press briefing and its public UK Air Fryer Index. Figures credited to Airfryerkogebogen.dk, 1 January–13 December 2026 (autumn subset: 1 September–30 November). This is editorial coverage, not a paid promotion. The sender authorised free reuse of the figures and charts with attribution, period and link."
+},
+{
   "slug": "scotland-council-tax-debt-63-days-april-2027",
   "title": "Scotland plans 63-day breathing space for missed council tax payments",
   "abstract": "A Scottish Government proposal would extend the period before households lose instalment rights and face enforcement from 14 to 63 days, from 1 April 2027 if approved by MSPs.",
@@ -118,6 +158,8 @@ def publish(site=SITE):
     for s,r in zip(STORIES,rows):
         dest=site/r['article_path'];dest.parent.mkdir(parents=True,exist_ok=True)
         html=morning.article(s,r)
+        if s['stamp'].startswith('2026-12-30'):
+            html=html.replace('29 DECEMBER 2026</span>','30 DECEMBER 2026</span>').replace('editorial desk · 29 December 2026','editorial desk · 30 December 2026').replace('Official sources and verification','Sources and methodology')
         if s['category']=='Entertainment':
             html=html.replace('categories/uk-news.html','categories/entertainment.html').replace('Official sources and verification','Sources and verification')
         dest.write_text(html,encoding='utf-8')
@@ -129,8 +171,10 @@ def publish(site=SITE):
         if u not in xml:xml=xml.replace('</urlset>','<url><loc>'+escape(u)+'</loc></url>\n</urlset>',1)
     sm.write_text(xml,encoding='utf-8')
     for file,prefix,marker,ident,title,selected in [
-        ('index.html','','<section class="container newspaper-desks" id="news-desks"','evening-edition-29-dec','29 December evening news',rows),
-        ('categories/uk-news.html','../','<section class="container category-results"','evening-uk-29-dec','UK news · 29 December',[r for r in rows if r['category']=='UK News']),
+        ('index.html','','<section class="container newspaper-desks" id="news-desks"','consumer-30-dec','30 December consumer news',[r for r in rows if r['published_at'].startswith('2026-12-30')]),
+        ('index.html','','<section class="container newspaper-desks" id="news-desks"','evening-edition-29-dec','29 December evening news',[r for r in rows if r['published_at'].startswith('2026-12-29')]),
+        ('categories/uk-news.html','../','<section class="container category-results"','consumer-uk-30-dec','UK consumer news · 30 December',[r for r in rows if r['published_at'].startswith('2026-12-30')]),
+        ('categories/uk-news.html','../','<section class="container category-results"','evening-uk-29-dec','UK news · 29 December',[r for r in rows if r['category']=='UK News' and r['published_at'].startswith('2026-12-29')]),
         ('categories/entertainment.html','../','<section class="container category-results"','evening-film-29-dec','Film desk · 29 December',[r for r in rows if r['category']=='Entertainment'])]:
         p=site/file
         if not p.exists():continue
@@ -138,5 +182,5 @@ def publish(site=SITE):
         if marker in h and 'id="'+ident+'"' not in h:
             panel=morning.panel(selected,prefix,ident,title).replace('object-fit:cover;','object-fit:contain;background:#10161f;')
             p.write_text(h.replace(marker,panel+'\n'+marker,1),encoding='utf-8')
-    print('Published four source-checked evening reports.')
+    print('Published source-checked 29 December evening and 30 December consumer reports.')
 if __name__=='__main__':publish()
