@@ -193,7 +193,7 @@ def publish(site=SITE):
         dest=site/r['article_path'];dest.parent.mkdir(parents=True,exist_ok=True)
         h=morning.article(s,r).replace('29 DECEMBER 2026</span>','30 DECEMBER 2026</span>').replace('editorial desk · 29 December 2026','editorial desk · 30 December 2026')
         if s['category'] in ('Entertainment','Business'):
-            h=h.replace('categories/uk-news.html','categories/'+s['category'].lower()+'.html').replace('Official sources and verification','Sources and verification')
+            h=h.replace('› <a href="../categories/uk-news.html">', '› <a href="../categories/'+s['category'].lower()+'.html">', 1).replace('Official sources and verification','Sources and verification')
         dest.write_text(h,encoding='utf-8')
     data['items']=sorted(rows,key=lambda r:r['published_at'],reverse=True)+[r for r in data.get('items',[]) if r.get('article_path') not in paths and str(r.get('url','')).rstrip('/') not in targets]
     feed.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
