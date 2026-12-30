@@ -166,7 +166,10 @@ def redirect(site,path,target):
         return
     canonical=escape(morning.news.BASE+target,quote=True)
     relative=escape(target.split('/')[-1],quote=True)
-    (site/path).write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{canonical}"><meta http-equiv="refresh" content="0; url={relative}"><title>Report updated</title><p>Read the <a href="{relative}">updated UK Live Brief report</a>.</p></html>',encoding='utf-8')
+    body=f'<div class="article-shell container"><h1>Report updated</h1><p>Read the <a href="{relative}">updated UK Live Brief report</a>.</p></div>'
+    page=morning.news.template("Report updated","This story has been consolidated into our updated report.",body,canonical=morning.news.BASE+target,indexable=False)
+    page=page.replace('</head>',f'<meta http-equiv="refresh" content="0; url={relative}"></head>',1)
+    (site/path).write_text(page,encoding='utf-8')
 
 def publish(site=SITE):
     feed=site/'data/news.json'; data=json.loads(feed.read_text(encoding='utf-8'))
