@@ -11,6 +11,174 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "portadown-fatal-collision-renewed-witness-appeal-december-2026",
+    "title": "Police issue renewed witness appeal after John Conn dies in Portadown collision",
+    "abstract": "The PSNI is seeking information from motorists who travelled along Gilford Road on 9 December, following the death of a 77-year-old pedestrian.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-30T21:14:16Z",
+    "url": "https://www.psni.police.uk/latest-news/renewed-appeal-information-fatal-portadown-collision",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive PSNI vehicle photograph. It does not show the collision, the vehicle involved or the victim.",
+    "sections": [
+      [
+        "New appeal received by the newsroom",
+        "The Police Service of Northern Ireland contacted UK Live Brief on 30 December with a renewed appeal for witnesses to the collision on Gilford Road in Portadown on 9 December. Police identified the pedestrian who died as John Conn, aged 77, from the local area. The collision investigation remains ongoing."
+      ],
+      [
+        "Who police want to hear from",
+        "Investigators are asking road users who were near the Long Lane junction between 5.25pm and 5.35pm on 9 December to come forward. They are especially interested in occupants of two cars believed to have been travelling towards Portadown behind a bus: one dark-coloured and the other a light-coloured saloon. People with relevant dashcam recordings may also be able to assist."
+      ],
+      [
+        "How to contact investigators",
+        "Call the PSNI on 101 and quote reference 1036 09/12/26, or use the police witness appeal portal linked below. Witnesses should provide information directly to police rather than posting footage or speculation publicly."
+      ],
+      [
+        "What remains under investigation",
+        "The appeal does not establish who was responsible for the collision. Police have not announced an outcome to the investigation in this release. This is a further appeal regarding the December 9 incident, not a second collision."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: renewed public appeal, 30 December",
+        "https://www.psni.police.uk/latest-news/renewed-appeal-information-fatal-portadown-collision"
+      ],
+      [
+        "PSNI: original appeal, 10 December",
+        "https://www.psni.police.uk/latest-news/appeal-information-following-fatal-portadown-collision"
+      ],
+      [
+        "PSNI: witness appeal portal",
+        "https://reporting.psni.police.uk/appeals"
+      ]
+    ],
+    "note": "Original UK Live Brief report from the public PSNI media release received directly on 30 December and cross-checked with the police website. No finding of fault is reported."
+  },
+  {
+    "slug": "north-east-national-forest-7-5-million-december-2026",
+    "title": "North East chosen for new national forest with up to £7.5 million in funding",
+    "abstract": "Newcastle City Council will lead plans for a new forest landscape potentially covering up to 600 square miles, with an official launch planned for May 2027.",
+    "category": "UK News",
+    "region": "North East England",
+    "stamp": "2026-12-30T21:14:15Z",
+    "url": "https://www.gov.uk/government/news/government-confirms-75m-for-new-national-forest-in-north-east",
+    "photo": "Path_in_Jesmond_Dene_-_geograph.org.uk_-_4483699.jpg",
+    "caption": "An existing woodland path in Jesmond Dene, Newcastle upon Tyne, photographed in May 2015. This is an archive illustration, not a photograph or boundary of the proposed forest.",
+    "sections": [
+      [
+        "Funding and scale",
+        "Defra announced on 30 December that the North East will host England’s third new national forest programme, backed by a government commitment of up to £7.5 million. Its proposed landscape spans as much as 600 square miles, including communities around Durham, Newcastle, Gateshead and Sunderland. The figure is a projected geographical area, not 600 square miles of newly planted woodland."
+      ],
+      [
+        "Who will deliver the project",
+        "Newcastle City Council was selected to lead the work alongside regional forest partnerships, local councils, the North East Mayoral Strategic Authority and national bodies. Government and local partners intend to develop the scheme together, expanding and linking existing woodlands as well as creating new planting."
+      ],
+      [
+        "Why the North East",
+        "Defra says seven in ten of the 1.8 million residents in the area live in neighbourhoods with tree canopy cover below the average. The stated aims include improving access to nature, strengthening habitats and improving environmental resilience. The benefits will depend on delivery and long-term management."
+      ],
+      [
+        "When work is expected",
+        "The official launch is scheduled for May 2027, with the first tree planned for planting in November 2027. Work on detailed design and delivery precedes that milestone. This is a funding announcement and a plan, not the opening of a completed forest or confirmation of access to individual parcels of land."
+      ]
+    ],
+    "sources": [
+      [
+        "Defra: national forest announcement, 30 December",
+        "https://www.gov.uk/government/news/government-confirms-75m-for-new-national-forest-in-north-east"
+      ],
+      [
+        "Newcastle City Council: regional delivery announcement",
+        "https://new.newcastle.gov.uk/news/2026/north-east-receives-ps75-million-third-national-forest"
+      ]
+    ],
+    "note": "Original UK Live Brief report based on the 30 December government and council announcements. Proposed scale, funding ceiling and planned milestones are attributed to those sources."
+  },
+  {
+    "slug": "london-new-years-eve-fireworks-sold-out-ticket-warning-2026",
+    "title": "London New Year’s Eve fireworks sold out: police warn against fraudulent tickets",
+    "abstract": "The Met and City Hall say ticketless visitors cannot enter the official viewing areas. Visitors are urged to plan their celebrations and journeys home.",
+    "category": "UK News",
+    "region": "London",
+    "stamp": "2026-12-30T21:14:14Z",
+    "url": "https://news.met.police.uk/news/policing-across-london-on-new-years-eve-516565",
+    "photo": "London_Eye_-_New_Year_2020_Fireworks.jpg",
+    "caption": "London Eye fireworks from the 2019–2020 New Year celebrations. Archive photograph; the 2026–2027 event has not yet taken place.",
+    "sections": [
+      [
+        "What has sold out",
+        "The Metropolitan Police confirmed on 30 December that the main London New Year’s Eve fireworks event organised by the Greater London Authority is sold out. City Hall says entry to the ticketed viewing areas requires a valid ticket. A limited number may become available through the official resale platform; this is not a guarantee of availability."
+      ],
+      [
+        "Avoid unofficial ticket offers",
+        "The Met says fraudulent tickets have been sold through unofficial sites in previous years. Anyone seeking resale tickets should follow the event organiser’s official links and check the conditions before paying. Those without tickets can choose another celebration."
+      ],
+      [
+        "Plan before travelling",
+        "City Hall lists the event as taking place from 8pm on 31 December to 12.30am on 1 January. Police expect central London to be busy and encourage visitors to arrange their return journeys beforehand. Check current TfL information, last trains and any station or route changes before leaving."
+      ],
+      [
+        "Celebrate safely",
+        "Follow the event organiser’s directions, allow additional time in crowded areas and let others know your travel plans. Contact emergency services on 999 if there is an immediate danger. This report does not imply that non-ticketed celebrations elsewhere in London are closed."
+      ]
+    ],
+    "sources": [
+      [
+        "Metropolitan Police: New Year’s Eve announcement, 30 December",
+        "https://news.met.police.uk/news/policing-across-london-on-new-years-eve-516565"
+      ],
+      [
+        "City Hall: official event and ticket information",
+        "https://www.london.gov.uk/events/londons-new-years-eve-2026?source=vanityurl"
+      ],
+      [
+        "TfL: check current travel status",
+        "https://tfl.gov.uk/status-updates/"
+      ]
+    ],
+    "note": "Original UK Live Brief report based on the Metropolitan Police release and the event organiser’s official ticket page. Resale availability and travel services can change."
+  },
+  {
+    "slug": "keighley-county-lines-drug-offences-50-sentenced-december-2026",
+    "title": "50 people sentenced after three-year Keighley drug investigation, police say",
+    "abstract": "West Yorkshire Police says courts handed down a combined 173 years of sentences after an investigation into organised drug supply across Keighley and Skipton.",
+    "category": "UK News",
+    "region": "West Yorkshire",
+    "stamp": "2026-12-30T21:14:13Z",
+    "url": "https://www.westyorkshire.police.uk/news-appeals/three-year-drug-operation-keighley-sees-50-people-sentenced",
+    "photo": "Keighley_Town_Centre_-_geograph.org.uk_-_2913803.jpg",
+    "caption": "Keighley town centre photographed in April 2012. Archive location photograph, not evidence of offending or an image of defendants.",
+    "sections": [
+      [
+        "Police report sentencing outcomes",
+        "West Yorkshire Police published an update on 30 December on an investigation into organised drug supply that began in 2023. The force reports that 50 people have been sentenced over the last two years, with combined sentences totalling 173 years, of which it says more than 150 years were prison terms. These are aggregate figures, not the sentence of any individual."
+      ],
+      [
+        "Scale of the investigation",
+        "Police say they disrupted 33 county lines networks between Keighley and Skipton. Officers also seized £102,000 in cash as part of the investigation. The force reports that some proceeds-of-crime proceedings are still being pursued. That figure is a reported seizure, not necessarily a final confiscation order."
+      ],
+      [
+        "What residents can do",
+        "West Yorkshire Police says its neighbourhood and organised-crime teams continue investigations into suspected drug supply. Residents can report relevant concerns through its official reporting website. UK Live Brief has not named individuals who were arrested but whose cases have not been confirmed as concluded."
+      ],
+      [
+        "Understanding the figures",
+        "The force has described outcomes across a three-year operation. The 173 years are summed court sentences, not the period over which the operation took place or an estimate of the length of time each individual will spend in custody."
+      ]
+    ],
+    "sources": [
+      [
+        "West Yorkshire Police: investigation and sentencing update, 30 December",
+        "https://www.westyorkshire.police.uk/news-appeals/three-year-drug-operation-keighley-sees-50-people-sentenced"
+      ],
+      [
+        "West Yorkshire Police: reporting page",
+        "https://www.westyorkshire.police.uk/report-it"
+      ]
+    ],
+    "note": "Original report from the official police announcement. Sentencing figures and investigation outcomes are attributed to West Yorkshire Police. No inference of guilt is made regarding anyone without a confirmed conviction."
+  },
+  {
     "slug": "england-bus-fares-disabled-pass-2027-transport-plan",
     "title": "£2 bus fares from January and all-day disabled bus passes from April: DfT sets out 2027 plans",
     "abstract": "The Department for Transport’s new equality plan confirms how previously announced measures are intended to reduce transport barriers in England, alongside a planned accessibility charter.",
@@ -531,6 +699,14 @@ def publish(site=SITE):
                 target='stories/england-bus-fares-disabled-pass-2027-transport-plan.html'
             elif 'first minister hails remarkable 2026' in old_title:
                 target='stories/scotland-swinney-year-end-family-support-bus-fares-2026.html'
+        if ('portadown' in old_title and 'collision' in old_title and ('fatal' in old_title or 'john conn' in old_title) and old_date in ('2026-12-09','2026-12-10','2026-12-30')) or str(old.get('url','')).rstrip('/')=='https://www.psni.police.uk/latest-news/appeal-information-following-fatal-portadown-collision':
+            target='stories/portadown-fatal-collision-renewed-witness-appeal-december-2026.html'
+        elif old_date=='2026-12-30' and 'national forest' in old_title and 'north east' in old_title:
+            target='stories/north-east-national-forest-7-5-million-december-2026.html'
+        elif old_date=='2026-12-30' and 'new year' in old_title and ('fireworks' in old_title or 'policing across london' in old_title) and 'london' in old_title:
+            target='stories/london-new-years-eve-fireworks-sold-out-ticket-warning-2026.html'
+        elif old_date=='2026-12-30' and 'keighley' in old_title and 'sentenced' in old_title:
+            target='stories/keighley-county-lines-drug-offences-50-sentenced-december-2026.html'
         if target and path and path!=target:
             redirect(site,path,target)
             redundant.add(path)
