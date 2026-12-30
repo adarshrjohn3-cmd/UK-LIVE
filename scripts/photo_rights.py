@@ -20,7 +20,12 @@ DEC29_FILM_PHOTOS.update({'Dulwich_Village_-_geograph.org.uk_-_1182802.jpg', 'Ti
 DEC29_FILM_PHOTOS.add("Edinburgh_,_Scottish_Parliament_Building_-_geograph.org.uk_-_4960135.jpg")
 DEC30_PHOTOS = {'Grand_Arcade,_Wigan_-_geograph.org.uk_-_1414203.jpg', 'Cambridge-TL-cab-2.jpg', 'Baked_sliced_potatoes.jpg', 'Poundstretcher_-_geograph.org.uk_-_3813628.jpg', 'Dileep_2016.jpg', 'Leyhill_prison_-_geograph.org.uk_-_343694.jpg'}
 DEC30_PHOTOS.update({'Redhill_bus_station_-_geograph.org.uk_-_1799270.jpg', 'First_Minister_John_Swinney.jpg'})
+DEC30_PHOTOS.update(["Path_in_Jesmond_Dene_-_geograph.org.uk_-_4483699.jpg","London_Eye_-_New_Year_2020_Fireworks.jpg","Keighley_Town_Centre_-_geograph.org.uk_-_2913803.jpg"])
 REGISTER = {
+    # Original Commons file pages and licences reviewed 30 December 2026.
+    "Path_in_Jesmond_Dene_-_geograph.org.uk_-_4483699.jpg": ("Paul Gillett / Geograph", "CC BY-SA 2.0"),
+    "London_Eye_-_New_Year_2020_Fireworks.jpg": ("sergejf / Wikimedia Commons", "CC BY 2.0"),
+    "Keighley_Town_Centre_-_geograph.org.uk_-_2913803.jpg": ("Mary and Angus Hogg / Geograph", "CC BY-SA 2.0"),
     # Original file pages reviewed 30 December 2026: CC BY-SA 2.0 and CC BY 4.0.
     'Redhill_bus_station_-_geograph.org.uk_-_1799270.jpg': ('Dr Neil Clifton / Geograph', 'CC BY-SA 2.0'),
     'First_Minister_John_Swinney.jpg': ('Scottish Government', 'CC BY 4.0'),
