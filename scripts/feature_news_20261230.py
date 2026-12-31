@@ -1,4 +1,5 @@
 """30 December desk: original source-checked news; consolidate duplicate official listings."""
+import base64
 import json
 import re
 from html import escape
@@ -10,6 +11,135 @@ except ImportError:
 
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
+{
+  "slug": "martin-kelly-belfast-renewed-missing-person-appeal-december-2026",
+  "title": "Nearly 21 years missing: police renew appeal for Martin Kelly",
+  "abstract": "The Police Service of Northern Ireland has appealed again for information about Martin Kelly, who disappeared from Belfast on New Year’s Day 2006.",
+  "category": "UK News",
+  "region": "Northern Ireland",
+  "stamp": "2026-12-31T06:50:02Z",
+  "url": "https://www.psni.police.uk/latest-news/renewed-appeal-missing-martin-kelly",
+  "photo": "PSNI_Skoda_Octavia.jpg",
+  "caption": "Archive photograph of a PSNI vehicle. The police-supplied photograph of Martin Kelly appears below.",
+  "sections": [
+    [
+      "What is known",
+      "Martin went to Pat’s Bar in Garmoyle Street, Belfast, with friends on 1 January 2006. Police say he stayed after the others left and was last seen leaving at around 7.10pm. His disappearance remains unresolved nearly 21 years later."
+    ],
+    [
+      "Police description",
+      "Police described Martin at the time of his disappearance as slim, around six feet one inch tall, with short dark hair. He was wearing blue jeans and a black Guinness T-shirt."
+    ],
+    [
+      "Investigation and renewed appeal",
+      "Detectives have conducted extensive enquiries, including land and water searches, interviews and examination of CCTV. The PSNI says it will continue investigating any fresh leads. Police have not announced what happened to Martin."
+    ],
+    [
+      "How the public can help",
+      "Anyone with relevant information should contact police on 101. Information can also be passed to Crimestoppers on 0800 555 111 or Missing People on 116 000. Please share information with the appropriate organisation rather than speculating publicly."
+    ]
+  ],
+  "sources": [
+    [
+      "PSNI: renewed public appeal, 31 December 2026",
+      "https://www.psni.police.uk/latest-news/renewed-appeal-missing-martin-kelly"
+    ],
+    [
+      "PSNI: previous appeal, 1 January 2026",
+      "https://www.psni.police.uk/latest-news/appeal-information-20th-anniversary-martin-kellys-disappearance"
+    ]
+  ],
+  "note": "Original reporting based on the official PSNI press release supplied directly to the newsroom and the public appeal. The release embargo expired at 00:01 GMT on 31 December. The accompanying photograph was provided by the PSNI for the appeal; it is an archival image of Martin Kelly."
+},
+{
+  "slug": "psni-four-officers-new-year-honours-2027",
+  "title": "Four Northern Ireland police officers recognised in New Year Honours 2027",
+  "abstract": "Sergeant Shane Tohill has received an MBE, with King's Police Medals awarded to Emma Neill, Damien Walsh and Gavin Harvey.",
+  "category": "UK News",
+  "region": "Northern Ireland",
+  "stamp": "2026-12-31T06:50:01Z",
+  "url": "https://www.psni.police.uk/latest-news/four-new-year-honours-awarded-officers-police-service-northern-ireland",
+  "photo": "PSNI_Skoda_Octavia.jpg",
+  "caption": "Archive PSNI vehicle photograph; it does not depict the recipients.",
+  "sections": [
+    [
+      "Four awards",
+      "The Police Service of Northern Ireland announced the four awards on 30 December as part of the 2027 New Year Honours list. The recipients have been recognised for service to policing and public safety."
+    ],
+    [
+      "MBE for Sergeant Shane Tohill",
+      "Tohill has served for more than 20 years. The police service highlighted his work supporting colleagues and his involvement with Special Olympics Ireland and the Law Enforcement Torch Run."
+    ],
+    [
+      "Three King's Police Medals",
+      "Detective Chief Superintendent Emma Neill was recognised for leadership in tackling organised crime. Sergeant Damien Walsh has worked to build community relationships in Derry/Londonderry, including initiatives addressing violence against women and girls. Detective Constable Gavin Harvey has served for over three decades, including work supporting victims of domestic abuse."
+    ],
+    [
+      "National honours list",
+      "Chief Constable Jon Boutcher congratulated the recipients and their families. The awards form part of the wider New Year Honours announced on 30 December; the full Home Office list is linked below."
+    ]
+  ],
+  "sources": [
+    [
+      "PSNI: official announcement, 30 December",
+      "https://www.psni.police.uk/latest-news/four-new-year-honours-awarded-officers-police-service-northern-ireland"
+    ],
+    [
+      "Home Office: New Year Honours list 2027",
+      "https://www.gov.uk/government/publications/new-year-honours-list-2027-home-office"
+    ]
+  ],
+  "note": "Original report from the directly received PSNI media release, verified against the police service's public announcement and the Home Office honours list. This is a distinct Northern Ireland report, not a duplicate of the national list."
+},
+{
+  "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
+  "title": "New Year weather warnings: snow, ice and strong winds could disrupt UK journeys",
+  "abstract": "The Met Office has issued further yellow warnings covering snow and ice in northern Britain on New Year’s Eve and possible snow across parts of Wales and England on New Year’s Day. A cold-health alert is also in force across England.",
+  "category": "UK News",
+  "region": "United Kingdom",
+  "stamp": "2026-12-29T07:15:00Z",
+  "updated": "2026-12-31T06:50:00Z",
+  "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
+  "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
+  "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
+  "sections": [
+    [
+      "31 December update",
+      "In a forecast update issued at 12.19pm on 30 December, the Met Office warned of an unsettled start to 2027. Snow and ice warnings cover parts of Scotland and northern England until noon on New Year’s Eve. Some lower-level areas could see a few centimetres of snow; hill conditions may be more hazardous."
+    ],
+    [
+      "New Year’s Day",
+      "Another yellow warning for potential snow covers parts of Wales and central and southern England from 3am to 3pm on Friday 1 January. Rain or sleet is more likely in some areas, and accumulation will depend on elevation and how the weather system develops. The Met Office also forecasts possible gusts of 60–70 mph on exposed parts of Cornwall and the Isles of Scilly."
+    ],
+    [
+      "Cold-health alert in England",
+      "UKHSA issued a yellow cold-health alert for all English regions effective from 8pm on 30 December. The alert particularly concerns people who may be more vulnerable in cold conditions. Check the live dashboard for the current alert status and expiry."
+    ],
+    [
+      "Check before travelling",
+      "These warnings indicate possible disruption, not guaranteed snowfall or cancellations. Check the local forecast and the live warning map before departing, alongside updates from your transport provider. Conditions and warning boundaries may change."
+    ]
+  ],
+  "sources": [
+    [
+      "Met Office: additional warnings issued 30 December",
+      "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/further-warnings-issued-as-cold-weather-brings-in-the-new-year"
+    ],
+    [
+      "Met Office live warnings",
+      "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
+    ],
+    [
+      "UKHSA: cold-health alert",
+      "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627"
+    ],
+    [
+      "UKHSA: current weather-health alerts",
+      "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts"
+    ]
+  ],
+  "note": "Updated 31 December 2026, based on the Met Office forecast issued 30 December and UKHSA guidance. This replaces our earlier dated outlook; check live warnings for the latest conditions."
+},
   {
     "slug": "portadown-fatal-collision-renewed-witness-appeal-december-2026",
     "title": "Police issue renewed witness appeal after John Conn dies in Portadown collision",
@@ -644,6 +774,7 @@ STORIES=json.loads(r'''[
     "note": "Original, attributed reporting from the official announcement. The number is 97 places, not 100 completed places; quoted policy objectives are distinguished from verified delivery."
   }
 ]''')
+MARTIN_PHOTO_B64 = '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'
 WEATHER_PATH='stories/uk-new-year-weather-snow-ice-rain-december-2026.html'
 COLD_URL='https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627'
 
@@ -669,6 +800,9 @@ def publish(site=SITE):
             if item['slug']=='small-boat-activity-in-the-english-channel-bf8eae9816':
                 item['stamp']=existing_channel['published_at']
     rows=[morning.row_for(s,site) for s in STORIES]
+    martin_photo=site/'assets/news-photos/martin-kelly-psni-appeal.jpg'
+    martin_photo.parent.mkdir(parents=True,exist_ok=True)
+    martin_photo.write_bytes(base64.b64decode(MARTIN_PHOTO_B64,validate=True))
     if site==SITE:
         try: from .feature_news_20261226 import cache_edition_photos
         except ImportError: from feature_news_20261226 import cache_edition_photos
@@ -717,6 +851,13 @@ def publish(site=SITE):
             h=h.replace('› <a href="../categories/uk-news.html">', '› <a href="../categories/'+s['category'].lower()+'.html">', 1).replace('Official sources and verification','Sources and verification')
         if r['article_path']==channel_path:
             h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Originally published 27 December 2026 · Updated 30 December 2026')
+        if s['stamp'].startswith('2026-12-31'):
+            h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('editorial desk · 30 December 2026','editorial desk · 31 December 2026')
+        if r['article_path']==WEATHER_PATH:
+            h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 29 December 2026 · Updated 31 December 2026')
+        if s['slug']=='martin-kelly-belfast-renewed-missing-person-appeal-december-2026':
+            photo_html='<figure class="article-photo"><img src="../assets/news-photos/martin-kelly-psni-appeal.jpg" alt="Martin Kelly in an archive photograph supplied by PSNI" style="max-width:450px;width:100%;height:auto;display:block;margin:auto"><figcaption>Martin Kelly. Photograph supplied by the PSNI for the renewed 31 December appeal; resized.</figcaption></figure>'
+            h=h.replace('<div class="article-layout">',photo_html+'<div class="article-layout">',1)
         dest.write_text(h,encoding='utf-8')
     data['items']=sorted(rows,key=lambda r:r['published_at'],reverse=True)+[r for r in data.get('items',[]) if r.get('article_path') not in paths and r.get('article_path') not in redundant and str(r.get('url','')).rstrip('/') not in targets]
     feed.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -728,15 +869,22 @@ def publish(site=SITE):
         u=morning.news.BASE+r['article_path']
         if u not in xml:xml=xml.replace('</urlset>','<url><loc>'+escape(u)+'</loc></url>\n</urlset>',1)
     sm.write_text(xml,encoding='utf-8')
+    latest=[r for r in rows if r['published_at'].startswith('2026-12-31') or r['article_path']==WEATHER_PATH]
+    previous=[r for r in rows if r not in latest]
     panels=[
-        ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-30-dec','30 December news desk',rows),
+        ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-31-dec','31 December news desk',latest),
+        ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-30-dec"','uk-news-31-dec','UK news · 31 December',latest),
+        ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-31-dec','31 December news desk',latest),
+        ('categories/uk-news.html','../','<section class="container category-results"','uk-news-31-dec','UK news · 31 December',latest),
+        ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-30-dec','30 December news desk',previous),
         ('categories/business.html','../','<section class="container category-results"','business-30-dec','Business · 30 December',[r for r in rows if r['category']=='Business']),
         ('categories/entertainment.html','../','<section class="container category-results"','entertainment-30-dec','Entertainment · 30 December',[r for r in rows if r['category']=='Entertainment']),
-        ('categories/uk-news.html','../','<section class="container category-results"','uk-news-30-dec','UK news · 30 December',[r for r in rows if r['category']=='UK News'])]
+        ('categories/uk-news.html','../','<section class="container category-results"','uk-news-30-dec','UK news · 30 December',[r for r in previous if r['category']=='UK News'])]
     for filename,prefix,marker,ident,title,selected in panels:
         p=site/filename
         if not p.exists():continue
         h=p.read_text(encoding='utf-8')
+        h=h.replace('Cold-health alert across England from 8pm as New Year weather turns colder', "New Year weather warnings: snow, ice and strong winds could disrupt UK journeys")
         if redundant:
             h=re.sub(r'<article class="category-row[^"]*">.*?</article>',lambda m:'' if any(prefix+path in m.group(0) for path in redundant) else m.group(0),h,flags=re.S)
         if marker in h and 'id="'+ident+'"' not in h:
