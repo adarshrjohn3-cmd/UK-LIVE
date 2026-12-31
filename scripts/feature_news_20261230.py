@@ -824,8 +824,8 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "uk-house-prices-fall-nationwide-december-2026",
-    "title": "UK house prices record first annual fall since January 2024",
-    "abstract": "Nationwide’s December index records prices 0.1% below a year earlier and down 0.4% from November on a seasonally adjusted basis.",
+    "title": "UK house prices fall to £270,693 as flats hit hardest",
+    "abstract": "Nationwide reports a 0.1% annual decline in December. Flats lost 1.2% over the year, while terraced homes gained 0.7%.",
     "category": "Business",
     "region": "United Kingdom",
     "stamp": "2026-12-30T07:21:00Z",
@@ -838,8 +838,16 @@ STORIES=json.loads(r'''[
         "Nationwide published its monthly house price report on 30 December. Its representative house price was £270,693 for December, against £273,104 in November, before seasonal adjustment. The index’s adjusted monthly change was minus 0.4%; its annual change was minus 0.1%. The annual measure is the weakest since January 2024."
       ],
       [
-        "Different markets, different results",
-        "The national figure conceals substantial regional differences. Nationwide’s fourth-quarter comparison recorded the North region up 5.4% against the same period of 2025 and the East Midlands down 2.3%. The lender also reported that terraced homes were up 0.7% over the year while flats were down 1.2%."
+        "Flats lag behind terraced homes",
+        "Flats recorded the weakest annual performance of the property types tracked by Nationwide, losing 1.2% in value, while terraced houses gained 0.7%. A representative flat now costs about 83% as much as a representative terraced home, the lowest relative level in the lender’s data going back to the early 1990s. The two types cost broadly the same in late 2015. Nationwide suggests that regional trends, changing buyer preferences and concerns about service charges and upkeep may help explain the gap."
+      ],
+      [
+        "Regional differences",
+        "Nationwide’s fourth-quarter figures compared with the same quarter a year earlier show annual growth of 5.4% in its North region, while East Midlands prices declined by 2.3%. These regional figures cover the quarter, rather than December alone."
+      ],
+      [
+        "Mortgage activity weakens",
+        "The lender links the slowdown to higher energy costs and renewed inflation concerns, which have put upward pressure on the interest rates underlying fixed-rate mortgages. Monthly mortgage approvals fell from approximately 65,000 in April to 54,500 in October, putting October activity about 16% below the equivalent month in 2025."
       ],
       [
         "What this means for buyers and sellers",
@@ -860,7 +868,8 @@ STORIES=json.loads(r'''[
         "https://www.reuters.com/world/uk/uk-house-prices-fell-annual-terms-during-december-nationwide-says-2026-12-30/"
       ]
     ],
-    "note": "Original source-linked reporting from Nationwide's 30 December release. The lender's measures and forecasts are attributed; this article is not personalised financial guidance."
+    "note": "Original source-linked reporting from Nationwide's 30 December release. The lender's measures and forecasts are attributed; this article is not personalised financial guidance.",
+    "updated": "2026-12-31T10:43:13Z"
   },
   {
     "slug": "girish-ad-dileep-film-rumour-denial-december-2026",
@@ -1010,7 +1019,7 @@ def publish(site=SITE):
             h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Originally published 27 December 2026 · Updated 30 December 2026')
         if s['stamp'].startswith('2026-12-31'):
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('editorial desk · 30 December 2026','editorial desk · 31 December 2026')
-        if s['slug']=='london-new-years-eve-fireworks-sold-out-ticket-warning-2026':
+        if s['slug'] in ('london-new-years-eve-fireworks-sold-out-ticket-warning-2026','uk-house-prices-fall-nationwide-december-2026'):
             h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Published 30 December 2026 · Updated 31 December 2026')
         if r['article_path']==WEATHER_PATH:
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 29 December 2026 · Updated 31 December 2026')
