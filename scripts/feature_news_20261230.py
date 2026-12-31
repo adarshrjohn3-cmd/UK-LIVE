@@ -12,6 +12,102 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "world-welcomes-2027-edinburgh-hogmanay-uk-countdown-december-2026",
+    "title": "World welcomes 2027 as Edinburgh Hogmanay gets under way and UK counts down",
+    "abstract": "Celebrations are already taking place across Asia and Oceania, while Edinburgh’s street party is under way ahead of the UK's midnight countdown.",
+    "category": "UK News",
+    "region": "UK and world",
+    "stamp": "2026-12-31T22:35:00Z",
+    "url": "https://news.sky.com/story/new-years-eve-latest-first-country-to-enter-2027-at-10am-as-thousands-queue-for-record-breaking-fireworks-13610194?postid=13132529",
+    "photo": "Preemptive_Strike_-_geograph.org.uk_-_1642711.jpg",
+    "caption": "Fireworks over Edinburgh Castle on New Year’s Eve in 2009. Archive image, not a photograph from tonight.",
+    "sections": [
+      [
+        "New Year arrives across the world",
+        "As Britain approaches midnight, communities in New Zealand, Australia, Japan, India and other countries have already begun 2027. Sky News also reported celebrations in Dubai and confirmed Moscow had reached the new year. The staggered arrival reflects differences in local time zones."
+      ],
+      [
+        "Edinburgh's celebrations are under way",
+        "Sky News reported from Edinburgh at 9.14pm that the city’s Hogmanay festivities were in progress, with visitors from overseas joining the celebrations. The organisers prepared a city-centre street party for about 45,000 people, with music, traditional Scottish entertainment and a midnight countdown. That number is the event's anticipated capacity or audience, not a confirmed attendance tally."
+      ],
+      [
+        "What is planned for midnight",
+        "The official programme includes live DJ sets, traditional Scottish bands and a performance in Princes Street Gardens by Underworld, with fireworks and projections planned to accompany the midnight celebration. London’s ticketed display is also scheduled for midnight, subject to the organisers' arrangements."
+      ],
+      [
+        "What happens next",
+        "The UK will enter 2027 at midnight GMT. Edinburgh's organisers also list a free music trail across venues on New Year's Day. Anyone travelling to celebrations should follow local transport updates and venue guidance."
+      ]
+    ],
+    "sources": [
+      [
+        "Sky News: New Year’s Eve live coverage (updated 21:26 UK time)",
+        "https://news.sky.com/story/new-years-eve-latest-first-country-to-enter-2027-at-10am-as-thousands-queue-for-record-breaking-fireworks-13610194?postid=13132529"
+      ],
+      [
+        "Edinburgh Hogmanay: official street party programme",
+        "https://edwinterfest.com/hogmanay/news/your-guide-to-the-world-famous-street-party"
+      ],
+      [
+        "Edinburgh Hogmanay: New Year programme",
+        "https://edwinterfest.com/hogmanay/news/your-guide-to-hogmanay-31-december-01-january"
+      ],
+      [
+        "City Hall: London New Year's Eve event",
+        "https://www.london.gov.uk/events/londons-new-years-eve-2026?source=vanityurl"
+      ]
+    ],
+    "note": "UK Live Brief original roundup, checked before midnight on 31 December 2026. The UK has not yet entered 2027 at the time of publication; planned attractions are not confirmed outcomes. Archive photography is credited under its Creative Commons licence."
+  },
+  {
+    "slug": "uk-carbon-border-tax-importers-records-january-2027",
+    "title": "New UK carbon border tax begins on 1 January: what importers need to know",
+    "abstract": "HMRC says businesses handling specified carbon-intensive imports must start keeping records from New Year's Day, with a £50,000 registration threshold and a separate 2028 registration timetable.",
+    "category": "Business",
+    "region": "United Kingdom",
+    "stamp": "2026-12-31T22:35:00Z",
+    "url": "https://www.gov.uk/government/collections/carbon-border-adjustment-mechanism",
+    "photo": "Containers,_Port_of_Felixstowe_-_geograph.org.uk_-_3307675.jpg",
+    "caption": "Shipping containers at the Port of Felixstowe, photographed in 2012. Illustrative archive image.",
+    "sections": [
+      [
+        "What changes from New Year's Day",
+        "The UK's Carbon Border Adjustment Mechanism (CBAM) begins on 1 January 2027. It applies to selected imported goods made in the aluminium, cement, fertiliser, hydrogen, iron and steel sectors. The policy seeks to reflect the carbon emissions associated with eligible imported goods in their tax treatment."
+      ],
+      [
+        "Which businesses may need to register",
+        "HMRC sets a £50,000 minimum registration threshold. Importers must consider both their expected in-scope import value during the next 30 days and, on the first day of each month, the value during the previous 12 months. Meeting either test can trigger liability. Exemptions apply, including certain goods imported for non-commercial use and goods from specified origins. Check the exact commodity codes and exemptions before drawing conclusions."
+      ],
+      [
+        "Keep records from 1 January 2027",
+        "Importers of covered goods should retain the applicable commodity classification, import date, value, weight, origin and evidence supporting any exemption. The obligation to retain records can apply even when a business does not have a tax liability. Businesses should coordinate with suppliers and customs representatives to obtain supporting documents."
+      ],
+      [
+        "Registration is not open until 2028",
+        "Under the first-year arrangements, registration opens on 1 January 2028. Businesses that become liable during 2027 generally have until 31 January 2028 to register. The delayed portal opening does not postpone the start of the tax or record-keeping obligations. Check the official policy and HMRC guidance for the rules relevant to individual imports."
+      ]
+    ],
+    "sources": [
+      [
+        "HMRC: prepare for CBAM",
+        "https://www.gov.uk/government/collections/carbon-border-adjustment-mechanism"
+      ],
+      [
+        "HM Treasury and HMRC: policy summary",
+        "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-policy-summary/carbon-border-adjustment-mechanism-cbam-policy-summary"
+      ],
+      [
+        "HMRC: record-keeping guidance",
+        "https://www.gov.uk/guidance/keeping-records-for-carbon-border-adjustment-mechanism-cbam"
+      ],
+      [
+        "HMRC: registration eligibility guidance",
+        "https://www.gov.uk/government/collections/check-if-youll-need-to-register-for-carbon-border-adjustment-mechanism"
+      ]
+    ],
+    "note": "Original UK Live Brief explainer based on current official government guidance. This is general information, not personalised tax advice; individual obligations depend on the goods and applicable exemptions."
+  },
+  {
     "slug": "bradford-shopping-centre-police-witness-appeal-december-2026",
     "title": "Police appeal for witnesses after reported sexual assault in Bradford shopping centre",
     "abstract": "West Yorkshire Police say a man aged 21 has been arrested in connection with an allegation involving a child. Detectives are asking witnesses to come forward.",
@@ -1009,6 +1105,10 @@ STORIES=json.loads(r'''[
         "London Ambulance Service says it is deploying almost 120 extra staff for the Thames-side celebrations. It advises visitors to celebrate responsibly and plan ahead for a busy night. The service's announcement is a staffing plan, not an incident report."
       ],
       [
+        "Royal Parks closures tonight",
+        "The Royal Parks confirms that Primrose Hill remains closed until 6am on 1 January. Greenwich Park's gates were scheduled to close around 6pm on New Year's Eve, and access to St James’s Park is restricted. No Royal Park is an official viewing area for the Mayor's fireworks. Visitors should avoid closed sites, check current transport information and choose organised events rather than travel into central London without a ticket."
+      ],
+      [
         "Celebrate safely",
         "Follow the event organiser’s directions, allow additional time in crowded areas and let others know your travel plans. Contact emergency services on 999 if there is an immediate danger. This report does not imply that non-ticketed celebrations elsewhere in London are closed."
       ]
@@ -1033,10 +1133,14 @@ STORIES=json.loads(r'''[
       [
         "London Ambulance Service: New Year's Eve preparations",
         "https://www.londonambulance.nhs.uk/2026/12/29/london-ambulance-service-braces-for-one-of-the-busiest-nights-of-the-year-on-new-years-eve/"
+      ],
+      [
+        "The Royal Parks: New Year's Eve closures and access restrictions",
+        "https://www.royalparks.org.uk/get-in-touch/media-centre/news-press-releases/royal-parks-closing-times-over-new-years-eve-2026"
       ]
     ],
-    "note": "Original UK Live Brief report based on the Metropolitan Police release and the event organiser’s official ticket page. Resale availability and travel services can change. Updated 31 December with National Rail's overnight timetable and London Ambulance Service's preparations.",
-    "updated": "2026-12-31T07:33:02Z"
+    "note": "Original UK Live Brief report based on the Metropolitan Police release and the event organiser’s official ticket page. Resale availability and travel services can change. Updated 31 December with National Rail's overnight timetable and London Ambulance Service's preparations. Updated again on 31 December at 22:35 GMT with the Royal Parks closure information. Keep checking live travel status.",
+    "updated": "2026-12-31T22:35:00Z"
   },
   {
     "slug": "keighley-county-lines-drug-offences-50-sentenced-december-2026",
@@ -1667,7 +1771,7 @@ def publish(site=SITE):
         u=morning.news.BASE+r['article_path']
         if u not in xml:xml=xml.replace('</urlset>','<url><loc>'+escape(u)+'</loc></url>\n</urlset>',1)
     sm.write_text(xml,encoding='utf-8')
-    latest=[r for r in rows if r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path,'stories/energy-bills-january-2027-100-payment-council-tax-bands.html')]
+    latest=[r for r in rows if r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path,'stories/energy-bills-january-2027-100-payment-council-tax-bands.html','stories/london-new-years-eve-fireworks-sold-out-ticket-warning-2026.html')]
     previous=[r for r in rows if r not in latest]
     panels=[
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-31-dec','31 December news desk',latest),
