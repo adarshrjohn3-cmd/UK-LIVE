@@ -12,6 +12,199 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "bradford-shopping-centre-police-witness-appeal-december-2026",
+    "title": "Police appeal for witnesses after reported sexual assault in Bradford shopping centre",
+    "abstract": "West Yorkshire Police say a man aged 21 has been arrested in connection with an allegation involving a child. Detectives are asking witnesses to come forward.",
+    "category": "UK News",
+    "region": "West Yorkshire",
+    "stamp": "2026-12-31T20:45:00Z",
+    "url": "https://www.westyorkshire.police.uk/news-appeals/appeal-after-sexual-assault-bradford",
+    "photo": "Bradford_City_Centre_-_geograph.org.uk_-_8058919.jpg",
+    "caption": "Bradford city centre in May 2025. Archive photograph; it does not show the incident or identify anyone involved.",
+    "sections": [
+      [
+        "Police appeal",
+        "West Yorkshire Police issued a witness appeal on 31 December after a reported sexual assault involving a girl under 13 at the Flip Out venue in the Broadway Shopping Centre on 30 December. A 21-year-old man was arrested on suspicion of sexual assault and was in custody when the appeal was issued."
+      ],
+      [
+        "How witnesses can help",
+        "Police are asking people who visited the venue on Wednesday afternoon and may have relevant information to contact them on 101 or use their online live chat. Quote reference 13260735420. The investigation is ongoing."
+      ]
+    ],
+    "sources": [
+      [
+        "West Yorkshire Police: official witness appeal",
+        "https://www.westyorkshire.police.uk/news-appeals/appeal-after-sexual-assault-bradford"
+      ],
+      [
+        "West Yorkshire Police: live chat",
+        "https://www.westyorkshire.police.uk/livechat"
+      ]
+    ],
+    "note": "Original source-checked report. No identifying information about the child is published. An arrest is not a finding of guilt."
+  },
+  {
+    "slug": "aberdeen-325000-drug-recovery-three-charged-december-2026",
+    "title": "Three charged after police report £325,000 drug recovery in Aberdeen",
+    "abstract": "Police Scotland says two men and a woman have been charged after a search operation on 30 December.",
+    "category": "UK News",
+    "region": "Scotland",
+    "stamp": "2026-12-31T20:45:00Z",
+    "url": "https://www.scotland.police.uk/what-s-happening/news/2026/december/three-people-arrested-following-325-000-drugs-recovery-in-aberdeen/",
+    "photo": "Aberdeen_Sheriff_Court_-_geograph.org.uk_-_852698.jpg",
+    "caption": "Archive photograph of Aberdeen Sheriff Court, taken in 2008. It does not show the defendants or proceedings.",
+    "sections": [
+      [
+        "Police announce recovery",
+        "Police Scotland reported that searches in Aberdeen on Wednesday 30 December led to the recovery of controlled drugs and a sum of cash. The force estimated the street value of the drugs at £325,000."
+      ],
+      [
+        "Court process",
+        "Two men aged 51 and 21, and a woman aged 51, were arrested and charged in connection with the recovery. Police said the three were due at Aberdeen Sheriff Court on 31 December. UK Live Brief has not verified the outcome of that scheduled appearance."
+      ],
+      [
+        "Reporting concerns",
+        "Police Scotland encourages people with information about suspected drug supply to contact 101 or Crimestoppers anonymously."
+      ]
+    ],
+    "sources": [
+      [
+        "Police Scotland: recovery and charges",
+        "https://www.scotland.police.uk/what-s-happening/news/2026/december/three-people-arrested-following-325-000-drugs-recovery-in-aberdeen/"
+      ]
+    ],
+    "note": "Source: Police Scotland release dated 30 December, reviewed on 31 December. Estimated value and allegations are attributed to the force. No finding of guilt is implied."
+  },
+  {
+    "slug": "edinburgh-hogmanay-drone-restricted-airspace-warning-december-2026",
+    "title": "Edinburgh police remind drone users of Hogmanay airspace rules after man reported",
+    "abstract": "A 32-year-old man has been reported to the Procurator Fiscal in connection with an alleged drone flight during the city's torchlight procession.",
+    "category": "UK News",
+    "region": "Scotland",
+    "stamp": "2026-12-31T20:45:00Z",
+    "url": "https://www.scotland.police.uk/what-s-happening/news/2026/december/man-reported-in-edinburgh-after-drone-flown-in-restricted-airspace/",
+    "photo": "Edinburgh_,_Scottish_Parliament_Building_-_geograph.org.uk_-_4960135.jpg",
+    "caption": "Archive photograph of Edinburgh's Scottish Parliament building; not an image of the incident or Hogmanay celebrations.",
+    "sections": [
+      [
+        "Police announcement",
+        "Police Scotland said that a man aged 32 has been reported to the Procurator Fiscal over an alleged drone flight in restricted airspace during the Royal Mile torchlight procession on 29 December."
+      ],
+      [
+        "Hogmanay restrictions",
+        "Ahead of the street party, the force reminded drone operators that temporary airspace restrictions apply in the city centre on New Year's Eve and into New Year's Day. Drone operators must check the published aviation notices and applicable restrictions before any flight. The restriction is in place for public safety and security."
+      ],
+      [
+        "Check the aviation notices",
+        "The force links to the official aviation circular covering the restrictions and recommends checking current notices and the drone safety map. Reporting a person to prosecutors does not establish guilt."
+      ]
+    ],
+    "sources": [
+      [
+        "Police Scotland: announcement and official aviation notice",
+        "https://www.scotland.police.uk/what-s-happening/news/2026/december/man-reported-in-edinburgh-after-drone-flown-in-restricted-airspace/"
+      ],
+      [
+        "Civil Aviation Authority: drone guidance",
+        "https://www.caa.co.uk/drones/"
+      ]
+    ],
+    "note": "Original reporting based on the Police Scotland release of 31 December. Check official live aviation information; the police release contains a year typo in its end date, so precise expiry details are not reproduced."
+  },
+  {
+    "slug": "susan-boyle-new-year-eve-documentary-music-return-december-2026",
+    "title": "Susan Boyle hints at dance music return as BBC documentary airs on New Year's Eve",
+    "abstract": "The Scottish singer has spoken about future music projects alongside a new documentary exploring her life and career. No release date or James Bond theme deal has been confirmed.",
+    "category": "Entertainment",
+    "region": "Scotland",
+    "stamp": "2026-12-31T20:45:00Z",
+    "url": "https://people.com/susan-boyle-bond-theme-unexpected-genre-pivot-new-music-12434457",
+    "photo": "Susan_Boyle.jpg",
+    "caption": "Susan Boyle performing at Edinburgh Festival Theatre in 2013. Archive photo; not footage from the documentary.",
+    "sections": [
+      [
+        "A New Year's Eve documentary",
+        "There’s Only One Susan Boyle is scheduled for BBC One Scotland and BBC iPlayer on 31 December. The programme traces Boyle's journey from West Lothian to international fame following her 2009 Britain's Got Talent appearance, with contributions from people close to her."
+      ],
+      [
+        "What she has said about music",
+        "A BBC interview reported by People on 31 December described Boyle’s hopes for new music, including a dance record, and possible live performances in the future. The documentary also explores her return to music."
+      ],
+      [
+        "No confirmed Bond deal",
+        "Boyle expressed interest in a future James Bond theme if approached, according to the interview. There has been no confirmed appointment or release schedule for such a song."
+      ]
+    ],
+    "sources": [
+      [
+        "People: new interview coverage, 31 December",
+        "https://people.com/susan-boyle-bond-theme-unexpected-genre-pivot-new-music-12434457"
+      ],
+      [
+        "PA Media: documentary announcement and broadcast date",
+        "https://pa.media/blogs/pa-uplifting/susan-boyles-life-story-to-be-told-in-new-documentary/"
+      ]
+    ],
+    "note": "Original write-up based on published interview coverage and PA Media's documentary announcement. No movie footage or unlicensed music is used."
+  },
+  {
+    "slug": "energy-bills-january-2027-100-payment-council-tax-bands",
+    "title": "Energy bills rise 26% tomorrow as April forecast offers just £18 annual relief",
+    "abstract": "Ofgem's typical annualised price cap rises from £1,723 to £2,166 on 1 January. Cornwall Insight predicts only a small decline to £2,148 in April. A separate £100 payment has eligibility restrictions in England.",
+    "category": "UK News",
+    "region": "Great Britain",
+    "stamp": "2026-12-21T06:59:00Z",
+    "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households",
+    "photo": "Electric_meter_-Broomfield_Road,_Coventry,_England-16Jan2014.jpg",
+    "caption": "Archive photograph of an electricity meter. Not an illustration of a specific customer's current bill.",
+    "sections": [
+      [
+        "31 December update: April forecast",
+        "Energy consultancy Cornwall Insight estimates the annualised cap for April to June could be £2,148 for a household using typical amounts of gas and electricity and paying by direct debit. That is £18 below the January figure, a reduction of less than 1%. The consultancy says lower wholesale energy costs are expected to be largely offset by higher electricity network costs. The estimate is not an Ofgem announcement and may change."
+      ],
+      [
+        "Confirmed January rise",
+        "The regulator has confirmed a £2,166 annualised illustration for 1 January to 31 March 2027, up £443 from £1,723 at equivalent typical usage. Average direct-debit electricity unit rates change from 26.32p to 32.69p per kWh and gas from 7.97p to 10.96p per kWh. Rates vary by region and payment method. The cap limits relevant unit rates and standing charges, not total household bills."
+      ],
+      [
+        "Separate £100 household payment",
+        "In England the government says the one-off payment applies to people whose only or main home is in council tax bands A–D on 4 January 2027. The payment is per eligible household, not per person. Devolved administrations have separate arrangements."
+      ],
+      [
+        "Receiving support",
+        "Councils will normally use existing council tax direct-debit payment details for eligible households. Other households may be invited to supply bank details through official council channels. If details are not provided by 1 March, the council may credit the council tax account. Some exempt or discounted households may also qualify. The £100 million discretionary fund is intended to support households in hardship outside the automatic scheme."
+      ],
+      [
+        "What this means for bills",
+        "Customers on fixed tariffs are not subject to the January cap rise during their current fixed deal. Actual bills depend on energy use and tariff terms. The £100 payment is separate from the price cap and cannot be treated as a permanent reduction in rates."
+      ]
+    ],
+    "sources": [
+      [
+        "Ofgem: confirmed cap and unit rates",
+        "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges"
+      ],
+      [
+        "Ofgem: original November announcement",
+        "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027"
+      ],
+      [
+        "Cornwall Insight: December 31 April forecast",
+        "https://www.cornwall-insight.com/press-releases/energy-bills-forecast-to-fall-by-just-1-in-april-as-grid-costs-offset-wholesale-drop/"
+      ],
+      [
+        "Government: household payment eligibility",
+        "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households"
+      ],
+      [
+        "Government: discretionary fund",
+        "https://www.gov.uk/government/news/100-household-energy-payment-factsheet"
+      ]
+    ],
+    "note": "Originally published 21 December 2026. Updated 31 December with the regulator's confirmed rates and the new Cornwall Insight forecast. April is a forecast only; original article address and household payment coverage retained.",
+    "updated": "2026-12-31T20:45:00Z"
+  },
+  {
     "slug": "improvements-to-administrative-review-processing-times-8a1c4ffb07",
     "title": "UK visa reviews: Home Office targets 12-week decisions for new applications in 2027",
     "abstract": "UKVI says administrative reviews can currently take a year or longer. It expects most new overseas reviews from July 2027 and UK-based reviews from December 2027 to be resolved in 12 weeks, but does not guarantee the timescale.",
@@ -653,52 +846,52 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
-    "title": "New Year weather warnings: snow, ice and strong winds could disrupt UK journeys",
-    "abstract": "The Met Office has issued further yellow warnings covering snow and ice in northern Britain on New Year’s Eve and possible snow across parts of Wales and England on New Year’s Day. A cold-health alert is also in force across England.",
+    "title": "Storm Eric: amber cold-health alerts and New Year's Day snow and wind warnings",
+    "abstract": "Three northern English regions have been upgraded to amber cold-health alerts, while the Met Office warns of ice tonight and possible snow and strong winds on New Year's Day.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-29T07:15:00Z",
-    "updated": "2026-12-31T06:50:00Z",
+    "updated": "2026-12-31T20:45:00Z",
     "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
     "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
     "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
     "sections": [
       [
-        "31 December update",
-        "In a forecast update issued at 12.19pm on 30 December, the Met Office warned of an unsettled start to 2027. Snow and ice warnings cover parts of Scotland and northern England until noon on New Year’s Eve. Some lower-level areas could see a few centimetres of snow; hill conditions may be more hazardous."
+        "New Year's Eve: ice warnings in force",
+        "The Met Office's 31 December warning map shows yellow ice warnings covering much of Scotland and parts of northern England and Wales from 4pm through 11am on New Year's Day, with a separate warning for Northern Ireland from 6pm through 11am. Untreated surfaces may become slippery as showers freeze overnight."
       ],
       [
-        "New Year’s Day",
-        "Another yellow warning for potential snow covers parts of Wales and central and southern England from 3am to 3pm on Friday 1 January. Rain or sleet is more likely in some areas, and accumulation will depend on elevation and how the weather system develops. The Met Office also forecasts possible gusts of 60–70 mph on exposed parts of Cornwall and the Isles of Scilly."
+        "Storm Eric and Friday's warnings",
+        "A yellow snow warning covers parts of Wales and central, eastern and southern England from 3am to 3pm on 1 January, including some areas of the South East. Snow is more likely on higher ground; rain and sleet may fall at lower levels. A yellow wind warning covers parts of Cornwall and the Isles of Scilly from 3am to noon. The Met Office says exposed locations could see gusts of 60–70mph, with a smaller chance of gusts above 80mph. Storm Eric was named by Météo-France."
       ],
       [
-        "Cold-health alert in England",
-        "UKHSA issued a yellow cold-health alert for all English regions effective from 8pm on 30 December. The alert particularly concerns people who may be more vulnerable in cold conditions. Check the live dashboard for the current alert status and expiry."
+        "Three regions upgraded to amber",
+        "UKHSA's dashboard, updated at 11.30am on 31 December, shows amber cold-health alerts for North East England, North West England and Yorkshire and the Humber, with yellow alerts in the other six English regions. The amber alerts are due to expire at 8am on 4 January, subject to review. The health alert system signals risk to health and care services rather than the likelihood of snow."
       ],
       [
         "Check before travelling",
-        "These warnings indicate possible disruption, not guaranteed snowfall or cancellations. Check the local forecast and the live warning map before departing, alongside updates from your transport provider. Conditions and warning boundaries may change."
+        "The Met Office's 4pm update forecasts a cold night and wet, windy conditions in southern Britain on New Year's Day. Check live warning boundaries, road conditions and transport operator updates before departure; disruption is possible, not certain."
       ]
     ],
     "sources": [
       [
-        "Met Office: additional warnings issued 30 December",
-        "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/further-warnings-issued-as-cold-weather-brings-in-the-new-year"
-      ],
-      [
-        "Met Office live warnings",
+        "Met Office: live warning map",
         "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
       ],
       [
-        "UKHSA: cold-health alert",
-        "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627"
+        "Met Office: national forecast",
+        "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001"
       ],
       [
-        "UKHSA: current weather-health alerts",
-        "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts"
+        "Met Office: Storm Eric and New Year outlook",
+        "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/further-warnings-issued-as-cold-weather-brings-in-the-new-year"
+      ],
+      [
+        "UKHSA: live regional cold-health alerts",
+        "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts/cold?type=cold"
       ]
     ],
-    "note": "Updated 31 December 2026, based on the Met Office forecast issued 30 December and UKHSA guidance. This replaces our earlier dated outlook; check live warnings for the latest conditions."
+    "note": "Updated in the evening of 31 December from the Met Office warning map and UKHSA dashboard. Current forecasts can change; original article address retained."
   },
   {
     "slug": "portadown-fatal-collision-renewed-witness-appeal-december-2026",
@@ -1406,6 +1599,7 @@ def publish(site=SITE):
         except ImportError: from feature_news_20261226 import cache_edition_photos
         cache_edition_photos(rows)
     targets={r['url'].rstrip('/'):r['article_path'] for r in rows}
+    targets.update({"https://www.cornwall-insight.com/press-releases/energy-bills-forecast-to-fall-by-just-1-in-april-as-grid-costs-offset-wholesale-drop":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html","https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html","https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html"})
     targets.update({"https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years":"stories/small-boat-activity-in-the-english-channel-bf8eae9816.html","https://www.gov.uk/government/publications/response-to-a-report-on-an-inspection-of-administrative-reviews":"stories/improvements-to-administrative-review-processing-times-8a1c4ffb07.html","https://www.psni.police.uk/latest-news/man-arrested-lurgan-following-dangerous-driving":"stories/lurgan-man-charged-driving-offences-december-2026.html","https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-30-road-traffic-collision-a1101":"stories/cambridgeshire-fire-service-waterbeach-outwell-incidents-december-2026.html"})
     if (site/WEATHER_PATH).is_file():
         targets[COLD_URL.rstrip('/')]=WEATHER_PATH
@@ -1455,6 +1649,8 @@ def publish(site=SITE):
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('editorial desk · 30 December 2026','editorial desk · 31 December 2026')
         if s['slug'] in ('london-new-years-eve-fireworks-sold-out-ticket-warning-2026','uk-house-prices-fall-nationwide-december-2026'):
             h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Published 30 December 2026 · Updated 31 December 2026')
+        if s['slug']=='energy-bills-january-2027-100-payment-council-tax-bands':
+            h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 21 December 2026 · Updated 31 December 2026')
         if r['article_path']==WEATHER_PATH:
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 29 December 2026 · Updated 31 December 2026')
         if s['slug']=='martin-kelly-belfast-renewed-missing-person-appeal-december-2026':
@@ -1471,7 +1667,7 @@ def publish(site=SITE):
         u=morning.news.BASE+r['article_path']
         if u not in xml:xml=xml.replace('</urlset>','<url><loc>'+escape(u)+'</loc></url>\n</urlset>',1)
     sm.write_text(xml,encoding='utf-8')
-    latest=[r for r in rows if r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path)]
+    latest=[r for r in rows if r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path,'stories/energy-bills-january-2027-100-payment-council-tax-bands.html')]
     previous=[r for r in rows if r not in latest]
     panels=[
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-31-dec','31 December news desk',latest),
