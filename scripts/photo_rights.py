@@ -117,6 +117,19 @@ REGISTER.update({
   ]
 })
 
+# Reviewed original Commons files on 31 December 2026.
+DEC31_PHOTOS.update(["Preemptive_Strike_-_geograph.org.uk_-_1642711.jpg","Containers,_Port_of_Felixstowe_-_geograph.org.uk_-_3307675.jpg"])
+REGISTER.update({
+  "Preemptive_Strike_-_geograph.org.uk_-_1642711.jpg": [
+    "Matthew Hatton / Geograph",
+    "CC BY-SA 2.0"
+  ],
+  "Containers,_Port_of_Felixstowe_-_geograph.org.uk_-_3307675.jpg": [
+    "N Chadwick / Geograph",
+    "CC BY-SA 2.0"
+  ]
+})
+
 def licence_url(licence, source):
     match = re.fullmatch(r"CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)", str(licence))
     if match:
