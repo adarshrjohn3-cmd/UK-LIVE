@@ -12,6 +12,346 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "improvements-to-administrative-review-processing-times-8a1c4ffb07",
+    "title": "UK visa reviews: Home Office targets 12-week decisions for new applications in 2027",
+    "abstract": "UKVI says administrative reviews can currently take a year or longer. It expects most new overseas reviews from July 2027 and UK-based reviews from December 2027 to be resolved in 12 weeks, but does not guarantee the timescale.",
+    "category": "Immigration",
+    "region": "United Kingdom",
+    "stamp": "2026-12-31T14:58:42Z",
+    "url": "https://www.gov.uk/government/publications/improvements-to-administrative-review-processing-times",
+    "photo": "Home_Office,_2_Marsham_Street.jpg",
+    "caption": "Archive photograph of the Home Office building, London.",
+    "sections": [
+      [
+        "What has changed",
+        "UK Visas and Immigration has published a timetable for improving administrative review processing. An administrative review is a way of asking UKVI to reconsider an eligible immigration decision where a caseworking error may have been made. The announcement addresses the speed of reviews, rather than changing which applicants qualify."
+      ],
+      [
+        "Two different target dates",
+        "The forecast applies to applications received from July 2027 if made outside the UK, and from December 2027 if made within the UK. UKVI expects most of those applications to be decided within 12 weeks. It explicitly does not promise that older applications will be resolved within that period, or that every new review will meet the target."
+      ],
+      [
+        "How UKVI intends to reduce delays",
+        "The department plans to identify invalid submissions earlier, improve case preparation, introduce a replacement system for overseas reviews and recruit more decision makers. It says the new staff will need training and supervision before the full effect is felt. The forecasts are due to be reassessed in six months."
+      ],
+      [
+        "Already waiting for a decision?",
+        "The official guidance says UKVI will contact applicants with an update if their review remains undecided after six months, and that delays do not themselves affect their rights. Individual immigration circumstances differ; applicants should use the official administrative review guidance and obtain regulated advice where needed."
+      ]
+    ],
+    "sources": [
+      [
+        "UKVI: new processing-time guidance",
+        "https://www.gov.uk/government/publications/improvements-to-administrative-review-processing-times/improvements-to-administrative-review-processing-times"
+      ],
+      [
+        "Home Office: response to administrative review inspection",
+        "https://www.gov.uk/government/publications/response-to-a-report-on-an-inspection-of-administrative-reviews"
+      ],
+      [
+        "GOV.UK: administrative review process",
+        "https://www.gov.uk/ask-for-a-visa-administrative-review"
+      ]
+    ],
+    "note": "Original reporting based on the Home Office email alert and official guidance published 31 December. The 12-week figures are forecasts, not a new guaranteed service standard. Consolidates two related government listings into one article."
+  },
+  {
+    "slug": "lurgan-man-charged-driving-offences-december-2026",
+    "title": "Man, 35, charged after Lurgan dangerous driving investigation",
+    "abstract": "Police say the man faces resisting police and driving-related charges and is expected to appear in court on 27 January.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T17:15:14Z",
+    "url": "https://www.psni.police.uk/latest-news/man-charged-following-dangerous-driving-lurgan",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
+    "sections": [
+      [
+        "Latest police update",
+        "A man aged 35 who was arrested in Lurgan on New Year’s Eve has now been charged, the Police Service of Northern Ireland confirmed in an evening update. Police said the allegations include resisting officers and several motoring offences."
+      ],
+      [
+        "Court hearing",
+        "The man is expected at Craigavon Magistrates’ Court on Wednesday 27 January 2027. The charges are subject to review by the Public Prosecution Service. No court finding has been made in this case."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official incident update",
+        "https://www.psni.police.uk/latest-news/man-charged-following-dangerous-driving-lurgan"
+      ],
+      [
+        "PSNI: earlier arrest announcement",
+        "https://www.psni.police.uk/latest-news/man-arrested-lurgan-following-dangerous-driving"
+      ]
+    ],
+    "note": "Original report combines the morning arrest and evening charge releases into one story. A charge is not a finding of guilt."
+  },
+  {
+    "slug": "belfast-king-street-fight-two-arrests-december-2026",
+    "title": "Two men arrested and treated in hospital after Belfast city centre fight",
+    "abstract": "Police say two men aged 41 and 43 were arrested on suspicion of causing grievous bodily harm with intent after an incident in King Street.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T17:03:24Z",
+    "url": "https://www.psni.police.uk/latest-news/police-belfast-make-two-arrests-following-report-men-fighting",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
+    "sections": [
+      [
+        "Two men treated",
+        "Police were called to King Street on 31 December after reports of injured men fighting. Officers located two men, aged 41 and 43, and both received hospital treatment. The PSNI said neither man's injuries were believed to be life-threatening at the time of its statement."
+      ],
+      [
+        "Investigation and public appeal",
+        "Both men were arrested on suspicion of grievous bodily harm with intent. Police said they remained in custody when the statement was issued. Witnesses and anyone with footage are asked to contact police on 101, quoting reference 712 of 31/12/26."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official incident update",
+        "https://www.psni.police.uk/latest-news/police-belfast-make-two-arrests-following-report-men-fighting"
+      ],
+      [
+        "PSNI: witness appeal reporting form",
+        "https://reporting.psni.police.uk/report/witness-appeals"
+      ]
+    ],
+    "note": "Original report from PSNI's public release to the newsroom. Suspicions are not findings of guilt; custody and injury information may change."
+  },
+  {
+    "slug": "north-belfast-carlisle-parade-attempted-murder-arrest-december-2026",
+    "title": "Attempted murder arrest after man found injured in north Belfast",
+    "abstract": "A man was taken to hospital with a head injury after being found in the Carlisle Parade area; a 49-year-old man has been arrested.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T16:19:48Z",
+    "url": "https://www.psni.police.uk/latest-news/attempted-murder-arrest-after-man-found-head-injury",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
+    "sections": [
+      [
+        "Police investigation",
+        "A man found with a head injury in north Belfast on New Year’s Eve has been taken to hospital. Police said the report came from the Carlisle Parade area and that enquiries were continuing at the scene."
+      ],
+      [
+        "Appeal for information",
+        "The PSNI arrested a 49-year-old man on suspicion of attempted murder. He was in police custody when the statement was released. Anyone with information about the incident is asked to call 101 and quote 509 31/12/26."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official incident update",
+        "https://www.psni.police.uk/latest-news/attempted-murder-arrest-after-man-found-head-injury"
+      ],
+      [
+        "PSNI: witness appeal reporting form",
+        "https://reporting.psni.police.uk/report/witness-appeals"
+      ]
+    ],
+    "note": "Original reporting based on the PSNI evening press release. An arrest is not a finding of guilt."
+  },
+  {
+    "slug": "cookstown-kidnapping-renewed-witness-appeal-december-2026",
+    "title": "Police renew appeal for witnesses to Cookstown kidnapping investigation",
+    "abstract": "Detectives are seeking witnesses and dashcam footage in connection with the reported kidnapping of a 28-year-old man on 18 December.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T16:17:18Z",
+    "url": "https://www.psni.police.uk/latest-news/renewed-appeal-information-following-cookstown-kidnapping",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
+    "sections": [
+      [
+        "Renewed investigation appeal",
+        "Detectives investigating a reported kidnapping in Cookstown on 18 December are seeking additional witnesses. The alleged victim was a 28-year-old man. The PSNI said a 17-year-old male was previously arrested and subsequently charged."
+      ],
+      [
+        "Who police want to hear from",
+        "The renewed appeal is directed at people who were in Cookstown town centre late on 17 December or in the early hours of 18 December, and motorists travelling towards Cookstown on Dungannon Road that morning. The official appeal gives the precise time windows. Witnesses can call 101 and quote CW 74 18/12/26, or submit relevant footage using the PSNI appeal form."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official incident update",
+        "https://www.psni.police.uk/latest-news/renewed-appeal-information-following-cookstown-kidnapping"
+      ],
+      [
+        "PSNI: witness appeal form",
+        "https://reporting.psni.police.uk/appeals"
+      ]
+    ],
+    "note": "Original reporting on the renewed appeal received 31 December. The young person is not identified and no finding of guilt is implied."
+  },
+  {
+    "slug": "portadown-a3-kernan-loop-collision-five-hospitalised-december-2026",
+    "title": "Five taken to hospital after two-vehicle collision in Portadown",
+    "abstract": "The A3 Kernan Loop has reopened following the New Year’s Eve collision; police are appealing for witnesses and dashcam footage.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T15:24:17Z",
+    "url": "https://www.psni.police.uk/latest-news/appeal-information-following-two-vehicle-collision-portadown",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
+    "sections": [
+      [
+        "Five people treated",
+        "Police and ambulance teams attended a two-vehicle road collision in the A3 Kernan Loop area on 31 December. Five people were taken to hospital. The PSNI said their injuries were not believed to be life-threatening at the time of its update."
+      ],
+      [
+        "Road reopened; witnesses sought",
+        "The road restriction announced earlier in the day has been lifted. Police are investigating and want to hear from witnesses or people with dashcam or other video evidence. Call 101 and quote 482 31/12/26, or use the online witness appeal service."
+      ],
+      [
+        "Separate collision",
+        "This incident is separate from the fatal collision earlier in December for which PSNI issued a renewed appeal on 30 December."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official incident update",
+        "https://www.psni.police.uk/latest-news/appeal-information-following-two-vehicle-collision-portadown"
+      ],
+      [
+        "PSNI: witness appeal form",
+        "https://reporting.psni.police.uk/appeals"
+      ]
+    ],
+    "note": "Original report based on two PSNI updates received on 31 December. Latest road and casualty information is attributed to police."
+  },
+  {
+    "slug": "belfast-tomb-street-homeless-outreach-eggs-police-appeal-december-2026",
+    "title": "Police investigate reports of eggs thrown at Belfast homeless people and volunteers",
+    "abstract": "Officers are investigating suspected criminal damage and common assault during an outreach session in Tomb Street on 29 December.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T10:08:00Z",
+    "url": "https://www.psni.police.uk/latest-news/police-belfast-investigating-after-report-criminal-damage",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
+    "sections": [
+      [
+        "Outreach incident",
+        "Belfast police are investigating an incident reported during a volunteer outreach session in the Tomb Street area on 29 December. According to the PSNI, eggs were allegedly thrown at volunteers and people experiencing homelessness. The investigation concerns reported common assault and criminal damage."
+      ],
+      [
+        "Witnesses sought",
+        "Police are asking anyone who knows about the incident to call 101 and quote 1050 30/12/26. Anonymous information can also be submitted to Crimestoppers on 0800 555 111. No suspect or motive was confirmed in the release."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official incident update",
+        "https://www.psni.police.uk/latest-news/police-belfast-investigating-after-report-criminal-damage"
+      ],
+      [
+        "PSNI: witness appeal reporting form",
+        "https://reporting.psni.police.uk/report/witness-appeals"
+      ]
+    ],
+    "note": "Original reporting based on the public PSNI press release sent to UK Live Brief and the official police website."
+  },
+  {
+    "slug": "scotland-emergency-services-new-year-honours-2027",
+    "title": "Six Scottish emergency service personnel recognised in New Year Honours",
+    "abstract": "Two police officers, three fire service personnel and an ambulance paramedic are among the Scottish recipients of the King's 2027 honours.",
+    "category": "UK News",
+    "region": "Scotland",
+    "stamp": "2026-12-31T16:06:58Z",
+    "url": "https://www.gov.scot/news/the-kings-new-year-honours-2027-police-fire-and-ambulance/",
+    "photo": "Edinburgh_,_Scottish_Parliament_Building_-_geograph.org.uk_-_4960135.jpg",
+    "caption": "Archive photograph of the Scottish Parliament building in Edinburgh; illustrative, not a photograph of the people or projects in this report.",
+    "sections": [
+      [
+        "Police medals",
+        "Constable Paul Morgan and Special Constable Stephen Ferguson receive the King's Police Medal. The Scottish Government highlighted Morgan's mountain rescue leadership and support for families, while Ferguson has contributed more than 28,000 hours of voluntary policing over more than 38 years."
+      ],
+      [
+        "Fire and ambulance services",
+        "David Bennett, David Farries and John Irving of the Scottish Fire and Rescue Service are recipients of the King's Fire Service Medal. Their contributions include firefighter safety, support for on-call services and long-standing community service. Scottish Ambulance Service special operations paramedic Steven Band receives the King's Ambulance Service Medal."
+      ],
+      [
+        "Recognition across Scotland",
+        "The six names were announced in a dedicated Scottish Government release on 30 December, covering the emergency services. The official list gives the full individual citations."
+      ]
+    ],
+    "sources": [
+      [
+        "Scottish Government: emergency service honours and citations",
+        "https://www.gov.scot/news/the-kings-new-year-honours-2027-police-fire-and-ambulance/"
+      ]
+    ],
+    "note": "Original report based on the official Scottish Government news briefing received 31 December. This Scottish list is separate from the Northern Ireland police honours report."
+  },
+  {
+    "slug": "scotland-changing-places-accessible-toilets-funding-december-2026",
+    "title": "Scotland funds nearly 40 new Changing Places toilets with £4.3m investment",
+    "abstract": "Funding will support specialist accessible toilets across 22 council areas, including community buildings, leisure venues and visitor attractions.",
+    "category": "UK News",
+    "region": "Scotland",
+    "stamp": "2026-12-31T16:06:58Z",
+    "url": "https://www.gov.scot/news/improving-facilities-for-people-with-disabilities/",
+    "photo": "Edinburgh_,_Scottish_Parliament_Building_-_geograph.org.uk_-_4960135.jpg",
+    "caption": "Archive photograph of the Scottish Parliament building in Edinburgh; illustrative, not a photograph of the people or projects in this report.",
+    "sections": [
+      [
+        "New accessible facilities",
+        "The Scottish Government has allocated £4.3 million in its second round of Changing Places toilet funding. It says the money will support nearly 40 additional installations across 22 local authority areas. The fund is being administered by Inspiring Scotland."
+      ],
+      [
+        "Why Changing Places matter",
+        "Changing Places toilets are larger than standard accessible toilets and are fitted with equipment such as a height-adjustable changing bench and hoist. They help people who need more space and assistance to use a toilet safely when away from home, including people with profound and multiple learning disabilities."
+      ],
+      [
+        "Where projects are planned",
+        "Examples of funded projects include sports centres in Angus, Benmore Botanic Garden, North Edinburgh Arts, a community hub in Fife and a campus in Shetland. The Scottish Government says that the two funding rounds together could deliver up to 116 new facilities. Announced funding does not mean all locations are already open."
+      ]
+    ],
+    "sources": [
+      [
+        "Scottish Government: announcement and list of examples",
+        "https://www.gov.scot/news/improving-facilities-for-people-with-disabilities/"
+      ]
+    ],
+    "note": "Original report based on Scottish Government announcement dated 30 December and daily news briefing received 31 December."
+  },
+  {
+    "slug": "cambridgeshire-fire-service-waterbeach-outwell-incidents-december-2026",
+    "title": "Fire crews tackle Waterbeach house blaze and free man after Outwell crash",
+    "abstract": "Cambridgeshire Fire and Rescue Service has confirmed details of two separate incidents on 30 December, including an accidental house fire and an A1101 collision.",
+    "category": "UK News",
+    "region": "Cambridgeshire",
+    "stamp": "2026-12-31T10:01:00Z",
+    "url": "https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-30-house-fire-waterbeach",
+    "photo": "Cambridge-TL-cab-2.jpg",
+    "caption": "Archive photograph of a Cambridge fire appliance, not an image of either incident.",
+    "sections": [
+      [
+        "Waterbeach house fire",
+        "Fire crews from Cambridge, Sawston and Burwell attended Wiles Close on Wednesday evening after a first-floor bedroom fire spread towards the roof. The house had been evacuated before firefighters reached it. The service said the blaze was accidental and that crews had returned to their stations by 11.20pm."
+      ],
+      [
+        "Outwell road collision",
+        "Earlier that day, firefighters from Wisbech attended a two-vehicle collision on the A1101 near Outwell. Crews freed a man using specialist equipment and handed him into the care of ambulance staff. His subsequent condition was not confirmed by the fire service."
+      ],
+      [
+        "Two separate reports",
+        "Both incidents occurred on 30 December and were included in the service's incident email update on 31 December. They are not connected."
+      ]
+    ],
+    "sources": [
+      [
+        "Cambridgeshire Fire and Rescue Service: Waterbeach house fire",
+        "https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-30-house-fire-waterbeach"
+      ],
+      [
+        "Cambridgeshire Fire and Rescue Service: A1101 collision",
+        "https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-30-road-traffic-collision-a1101"
+      ]
+    ],
+    "note": "Original regional incident roundup based on the official fire service notification; no claim about unconfirmed injuries."
+  },
+  {
     "slug": "six-uk-law-changes-to-watch-2027",
     "title": "Six UK law and policy changes in 2027: what is confirmed and what is still planned",
     "abstract": "From tomorrow’s tobacco sales restrictions to April’s minimum wage rise and planned May social media age rules, here is the verified timetable for six changes in 2027.",
@@ -739,16 +1079,24 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "small-boat-activity-in-the-english-channel-bf8eae9816",
-    "title": "France plans new Normandy police unit as Channel crossings remain under scrutiny",
-    "abstract": "A French police unit is being established in Normandy, according to reports citing the Home Office. Updated official figures show no detected small-boat arrivals in the UK from 23 to 29 December.",
+    "title": "Small-boat Channel arrivals fall 38% in 2026 to six-year low, Home Office says",
+    "abstract": "The Home Office says more than 15,000 fewer people arrived by small boat in 2026 to 30 December than in the equivalent period in 2025. It also confirmed plans for a dedicated French maritime unit in Normandy.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-27T00:00:00Z",
-    "updated": "2026-12-30T13:06:00Z",
+    "updated": "2026-12-31T17:50:02Z",
     "url": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
     "photo": "Home_Office,_2_Marsham_Street.jpg",
     "caption": "Archive photograph of the Home Office building in London. It does not depict Channel crossing activity or French police operations.",
     "sections": [
+      [
+        "31 December update: six-year low",
+        "New Home Office figures covering 1 January to 30 December 2026 show a 38% reduction in people arriving in the UK by small boat compared with the same stretch of 2025, equivalent to more than 15,000 fewer arrivals. The department describes this as the lowest level in six years. The figures were released before the end of the calendar year and are provisional."
+      ],
+      [
+        "Weather and enforcement",
+        "The department says average arrivals on days deemed favourable for crossings were 36% lower than in 2025, using data from January through November. It attributes the fall partly to joint enforcement against people-smuggling networks and has confirmed plans for a Normandy-based French maritime unit. The government's attribution is its assessment; the figures alone cannot isolate the impact of each policy."
+      ],
       [
         "30 December update: new French unit",
         "A dedicated police unit is being established in Normandy with the aim of disrupting human-smuggling activity on the French coast, according to reports by the Press Association and The Guardian citing the Home Office. The new deployment forms part of wider cooperation between Britain and France. Details such as exact personnel numbers have not been confirmed in the reports, and the announcement does not itself establish the unit’s effectiveness."
@@ -767,6 +1115,10 @@ STORIES=json.loads(r'''[
       ]
     ],
     "sources": [
+      [
+        "Home Office: year-end announcement, 31 December",
+        "https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years"
+      ],
       [
         "Press Association, via The Independent: announcement of new Normandy police unit",
         "https://www.independent.co.uk/news/uk/home-news/home-office-french-shabana-mahmood-hampshire-chris-philp-b3109875.html"
@@ -788,7 +1140,7 @@ STORIES=json.loads(r'''[
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions"
       ]
     ],
-    "note": "Originally published 27 December and updated 29 December. Updated on 30 December with media reporting about the Normandy unit and the subsequent Home Office daily statistics issued at 1:06pm. The police unit announcement is attributed to media reports; the figures are provisional. Original article address retained."
+    "note": "Originally published 27 December; updated 29 and 30 December and on 31 December with the latest official year-end announcement. The data cover 2026 up to and including 30 December; the calendar-year total is not yet final. Original article address retained."
   },
   {
     "slug": "strangford-suspected-arson-police-appeal-december-2026",
@@ -1054,6 +1406,7 @@ def publish(site=SITE):
         except ImportError: from feature_news_20261226 import cache_edition_photos
         cache_edition_photos(rows)
     targets={r['url'].rstrip('/'):r['article_path'] for r in rows}
+    targets.update({"https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years":"stories/small-boat-activity-in-the-english-channel-bf8eae9816.html","https://www.gov.uk/government/publications/response-to-a-report-on-an-inspection-of-administrative-reviews":"stories/improvements-to-administrative-review-processing-times-8a1c4ffb07.html","https://www.psni.police.uk/latest-news/man-arrested-lurgan-following-dangerous-driving":"stories/lurgan-man-charged-driving-offences-december-2026.html","https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-30-road-traffic-collision-a1101":"stories/cambridgeshire-fire-service-waterbeach-outwell-incidents-december-2026.html"})
     if (site/WEATHER_PATH).is_file():
         targets[COLD_URL.rstrip('/')]=WEATHER_PATH
     paths={r['article_path'] for r in rows}
@@ -1096,7 +1449,8 @@ def publish(site=SITE):
         if s['category'] in ('Entertainment','Business','Immigration'):
             h=h.replace('› <a href="../categories/uk-news.html">', '› <a href="../categories/'+s['category'].lower()+'.html">', 1).replace('Official sources and verification','Sources and verification')
         if r['article_path']==channel_path:
-            h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Originally published 27 December 2026 · Updated 30 December 2026')
+            h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>')
+            h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Originally published 27 December 2026 · Updated 31 December 2026')
         if s['stamp'].startswith('2026-12-31'):
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('editorial desk · 30 December 2026','editorial desk · 31 December 2026')
         if s['slug'] in ('london-new-years-eve-fireworks-sold-out-ticket-warning-2026','uk-house-prices-fall-nationwide-december-2026'):
@@ -1117,7 +1471,7 @@ def publish(site=SITE):
         u=morning.news.BASE+r['article_path']
         if u not in xml:xml=xml.replace('</urlset>','<url><loc>'+escape(u)+'</loc></url>\n</urlset>',1)
     sm.write_text(xml,encoding='utf-8')
-    latest=[r for r in rows if r['published_at'].startswith('2026-12-31') or r['article_path']==WEATHER_PATH]
+    latest=[r for r in rows if r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path)]
     previous=[r for r in rows if r not in latest]
     panels=[
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-31-dec','31 December news desk',latest),
