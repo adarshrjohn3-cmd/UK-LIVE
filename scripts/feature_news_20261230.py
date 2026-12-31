@@ -11,135 +11,275 @@ except ImportError:
 
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
-{
-  "slug": "martin-kelly-belfast-renewed-missing-person-appeal-december-2026",
-  "title": "Nearly 21 years missing: police renew appeal for Martin Kelly",
-  "abstract": "The Police Service of Northern Ireland has appealed again for information about Martin Kelly, who disappeared from Belfast on New Year’s Day 2006.",
-  "category": "UK News",
-  "region": "Northern Ireland",
-  "stamp": "2026-12-31T06:50:02Z",
-  "url": "https://www.psni.police.uk/latest-news/renewed-appeal-missing-martin-kelly",
-  "photo": "PSNI_Skoda_Octavia.jpg",
-  "caption": "Archive photograph of a PSNI vehicle. The police-supplied photograph of Martin Kelly appears below.",
-  "sections": [
-    [
-      "What is known",
-      "Martin went to Pat’s Bar in Garmoyle Street, Belfast, with friends on 1 January 2006. Police say he stayed after the others left and was last seen leaving at around 7.10pm. His disappearance remains unresolved nearly 21 years later."
+  {
+    "slug": "erasmus-student-visa-changes-31-december-2026",
+    "title": "UK student visa rules change today as Erasmus+ returns in 2027",
+    "abstract": "Home Office guidance published on 31 December explains new flexibility for eligible Erasmus+ placements, including study at licensed schools and longer course-related work placements.",
+    "category": "Immigration",
+    "region": "United Kingdom",
+    "stamp": "2026-12-31T07:33:02Z",
+    "url": "https://www.gov.uk/government/publications/student-route-caseworker-guidance/student-and-child-student",
+    "photo": "British_biometric_passport.jpg",
+    "caption": "Archive illustration of a British passport. It is not a visa or evidence of an individual immigration decision.",
+    "sections": [
+      [
+        "What changes on 31 December",
+        "The UK is due to rejoin Erasmus+ on 1 January 2027. Changes to the Student and Child Student immigration routes were introduced in stages on 8 October and 31 December 2026; the Home Office's updated caseworker guidance explains how they apply to qualifying exchange participants coming to the UK."
+      ],
+      [
+        "Schools and courses",
+        "For qualifying exchanges, a licensed participating state-funded school or academy can sponsor students under the applicable Student or Child Student rules. Some eligible courses can be below degree level, and do not have to result in an approved qualification. Check the specific route, age, course level and provider requirements."
+      ],
+      [
+        "Course-related work placements",
+        "Under the special Erasmus+ provisions, the usual restriction on the proportion of an eligible course spent on its work placement does not apply. That flexibility is for the sponsored course and scheme, not unrestricted permission to work in any job."
+      ],
+      [
+        "Evidence is still required",
+        "The applicant needs written evidence of the placement, including its nature, location and dates. The sponsor must be participating in the programme and have received the relevant funding before issuing a Confirmation of Acceptance for Studies that relies on these flexibilities. All remaining applicable visa requirements still apply."
+      ],
+      [
+        "Who is not automatically covered",
+        "Erasmus+ is an education, training, youth and sport exchange programme. Rejoining it does not automatically grant a visa, change the general Graduate route, or give every student the right to work full time. Applicants should check the scheme and relevant immigration rules with their participating institution before applying."
+      ]
     ],
-    [
-      "Police description",
-      "Police described Martin at the time of his disappearance as slim, around six feet one inch tall, with short dark hair. He was wearing blue jeans and a black Guinness T-shirt."
+    "sources": [
+      [
+        "Home Office: Student and Child Student caseworker guidance, updated 31 December 2026",
+        "https://www.gov.uk/government/publications/student-route-caseworker-guidance/student-and-child-student"
+      ],
+      [
+        "Home Office: Statement of Changes HC 791, 10 December 2026",
+        "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026-accessible"
+      ],
+      [
+        "UK government: agreement to rejoin Erasmus+ in 2027",
+        "https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027"
+      ]
     ],
-    [
-      "Investigation and renewed appeal",
-      "Detectives have conducted extensive enquiries, including land and water searches, interviews and examination of CCTV. The PSNI says it will continue investigating any fresh leads. Police have not announced what happened to Martin."
+    "note": "Original explanation checked against Home Office guidance and the published rule changes. General information, not personalised immigration advice."
+  },
+  {
+    "slug": "aldi-christmas-sales-65-million-transactions-december-2026",
+    "title": "Aldi reports record 65 million Christmas transactions but sales stay flat at £1.65bn",
+    "abstract": "The discount supermarket says shoppers bought nine million more items in the four weeks to Christmas Eve, while lower prices helped keep revenue level with 2025.",
+    "category": "Business",
+    "region": "United Kingdom",
+    "stamp": "2026-12-31T07:33:01Z",
+    "url": "https://www.reuters.com/business/retail-consumer/aldis-british-arm-reports-record-christmas-transactions-price-cuts-keep-sales-2026-12-30/",
+    "photo": "Aldi_Superstore_-_geograph.org.uk_-_1013876.jpg",
+    "caption": "Archive photograph of an Aldi shop on Manchester Road in Hyde; not a photograph taken during the 2026 Christmas trading period.",
+    "sections": [
+      [
+        "More shopping, similar revenue",
+        "Aldi's UK business reported its festive trading figures on 30 December. Over the four weeks ending on Christmas Eve, customers completed 65 million transactions and the supermarket recorded £1.65 billion in turnover. The total sales value was broadly unchanged from a year earlier."
+      ],
+      [
+        "Why turnover did not rise",
+        "The retailer said it sold nine million additional items during the period, but its prices averaged 1.1% below those a year earlier. The two measures help explain why higher sales volumes did not translate into higher cash takings."
+      ],
+      [
+        "Cost pressure in January",
+        "The company said it intends to keep competing on grocery prices in 2027. That is a company commitment rather than an independent finding that every product will be the cheapest. Household bills remain under pressure as Ofgem's next energy cap period begins on 1 January."
+      ],
+      [
+        "What the figures mean",
+        "A transaction is a checkout purchase, so the 65 million figure is not a count of separate customers. The £1.65 billion represents revenue over four weeks, not profit for the year. Other supermarket trading reports will provide a wider picture of Christmas demand."
+      ]
     ],
-    [
-      "How the public can help",
-      "Anyone with relevant information should contact police on 101. Information can also be passed to Crimestoppers on 0800 555 111 or Missing People on 116 000. Please share information with the appropriate organisation rather than speculating publicly."
-    ]
-  ],
-  "sources": [
-    [
-      "PSNI: renewed public appeal, 31 December 2026",
-      "https://www.psni.police.uk/latest-news/renewed-appeal-missing-martin-kelly"
+    "sources": [
+      [
+        "Reuters: Aldi Christmas trading update, 30 December 2026",
+        "https://www.reuters.com/business/retail-consumer/aldis-british-arm-reports-record-christmas-transactions-price-cuts-keep-sales-2026-12-30/"
+      ],
+      [
+        "PA reporting via The Independent, 30 December 2026",
+        "https://www.the-independent.com/news/business/aldi-britain-ireland-holly-williams-b3109968.html"
+      ],
+      [
+        "Ofgem: January to March 2027 price-cap changes",
+        "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027"
+      ]
     ],
-    [
-      "PSNI: previous appeal, 1 January 2026",
-      "https://www.psni.police.uk/latest-news/appeal-information-20th-anniversary-martin-kellys-disappearance"
-    ]
-  ],
-  "note": "Original reporting based on the official PSNI press release supplied directly to the newsroom and the public appeal. The release embargo expired at 00:01 GMT on 31 December. The accompanying photograph was provided by the PSNI for the appeal; it is an archival image of Martin Kelly."
-},
-{
-  "slug": "psni-four-officers-new-year-honours-2027",
-  "title": "Four Northern Ireland police officers recognised in New Year Honours 2027",
-  "abstract": "Sergeant Shane Tohill has received an MBE, with King's Police Medals awarded to Emma Neill, Damien Walsh and Gavin Harvey.",
-  "category": "UK News",
-  "region": "Northern Ireland",
-  "stamp": "2026-12-31T06:50:01Z",
-  "url": "https://www.psni.police.uk/latest-news/four-new-year-honours-awarded-officers-police-service-northern-ireland",
-  "photo": "PSNI_Skoda_Octavia.jpg",
-  "caption": "Archive PSNI vehicle photograph; it does not depict the recipients.",
-  "sections": [
-    [
-      "Four awards",
-      "The Police Service of Northern Ireland announced the four awards on 30 December as part of the 2027 New Year Honours list. The recipients have been recognised for service to policing and public safety."
+    "note": "Original UK Live Brief write-up of the company's reported results, cross-checked against Reuters and PA. No direct company statement was obtained by the newsroom."
+  },
+  {
+    "slug": "nick-park-lando-norris-new-year-honours-2027",
+    "title": "Wallace & Gromit creator Nick Park awarded knighthood; F1 champion Lando Norris receives MBE",
+    "abstract": "The 2027 New Year Honours list recognises the animator for creative and charitable service and the racing driver for his contribution to motorsport and charity.",
+    "category": "Entertainment",
+    "region": "United Kingdom",
+    "stamp": "2026-12-31T07:33:00Z",
+    "url": "https://www.gov.uk/government/publications/new-year-honours-list-2027",
+    "photo": "Nick_Park_2018.jpg",
+    "caption": "Nick Park pictured in Berlin in 2018. Archive photograph; not taken at an honours ceremony.",
+    "sections": [
+      [
+        "A knighthood for Nick Park",
+        "The government published the 2027 New Year Honours on 30 December. The list includes a knighthood for Nicholas Wulstan Park, the filmmaker and animator behind Wallace & Gromit, for his contribution to animation, the creative sector and charity."
+      ],
+      [
+        "An MBE for Lando Norris",
+        "Formula 1 driver Lando Norris, who secured his first world championship in 2025, is among those awarded an MBE. His award recognises work in motorsport and charity. The honour is separate from any sporting title or race result."
+      ],
+      [
+        "Beyond familiar names",
+        "The Wales Office said 1,171 recipients were recognised in this year's list, with community work, campaigning and fundraising among the contributions celebrated. The official list also records people working across public service, education and other fields."
+      ],
+      [
+        "Read the full list",
+        "The official government publication includes the names and award details. The Gazette also publishes honours notices. These announcements confirm the awards; they do not mean that every investiture ceremony has already taken place."
+      ]
     ],
-    [
-      "MBE for Sergeant Shane Tohill",
-      "Tohill has served for more than 20 years. The police service highlighted his work supporting colleagues and his involvement with Special Olympics Ireland and the Law Enforcement Torch Run."
+    "sources": [
+      [
+        "Office for the Prime Minister and Cabinet: complete New Year Honours List 2027",
+        "https://www.gov.uk/government/publications/new-year-honours-list-2027"
+      ],
+      [
+        "The Gazette: official honours list",
+        "https://www.thegazette.co.uk/all-notices/content/new-year-honours-list-2027"
+      ],
+      [
+        "Reuters: arts and sports recipients, 30 December",
+        "https://www.reuters.com/world/uk/wallace-gromit-creator-f1-champion-star-uk-new-year-honours-2026-12-30/"
+      ],
+      [
+        "Wales Office: national and Welsh honours totals",
+        "https://www.gov.uk/government/news/uk-celebrates-recipients-from-wales-in-hm-the-kings-new-year-honours-list--2"
+      ]
     ],
-    [
-      "Three King's Police Medals",
-      "Detective Chief Superintendent Emma Neill was recognised for leadership in tackling organised crime. Sergeant Damien Walsh has worked to build community relationships in Derry/Londonderry, including initiatives addressing violence against women and girls. Detective Constable Gavin Harvey has served for over three decades, including work supporting victims of domestic abuse."
+    "note": "Original arts-and-sport reporting based on the official national honours list and independent reporting. Separate from UK Live Brief's earlier regional police honours story."
+  },
+  {
+    "slug": "martin-kelly-belfast-renewed-missing-person-appeal-december-2026",
+    "title": "Nearly 21 years missing: police renew appeal for Martin Kelly",
+    "abstract": "The Police Service of Northern Ireland has appealed again for information about Martin Kelly, who disappeared from Belfast on New Year’s Day 2006.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T06:50:02Z",
+    "url": "https://www.psni.police.uk/latest-news/renewed-appeal-missing-martin-kelly",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle. The police-supplied photograph of Martin Kelly appears below.",
+    "sections": [
+      [
+        "What is known",
+        "Martin went to Pat’s Bar in Garmoyle Street, Belfast, with friends on 1 January 2006. Police say he stayed after the others left and was last seen leaving at around 7.10pm. His disappearance remains unresolved nearly 21 years later."
+      ],
+      [
+        "Police description",
+        "Police described Martin at the time of his disappearance as slim, around six feet one inch tall, with short dark hair. He was wearing blue jeans and a black Guinness T-shirt."
+      ],
+      [
+        "Investigation and renewed appeal",
+        "Detectives have conducted extensive enquiries, including land and water searches, interviews and examination of CCTV. The PSNI says it will continue investigating any fresh leads. Police have not announced what happened to Martin."
+      ],
+      [
+        "How the public can help",
+        "Anyone with relevant information should contact police on 101. Information can also be passed to Crimestoppers on 0800 555 111 or Missing People on 116 000. Please share information with the appropriate organisation rather than speculating publicly."
+      ]
     ],
-    [
-      "National honours list",
-      "Chief Constable Jon Boutcher congratulated the recipients and their families. The awards form part of the wider New Year Honours announced on 30 December; the full Home Office list is linked below."
-    ]
-  ],
-  "sources": [
-    [
-      "PSNI: official announcement, 30 December",
-      "https://www.psni.police.uk/latest-news/four-new-year-honours-awarded-officers-police-service-northern-ireland"
+    "sources": [
+      [
+        "PSNI: renewed public appeal, 31 December 2026",
+        "https://www.psni.police.uk/latest-news/renewed-appeal-missing-martin-kelly"
+      ],
+      [
+        "PSNI: previous appeal, 1 January 2026",
+        "https://www.psni.police.uk/latest-news/appeal-information-20th-anniversary-martin-kellys-disappearance"
+      ]
     ],
-    [
-      "Home Office: New Year Honours list 2027",
-      "https://www.gov.uk/government/publications/new-year-honours-list-2027-home-office"
-    ]
-  ],
-  "note": "Original report from the directly received PSNI media release, verified against the police service's public announcement and the Home Office honours list. This is a distinct Northern Ireland report, not a duplicate of the national list."
-},
-{
-  "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
-  "title": "New Year weather warnings: snow, ice and strong winds could disrupt UK journeys",
-  "abstract": "The Met Office has issued further yellow warnings covering snow and ice in northern Britain on New Year’s Eve and possible snow across parts of Wales and England on New Year’s Day. A cold-health alert is also in force across England.",
-  "category": "UK News",
-  "region": "United Kingdom",
-  "stamp": "2026-12-29T07:15:00Z",
-  "updated": "2026-12-31T06:50:00Z",
-  "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
-  "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
-  "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
-  "sections": [
-    [
-      "31 December update",
-      "In a forecast update issued at 12.19pm on 30 December, the Met Office warned of an unsettled start to 2027. Snow and ice warnings cover parts of Scotland and northern England until noon on New Year’s Eve. Some lower-level areas could see a few centimetres of snow; hill conditions may be more hazardous."
+    "note": "Original reporting based on the official PSNI press release supplied directly to the newsroom and the public appeal. The release embargo expired at 00:01 GMT on 31 December. The accompanying photograph was provided by the PSNI for the appeal; it is an archival image of Martin Kelly."
+  },
+  {
+    "slug": "psni-four-officers-new-year-honours-2027",
+    "title": "Four Northern Ireland police officers recognised in New Year Honours 2027",
+    "abstract": "Sergeant Shane Tohill has received an MBE, with King's Police Medals awarded to Emma Neill, Damien Walsh and Gavin Harvey.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T06:50:01Z",
+    "url": "https://www.psni.police.uk/latest-news/four-new-year-honours-awarded-officers-police-service-northern-ireland",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive PSNI vehicle photograph; it does not depict the recipients.",
+    "sections": [
+      [
+        "Four awards",
+        "The Police Service of Northern Ireland announced the four awards on 30 December as part of the 2027 New Year Honours list. The recipients have been recognised for service to policing and public safety."
+      ],
+      [
+        "MBE for Sergeant Shane Tohill",
+        "Tohill has served for more than 20 years. The police service highlighted his work supporting colleagues and his involvement with Special Olympics Ireland and the Law Enforcement Torch Run."
+      ],
+      [
+        "Three King's Police Medals",
+        "Detective Chief Superintendent Emma Neill was recognised for leadership in tackling organised crime. Sergeant Damien Walsh has worked to build community relationships in Derry/Londonderry, including initiatives addressing violence against women and girls. Detective Constable Gavin Harvey has served for over three decades, including work supporting victims of domestic abuse."
+      ],
+      [
+        "National honours list",
+        "Chief Constable Jon Boutcher congratulated the recipients and their families. The awards form part of the wider New Year Honours announced on 30 December; the full Home Office list is linked below."
+      ]
     ],
-    [
-      "New Year’s Day",
-      "Another yellow warning for potential snow covers parts of Wales and central and southern England from 3am to 3pm on Friday 1 January. Rain or sleet is more likely in some areas, and accumulation will depend on elevation and how the weather system develops. The Met Office also forecasts possible gusts of 60–70 mph on exposed parts of Cornwall and the Isles of Scilly."
+    "sources": [
+      [
+        "PSNI: official announcement, 30 December",
+        "https://www.psni.police.uk/latest-news/four-new-year-honours-awarded-officers-police-service-northern-ireland"
+      ],
+      [
+        "Home Office: New Year Honours list 2027",
+        "https://www.gov.uk/government/publications/new-year-honours-list-2027-home-office"
+      ]
     ],
-    [
-      "Cold-health alert in England",
-      "UKHSA issued a yellow cold-health alert for all English regions effective from 8pm on 30 December. The alert particularly concerns people who may be more vulnerable in cold conditions. Check the live dashboard for the current alert status and expiry."
+    "note": "Original report from the directly received PSNI media release, verified against the police service's public announcement and the Home Office honours list. This is a distinct Northern Ireland report, not a duplicate of the national list."
+  },
+  {
+    "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
+    "title": "New Year weather warnings: snow, ice and strong winds could disrupt UK journeys",
+    "abstract": "The Met Office has issued further yellow warnings covering snow and ice in northern Britain on New Year’s Eve and possible snow across parts of Wales and England on New Year’s Day. A cold-health alert is also in force across England.",
+    "category": "UK News",
+    "region": "United Kingdom",
+    "stamp": "2026-12-29T07:15:00Z",
+    "updated": "2026-12-31T06:50:00Z",
+    "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
+    "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
+    "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
+    "sections": [
+      [
+        "31 December update",
+        "In a forecast update issued at 12.19pm on 30 December, the Met Office warned of an unsettled start to 2027. Snow and ice warnings cover parts of Scotland and northern England until noon on New Year’s Eve. Some lower-level areas could see a few centimetres of snow; hill conditions may be more hazardous."
+      ],
+      [
+        "New Year’s Day",
+        "Another yellow warning for potential snow covers parts of Wales and central and southern England from 3am to 3pm on Friday 1 January. Rain or sleet is more likely in some areas, and accumulation will depend on elevation and how the weather system develops. The Met Office also forecasts possible gusts of 60–70 mph on exposed parts of Cornwall and the Isles of Scilly."
+      ],
+      [
+        "Cold-health alert in England",
+        "UKHSA issued a yellow cold-health alert for all English regions effective from 8pm on 30 December. The alert particularly concerns people who may be more vulnerable in cold conditions. Check the live dashboard for the current alert status and expiry."
+      ],
+      [
+        "Check before travelling",
+        "These warnings indicate possible disruption, not guaranteed snowfall or cancellations. Check the local forecast and the live warning map before departing, alongside updates from your transport provider. Conditions and warning boundaries may change."
+      ]
     ],
-    [
-      "Check before travelling",
-      "These warnings indicate possible disruption, not guaranteed snowfall or cancellations. Check the local forecast and the live warning map before departing, alongside updates from your transport provider. Conditions and warning boundaries may change."
-    ]
-  ],
-  "sources": [
-    [
-      "Met Office: additional warnings issued 30 December",
-      "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/further-warnings-issued-as-cold-weather-brings-in-the-new-year"
+    "sources": [
+      [
+        "Met Office: additional warnings issued 30 December",
+        "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/further-warnings-issued-as-cold-weather-brings-in-the-new-year"
+      ],
+      [
+        "Met Office live warnings",
+        "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
+      ],
+      [
+        "UKHSA: cold-health alert",
+        "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627"
+      ],
+      [
+        "UKHSA: current weather-health alerts",
+        "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts"
+      ]
     ],
-    [
-      "Met Office live warnings",
-      "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
-    ],
-    [
-      "UKHSA: cold-health alert",
-      "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627"
-    ],
-    [
-      "UKHSA: current weather-health alerts",
-      "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts"
-    ]
-  ],
-  "note": "Updated 31 December 2026, based on the Met Office forecast issued 30 December and UKHSA guidance. This replaces our earlier dated outlook; check live warnings for the latest conditions."
-},
+    "note": "Updated 31 December 2026, based on the Met Office forecast issued 30 December and UKHSA guidance. This replaces our earlier dated outlook; check live warnings for the latest conditions."
+  },
   {
     "slug": "portadown-fatal-collision-renewed-witness-appeal-december-2026",
     "title": "Police issue renewed witness appeal after John Conn dies in Portadown collision",
@@ -248,6 +388,14 @@ STORIES=json.loads(r'''[
         "City Hall lists the event as taking place from 8pm on 31 December to 12.30am on 1 January. Police expect central London to be busy and encourage visitors to arrange their return journeys beforehand. Check current TfL information, last trains and any station or route changes before leaving."
       ],
       [
+        "Overnight trains and airport journeys",
+        "National Rail says extra South Western Railway services will leave Waterloo between 1am and 4.45am on New Year's Day, with queues at the station. Southeastern plans extra trains from Charing Cross, Cannon Street and Victoria until around 2.30am; Waterloo East will be closed. Selected London Overground routes will operate all night. The Elizabeth line's overnight trains cover only part of the network: no overnight Elizabeth line trains serve Heathrow, Reading beyond West Drayton or Shenfield beyond Stratford. Normal TfL fares apply; check the journey planner before setting out."
+      ],
+      [
+        "Ambulance planning for the celebrations",
+        "London Ambulance Service says it is deploying almost 120 extra staff for the Thames-side celebrations. It advises visitors to celebrate responsibly and plan ahead for a busy night. The service's announcement is a staffing plan, not an incident report."
+      ],
+      [
         "Celebrate safely",
         "Follow the event organiser’s directions, allow additional time in crowded areas and let others know your travel plans. Contact emergency services on 999 if there is an immediate danger. This report does not imply that non-ticketed celebrations elsewhere in London are closed."
       ]
@@ -264,9 +412,18 @@ STORIES=json.loads(r'''[
       [
         "TfL: check current travel status",
         "https://tfl.gov.uk/status-updates/"
+      ],
+      [
+        "National Rail: overnight trains from London, 31 December–1 January",
+        "https://www.nationalrail.co.uk/travel-information/new-years-eve-overnight-trains-from-london/"
+      ],
+      [
+        "London Ambulance Service: New Year's Eve preparations",
+        "https://www.londonambulance.nhs.uk/2026/12/29/london-ambulance-service-braces-for-one-of-the-busiest-nights-of-the-year-on-new-years-eve/"
       ]
     ],
-    "note": "Original UK Live Brief report based on the Metropolitan Police release and the event organiser’s official ticket page. Resale availability and travel services can change."
+    "note": "Original UK Live Brief report based on the Metropolitan Police release and the event organiser’s official ticket page. Resale availability and travel services can change. Updated 31 December with National Rail's overnight timetable and London Ambulance Service's preparations.",
+    "updated": "2026-12-31T07:33:02Z"
   },
   {
     "slug": "keighley-county-lines-drug-offences-50-sentenced-december-2026",
@@ -847,12 +1004,14 @@ def publish(site=SITE):
     for s,r in zip(STORIES,rows):
         dest=site/r['article_path'];dest.parent.mkdir(parents=True,exist_ok=True)
         h=morning.article(s,r).replace('29 DECEMBER 2026</span>','30 DECEMBER 2026</span>').replace('editorial desk · 29 December 2026','editorial desk · 30 December 2026')
-        if s['category'] in ('Entertainment','Business'):
+        if s['category'] in ('Entertainment','Business','Immigration'):
             h=h.replace('› <a href="../categories/uk-news.html">', '› <a href="../categories/'+s['category'].lower()+'.html">', 1).replace('Official sources and verification','Sources and verification')
         if r['article_path']==channel_path:
             h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Originally published 27 December 2026 · Updated 30 December 2026')
         if s['stamp'].startswith('2026-12-31'):
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('editorial desk · 30 December 2026','editorial desk · 31 December 2026')
+        if s['slug']=='london-new-years-eve-fireworks-sold-out-ticket-warning-2026':
+            h=h.replace('Published 29 December 2026 · Updated 30 December 2026','Published 30 December 2026 · Updated 31 December 2026')
         if r['article_path']==WEATHER_PATH:
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 29 December 2026 · Updated 31 December 2026')
         if s['slug']=='martin-kelly-belfast-renewed-missing-person-appeal-december-2026':
@@ -873,12 +1032,15 @@ def publish(site=SITE):
     previous=[r for r in rows if r not in latest]
     panels=[
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-31-dec','31 December news desk',latest),
-        ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-30-dec"','uk-news-31-dec','UK news · 31 December',latest),
+        ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-30-dec"','uk-news-31-dec','UK news · 31 December',[r for r in latest if r['category']=='UK News']),
         ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-31-dec','31 December news desk',latest),
-        ('categories/uk-news.html','../','<section class="container category-results"','uk-news-31-dec','UK news · 31 December',latest),
+        ('categories/uk-news.html','../','<section class="container category-results"','uk-news-31-dec','UK news · 31 December',[r for r in latest if r['category']=='UK News']),
+        ('categories/immigration.html','../','<section class="container category-results"','immigration-31-dec','Immigration · 31 December',[r for r in latest if r['category']=='Immigration']),
+        ('categories/business.html','../','<section class="container category-results"','business-31-dec','Business · 31 December',[r for r in latest if r['category']=='Business']),
+        ('categories/entertainment.html','../','<section class="container category-results"','entertainment-31-dec','Entertainment · 31 December',[r for r in latest if r['category']=='Entertainment']),
         ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-30-dec','30 December news desk',previous),
-        ('categories/business.html','../','<section class="container category-results"','business-30-dec','Business · 30 December',[r for r in rows if r['category']=='Business']),
-        ('categories/entertainment.html','../','<section class="container category-results"','entertainment-30-dec','Entertainment · 30 December',[r for r in rows if r['category']=='Entertainment']),
+        ('categories/business.html','../','<section class="container category-results"','business-30-dec','Business · 30 December',[r for r in previous if r['category']=='Business']),
+        ('categories/entertainment.html','../','<section class="container category-results"','entertainment-30-dec','Entertainment · 30 December',[r for r in previous if r['category']=='Entertainment']),
         ('categories/uk-news.html','../','<section class="container category-results"','uk-news-30-dec','UK news · 30 December',[r for r in previous if r['category']=='UK News'])]
     for filename,prefix,marker,ident,title,selected in panels:
         p=site/filename
