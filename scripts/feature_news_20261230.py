@@ -12,6 +12,86 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "six-uk-law-changes-to-watch-2027",
+    "title": "Six UK law and policy changes in 2027: what is confirmed and what is still planned",
+    "abstract": "From tomorrow’s tobacco sales restrictions to April’s minimum wage rise and planned May social media age rules, here is the verified timetable for six changes in 2027.",
+    "category": "UK News",
+    "region": "United Kingdom",
+    "stamp": "2026-12-31T14:53:03Z",
+    "url": "https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers",
+    "photo": "Westminster_palace.jpg",
+    "caption": "Archive photograph of the Palace of Westminster. The photograph does not depict the passage of any of the measures discussed.",
+    "sections": [
+      [
+        "1 January: new tobacco sales restriction",
+        "From New Year’s Day, retailers across the UK must not sell tobacco, herbal smoking products or cigarette papers to anyone born on or after 1 January 2009. The birth-date cutoff remains the same as those individuals get older. This is a restriction on sales, not a general ban on smoking or possession."
+      ],
+      [
+        "1 April: higher minimum wage",
+        "The UK National Living Wage for eligible workers aged 21 and over rises from £12.71 to £13.21 an hour, an increase of 3.9%. The minimum for people aged 18 to 20 becomes £11.27, and the rate for workers aged 16 to 17 and qualifying apprentices becomes £8.31. The apprentice rate has specific age and first-year eligibility rules."
+      ],
+      [
+        "1 April and 1 November: leaseholder protections in England",
+        "The government has set out phased changes to help leaseholders obtain information about service charges and challenge unfair costs. From April, the reforms include improved access to charge records and protections over landlords’ litigation costs. Further requirements on billing and insurance information are scheduled for November 2027, with some social-landlord reporting requirements following in November 2028. These are separate from the wider Commonhold and Leasehold Reform Bill, which was introduced in November 2026 and is still subject to the legislative process."
+      ],
+      [
+        "19 May: England’s restrictions on plastic wet wipes",
+        "Businesses in England will generally be prohibited from selling or supplying single-use wet wipes containing plastic to consumers. Plastic-free and genuinely reusable products remain available. The rules provide exceptions for medical use, certain pharmacy sales on request and business-to-business supply. The devolved nations have separate implementation dates."
+      ],
+      [
+        "26 May: proposed minimum social media account age",
+        "Draft regulations laid before Parliament on 8 December would require covered services to prevent children under 16 from accessing accounts. The government has announced 26 May 2027 as its intended start date, subject to approval by Parliament. Ofcom is expected to confirm the covered services in May. The proposed restriction does not prohibit all internet use by children; educational, messaging and music streaming services are among those the government says will remain accessible."
+      ],
+      [
+        "Spring 2027: Martyn’s Law expected to begin",
+        "The Security Industry Authority says the Terrorism (Protection of Premises) Act 2025 is expected to take effect in spring 2027. The Act creates preparedness duties for qualifying publicly accessible premises and events, with requirements designed to improve public safety. The regulator published preparation guidance on 15 December. A specific commencement date should not be assumed until officially confirmed."
+      ],
+      [
+        "What to watch in the new year",
+        "The tobacco sales rule starts tomorrow, while the wage change and English wet-wipe rules have published dates. The leaseholder measures are phased, the social media plans remain draft regulations, and Martyn’s Law has an expected implementation window. Readers should check the linked official guidance for eligibility, territorial coverage and any subsequent announcements."
+      ]
+    ],
+    "sources": [
+      [
+        "GOV.UK: tobacco sales guidance from 1 January",
+        "https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers"
+      ],
+      [
+        "Low Pay Commission: April 2027 wage rates",
+        "https://www.gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321"
+      ],
+      [
+        "Housing ministry: leaseholder service charge reforms",
+        "https://www.gov.uk/government/news/flat-owners-handed-massive-boost-to-fight-rip-off-service-charges"
+      ],
+      [
+        "Legislation: Service and Administration Charges (England) Regulations 2026",
+        "https://www.legislation.gov.uk/uksi/2026/1190/made"
+      ],
+      [
+        "GOV.UK: England wet wipes guidance",
+        "https://www.gov.uk/guidance/plastic-wet-wipes-ban"
+      ],
+      [
+        "GOV.UK: planned social media account age requirements",
+        "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027"
+      ],
+      [
+        "UK Parliament: draft affirmative statutory instrument",
+        "https://statutoryinstruments.parliament.uk/instrument/z5Gku103/"
+      ],
+      [
+        "Security Industry Authority: Martyn’s Law preparations",
+        "https://www.gov.uk/government/news/sia-encourages-premises-and-events-to-get-ready-for-martyns-law"
+      ],
+      [
+        "Housing ministry: Commonhold and Leasehold Reform Bill",
+        "https://www.gov.uk/government/collections/commonhold-and-leasehold-reform-bill"
+      ]
+    ],
+    "note": "Original UK Live Brief year-end explainer, independently checked on 31 December 2026 against legislation, parliamentary records and official announcements. Planned measures are distinguished from confirmed dates. No third-party social media artwork has been reproduced."
+  },
+  {
     "slug": "erasmus-student-visa-changes-31-december-2026",
     "title": "UK student visa rules change today as Erasmus+ returns in 2027",
     "abstract": "Home Office guidance published on 31 December explains new flexibility for eligible Erasmus+ placements, including study at licensed schools and longer course-related work placements.",
