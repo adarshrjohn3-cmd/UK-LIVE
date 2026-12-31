@@ -100,6 +100,23 @@ REGISTER.update({
     "Nick_Park_2018.jpg": ("Boungawa", "CC BY-SA 4.0"),
 })
 
+# Original file pages and licences reviewed 31 December 2026.
+DEC31_PHOTOS.update(["Susan_Boyle.jpg","Aberdeen_Sheriff_Court_-_geograph.org.uk_-_852698.jpg","Bradford_City_Centre_-_geograph.org.uk_-_8058919.jpg"])
+REGISTER.update({
+  "Susan_Boyle.jpg": [
+    "Wasforgas / Wikimedia Commons",
+    "CC BY-SA 3.0"
+  ],
+  "Aberdeen_Sheriff_Court_-_geograph.org.uk_-_852698.jpg": [
+    "Bill Harrison / Geograph",
+    "CC BY-SA 2.0"
+  ],
+  "Bradford_City_Centre_-_geograph.org.uk_-_8058919.jpg": [
+    "Alan Murray-Rust / Geograph",
+    "CC BY-SA 2.0"
+  ]
+})
+
 def licence_url(licence, source):
     match = re.fullmatch(r"CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)", str(licence))
     if match:
