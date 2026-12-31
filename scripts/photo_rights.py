@@ -93,6 +93,13 @@ REGISTER = {
     "Zia_Yusuf_addresses_Reform_UK_30th_June_2024_-_Birmingham_NEC.jpg": ("Z979 / Wikimedia Commons", "CC0 1.0"),
 }
 
+# Reviewed 31 December 2026 against the original Commons file pages.
+DEC31_PHOTOS = {"Aldi_Superstore_-_geograph.org.uk_-_1013876.jpg", "Nick_Park_2018.jpg"}
+REGISTER.update({
+    "Aldi_Superstore_-_geograph.org.uk_-_1013876.jpg": ("Gerald England / Geograph", "CC BY-SA 2.0"),
+    "Nick_Park_2018.jpg": ("Boungawa", "CC BY-SA 4.0"),
+})
+
 def licence_url(licence, source):
     match = re.fullmatch(r"CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)", str(licence))
     if match:
@@ -143,7 +150,7 @@ def registered_photo(name, url=None):
                 image_alt="Illustrative archive photograph: " + name.replace("_"," "),
                 image_label="Illustrative archive photograph — not event evidence",
                 image_changes="Resized or converted for web; previews may crop the photograph.",
-                image_rights_verified=True, image_rights_checked=("2026-12-30" if name in DEC30_PHOTOS else "2026-12-29" if name in DEC29_FILM_PHOTOS else "2026-12-28" if name in DEC28_PHOTOS else "2026-12-27" if name in DEC27_PHOTOS else "2026-12-26" if name in DEC26_PHOTOS else "2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
+                image_rights_verified=True, image_rights_checked=("2026-12-31" if name in DEC31_PHOTOS else "2026-12-30" if name in DEC30_PHOTOS else "2026-12-29" if name in DEC29_FILM_PHOTOS else "2026-12-28" if name in DEC28_PHOTOS else "2026-12-27" if name in DEC27_PHOTOS else "2026-12-26" if name in DEC26_PHOTOS else "2026-12-23" if name in {"Liberty_Road,_Carrickfergus_-_geograph.org.uk_-_1730059.jpg", "Coalisland_heading_south.jpg"} else CHECKED))
 
 def reviewed_photo(row):
     """Return definitive registered rights; discard stale backup, licence or local path."""
