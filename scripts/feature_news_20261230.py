@@ -12,6 +12,130 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "slough-new-years-day-murder-investigation-two-arrests-january-2027",
+    "title": "Two men arrested in Slough murder investigation after New Year’s Day death",
+    "abstract": "Thames Valley Police have opened a murder inquiry after a man died in Slough. Two men are in custody on suspicion of murder, and police are asking for witnesses.",
+    "category": "UK News",
+    "region": "Slough, Berkshire",
+    "stamp": "2027-01-01T07:25:12Z",
+    "url": "https://www.thamesvalley.police.uk/news/thames-valley/news/2026/december/281226/murder-investigation-launched-following-triple-stabbing--slough/",
+    "photo": "Thames_Valley_Police_Station,_Slough_(geograph_7293792).jpg",
+    "caption": "Thames Valley Police Station in Slough, photographed in 2022 by JThomas. Archive image; not the scene of this incident.",
+    "sections": [
+      [
+        "Police confirm murder inquiry",
+        "Thames Valley Police announced on Friday 1 January that a man in his 40s had died following an incident in Slough. Two other people were injured, including a man who was receiving hospital treatment in a serious condition. The deceased man had not been formally identified when police issued their statement, but his family had been notified and was being offered specialist support."
+      ],
+      [
+        "Two arrests",
+        "Police said two local men were arrested on suspicion of murder and remained in custody at the time of the announcement. Investigators have not concluded what happened. Police said they did not believe the wider community was at risk and that residents should expect officers to remain in the area as inquiries continue."
+      ],
+      [
+        "Police request information",
+        "Anyone who witnessed anything or has relevant CCTV or dashcam material can contact Thames Valley Police on 101 or through the force’s online reporting service, quoting incident reference 43270000018. The investigation is ongoing. An arrest does not establish guilt, and neither person has been convicted in connection with this incident."
+      ]
+    ],
+    "sources": [
+      [
+        "Thames Valley Police: official statement and witness appeal, 1 January 2027",
+        "https://www.thamesvalley.police.uk/news/thames-valley/news/2026/december/281226/murder-investigation-launched-following-triple-stabbing--slough/"
+      ],
+      [
+        "Thames Valley Police: report information online",
+        "https://www.thamesvalley.police.uk/ro/report/"
+      ]
+    ],
+    "note": "Original UK Live Brief report based on the police statement issued on 1 January. The investigation remains active; no speculation about motives or suspects."
+  },
+  {
+    "slug": "london-new-years-day-parade-2027-route-road-closures",
+    "title": "London New Year’s Day Parade starts at 1pm: route, free viewing and road closures",
+    "abstract": "The capital’s annual New Year’s Day procession is scheduled for 1pm to 4.30pm, with road restrictions in central London and free viewing along the route.",
+    "category": "UK News",
+    "region": "Central London",
+    "stamp": "2027-01-01T07:25:12Z",
+    "url": "https://www.visitlondon.com/things-to-do/event/42844535-new-year-s-day-in-london",
+    "photo": "London_New_Year's_Day_Parade_2019_-_01.jpg",
+    "caption": "London New Year's Day Parade on 1 January 2019, photographed by Garry Knight. This is an archive image, not today's event.",
+    "sections": [
+      [
+        "What is happening today",
+        "London's New Year’s Day Parade is due to bring marching bands, dancers and other entertainers to the West End on Friday 1 January. Visit London lists the event as free to watch from the streets, with the procession scheduled to begin at 1pm and end at approximately 4.30pm. It is a separate event from the ticketed New Year’s Eve fireworks."
+      ],
+      [
+        "Where to watch",
+        "The route begins on Piccadilly at the Green Park end and proceeds via Piccadilly Circus, Regent Street St James’s, Pall Mall, the Trafalgar Square area and Whitehall towards Westminster. Green Park and Westminster are the suggested Tube stations near the beginning and end respectively. Expect large crowds and allow additional travel time."
+      ],
+      [
+        "Road closures and travelling",
+        "The Residents’ Society of Mayfair and St James’s advised that central route closures would be in place by 3.30am on New Year’s Day and that roads were expected to reopen by 8pm. Some streets are subject to separate parking suspensions. Bank holiday rail and Tube services may be less frequent; check current Transport for London information before leaving home."
+      ],
+      [
+        "Weather conditions",
+        "With Met Office warnings for wintry weather affecting parts of the country, visitors should monitor the latest forecast and any event or transport updates. Timings may change if conditions require it."
+      ]
+    ],
+    "sources": [
+      [
+        "Visit London: event times and route",
+        "https://www.visitlondon.com/things-to-do/event/42844535-new-year-s-day-in-london"
+      ],
+      [
+        "Residents’ Society of Mayfair and St James’s: traffic arrangements",
+        "https://www.rsmsj.com/london-parade-returns-on-new-years-day"
+      ],
+      [
+        "Transport for London: status updates",
+        "https://tfl.gov.uk/tube-dlr-overground/status/"
+      ],
+      [
+        "Met Office: UK weather warnings",
+        "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
+      ]
+    ],
+    "note": "Original UK Live Brief event and travel guide. All times are UK local time; arrangements are scheduled, not guaranteed. Archive image marked clearly."
+  },
+  {
+    "slug": "itv-new-years-day-2027-lee-mack-romesh-ranganathan-specials",
+    "title": "Lee Mack and Romesh Ranganathan headline ITV’s New Year’s Day quiz specials",
+    "abstract": "ITV1 schedules a New Year edition of The 1% Club at 9.05pm, followed by Romesh Ranganathan’s Parents’ Evening at 10pm.",
+    "category": "Entertainment",
+    "region": "United Kingdom",
+    "stamp": "2027-01-01T07:25:12Z",
+    "url": "https://www.itv.com/watch/tv-guide/2027-01-01",
+    "photo": "Romesh_Ranganathan_in_2015.jpg",
+    "caption": "Comedian Romesh Ranganathan in Hyde Park in 2015, photographed by Rory James. Archive portrait, not footage or a still from tonight’s programme.",
+    "sections": [
+      [
+        "Two back-to-back quiz specials",
+        "ITV’s New Year’s Day schedule offers two celebrity-led entertainment programmes on Friday evening. The broadcaster lists The 1% Club at 9.05pm on ITV1 and Romesh Ranganathan’s Parents’ Evening immediately afterwards at 10pm."
+      ],
+      [
+        "A family twist for The 1% Club",
+        "Lee Mack hosts the first show, with the New Year special grouping contestants with relatives while each contestant still competes individually. The broadcaster says the potential top prize is £100,000. The ITV guide places the programme after Coronation Street, which is scheduled from 8.30pm."
+      ],
+      [
+        "Romesh welcomes celebrity families",
+        "ITV’s programme information names Guz Khan and his nephew Obi, Shaun Ryder and his daughter Pearl, and AJ Odudu and her mother Florence as the guest pairs. The quiz is based on how well relatives believe they know one another’s capabilities."
+      ],
+      [
+        "When to watch",
+        "The published ITV1 schedule includes Emmerdale at 8pm, Coronation Street at 8.30pm, The 1% Club at 9.05pm and Parents’ Evening at 10pm. Check ITVX’s live guide for last-minute or regional schedule changes. This is a preview; no result or winner is being reported."
+      ]
+    ],
+    "sources": [
+      [
+        "ITV official 1 January TV guide",
+        "https://www.itv.com/watch/tv-guide/2027-01-01"
+      ],
+      [
+        "ITV official festive programme information",
+        "https://www.itv.com/presscentre/presscentre/sites/default/files/2026-12/Week%2052-53%20Confirmed%20ITV%20Highlights.pdf#page=7"
+      ]
+    ],
+    "note": "Original UK Live Brief entertainment preview of the public broadcast schedule. No programme stills, film footage or copyrighted music used."
+  },
+  {
     "slug": "britain-big-cats-leopard-dna-evidence-wildlife-fact-check-2027",
     "title": "Are big cats roaming Britain? What leopard DNA evidence really tells us",
     "abstract": "Police records reveal reported big-cat sightings from Devon and Cornwall to Surrey and Wales. Documented Scottish captures and reported DNA findings do not establish a breeding population.",
@@ -502,8 +626,8 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "energy-bills-january-2027-100-payment-council-tax-bands",
-    "title": "Energy bills rise 26% tomorrow as April forecast offers just £18 annual relief",
-    "abstract": "Ofgem's typical annualised price cap rises from £1,723 to £2,166 on 1 January. Cornwall Insight predicts only a small decline to £2,148 in April. A separate £100 payment has eligibility restrictions in England.",
+    "title": "Energy bills rise 26% today: £100 household payments start from 4 January",
+    "abstract": "The January cap is now in force, taking the typical annualised figure from £1,723 to £2,166. Eligible households in England can receive a separate £100 payment from 4 January.",
     "category": "UK News",
     "region": "Great Britain",
     "stamp": "2026-12-21T06:59:00Z",
@@ -511,6 +635,10 @@ STORIES=json.loads(r'''[
     "photo": "Electric_meter_-Broomfield_Road,_Coventry,_England-16Jan2014.jpg",
     "caption": "Archive photograph of an electricity meter. Not an illustration of a specific customer's current bill.",
     "sections": [
+      [
+        "1 January update: new rates now in force",
+        "The new Ofgem price cap takes effect today. Around 20 million households on default tariffs are affected, while fixed deals remain protected until the end of their agreed term. Payments under the separate English Household Energy Payment scheme are due to begin on Monday 4 January, not today. The government expects most payments by 31 March and says the scheme is scheduled to close on 31 May. Never rely on an unsolicited link to supply bank details: check your local council’s official website directly."
+      ],
       [
         "31 December update: April forecast",
         "Energy consultancy Cornwall Insight estimates the annualised cap for April to June could be £2,148 for a household using typical amounts of gas and electricity and paying by direct debit. That is £18 below the January figure, a reduction of less than 1%. The consultancy says lower wholesale energy costs are expected to be largely offset by higher electricity network costs. The estimate is not an Ofgem announcement and may change."
@@ -554,8 +682,8 @@ STORIES=json.loads(r'''[
         "https://www.gov.uk/government/news/100-household-energy-payment-factsheet"
       ]
     ],
-    "note": "Originally published 21 December 2026. Updated 31 December with the regulator's confirmed rates and the new Cornwall Insight forecast. April is a forecast only; original article address and household payment coverage retained.",
-    "updated": "2026-12-31T20:45:00Z"
+    "note": "Originally published 21 December 2026. Updated 31 December with the regulator's confirmed rates and the new Cornwall Insight forecast. April is a forecast only; original article address and household payment coverage retained. Updated again on 1 January when the new cap took effect; payment dates clarified.",
+    "updated": "2027-01-01T07:25:12Z"
   },
   {
     "slug": "improvements-to-administrative-review-processing-times-8a1c4ffb07",
@@ -2059,6 +2187,7 @@ def publish(site=SITE):
         ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-30-dec"','uk-news-1-jan','UK news · 1 January',[r for r in january if r['category']=='UK News']),
         ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-1-jan','1 January news desk',january),
         ('categories/uk-news.html','../','<section class="container category-results"','uk-news-1-jan','UK news · 1 January',[r for r in january if r['category']=='UK News']),
+        ('categories/entertainment.html','../','<section class="container category-results"','entertainment-1-jan','Entertainment · 1 January',[r for r in january if r['category']=='Entertainment']),
         ('categories/immigration.html','../','<section class="container category-results"','immigration-1-jan','Immigration · 1 January',[r for r in january if r['category']=='Immigration']),
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-31-dec','31 December news desk',latest),
         ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-30-dec"','uk-news-31-dec','UK news · 31 December',[r for r in latest if r['category']=='UK News']),
