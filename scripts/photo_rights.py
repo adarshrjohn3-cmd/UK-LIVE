@@ -137,6 +137,23 @@ REGISTER.update({"No_smoking_sign_@_Canary_Wharf.jpg": ("Senseiich / Wikimedia C
 JAN01_PHOTOS.update(["A_black_panther_(melanistic_african_leopard),_yawning.jpg"])
 REGISTER.update({"A_black_panther_(melanistic_african_leopard),_yawning.jpg": ("FlyTheMouse / Wikimedia Commons", "CC BY 4.0")})
 
+# Original Wikimedia Commons file pages reviewed 1 January 2027.
+JAN01_PHOTOS.update(["Thames_Valley_Police_Station,_Slough_(geograph_7293792).jpg","London_New_Year's_Day_Parade_2019_-_01.jpg","Romesh_Ranganathan_in_2015.jpg"])
+REGISTER.update({
+  "Thames_Valley_Police_Station,_Slough_(geograph_7293792).jpg": [
+    "JThomas / Geograph",
+    "CC BY-SA 2.0"
+  ],
+  "London_New_Year's_Day_Parade_2019_-_01.jpg": [
+    "Garry Knight (garryknight) / Wikimedia Commons",
+    "CC BY 2.0"
+  ],
+  "Romesh_Ranganathan_in_2015.jpg": [
+    "Rory James / Wikimedia Commons",
+    "CC BY 2.0"
+  ]
+})
+
 def licence_url(licence, source):
     match = re.fullmatch(r"CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)", str(licence))
     if match:
