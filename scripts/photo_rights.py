@@ -134,6 +134,9 @@ REGISTER.update({
 JAN01_PHOTOS = {"No_smoking_sign_@_Canary_Wharf.jpg"}
 REGISTER.update({"No_smoking_sign_@_Canary_Wharf.jpg": ("Senseiich / Wikimedia Commons", "CC BY-SA 3.0")})
 
+JAN01_PHOTOS.update(["A_black_panther_(melanistic_african_leopard),_yawning.jpg"])
+REGISTER.update({"A_black_panther_(melanistic_african_leopard),_yawning.jpg": ("FlyTheMouse / Wikimedia Commons", "CC BY 4.0")})
+
 def licence_url(licence, source):
     match = re.fullmatch(r"CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)", str(licence))
     if match:
