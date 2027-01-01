@@ -14,11 +14,11 @@ STORIES=json.loads(r'''[
   {
     "slug": "britain-big-cats-leopard-dna-evidence-wildlife-fact-check-2027",
     "title": "Are big cats roaming Britain? What leopard DNA evidence really tells us",
-    "abstract": "Reports of black leopards and pumas have persisted for decades. A documented Scottish puma capture and reported DNA findings deserve scrutiny, but do not establish a breeding population.",
+    "abstract": "Police records reveal reported big-cat sightings from Devon and Cornwall to Surrey and Wales. Documented Scottish captures and reported DNA findings do not establish a breeding population.",
     "category": "UK News",
     "region": "Great Britain",
     "stamp": "2027-01-01T06:13:40Z",
-    "updated": "2027-01-01T06:13:40Z",
+    "updated": "2027-01-01T07:13:49Z",
     "url": "https://www.highlifehighland.com/attractions/inverness-museum-and-art-gallery/collections/collection-highlights/felicity",
     "photo": "A_black_panther_(melanistic_african_leopard),_yawning.jpg",
     "caption": "A melanistic leopard named Giza, photographed in Kenya in November 2025 by FlyTheMouse. Illustrative wildlife photograph — NOT a British sighting.",
@@ -26,6 +26,18 @@ STORIES=json.loads(r'''[
       [
         "A question that has never quite gone away",
         "Reports of unusually large cats in rural Britain have generated decades of speculation, from the alleged Beast of Bodmin to sightings in Scotland and southern England. Some witnesses describe dark animals with long tails, but distance, perspective and the absence of independently verified scale can make an ordinary cat appear far larger than it is. This feature reviews existing evidence rather than announcing a new sighting."
+      ],
+      [
+        "Where have people reported seeing big cats?",
+        "Devon and Cornwall Police disclosed 13 reports logged between January 2021 and March 2025. In Devon, callers reported animals resembling large cats at Torrington (January 2021), South Molton (November 2021), Kingsbridge and Exminster (August 2022), and Plymouth (August 2022 and October 2023). In Cornwall, reports came from Helston (June 2021), Redruth (December 2021), the Porthleven and Helston area (June 2024), the Camel Trail at Bodmin (July 2024), Newquay (August 2024), Tregony (November 2024) and Penzance (March 2025). The police record confirms that reports were made, not that the animals were identified as non-native wild cats."
+      ],
+      [
+        "Surrey, Wales and the Peak District",
+        "Surrey's Police and Crime Commissioner records 362 reported sightings investigated between September 1964 and August 1966. In August 2025, BBC News reported accounts from the Waterers Park area of Knaphill, near Woking, and an investigator gathering reports around Guildford. Dyfed-Powys Police disclosed 23 reports for 2020–2025 across Carmarthenshire, Ceredigion, Pembrokeshire and Powys, including reported panthers, lynx and a leopard. BBC Wildlife has also described unconfirmed reports near Jacob's Ladder, Edale, in the Peak District, around Walton near Tamworth, and near Blackdog, north of Aberdeen. None of these reports establishes a breeding population."
+      ],
+      [
+        "Scotland: confirmed individual animals, not a wild population",
+        "In addition to the 1980 puma capture, four lynx were captured near Drumguish, Kingussie, in the Cairngorms in January 2025. The Royal Zoological Society of Scotland described them as illegally released animals. Three survived and were taken into care. This is a documented incident involving non-native cats, not evidence that leopards or pumas are breeding in Britain."
       ],
       [
         "A real puma was captured in Scotland",
@@ -37,7 +49,7 @@ STORIES=json.loads(r'''[
       ],
       [
         "The two widely reported DNA cases",
-        "In May 2023, BBC Wildlife reported that hairs collected near a sheep carcass in Gloucestershire the previous year had produced a 99.9% mitochondrial DNA match to leopard. The laboratory involved was not named in the report. In May 2024, the same publication reported that a swab from a sheep carcass found in Cumbria in October 2023 had yielded DNA assigned to the Panthera genus, probably a leopard, in testing by Professor Robin Allaby's team at the University of Warwick. Neither report establishes that a leopard killed the sheep, that the same animal was involved in both cases, or that the specimens came from a resident wild breeding group."
+        "In May 2023, BBC Wildlife reported that hairs collected near a sheep carcass in Gloucestershire the previous year had produced a 99.9% mitochondrial DNA match to leopard. The laboratory involved was not named in the report. In May 2024, the same publication reported that a swab from a sheep carcass found in Cumbria in October 2023 had yielded DNA assigned to the Panthera genus, probably a leopard, in testing by Professor Robin Allaby's team at the University of Warwick. Neither report establishes that a leopard killed the sheep, that the same animal was involved in both cases, or that the specimens came from a resident wild breeding group. The precise upland location of the Cumbria carcass has not been publicly disclosed in the BBC Wildlife report; it should not be treated as a pinpointed sighting."
       ],
       [
         "Dental marks and competing explanations",
@@ -84,6 +96,30 @@ STORIES=json.loads(r'''[
       [
         "The Guardian: independent expert responses in 2024",
         "https://www.theguardian.com/world/2024/feb/22/it-was-a-big-cat-claimed-cumbrian-leopard-sighting-fails-to-convince-experts"
+      ],
+      [
+        "Devon & Cornwall Police: 2025 FOI disclosure, incident locations and dates",
+        "https://www.devon-cornwall.police.uk/foi-ai/devon--cornwall-police/disclosure-logs/2025-disclosures/big-cat-sightings/"
+      ],
+      [
+        "Surrey Police and Crime Commissioner: historical Surrey puma reports",
+        "https://www.surrey-pcc.gov.uk/175th-anniversary-of-surrey-police/the-surrey-puma/"
+      ],
+      [
+        "BBC News: Knaphill and Guildford reports, August 2025",
+        "https://www.bbc.co.uk/news/articles/c4gzr9g2ynko"
+      ],
+      [
+        "Dyfed-Powys Police: big cat sightings 449/2026",
+        "https://www.dyfed-powys.police.uk/foi-ai/dyfed-powys-police/disclosure-2026/june/big-cat-sightings-4492026/"
+      ],
+      [
+        "BBC Wildlife: locations of historic and reported sightings",
+        "https://www.discoverwildlife.com/animal-facts/mammals/big-cats-in-uk"
+      ],
+      [
+        "Royal Zoological Society of Scotland: January 2025 Cairngorms lynx captures",
+        "https://www.rzss.org.uk/news/three-captured-lynx-thriving-edinburgh-zoo"
       ]
     ],
     "note": "UK Live Brief original evidence-check feature, published 1 January 2027. Historical reports and secondary laboratory accounts are attributed. The newsroom has not independently tested the DNA or authenticated the social-media collage; an explicitly labelled licensed photograph from Kenya is used instead. No newly confirmed breeding population or current sighting is claimed."
