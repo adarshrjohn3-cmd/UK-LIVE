@@ -12,6 +12,42 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "groomsport-house-fire-suspected-cannabis-factory-two-arrests-january-2027",
+    "title": "House fire exposes suspected cannabis factory in Groomsport as two people are arrested",
+    "abstract": "Police say suspected cannabis plants were found after a residential fire in County Down. A man and a woman have been arrested and released on bail while enquiries continue.",
+    "category": "UK News",
+    "region": "Groomsport, County Down",
+    "stamp": "2027-01-01T09:15:46Z",
+    "url": "https://www.psni.police.uk/latest-news/fire-leads-cannabis-discovery-groomsport",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; not the scene of the Groomsport fire or the arrests.",
+    "sections": [
+      [
+        "Fire leads to discovery",
+        "An investigation into suspected cannabis production is under way in Groomsport after firefighters attended a residential property on 30 December. The Police Service of Northern Ireland said a small number of plants were discovered after the blaze had been extinguished. No cause of the fire was established in the police statement."
+      ],
+      [
+        "Two people arrested and released on bail",
+        "Police arrested a 51-year-old man and a 58-year-old woman on suspicion of permitting premises to be used for the production of a Class B controlled drug. Both have since been released on bail while officers continue their enquiries. An arrest is not a finding of guilt."
+      ],
+      [
+        "Police appeal for information",
+        "Chief Inspector Hutchinson said the force is continuing its work against illegal drug supply in Ards and North Down. Anyone with information that may assist should contact the PSNI on 101 and quote reference 915 30/12/26. Information can also be provided anonymously through Crimestoppers on 0800 555 111."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official Groomsport press release, 1 January 2027",
+        "https://www.psni.police.uk/latest-news/fire-leads-cannabis-discovery-groomsport"
+      ],
+      [
+        "PSNI: non-emergency online reporting",
+        "https://www.psni.police.uk/report"
+      ]
+    ],
+    "note": "Original UK Live Brief report based on a public PSNI media release received directly on 1 January, cross-checked against the force's published announcement. The investigation is ongoing; the cause of the fire and guilt of either arrested person have not been established."
+  },
+  {
     "slug": "slough-new-years-day-murder-investigation-two-arrests-january-2027",
     "title": "Two men arrested in Slough murder investigation after New Year’s Day death",
     "abstract": "Thames Valley Police have opened a murder inquiry after a man died in Slough. Two men are in custody on suspicion of murder, and police are asking for witnesses.",
@@ -1779,12 +1815,12 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "small-boat-activity-in-the-english-channel-bf8eae9816",
-    "title": "Small-boat Channel arrivals fall 38% in 2026 to six-year low, Home Office says",
-    "abstract": "The Home Office says more than 15,000 fewer people arrived by small boat in 2026 to 30 December than in the equivalent period in 2025. It also confirmed plans for a dedicated French maritime unit in Normandy.",
+    "title": "Channel crossings remain under scrutiny despite seven days without recorded arrivals",
+    "abstract": "New provisional Home Office data records no detected small-boat arrivals from 25 to 31 December. The government's year-end announcement reported a 38% fall compared with 2025, but the operational figures remain subject to revision.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-27T00:00:00Z",
-    "updated": "2026-12-31T17:50:02Z",
+    "updated": "2027-01-01T09:44:00Z",
     "url": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
     "photo": "Home_Office,_2_Marsham_Street.jpg",
     "caption": "Archive photograph of the Home Office building in London. It does not depict Channel crossing activity or French police operations.",
@@ -1802,8 +1838,8 @@ STORIES=json.loads(r'''[
         "A dedicated police unit is being established in Normandy with the aim of disrupting human-smuggling activity on the French coast, according to reports by the Press Association and The Guardian citing the Home Office. The new deployment forms part of wider cooperation between Britain and France. Details such as exact personnel numbers have not been confirmed in the reports, and the announcement does not itself establish the unit’s effectiveness."
       ],
       [
-        "Latest seven-day figures",
-        "The Home Office and Border Security Command’s 30 December update records zero people arriving by small boat, zero arriving boats and zero boats involved in uncontrolled landings on each date from 23 to 29 December inclusive. The previous daily release covered 22 to 28 December; the new release adds 29 December, also with zero detected arrivals. The separate weekly summary released on 29 December recorded zero UK arrivals and five people prevented from crossing for the week ending 20 December. The two reports cover different periods."
+        "1 January update: seven days without recorded arrivals",
+        "The Home Office and Border Security Command's 1 January daily release records no detected arrivals by small boat, no arriving boats and no uncontrolled landings for each day from 25 to 31 December 2026. The latest release therefore adds the final day of 2026 to the daily series. These provisional data do not prove that no crossings were attempted or that the wider smuggling problem has ended."
       ],
       [
         "The longer-term picture",
@@ -1832,7 +1868,7 @@ STORIES=json.loads(r'''[
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats"
       ],
       [
-        "Home Office: daily figures, updated 30 December 2026",
+        "Home Office: daily figures, updated 1 January 2027",
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/migrants-detected-crossing-the-english-channel-in-small-boats-last-7-days"
       ],
       [
@@ -1840,7 +1876,7 @@ STORIES=json.loads(r'''[
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions"
       ]
     ],
-    "note": "Originally published 27 December; updated 29 and 30 December and on 31 December with the latest official year-end announcement. The data cover 2026 up to and including 30 December; the calendar-year total is not yet final. Original article address retained."
+    "note": "Original article address retained and latest daily update checked against the Home Office and Border Security Command. The 38% figure in the 31 December announcement relates to the year up to 30 December; daily figures including 31 December are provisional and cannot establish the full extent of undetected crossings. Originally published 29 December; updated 1 January 2027."
   },
   {
     "slug": "strangford-suspected-arson-police-appeal-december-2026",
@@ -2165,6 +2201,8 @@ def publish(site=SITE):
             original={'2027-01-01':'1 January 2027','2026-12-31':'31 December 2026','2026-12-30':'30 December 2026','2026-12-29':'29 December 2026'}.get(s['stamp'][:10],s['stamp'][:10])
             h=re.sub(r'<span>(?:29|30|31) DECEMBER 2026</span>', '<span>1 JANUARY 2027</span>', h)
             h=re.sub(r'UK Live Brief editorial desk · [^<]+', 'UK Live Brief editorial desk · Published '+original+' · Updated 1 January 2027', h, count=1)
+        elif s['stamp'].startswith('2027-01-01'):
+            h=h.replace('30 DECEMBER 2026</span>','1 JANUARY 2027</span>').replace('editorial desk · 30 December 2026','editorial desk · 1 January 2027')
         if s['slug']=='martin-kelly-belfast-renewed-missing-person-appeal-december-2026':
             photo_html='<figure class="article-photo"><img src="../assets/news-photos/martin-kelly-psni-appeal.jpg" alt="Martin Kelly in an archive photograph supplied by PSNI" style="max-width:450px;width:100%;height:auto;display:block;margin:auto"><figcaption>Martin Kelly. Photograph supplied by the PSNI for the renewed 31 December appeal; resized.</figcaption></figure>'
             h=h.replace('<div class="article-layout">',photo_html+'<div class="article-layout">',1)
