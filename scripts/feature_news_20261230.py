@@ -106,10 +106,6 @@ STORIES=json.loads(r'''[
         "https://www.surrey-pcc.gov.uk/175th-anniversary-of-surrey-police/the-surrey-puma/"
       ],
       [
-        "BBC News: Knaphill and Guildford reports, August 2025",
-        "https://www.bbc.co.uk/news/articles/c4gzr9g2ynko"
-      ],
-      [
         "Dyfed-Powys Police: big cat sightings 449/2026",
         "https://www.dyfed-powys.police.uk/foi-ai/dyfed-powys-police/disclosure-2026/june/big-cat-sightings-4492026/"
       ],
@@ -120,6 +116,10 @@ STORIES=json.loads(r'''[
       [
         "Royal Zoological Society of Scotland: January 2025 Cairngorms lynx captures",
         "https://www.rzss.org.uk/news/three-captured-lynx-thriving-edinburgh-zoo"
+      ],
+      [
+        "Surrey Panther Watch: independent investigator's witness reporting project",
+        "https://surreypantherwatch.co.uk/"
       ]
     ],
     "note": "UK Live Brief original evidence-check feature, published 1 January 2027. Historical reports and secondary laboratory accounts are attributed. The newsroom has not independently tested the DNA or authenticated the social-media collage; an explicitly labelled licensed photograph from Kenya is used instead. No newly confirmed breeding population or current sighting is claimed."
