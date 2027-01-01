@@ -154,6 +154,13 @@ REGISTER.update({
   ]
 })
 
+# Original Commons file pages and reuse terms reviewed 1 January 2027.
+JAN01_PHOTOS.update({"Cheltenham.racecourse.arp.jpg", "A38(M)_Aston_Expressway_-_geograph.org.uk_-_3794152.jpg"})
+REGISTER.update({
+    "Cheltenham.racecourse.arp.jpg": ("Adrian Pingstone (Arpingstone) / Wikimedia Commons", "Public domain"),
+    "A38(M)_Aston_Expressway_-_geograph.org.uk_-_3794152.jpg": ("Chris Whippet / Geograph", "CC BY-SA 2.0"),
+})
+
 def licence_url(licence, source):
     match = re.fullmatch(r"CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)", str(licence))
     if match:

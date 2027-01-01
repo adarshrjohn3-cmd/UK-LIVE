@@ -12,6 +12,82 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "cheltenham-new-years-day-racing-cancelled-automatic-ticket-refunds-2027",
+    "title": "Cheltenham New Year's Day racing cancelled: full refunds for ticket holders",
+    "abstract": "Heavy rain and settling snow forced the Jockey Club to abandon its sold-out 1 January meeting. Ticket holders will receive automatic refunds.",
+    "category": "UK News",
+    "region": "Cheltenham, Gloucestershire",
+    "stamp": "2027-01-01T12:36:55Z",
+    "url": "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/new-years-day/",
+    "photo": "Cheltenham.racecourse.arp.jpg",
+    "caption": "Archive view of Cheltenham Racecourse photographed by Adrian Pingstone in June 2006. This is not a photograph of today's weather or cancellation.",
+    "sections": [
+      [
+        "Why the meeting was cancelled",
+        "Cheltenham Racecourse has cancelled its sold-out New Year's Day fixture after a morning inspection found areas of standing water on the track. The Jockey Club said rainfall had been heavier than predicted and snow was starting to settle. The organisers decided that conditions would not become suitable for today's racing."
+      ],
+      [
+        "Will ticket holders get their money back?",
+        "The official event page confirms that ticket holders will receive a full refund automatically. People who were planning to attend should not travel to the racecourse for this fixture. Check the organiser's refund and abandonment policy for further details about your booking; the announcement does not give an exact payment-processing timetable."
+      ],
+      [
+        "Check travel conditions",
+        "This cancellation comes as the Met Office has issued weather warnings across parts of Britain. Anyone making an unrelated journey in affected areas should check current road and rail conditions and the latest warnings before leaving."
+      ]
+    ],
+    "sources": [
+      [
+        "Jockey Club: official cancellation and automatic refund confirmation",
+        "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/new-years-day/"
+      ],
+      [
+        "Jockey Club: pre-event press release confirming sold-out meeting",
+        "https://www.thejockeyclub.co.uk/cheltenham/media/press-releases/2026/12/cheltenham-news-new-years-day-sold-out-with-record-crowd-expected/"
+      ],
+      [
+        "Met Office: current official warnings",
+        "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
+      ]
+    ],
+    "note": "Original consumer news report based on the organiser's official event notice and prior press release; not betting advice. The image is an archive photograph, not event evidence."
+  },
+  {
+    "slug": "birmingham-a38m-aston-expressway-collision-police-dashcam-appeal-january-2027",
+    "title": "Birmingham A38(M) collision: police appeal for dashcam footage after three-car crash",
+    "abstract": "West Midlands Police reported injuries following a collision on the Aston Expressway on New Year's Day and asked witnesses and motorists with recordings to come forward.",
+    "category": "UK News",
+    "region": "Birmingham, West Midlands",
+    "stamp": "2027-01-01T08:41:00Z",
+    "url": "https://www.westmidlands.police.uk/news/west-midlands/news/news/2027/january/appeal-following-collision-on-a38m-aston-expressway/",
+    "photo": "A38(M)_Aston_Expressway_-_geograph.org.uk_-_3794152.jpg",
+    "caption": "Archive image of the A38(M) Aston Expressway in Birmingham, taken in 2013. Not a photograph of the collision or the present traffic situation.",
+    "sections": [
+      [
+        "Police investigate collision",
+        "West Midlands Police say three cars were involved in a collision on Birmingham's A38(M) Aston Expressway on Friday 1 January. One driver was taken to hospital for assessment and the two other drivers sustained minor injuries. Officers are continuing their enquiries."
+      ],
+      [
+        "Travel update",
+        "In its statement issued at 8.41am, the force reported that both directions of the road were closed. This was the situation at the time of that statement, not confirmation that the closure is continuing. Motorists should check current conditions with National Highways before travelling."
+      ],
+      [
+        "Witnesses and dashcam recordings",
+        "Police have appealed to anyone who witnessed the collision or has dashcam footage to contact them on 101 and quote log 1301. The force's initial statement does not establish legal responsibility for the crash."
+      ]
+    ],
+    "sources": [
+      [
+        "West Midlands Police: official 1 January appeal",
+        "https://www.westmidlands.police.uk/news/west-midlands/news/news/2027/january/appeal-following-collision-on-a38m-aston-expressway/"
+      ],
+      [
+        "National Highways: live travel updates",
+        "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/"
+      ]
+    ],
+    "note": "Original source-checked news report. Road status is attributed to the time of the police statement, and no current closure is asserted without independent confirmation."
+  },
+  {
     "slug": "groomsport-house-fire-suspected-cannabis-factory-two-arrests-january-2027",
     "title": "House fire exposes suspected cannabis factory in Groomsport as two people are arrested",
     "abstract": "Police say suspected cannabis plants were found after a residential fire in County Down. A man and a woman have been arrested and released on bail while enquiries continue.",
@@ -831,8 +907,8 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "north-belfast-carlisle-parade-attempted-murder-arrest-december-2026",
-    "title": "Attempted murder arrest after man found injured in north Belfast",
-    "abstract": "A man was taken to hospital with a head injury after being found in the Carlisle Parade area; a 49-year-old man has been arrested.",
+    "title": "Man released unconditionally after north Belfast attempted murder arrest",
+    "abstract": "The PSNI says a 49-year-old man has been released without conditions following his arrest. The assault investigation continues and the injured man's injuries are serious but less severe than first feared.",
     "category": "UK News",
     "region": "Northern Ireland",
     "stamp": "2026-12-31T16:19:48Z",
@@ -841,25 +917,30 @@ STORIES=json.loads(r'''[
     "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
     "sections": [
       [
-        "Police investigation",
-        "A man found with a head injury in north Belfast on New Year’s Eve has been taken to hospital. Police said the report came from the Carlisle Parade area and that enquiries were continuing at the scene."
+        "New Year's Day police update",
+        "Police investigating an assault in the Carlisle Parade area of north Belfast on 31 December have released a 49-year-old man unconditionally. He had been arrested on suspicion of attempted murder. The PSNI confirmed the release in a public media statement sent to UK Live Brief on 1 January."
       ],
       [
-        "Appeal for information",
-        "The PSNI arrested a 49-year-old man on suspicion of attempted murder. He was in police custody when the statement was released. Anyone with information about the incident is asked to call 101 and quote 509 31/12/26."
+        "Injured man receiving treatment",
+        "Police said the injured man, who is in his 30s, was taken to hospital with a head injury. His injuries are serious but are less severe than officers initially feared. Police have not announced the end of the investigation."
+      ],
+      [
+        "Witness appeal remains open",
+        "Anyone with information is asked to contact the Police Service of Northern Ireland on 101, quoting reference 509 31/12/26. Information can also be submitted using the force's online witness appeal service. An arrest is not a finding of guilt; no conclusion about criminal responsibility is stated in the update."
       ]
     ],
     "sources": [
       [
-        "PSNI: official incident update",
+        "PSNI: original public statement, 31 December",
         "https://www.psni.police.uk/latest-news/attempted-murder-arrest-after-man-found-head-injury"
       ],
       [
-        "PSNI: witness appeal reporting form",
+        "PSNI: online witness appeal reporting form",
         "https://reporting.psni.police.uk/report/witness-appeals"
       ]
     ],
-    "note": "Original reporting based on the PSNI evening press release. An arrest is not a finding of guilt."
+    "note": "Originally published 31 December. Updated on 1 January using the latest OFFICIAL [PUBLIC] media statement sent directly by PSNI to the newsroom at 12:16pm UK time; the linked police website carries the original report. No new article has been created for the same incident.",
+    "updated": "2027-01-01T12:16:28Z"
   },
   {
     "slug": "cookstown-kidnapping-renewed-witness-appeal-december-2026",
@@ -1369,30 +1450,30 @@ STORIES=json.loads(r'''[
   {
     "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
     "title": "Storm Eric: amber cold-health alerts and New Year's Day snow and wind warnings",
-    "abstract": "The Met Office confirms New Year's Day warnings remain in force for ice, snow and wind, while amber cold-health alerts cover three northern English regions.",
+    "abstract": "Snow and wind warnings affected parts of the UK on New Year's Day, with amber cold-health alerts in northern England. Cheltenham's sold-out race meeting has been cancelled; passengers should check their routes.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-29T07:15:00Z",
-    "updated": "2027-01-01T06:09:00Z",
+    "updated": "2027-01-01T12:36:55Z",
     "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
     "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
     "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
     "sections": [
       [
-        "New Year's Day: ice warnings until 11am",
-        "The Met Office warning map checked early on 1 January shows yellow ice warnings still in force until 11am across affected parts of Scotland, northern England, Wales and Northern Ireland. Untreated roads, pavements and cycle paths could be slippery."
+        "Earlier ice warnings",
+        "Yellow ice warnings were in effect until 11am in affected areas earlier today. Untreated roads, pavements and cycle paths may remain slippery even after a warning expires. Consult the current Met Office warning map."
       ],
       [
-        "Snow and wind warnings today",
-        "A yellow snow warning remains in place until 3pm for parts of Wales and central, eastern and southern England, including areas of Greater London and Surrey. The Met Office says higher ground is most at risk, although rain and sleet may also affect travel. A yellow wind warning covers parts of Cornwall and the Isles of Scilly until noon; exposed places could see gusts of 60–70mph with a smaller risk of above 80mph. Check the live map because boundaries can change."
+        "Snow and wind warnings",
+        "The morning yellow snow warning was scheduled to run until 3pm for parts of Wales and central, eastern and southern England. The Met Office expects snow to affect higher ground most, with slushy accumulations possible at lower levels. A separate wind warning for parts of Cornwall and the Isles of Scilly was scheduled until noon. Warning areas and timings can change."
       ],
       [
         "Three regions upgraded to amber",
         "UKHSA's dashboard, updated at 11.30am on 31 December, shows amber cold-health alerts for North East England, North West England and Yorkshire and the Humber, with yellow alerts in the other six English regions. The amber alerts are due to expire at 8am on 4 January, subject to review. The health alert system signals risk to health and care services rather than the likelihood of snow."
       ],
       [
-        "Check before travelling",
-        "The Met Office's 4pm update forecasts a cold night and wet, windy conditions in southern Britain on New Year's Day. Check live warning boundaries, road conditions and transport operator updates before departure; disruption is possible, not certain."
+        "Travel and events affected",
+        "The Jockey Club has cancelled Cheltenham's New Year's Day racing after heavy rain and settling snow made the track unsuitable. Ticket refunds are automatic, according to the organiser. National Rail also warns of possible weather-related disruption across parts of England, Scotland and Wales; check the live journey planner for your specific service."
       ]
     ],
     "sources": [
@@ -1411,9 +1492,21 @@ STORIES=json.loads(r'''[
       [
         "UKHSA: live regional cold-health alerts",
         "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts/cold?type=cold"
+      ],
+      [
+        "Met Office: New Year's Day forecast",
+        "https://www.metoffice.gov.uk/syndication/syndicated-articles/msn-news/2026/december/met-office-weather-snow-and-strong-winds-to-mark-the-start-of-2027"
+      ],
+      [
+        "Cheltenham Racecourse: cancellation and refunds",
+        "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/new-years-day/"
+      ],
+      [
+        "National Rail: weather disruption and travel updates",
+        "https://www.nationalrail.co.uk/disruptions/poor-weather-20261230/"
       ]
     ],
-    "note": "Updated on New Year's Day after checking the Met Office's active warnings and the previous UKHSA dashboard update. Current forecasts can change; original address retained."
+    "note": "Updated at midday on New Year's Day with confirmed event cancellation and National Rail advice, retaining the original story address. Travel and weather warnings are time-sensitive; check the official live pages."
   },
   {
     "slug": "portadown-fatal-collision-renewed-witness-appeal-december-2026",
