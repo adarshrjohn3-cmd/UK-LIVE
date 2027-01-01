@@ -12,9 +12,148 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "biggest-great-british-rail-sale-yet-4-million-half-price-tickets-on-offer-900e441607",
+    "title": "Four million half-price train tickets go on sale from 5 January",
+    "abstract": "Britain’s biggest rail sale yet is scheduled for 5–11 January, with discounted fares on selected journeys between 12 January and 24 March.",
+    "category": "UK News",
+    "region": "Great Britain",
+    "stamp": "2027-01-01T00:01:08Z",
+    "updated": "2027-01-01T06:09:00Z",
+    "url": "https://www.gov.uk/government/news/biggest-great-british-rail-sale-yet-4-million-half-price-tickets-on-offer",
+    "photo": "GWR_Hitachi_train_at_Paddington_Station,_London.jpg",
+    "caption": "A Great Western Railway Hitachi train at London Paddington. Illustrative archive photograph.",
+    "sections": [
+      [
+        "When can passengers buy tickets?",
+        "The Department for Transport announced on New Year's Day that approximately four million tickets will be offered at a discount of at least 50% during a week-long promotion starting on 5 January. The booking window ends on 11 January; eligible journeys are scheduled from 12 January through 24 March 2027."
+      ],
+      [
+        "Examples of advertised fares",
+        "The department’s examples include £3.40 between Liverpool and Manchester, £4.50 from Birmingham to London, £12 from London to Exeter and £28.90 from Edinburgh to London. These are examples of promotional fares, not a promise that any particular train or date will be available at that price."
+      ],
+      [
+        "Which tickets are included?",
+        "The savings apply to selected Advance and Off-Peak tickets. The government says nearly all train operators are participating, including ScotRail and Transport for Wales. Passengers should compare prices on participating operators' booking sites once the offer begins, and check ticket-specific restrictions or refund terms before buying."
+      ],
+      [
+        "Separate fare cap planned for later this year",
+        "The announcement also restates a future cap of 60p per mile for long-distance Anytime tickets after Great British Railways is established in late 2027. This is a separate policy and is not the January promotion."
+      ]
+    ],
+    "sources": [
+      [
+        "Department for Transport: 1 January rail sale announcement",
+        "https://www.gov.uk/government/news/biggest-great-british-rail-sale-yet-4-million-half-price-tickets-on-offer"
+      ],
+      [
+        "National Rail: journey planning and ticket information",
+        "https://www.nationalrail.co.uk/"
+      ]
+    ],
+    "note": "Original UK Live Brief consumer report, checked against the Department for Transport announcement received by the newsroom on 1 January. Prices are indicative and subject to availability."
+  },
+  {
+    "slug": "historic-day-in-fight-against-harms-of-smoking-90b401b282",
+    "title": "New tobacco sales law starts today: birth-date cutoff and rules for retailers",
+    "abstract": "People born on or after 1 January 2009 can no longer legally be sold tobacco, herbal smoking products or cigarette papers in the UK. The rule also covers online sales.",
+    "category": "UK News",
+    "region": "United Kingdom",
+    "stamp": "2027-01-01T00:01:08Z",
+    "updated": "2027-01-01T06:09:00Z",
+    "url": "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking",
+    "photo": "No_smoking_sign_@_Canary_Wharf.jpg",
+    "caption": "A no-smoking sign at Canary Wharf in 2011. Illustrative archive photo; the new law concerns sales, not a general ban on smoking.",
+    "sections": [
+      [
+        "The birth-date rule is now in force",
+        "The Department of Health and Social Care confirmed on 1 January that the new restriction applies across the UK. Retailers must not sell cigarettes, other tobacco products, herbal smoking products or cigarette papers to people whose date of birth is 1 January 2009 or later. The cutoff stays fixed rather than rising with the buyer's age."
+      ],
+      [
+        "What about buying for someone else?",
+        "The government also says an adult aged 18 or over commits an offence if they buy or attempt to buy covered products as a proxy for someone whose birth date makes the sale unlawful. The ban covers retail sales both in stores and online. It is not a prohibition on possession or smoking itself."
+      ],
+      [
+        "How the law will be enforced",
+        "Trading Standards enforces the new sales rules in England, Scotland and Wales; in Northern Ireland, responsibility rests with district councils. The government's announcement identifies fixed penalties of £200 in England and Wales for unlawful sales, with larger fines possible following prosecution. Retailers should display the revised age-of-sale notice and follow the published guidance for their nation."
+      ],
+      [
+        "What the government says it will do next",
+        "The department says it is supporting enforcement and public awareness, while continuing efforts to assist adults who want to stop smoking. Further measures are separate from today's age-of-sale restriction. Existing purchasers who were born before the cutoff remain subject to the usual legal age and other applicable rules."
+      ]
+    ],
+    "sources": [
+      [
+        "Department of Health and Social Care: 1 January announcement",
+        "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking"
+      ],
+      [
+        "GOV.UK: retailer guidance",
+        "https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers"
+      ],
+      [
+        "NHS: support to quit smoking",
+        "https://www.nhs.uk/better-health/quit-smoking/"
+      ]
+    ],
+    "note": "Original UK Live Brief report on the law entering force and the newly confirmed enforcement details. The separate six-law overview remains a summary of the wider 2027 timetable."
+  },
+  {
+    "slug": "dependent-family-members-in-work-routes-caseworker-guidance-7510be1a9b",
+    "title": "Home Office clarifies Skilled Worker dependant visa rules for medium-skilled jobs",
+    "abstract": "Updated guidance published today explains the transitional protections, restrictions when workers change jobs, and exceptions for certain children and prison or approved-premises roles.",
+    "category": "Immigration",
+    "region": "United Kingdom",
+    "stamp": "2027-01-01T00:01:07Z",
+    "updated": "2027-01-01T06:09:00Z",
+    "url": "https://www.gov.uk/government/publications/dependent-family-members-in-work-routes-immigration-staff-guidance",
+    "photo": "Home_Office,_2_Marsham_Street.jpg",
+    "caption": "The Home Office building at 2 Marsham Street, London. Archive photograph.",
+    "sections": [
+      [
+        "What has changed today?",
+        "UK Visas and Immigration published version 21.0 of its caseworker guidance on work-route dependants on 1 January 2027. It clarifies how restrictions on family members apply to medium-skilled jobs and to certain prison officer and approved-premises roles. This is updated guidance explaining the rules, not a new blanket ban on every Skilled Worker dependant."
+      ],
+      [
+        "The July 2025 protection",
+        "For covered medium-skilled occupations, the guidance explains that the lead worker generally needs continuous Skilled Worker permission under the pre-22 July 2025 rules, including a previous grant in a medium-skilled role. The original Certificate of Sponsorship (CoS) must have been assigned before 22 July 2025. Where those conditions are met, eligible dependants may apply even if they did not apply at the same time as the worker."
+      ],
+      [
+        "What happens if someone changes role?",
+        "A worker moving into a restricted medium-skilled position without the required earlier medium-skilled grant may be unable to sponsor further dependant applications. The Home Office gives an example of a worker sponsored in a higher-skilled position after July 2025 who moves to a medium-skilled job. Their family's existing dependant permission remains valid until its original expiry, but the family cannot extend on that basis and will need another eligible immigration route or depart when that permission ends. The circumstances and dates matter."
+      ],
+      [
+        "Care workers and limited exceptions",
+        "Care and senior care workers have a separate transitional regime applying to continuous permission under the pre-11 March 2024 rules in relevant care occupation codes, with the original application having been made before that date. The guidance also sets out limited child exceptions, including UK-born children and certain applications for permission to stay where the relevant parental-responsibility conditions are satisfied. Prison officers and residential workers in approved premises have a separate exception for in-country dependant applications or applications for UK-born children."
+      ],
+      [
+        "Check the sponsorship list and your own circumstances",
+        "The Home Office has also published a revised Temporary Shortage List table effective on 1 January. A job's inclusion on that list does not itself guarantee permission for new dependants. Check the occupation code, sponsorship date, previous grants and relevant Immigration Rules before changing employment or submitting family applications."
+      ]
+    ],
+    "sources": [
+      [
+        "UKVI: 1 January update to dependant caseworker guidance",
+        "https://www.gov.uk/government/publications/dependent-family-members-in-work-routes-immigration-staff-guidance"
+      ],
+      [
+        "UKVI: version 21.0 full guidance, including examples",
+        "https://www.gov.uk/government/publications/dependent-family-members-in-work-routes-immigration-staff-guidance/dependent-family-members-in-work-routes"
+      ],
+      [
+        "UKVI: updated Temporary Shortage List",
+        "https://www.gov.uk/government/publications/skilled-worker-visa-temporary-shortage-list"
+      ],
+      [
+        "Immigration Rules: Appendix Skilled Worker",
+        "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker"
+      ]
+    ],
+    "note": "Original UK Live Brief immigration explainer, based on the Home Office's published guidance and change history. Eligibility depends on the individual circumstances and rules; this is not individual immigration advice."
+  },
+  {
     "slug": "world-welcomes-2027-edinburgh-hogmanay-uk-countdown-december-2026",
-    "title": "World welcomes 2027 as Edinburgh Hogmanay gets under way and UK counts down",
-    "abstract": "Celebrations are already taking place across Asia and Oceania, while Edinburgh’s street party is under way ahead of the UK's midnight countdown.",
+    "title": "UK welcomes 2027 with fireworks in London and Edinburgh",
+    "abstract": "London’s Thames-side fireworks and Edinburgh’s Hogmanay celebrations marked midnight as Britain welcomed the new year.",
     "category": "UK News",
     "region": "UK and world",
     "stamp": "2026-12-31T22:35:00Z",
@@ -23,23 +162,27 @@ STORIES=json.loads(r'''[
     "caption": "Fireworks over Edinburgh Castle on New Year’s Eve in 2009. Archive image, not a photograph from tonight.",
     "sections": [
       [
-        "New Year arrives across the world",
-        "As Britain approaches midnight, communities in New Zealand, Australia, Japan, India and other countries have already begun 2027. Sky News also reported celebrations in Dubai and confirmed Moscow had reached the new year. The staggered arrival reflects differences in local time zones."
+        "Britain welcomes the new year",
+        "The UK entered 2027 at midnight GMT. Sky News reported a large fireworks display over the Thames in London, while crowds in Edinburgh watched fireworks near the castle as Hogmanay celebrations continued. The celebrations followed New Year's events across Asia, Oceania and other time zones."
       ],
       [
-        "Edinburgh's celebrations are under way",
-        "Sky News reported from Edinburgh at 9.14pm that the city’s Hogmanay festivities were in progress, with visitors from overseas joining the celebrations. The organisers prepared a city-centre street party for about 45,000 people, with music, traditional Scottish entertainment and a midnight countdown. That number is the event's anticipated capacity or audience, not a confirmed attendance tally."
+        "London’s midnight show",
+        "The London event marked the beginning of 2027 with a display over the Thames. Sky News reported that organisers had planned approximately 12,000 fireworks. The official London event was ticketed, and the published programme ran through 12.30am."
       ],
       [
-        "What is planned for midnight",
-        "The official programme includes live DJ sets, traditional Scottish bands and a performance in Princes Street Gardens by Underworld, with fireworks and projections planned to accompany the midnight celebration. London’s ticketed display is also scheduled for midnight, subject to the organisers' arrangements."
+        "Edinburgh’s Hogmanay",
+        "The city’s organisers had planned street-party entertainment for around 45,000 people, with DJ sets and traditional music. Sky News confirmed the midnight fireworks took place near Edinburgh Castle. The organisers' audience figure is not a verified count of actual attendance."
       ],
       [
-        "What happens next",
-        "The UK will enter 2027 at midnight GMT. Edinburgh's organisers also list a free music trail across venues on New Year's Day. Anyone travelling to celebrations should follow local transport updates and venue guidance."
+        "New Year's Day",
+        "Edinburgh’s official programme includes a free music trail on 1 January. Visitors planning to travel today should check transport services and current weather alerts."
       ]
     ],
     "sources": [
+      [
+        "Sky News: post-midnight coverage, updated 04:03 GMT",
+        "https://news.sky.com/story/new-years-eve-latest-first-country-to-enter-2027-at-10am-as-thousands-queue-for-record-breaking-fireworks-13610194?postid=13133646"
+      ],
       [
         "Sky News: New Year’s Eve live coverage (updated 21:26 UK time)",
         "https://news.sky.com/story/new-years-eve-latest-first-country-to-enter-2027-at-10am-as-thousands-queue-for-record-breaking-fireworks-13610194?postid=13132529"
@@ -57,7 +200,8 @@ STORIES=json.loads(r'''[
         "https://www.london.gov.uk/events/londons-new-years-eve-2026?source=vanityurl"
       ]
     ],
-    "note": "UK Live Brief original roundup, checked before midnight on 31 December 2026. The UK has not yet entered 2027 at the time of publication; planned attractions are not confirmed outcomes. Archive photography is credited under its Creative Commons licence."
+    "note": "Original UK Live Brief report first published before midnight on 31 December; updated on 1 January to confirm the UK celebrations took place. Archive photographs are clearly labelled.",
+    "updated": "2027-01-01T06:09:00Z"
   },
   {
     "slug": "uk-carbon-border-tax-importers-records-january-2027",
@@ -643,7 +787,7 @@ STORIES=json.loads(r'''[
   {
     "slug": "six-uk-law-changes-to-watch-2027",
     "title": "Six UK law and policy changes in 2027: what is confirmed and what is still planned",
-    "abstract": "From tomorrow’s tobacco sales restrictions to April’s minimum wage rise and planned May social media age rules, here is the verified timetable for six changes in 2027.",
+    "abstract": "From today’s tobacco sales restrictions to April’s minimum wage rise and planned May social media age rules, here is the verified timetable for six changes in 2027.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-31T14:53:03Z",
@@ -653,7 +797,7 @@ STORIES=json.loads(r'''[
     "sections": [
       [
         "1 January: new tobacco sales restriction",
-        "From New Year’s Day, retailers across the UK must not sell tobacco, herbal smoking products or cigarette papers to anyone born on or after 1 January 2009. The birth-date cutoff remains the same as those individuals get older. This is a restriction on sales, not a general ban on smoking or possession."
+        "As of 1 January 2027, retailers across the UK must not sell tobacco, herbal smoking products or cigarette papers to anyone born on or after 1 January 2009. The birth-date cutoff remains the same as those individuals get older. This is a restriction on sales, not a general ban on smoking or possession."
       ],
       [
         "1 April: higher minimum wage",
@@ -677,10 +821,14 @@ STORIES=json.loads(r'''[
       ],
       [
         "What to watch in the new year",
-        "The tobacco sales rule starts tomorrow, while the wage change and English wet-wipe rules have published dates. The leaseholder measures are phased, the social media plans remain draft regulations, and Martyn’s Law has an expected implementation window. Readers should check the linked official guidance for eligibility, territorial coverage and any subsequent announcements."
+        "The tobacco sales rule is now in force, while the wage change and English wet-wipe rules have published dates. The leaseholder measures are phased, the social media plans remain draft regulations, and Martyn’s Law has an expected implementation window. Readers should check the linked official guidance for eligibility, territorial coverage and any subsequent announcements."
       ]
     ],
     "sources": [
+      [
+        "Department of Health and Social Care: commencement confirmed 1 January",
+        "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking"
+      ],
       [
         "GOV.UK: tobacco sales guidance from 1 January",
         "https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers"
@@ -718,7 +866,8 @@ STORIES=json.loads(r'''[
         "https://www.gov.uk/government/collections/commonhold-and-leasehold-reform-bill"
       ]
     ],
-    "note": "Original UK Live Brief year-end explainer, independently checked on 31 December 2026 against legislation, parliamentary records and official announcements. Planned measures are distinguished from confirmed dates. No third-party social media artwork has been reproduced."
+    "note": "Original UK Live Brief year-end explainer, independently checked on 31 December 2026 against legislation, parliamentary records and official announcements. Planned measures are distinguished from confirmed dates. No third-party social media artwork has been reproduced. Updated 1 January to confirm the tobacco sales rule is in force; the other dates and planned status remain unchanged.",
+    "updated": "2027-01-01T06:09:00Z"
   },
   {
     "slug": "erasmus-student-visa-changes-31-december-2026",
@@ -943,22 +1092,22 @@ STORIES=json.loads(r'''[
   {
     "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
     "title": "Storm Eric: amber cold-health alerts and New Year's Day snow and wind warnings",
-    "abstract": "Three northern English regions have been upgraded to amber cold-health alerts, while the Met Office warns of ice tonight and possible snow and strong winds on New Year's Day.",
+    "abstract": "The Met Office confirms New Year's Day warnings remain in force for ice, snow and wind, while amber cold-health alerts cover three northern English regions.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-29T07:15:00Z",
-    "updated": "2026-12-31T20:45:00Z",
+    "updated": "2027-01-01T06:09:00Z",
     "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
     "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
     "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
     "sections": [
       [
-        "New Year's Eve: ice warnings in force",
-        "The Met Office's 31 December warning map shows yellow ice warnings covering much of Scotland and parts of northern England and Wales from 4pm through 11am on New Year's Day, with a separate warning for Northern Ireland from 6pm through 11am. Untreated surfaces may become slippery as showers freeze overnight."
+        "New Year's Day: ice warnings until 11am",
+        "The Met Office warning map checked early on 1 January shows yellow ice warnings still in force until 11am across affected parts of Scotland, northern England, Wales and Northern Ireland. Untreated roads, pavements and cycle paths could be slippery."
       ],
       [
-        "Storm Eric and Friday's warnings",
-        "A yellow snow warning covers parts of Wales and central, eastern and southern England from 3am to 3pm on 1 January, including some areas of the South East. Snow is more likely on higher ground; rain and sleet may fall at lower levels. A yellow wind warning covers parts of Cornwall and the Isles of Scilly from 3am to noon. The Met Office says exposed locations could see gusts of 60–70mph, with a smaller chance of gusts above 80mph. Storm Eric was named by Météo-France."
+        "Snow and wind warnings today",
+        "A yellow snow warning remains in place until 3pm for parts of Wales and central, eastern and southern England, including areas of Greater London and Surrey. The Met Office says higher ground is most at risk, although rain and sleet may also affect travel. A yellow wind warning covers parts of Cornwall and the Isles of Scilly until noon; exposed places could see gusts of 60–70mph with a smaller risk of above 80mph. Check the live map because boundaries can change."
       ],
       [
         "Three regions upgraded to amber",
@@ -987,7 +1136,7 @@ STORIES=json.loads(r'''[
         "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts/cold?type=cold"
       ]
     ],
-    "note": "Updated in the evening of 31 December from the Met Office warning map and UKHSA dashboard. Current forecasts can change; original article address retained."
+    "note": "Updated on New Year's Day after checking the Met Office's active warnings and the previous UKHSA dashboard update. Current forecasts can change; original address retained."
   },
   {
     "slug": "portadown-fatal-collision-renewed-witness-appeal-december-2026",
@@ -1076,14 +1225,18 @@ STORIES=json.loads(r'''[
   {
     "slug": "london-new-years-eve-fireworks-sold-out-ticket-warning-2026",
     "title": "London New Year’s Eve fireworks sold out: police warn against fraudulent tickets",
-    "abstract": "The Met and City Hall say ticketless visitors cannot enter the official viewing areas. Visitors are urged to plan their celebrations and journeys home.",
+    "abstract": "The official London fireworks were sold out before midnight. This report records the ticket, travel and park restrictions announced for the event.",
     "category": "UK News",
     "region": "London",
     "stamp": "2026-12-30T21:14:14Z",
     "url": "https://news.met.police.uk/news/policing-across-london-on-new-years-eve-516565",
     "photo": "London_Eye_-_New_Year_2020_Fireworks.jpg",
-    "caption": "London Eye fireworks from the 2019–2020 New Year celebrations. Archive photograph; the 2026–2027 event has not yet taken place.",
+    "caption": "London Eye fireworks from the 2019–2020 celebrations. Archive photo, not the 2026–2027 display.",
     "sections": [
+      [
+        "Event has now taken place",
+        "London welcomed 2027 with its planned midnight display, as reported by Sky News. The advice and times below reflect arrangements announced for the 31 December event and are retained as a record; check TfL for current services."
+      ],
       [
         "What has sold out",
         "The Metropolitan Police confirmed on 30 December that the main London New Year’s Eve fireworks event organised by the Greater London Authority is sold out. City Hall says entry to the ticketed viewing areas requires a valid ticket. A limited number may become available through the official resale platform; this is not a guarantee of availability."
@@ -1137,10 +1290,14 @@ STORIES=json.loads(r'''[
       [
         "The Royal Parks: New Year's Eve closures and access restrictions",
         "https://www.royalparks.org.uk/get-in-touch/media-centre/news-press-releases/royal-parks-closing-times-over-new-years-eve-2026"
+      ],
+      [
+        "Sky News: UK welcomed 2027",
+        "https://news.sky.com/story/new-years-eve-latest-first-country-to-enter-2027-at-10am-as-thousands-queue-for-record-breaking-fireworks-13610194?postid=13133646"
       ]
     ],
-    "note": "Original UK Live Brief report based on the Metropolitan Police release and the event organiser’s official ticket page. Resale availability and travel services can change. Updated 31 December with National Rail's overnight timetable and London Ambulance Service's preparations. Updated again on 31 December at 22:35 GMT with the Royal Parks closure information. Keep checking live travel status.",
-    "updated": "2026-12-31T22:35:00Z"
+    "note": "Original UK Live Brief report based on the Metropolitan Police release and the event organiser’s official ticket page. Resale availability and travel services can change. Updated 31 December with National Rail's overnight timetable and London Ambulance Service's preparations. Updated again on 31 December at 22:35 GMT with the Royal Parks closure information. Keep checking live travel status. January 1 update: the event has taken place; the preceding operational advice is historical.",
+    "updated": "2027-01-01T06:09:00Z"
   },
   {
     "slug": "keighley-county-lines-drug-offences-50-sentenced-december-2026",
@@ -1184,8 +1341,8 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "england-bus-fares-disabled-pass-2027-transport-plan",
-    "title": "£2 bus fares from January and all-day disabled bus passes from April: DfT sets out 2027 plans",
-    "abstract": "The Department for Transport’s new equality plan confirms how previously announced measures are intended to reduce transport barriers in England, alongside a planned accessibility charter.",
+    "title": "£2 bus fares begin today in England: check which routes are included",
+    "abstract": "The £2 single-fare cap applies to eligible participating routes outside London until 31 December 2027. The government has now published a route-by-route list.",
     "category": "UK News",
     "region": "England",
     "stamp": "2026-12-30T15:26:32Z",
@@ -1194,16 +1351,16 @@ STORIES=json.loads(r'''[
     "caption": "Archive photograph of buses at Redhill bus station in Surrey, April 2010. It is not a photograph of the 2027 scheme or proof of a particular operator’s participation.",
     "sections": [
       [
-        "Two dates for passengers",
-        "The Department for Transport published its 2026–2030 equality objectives on 29 December. The plan reiterates that eligible single fares on participating bus services in England outside London are due to be capped at £2 between 1 January and 31 December 2027. From 1 April, the department says eligible disabled bus-pass holders will be able to use their concession at any time of day across England."
+        "The £2 cap starts today",
+        "The Department for Transport’s new route guide confirms that the £2 bus fare cap runs from 1 January through 31 December 2027. Eligible single journeys on participating services in England outside London are capped at £2. The department has also set out plans for eligible disabled bus pass holders to use their concession at any time of day from 1 April."
       ],
       [
         "Why access matters",
         "The report cites the 2024 National Travel Survey: disabled adults in England averaged 712 trips a year compared with 999 for non-disabled adults. The department says its 2025 rail research also found that disabled users more commonly experienced travel difficulties. It intends to publish an Accessible Travel Charter and work with operators and passenger groups to improve consistency and assistance."
       ],
       [
-        "What remains unchanged today",
-        "These measures were originally announced in July and August 2026; the new report sets out the delivery objectives and how progress will be assessed. The January and April start dates are distinct. The £2 scheme only covers eligible fares on participating services and does not include London. The all-day concession is for eligible disabled pass holders, not every older-person pass holder. Check current operator and council rules before travelling."
+        "How to find an eligible route",
+        "The new GOV.UK guide, published today, lists operators, included routes and routes that are excluded, organised by region. Some route information is still awaited. Check the official table and your operator’s website before travel. The scheme is not a blanket £2 fare for every bus and does not include London. The April all-day disabled bus-pass measure is distinct and does not automatically cover all older-person passes."
       ],
       [
         "What the plan does not promise",
@@ -1211,6 +1368,10 @@ STORIES=json.loads(r'''[
       ]
     ],
     "sources": [
+      [
+        "Department for Transport: official £2 fare cap operator and route list, published 1 January",
+        "https://www.gov.uk/guidance/2-national-bus-fare-cap"
+      ],
       [
         "Department for Transport: equality objectives, 29 December",
         "https://www.gov.uk/government/publications/department-for-transport-equality-objectives-2026-to-2030/department-for-transport-equality-objectives-2026-to-2030"
@@ -1224,7 +1385,8 @@ STORIES=json.loads(r'''[
         "https://www.gov.uk/government/news/free-bus-travel-247-for-disabled-people-as-prime-minister-takes-further-action-to-ease-cost-of-living"
       ]
     ],
-    "note": "Original UK Live Brief report based on the Department for Transport’s 29 December publication and its linked primary announcements. The dates were previously announced; this is a report on the new delivery plan, not a newly enacted fare rule."
+    "note": "Originally published on 30 December on the DfT equality objectives; updated on 1 January with the official operator and route list, received via the newsroom's government email.",
+    "updated": "2027-01-01T06:09:00Z"
   },
   {
     "slug": "coleraine-attempted-murder-investigation-december-2026",
@@ -1705,6 +1867,7 @@ def publish(site=SITE):
     targets={r['url'].rstrip('/'):r['article_path'] for r in rows}
     targets.update({"https://www.cornwall-insight.com/press-releases/energy-bills-forecast-to-fall-by-just-1-in-april-as-grid-costs-offset-wholesale-drop":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html","https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html","https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html"})
     targets.update({"https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years":"stories/small-boat-activity-in-the-english-channel-bf8eae9816.html","https://www.gov.uk/government/publications/response-to-a-report-on-an-inspection-of-administrative-reviews":"stories/improvements-to-administrative-review-processing-times-8a1c4ffb07.html","https://www.psni.police.uk/latest-news/man-arrested-lurgan-following-dangerous-driving":"stories/lurgan-man-charged-driving-offences-december-2026.html","https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-30-road-traffic-collision-a1101":"stories/cambridgeshire-fire-service-waterbeach-outwell-incidents-december-2026.html"})
+    targets["https://www.gov.uk/guidance/2-national-bus-fare-cap"]='stories/england-bus-fares-disabled-pass-2027-transport-plan.html'
     if (site/WEATHER_PATH).is_file():
         targets[COLD_URL.rstrip('/')]=WEATHER_PATH
     paths={r['article_path'] for r in rows}
@@ -1757,6 +1920,10 @@ def publish(site=SITE):
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 21 December 2026 · Updated 31 December 2026')
         if r['article_path']==WEATHER_PATH:
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 29 December 2026 · Updated 31 December 2026')
+        if s.get('updated','').startswith('2027-01-01'):
+            original={'2027-01-01':'1 January 2027','2026-12-31':'31 December 2026','2026-12-30':'30 December 2026','2026-12-29':'29 December 2026'}.get(s['stamp'][:10],s['stamp'][:10])
+            h=re.sub(r'<span>(?:29|30|31) DECEMBER 2026</span>', '<span>1 JANUARY 2027</span>', h)
+            h=re.sub(r'UK Live Brief editorial desk · [^<]+', 'UK Live Brief editorial desk · Published '+original+' · Updated 1 January 2027', h, count=1)
         if s['slug']=='martin-kelly-belfast-renewed-missing-person-appeal-december-2026':
             photo_html='<figure class="article-photo"><img src="../assets/news-photos/martin-kelly-psni-appeal.jpg" alt="Martin Kelly in an archive photograph supplied by PSNI" style="max-width:450px;width:100%;height:auto;display:block;margin:auto"><figcaption>Martin Kelly. Photograph supplied by the PSNI for the renewed 31 December appeal; resized.</figcaption></figure>'
             h=h.replace('<div class="article-layout">',photo_html+'<div class="article-layout">',1)
@@ -1771,9 +1938,15 @@ def publish(site=SITE):
         u=morning.news.BASE+r['article_path']
         if u not in xml:xml=xml.replace('</urlset>','<url><loc>'+escape(u)+'</loc></url>\n</urlset>',1)
     sm.write_text(xml,encoding='utf-8')
-    latest=[r for r in rows if r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path,'stories/energy-bills-january-2027-100-payment-council-tax-bands.html','stories/london-new-years-eve-fireworks-sold-out-ticket-warning-2026.html')]
-    previous=[r for r in rows if r not in latest]
+    january=[r for r in rows if r['published_at'].startswith('2027-01-01') or r.get('updated_at','').startswith('2027-01-01')]
+    latest=[r for r in rows if r not in january and ( r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path,'stories/energy-bills-january-2027-100-payment-council-tax-bands.html','stories/london-new-years-eve-fireworks-sold-out-ticket-warning-2026.html'))]
+    previous=[r for r in rows if r not in latest and r not in january]
     panels=[
+        ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-1-jan','1 January news desk',january),
+        ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-30-dec"','uk-news-1-jan','UK news · 1 January',[r for r in january if r['category']=='UK News']),
+        ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-1-jan','1 January news desk',january),
+        ('categories/uk-news.html','../','<section class="container category-results"','uk-news-1-jan','UK news · 1 January',[r for r in january if r['category']=='UK News']),
+        ('categories/immigration.html','../','<section class="container category-results"','immigration-1-jan','Immigration · 1 January',[r for r in january if r['category']=='Immigration']),
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-31-dec','31 December news desk',latest),
         ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-30-dec"','uk-news-31-dec','UK news · 31 December',[r for r in latest if r['category']=='UK News']),
         ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-31-dec','31 December news desk',latest),
