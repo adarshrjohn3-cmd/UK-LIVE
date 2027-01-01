@@ -12,6 +12,83 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "britain-big-cats-leopard-dna-evidence-wildlife-fact-check-2027",
+    "title": "Are big cats roaming Britain? What leopard DNA evidence really tells us",
+    "abstract": "Reports of black leopards and pumas have persisted for decades. A documented Scottish puma capture and reported DNA findings deserve scrutiny, but do not establish a breeding population.",
+    "category": "UK News",
+    "region": "Great Britain",
+    "stamp": "2027-01-01T06:13:40Z",
+    "updated": "2027-01-01T06:13:40Z",
+    "url": "https://www.highlifehighland.com/attractions/inverness-museum-and-art-gallery/collections/collection-highlights/felicity",
+    "photo": "A_black_panther_(melanistic_african_leopard),_yawning.jpg",
+    "caption": "A melanistic leopard named Giza, photographed in Kenya in November 2025 by FlyTheMouse. Illustrative wildlife photograph — NOT a British sighting.",
+    "sections": [
+      [
+        "A question that has never quite gone away",
+        "Reports of unusually large cats in rural Britain have generated decades of speculation, from the alleged Beast of Bodmin to sightings in Scotland and southern England. Some witnesses describe dark animals with long tails, but distance, perspective and the absence of independently verified scale can make an ordinary cat appear far larger than it is. This feature reviews existing evidence rather than announcing a new sighting."
+      ],
+      [
+        "A real puma was captured in Scotland",
+        "Inverness Museum and Art Gallery records that a female puma was caught near Cannich, Glen Affric, on 29 October 1980. She was subsequently named Felicity and moved to Highland Wildlife Park. The museum says specialists believed she had been outside captivity for fewer than two days: she was overweight and accustomed to humans. Felicity's preserved remains are held in the museum's collection. This proves an individual puma was present, not that pumas were breeding freely in the Highlands."
+      ],
+      [
+        "Why 1976 is often mentioned",
+        "The Dangerous Wild Animals Act 1976 introduced licensing controls for keeping specified dangerous animals, including many non-domestic cats. Some researchers have suggested that owners released animals to avoid these requirements. The legislation is real; the proposed scale of releases and their role in establishing any population are not demonstrated by the act itself."
+      ],
+      [
+        "The two widely reported DNA cases",
+        "In May 2023, BBC Wildlife reported that hairs collected near a sheep carcass in Gloucestershire the previous year had produced a 99.9% mitochondrial DNA match to leopard. The laboratory involved was not named in the report. In May 2024, the same publication reported that a swab from a sheep carcass found in Cumbria in October 2023 had yielded DNA assigned to the Panthera genus, probably a leopard, in testing by Professor Robin Allaby's team at the University of Warwick. Neither report establishes that a leopard killed the sheep, that the same animal was involved in both cases, or that the specimens came from a resident wild breeding group."
+      ],
+      [
+        "Dental marks and competing explanations",
+        "Researchers including Professor Andrew Hemmings at the Royal Agricultural University have examined indentations in the bones of prey animals as a possible way to distinguish predators. Media reporting on this work has described some potentially feline-compatible marks, but tooth-mark measurements alone cannot reliably settle the identity of a particular animal or demonstrate a population. A previous government investigation into the Bodmin reports found no confirmed big-cat involvement in the livestock deaths it examined, according to the 1998 parliamentary record. Those historical findings do not rule out every later escape or sighting."
+      ],
+      [
+        "What evidence would settle the question?",
+        "A positive DNA identification can be important, but its significance depends on how the sample was collected, whether contamination or other sources were excluded, and whether independent laboratories can reproduce the finding. Allaby has described the need for genetic material from multiple different individuals that can establish relationships and support a living population. Repeated independently verified camera-trap images, reliable genetic sampling and confirmed evidence of reproduction would make the case much stronger."
+      ],
+      [
+        "Our assessment",
+        "The historical puma capture and the reported DNA results are worth taking seriously. They do not establish how many non-native big cats exist in Britain today, if any are resident, or whether they reproduce in the wild. Numerical estimates circulating online should not be presented as a verified census. Neither the unverified photographs shared on social media nor witness descriptions alone are proof. If you encounter an unfamiliar animal, keep a safe distance, record the time and general location only if it is safe, and contact the relevant authorities if there is a risk to people or livestock."
+      ]
+    ],
+    "sources": [
+      [
+        "Inverness Museum and Art Gallery: Felicity the puma (collection record)",
+        "https://www.highlifehighland.com/attractions/inverness-museum-and-art-gallery/collections/collection-highlights/felicity"
+      ],
+      [
+        "UK legislation: Dangerous Wild Animals Act 1976",
+        "https://www.legislation.gov.uk/ukpga/1976/38"
+      ],
+      [
+        "BBC Wildlife: 2023 report on the Gloucestershire hair sample",
+        "https://www.discoverwildlife.com/news/new-dna-evidence-confirms-presence-of-big-cats-in-the-uk"
+      ],
+      [
+        "BBC Wildlife: May 2024 report on the Cumbrian swab",
+        "https://www.discoverwildlife.com/animal-facts/mammals/big-cat-british-countryside"
+      ],
+      [
+        "University of Warwick: ecological forensic testing service",
+        "https://warwick.ac.uk/fac/sci/lifesci/research/archaeobotany/ecological_forensics/cats/"
+      ],
+      [
+        "BBC Wildlife: further review of the evidence and research needed",
+        "https://www.discoverwildlife.com/animal-facts/mammals/big-cats-in-british-countryside"
+      ],
+      [
+        "UK Parliament: 2 February 1998 debate on big cats and the Bodmin investigation",
+        "https://hansard.parliament.uk/commons/1998-02-02/debates/4641fb49-7cfa-4ecb-9388-9c7b3916cc52/CommonsChamber"
+      ],
+      [
+        "The Guardian: independent expert responses in 2024",
+        "https://www.theguardian.com/world/2024/feb/22/it-was-a-big-cat-claimed-cumbrian-leopard-sighting-fails-to-convince-experts"
+      ]
+    ],
+    "note": "UK Live Brief original evidence-check feature, published 1 January 2027. Historical reports and secondary laboratory accounts are attributed. The newsroom has not independently tested the DNA or authenticated the social-media collage; an explicitly labelled licensed photograph from Kenya is used instead. No newly confirmed breeding population or current sighting is claimed."
+  },
+  {
     "slug": "biggest-great-british-rail-sale-yet-4-million-half-price-tickets-on-offer-900e441607",
     "title": "Four million half-price train tickets go on sale from 5 January",
     "abstract": "Britain’s biggest rail sale yet is scheduled for 5–11 January, with discounted fares on selected journeys between 12 January and 24 March.",
