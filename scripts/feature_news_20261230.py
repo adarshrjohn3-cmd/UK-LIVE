@@ -12,6 +12,171 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "dubai-emirates-flight-cancellations-gulf-travel-advice-january-2027",
+    "title": "Dubai flight disruption: Emirates suspends check-in as UK issues Gulf travel warnings",
+    "abstract": "Emirates reported cancellations and temporarily suspended Dubai check-in on 2 January. The Foreign Office advises against non-essential travel to the UAE, Qatar, Bahrain and Kuwait, and asks British nationals to register for updates.",
+    "category": "Traffic",
+    "region": "United Kingdom / International",
+    "stamp": "2027-01-02T09:03:12Z",
+    "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates",
+    "photo": "A2613-Dubai_Airport-Emirates.jpg",
+    "caption": "Archive photograph of an Emirates aircraft at Dubai International Airport in August 2025. Not a photograph of the current disruption.",
+    "sections": [
+      [
+        "Emirates: check before going to Dubai airport",
+        "In a travel notice timestamped 8:31am Dubai time (4:31am UK time) on 2 January, Emirates said it was working to gradually resume departures from Dubai. Check-in was temporarily paused at the time of that notice, and passengers were asked not to go to the airport until advised. The airline listed cancellations covering multiple routes, including services within the Gulf and to other regions. This is not a blanket statement that every Dubai flight is cancelled."
+      ],
+      [
+        "Current Foreign Office alerts for the Gulf",
+        "The FCDO's advice checked on 2 January recommends avoiding non-essential travel to the UAE, Qatar, Bahrain and Kuwait. In Saudi Arabia, it advises avoiding all travel within 10km of the Yemeni border, and all but essential travel elsewhere in the country. Oman has a regional security advisory, including a new registration link, but its page does not carry the same countrywide non-essential travel warning. The guidance varies by destination and may change."
+      ],
+      [
+        "British nationals: register for government updates",
+        "The FCDO updated its advice for these six Gulf countries on 2 January to provide registration links for British nationals already there. People can use the country-specific official pages linked below to register and receive updates. Registration is not an evacuation booking or a guarantee that assistance will be available."
+      ],
+      [
+        "What passengers should check",
+        "The Foreign Office warns that flights and airspace may be affected by the renewed regional tensions. Check your booking directly with the airline, including onward connections, and contact your travel insurer about cover or cancellation options. If you are in an affected area, follow local authorities and current FCDO advice. Do not rely on screenshots or old flight information."
+      ],
+      [
+        "Why this differs from the Iran advice",
+        "The UK has already withdrawn its embassy staff from Iran temporarily, with the embassy operating remotely and advice against all travel. The latest Gulf guidance concerns specific additional destinations and flight disruption, rather than replacing that Iran advisory."
+      ]
+    ],
+    "sources": [
+      [
+        "Emirates: official live travel updates",
+        "https://www.emirates.com/uk/english/help/travel-updates/"
+      ],
+      [
+        "FCDO: United Arab Emirates",
+        "https://www.gov.uk/foreign-travel-advice/united-arab-emirates"
+      ],
+      [
+        "FCDO: Qatar",
+        "https://www.gov.uk/foreign-travel-advice/qatar"
+      ],
+      [
+        "FCDO: Bahrain",
+        "https://www.gov.uk/foreign-travel-advice/bahrain"
+      ],
+      [
+        "FCDO: Kuwait",
+        "https://www.gov.uk/foreign-travel-advice/kuwait"
+      ],
+      [
+        "FCDO: Saudi Arabia",
+        "https://www.gov.uk/foreign-travel-advice/saudi-arabia"
+      ],
+      [
+        "FCDO: Oman",
+        "https://www.gov.uk/foreign-travel-advice/oman"
+      ],
+      [
+        "UK Live Brief: Iran embassy staff withdrawal",
+        "https://www.uklivebrief.co.uk/stories/uk-iran-travel-advice-foreign-office-staff-withdrawn-january-2027.html"
+      ]
+    ],
+    "note": "Original service-journalism report based on airline notices and current country-specific FCDO advice as checked on 2 January. Flight statuses can change rapidly; use the airline's live information before travelling."
+  },
+  {
+    "slug": "mbr-acres-wyton-dogs-burglary-seven-released-bail-january-2027",
+    "title": "MBR Acres: seven released on bail after 52 dogs reported taken from Cambridgeshire site",
+    "abstract": "Cambridgeshire Police said on 2 January that all seven people arrested on suspicion of burglary at MBR Acres in Wyton had been bailed until 1 April. Police reported recovering 13 of the 52 dogs.",
+    "category": "UK News",
+    "region": "Cambridgeshire",
+    "stamp": "2027-01-02T09:03:12Z",
+    "url": "https://www.cambs.police.uk/news/cambridgeshire/news/seven-arrests-following-burglary-at-protest-site/",
+    "photo": "Beagle-dog.jpg",
+    "caption": "Illustrative archive photo of a beagle. It is not one of the dogs involved in the Wyton incident.",
+    "sections": [
+      [
+        "2 January: police confirm release on bail",
+        "Cambridgeshire Constabulary told UK Live Brief in an updated media release sent at 8:23am on Saturday that seven people arrested following a reported burglary at MBR Acres had been released on bail until 1 April. Officers had arrested four men and three women on suspicion of burglary following reports of a break-in in Wyton on New Year's Day."
+      ],
+      [
+        "13 dogs recovered",
+        "The force's original statement said that 52 dogs had been taken from the site and that officers had recovered and returned 13 to the company. On those published figures, 39 remained unaccounted for; police have not announced in this update that further dogs were recovered."
+      ],
+      [
+        "Police response and animal welfare",
+        "Police acknowledged the public concern about the dogs' welfare and said officers had no lawful basis to retain the recovered animals. The force emphasised that it must balance lawful protest with its duty to investigate suspected offences and protect people conducting lawful work. Anyone who encounters a missing dog and is concerned for its welfare should contact the RSPCA on 0300 1230346, as police advise."
+      ],
+      [
+        "Investigation continues",
+        "The release on bail is neither a conviction nor an indication that charges have been brought. We have not identified any arrested person or repeated unverified social media allegations. Further updates will be reported when confirmed."
+      ]
+    ],
+    "sources": [
+      [
+        "Cambridgeshire Constabulary: initial official public statement, 1 January",
+        "https://www.cambs.police.uk/news/cambridgeshire/news/seven-arrests-following-burglary-at-protest-site/"
+      ],
+      [
+        "RSPCA: official website",
+        "https://www.rspca.org.uk/"
+      ]
+    ],
+    "note": "The bail development is verified by Cambridgeshire Constabulary's 2 January public media release to the newsroom. The earlier counts and scene information are from their published statement. No allegation is treated as established guilt."
+  },
+  {
+    "slug": "graduate-visa-january-2027-shortage-list-explained",
+    "title": "UK Graduate visa now lasts 18 months for most new applicants: January 2027 rules explained",
+    "abstract": "From 1 January 2027 most new Graduate visa applicants receive 18 months instead of two years. Doctoral graduates retain three years. A revised Temporary Shortage List also applies to new sponsorship certificates.",
+    "category": "Immigration",
+    "region": "United Kingdom",
+    "stamp": "2026-12-15T07:40:00Z",
+    "updated": "2027-01-02T09:03:12Z",
+    "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10267/",
+    "photo": "British_biometric_passport.jpg",
+    "caption": "Archive image illustrating a British passport design; not an applicant's document or visa.",
+    "sections": [
+      [
+        "Graduate visa reduction now in force",
+        "Under Immigration Rules Appendix Graduate, eligible applicants with a qualifying non-doctoral award who apply on or after 1 January 2027 receive 18 months of permission. Those applying before that date receive two years under the previous rule. Eligible PhD and other doctoral graduates continue to receive three years."
+      ],
+      [
+        "Application date matters",
+        "The cut-off is the date of the application, rather than the date a course ended or when a decision is made. A Graduate visa begins when it is granted. Applicants must meet the current eligibility rules, including applying from within the UK before their Student permission expires and after their education provider has reported successful completion. The duration change is not a blanket cancellation or shortening of an existing grant."
+      ],
+      [
+        "Can graduates stay longer?",
+        "Graduate leave itself cannot be extended. Some holders may qualify to switch to another immigration route, such as Skilled Worker, but that is not automatic: the eligibility, employer sponsorship, occupation and salary rules must be satisfied."
+      ],
+      [
+        "New sponsorship list from 1 January",
+        "The Home Office confirms that the revised Appendix Temporary Shortage List applies to Certificates of Sponsorship assigned from 1 January 2027. Its published impact assessment identifies 28 occupations on the revised list; 32 occupations on the interim list will lose that particular access. Transitional provisions and other eligibility routes may apply, so employers should check the specific occupation and circumstances."
+      ],
+      [
+        "Settlement remains a separate issue",
+        "The Commons Library's December briefing discusses wider planned reforms, but a change to Graduate duration or occupation eligibility is not itself a change to every migrant's settlement entitlement. Read the official rules for individual circumstances and seek regulated advice if needed."
+      ]
+    ],
+    "sources": [
+      [
+        "Home Office: Immigration Rules Appendix Graduate, GR 8.1",
+        "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-graduate"
+      ],
+      [
+        "GOV.UK: Graduate visa overview",
+        "https://www.gov.uk/graduate-visa"
+      ],
+      [
+        "Home Office: revised worker sponsorship guidance",
+        "https://www.gov.uk/government/publications/sponsor-a-skilled-worker/workers-and-temporary-workers-sponsor-a-skilled-worker-accessible"
+      ],
+      [
+        "Home Office: Temporary Shortage List impact assessment",
+        "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/impact-assessment-revision-of-the-temporary-shortage-list-for-work-routes-eligibility-accessible"
+      ],
+      [
+        "House of Commons Library: original December briefing",
+        "https://commonslibrary.parliament.uk/research-briefings/cbp-10267/"
+      ]
+    ],
+    "note": "Originally published 15 December 2026. Updated 2 January 2027 to confirm the Graduate visa reduction and revised Temporary Shortage List are in force, based on current official guidance. Original URL preserved."
+  },
+  {
     "slug": "uk-iran-travel-advice-foreign-office-staff-withdrawn-january-2027",
     "title": "UK withdraws embassy staff from Iran: Foreign Office travel advice and what it means for British nationals",
     "abstract": "The Foreign Office has temporarily withdrawn UK staff from Iran over security concerns. The embassy is operating remotely and the advice against travelling to Iran remains in force.",
@@ -2036,12 +2201,12 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "small-boat-activity-in-the-english-channel-bf8eae9816",
-    "title": "Channel crossings remain under scrutiny despite seven days without recorded arrivals",
-    "abstract": "New provisional Home Office data records no detected small-boat arrivals from 25 to 31 December. The government's year-end announcement reported a 38% fall compared with 2025, but the operational figures remain subject to revision.",
+    "title": "Channel crossings: eight consecutive days with no recorded small-boat arrivals",
+    "abstract": "Home Office provisional figures released on 2 January show zero detected arrivals, arriving boats or uncontrolled landings from 25 December to New Year's Day. This does not establish that no crossings were attempted.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-27T00:00:00Z",
-    "updated": "2027-01-01T09:44:00Z",
+    "updated": "2027-01-02T09:03:12Z",
     "url": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
     "photo": "Home_Office,_2_Marsham_Street.jpg",
     "caption": "Archive photograph of the Home Office building in London. It does not depict Channel crossing activity or French police operations.",
@@ -2059,8 +2224,8 @@ STORIES=json.loads(r'''[
         "A dedicated police unit is being established in Normandy with the aim of disrupting human-smuggling activity on the French coast, according to reports by the Press Association and The Guardian citing the Home Office. The new deployment forms part of wider cooperation between Britain and France. Details such as exact personnel numbers have not been confirmed in the reports, and the announcement does not itself establish the unit’s effectiveness."
       ],
       [
-        "1 January update: seven days without recorded arrivals",
-        "The Home Office and Border Security Command's 1 January daily release records no detected arrivals by small boat, no arriving boats and no uncontrolled landings for each day from 25 to 31 December 2026. The latest release therefore adds the final day of 2026 to the daily series. These provisional data do not prove that no crossings were attempted or that the wider smuggling problem has ended."
+        "2 January update: eight days without recorded arrivals",
+        "The Home Office and Border Security Command's 2 January daily release now includes New Year's Day. It records zero detected small-boat arrivals, arriving boats and uncontrolled landings for each of the eight days from 25 December 2026 through 1 January 2027. The operational figures remain provisional; they do not demonstrate an absence of attempted crossings or other forms of irregular migration. The next weekly summary is due on 4 January following the bank holiday."
       ],
       [
         "The longer-term picture",
@@ -2089,15 +2254,15 @@ STORIES=json.loads(r'''[
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats"
       ],
       [
-        "Home Office: daily figures, updated 1 January 2027",
+        "Home Office: daily figures updated 2 January 2027",
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/migrants-detected-crossing-the-english-channel-in-small-boats-last-7-days"
       ],
       [
-        "Home Office: official weekly summary updated 29 December",
+        "Home Office: weekly summary and revised holiday publication schedule",
         "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions"
       ]
     ],
-    "note": "Original article address retained and latest daily update checked against the Home Office and Border Security Command. The 38% figure in the 31 December announcement relates to the year up to 30 December; daily figures including 31 December are provisional and cannot establish the full extent of undetected crossings. Originally published 29 December; updated 1 January 2027."
+    "note": "Original article address retained. Updated on 2 January using the official Home Office daily release and weekly publication schedule. Year-end announcement relates to figures up to 30 December; operational daily figures are provisional."
   },
   {
     "slug": "strangford-suspected-arson-police-appeal-december-2026",
@@ -2419,7 +2584,7 @@ def publish(site=SITE):
         if r['article_path']==WEATHER_PATH:
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 29 December 2026 · Updated 31 December 2026')
         if s.get('updated','').startswith('2027-01-02'):
-            original={'2027-01-01':'1 January 2027','2026-12-31':'31 December 2026','2026-12-30':'30 December 2026','2026-12-29':'29 December 2026'}.get(s['stamp'][:10],s['stamp'][:10])
+            original={'2027-01-01':'1 January 2027','2026-12-31':'31 December 2026','2026-12-30':'30 December 2026','2026-12-29':'29 December 2026','2026-12-27':'27 December 2026','2026-12-15':'15 December 2026'}.get(s['stamp'][:10],s['stamp'][:10])
             h=re.sub(r'<span>(?:29|30|31) DECEMBER 2026</span>', '<span>2 JANUARY 2027</span>', h)
             h=re.sub(r'UK Live Brief editorial desk · [^<]+', 'UK Live Brief editorial desk · Published '+original+' · Updated 2 January 2027', h, count=1)
         elif s['stamp'].startswith('2027-01-02'):
@@ -2467,6 +2632,8 @@ def publish(site=SITE):
         ('categories/entertainment.html','../','<section class="container category-results"','entertainment-30-dec','Entertainment · 30 December',[r for r in previous if r['category']=='Entertainment']),
         ('categories/uk-news.html','../','<section class="container category-results"','uk-news-30-dec','UK news · 30 December',[r for r in previous if r['category']=='UK News'])]
     panels.extend([
+        ('categories/immigration.html','../','<section class="container category-results"','immigration-2-jan','Immigration · 2 January',[r for r in january2 if r['category']=='Immigration']),
+        ('categories/traffic.html','../','<section class="container category-results"','traffic-2-jan','Travel · 2 January',[r for r in january2 if r['category']=='Traffic']),
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-1-jan"','news-desk-2-jan','2 January news desk',january2),
         ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-1-jan"','uk-news-2-jan','UK news · 2 January',[r for r in january2 if r['category']=='UK News']),
         ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-2-jan','2 January news desk',january2),

@@ -165,6 +165,13 @@ REGISTER.update({
 JAN02_PHOTOS = {"Foreign_&_Commonwealth_Office_(15787730718).jpg"}
 REGISTER.update({"Foreign_&_Commonwealth_Office_(15787730718).jpg": ("Foreign and Commonwealth Office / Wikimedia Commons", "CC BY 2.0")})
 
+# Original file pages inspected 2 January 2027, CC BY-SA 4.0 and CC0.
+JAN02_PHOTOS.update({"A2613-Dubai_Airport-Emirates.jpg", "Beagle-dog.jpg"})
+REGISTER.update({
+    "A2613-Dubai_Airport-Emirates.jpg": ("A2613 / Wikimedia Commons", "CC BY-SA 4.0"),
+    "Beagle-dog.jpg": ("Karen Arnold / Wikimedia Commons", "CC0 1.0"),
+})
+
 def licence_url(licence, source):
     match = re.fullmatch(r"CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)", str(licence))
     if match:
