@@ -12,9 +12,106 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "northern-ireland-road-closures-portstewart-katesbridge-ballyclare-january-2027",
+    "title": "Northern Ireland road closures: Portstewart collision, Katesbridge tanker and icy roads",
+    "abstract": "PSNI and TrafficWatchNI reported several road incidents on Saturday, including a serious collision in Portstewart and an overturned tanker in Katesbridge. Check live updates before travelling.",
+    "category": "Traffic",
+    "region": "Northern Ireland",
+    "stamp": "2027-01-02T15:54:00Z",
+    "url": "https://trafficwatchni.com/twni/",
+    "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
+    "caption": "Archive photograph of a wet road in Northern Ireland; not taken at any of the reported incidents.",
+    "sections": [
+      [
+        "Portstewart: serious road collision",
+        "In a public alert received by UK Live Brief at 3:13pm, police reported the closure of Coleraine Road in Portstewart after a serious collision. TrafficWatchNI's 3:24pm bulletin still listed the closure, with diversions via the Dundooan Road junction, Kiltinny Road and Cappa Green Road. Drivers were advised to avoid the area."
+      ],
+      [
+        "Katesbridge and Ballyclare",
+        "An overturned oil tanker prompted the closure of Ballyroney Road in Katesbridge, according to a police notice received at 12:22pm. Police reported another closure on Hillhead Road in Ballyclare at 1:21pm following a collision. Both remained listed in TrafficWatchNI's 3:24pm bulletin. Follow signed diversions and check whether restrictions have changed."
+      ],
+      [
+        "Cloughmills, Ballymena and Belfast",
+        "Police reported a northbound closure on Frosses Road in Cloughmills at 10:34am, with a diversion at Lisnasoo Junction. TrafficWatchNI still listed it at 3:24pm. An earlier southbound closure of Crankill Road in Ballymena was reported by PSNI at 11:34am but was no longer listed in the 3:24pm bulletin; reopening has not been independently confirmed. TrafficWatchNI also reported a collision near the Circular Road junction on Holywood Road in Belfast and asked drivers to avoid the area."
+      ],
+      [
+        "Ice warning overnight",
+        "A fresh Met Office yellow ice warning is scheduled for all six Northern Ireland counties from 8pm Saturday until 11am Sunday. TrafficWatchNI said salting was planned for at-risk roads on Saturday evening and Sunday morning. There is no official confirmation that ice caused the individual collisions reported above."
+      ],
+      [
+        "Check road conditions before leaving",
+        "These are time-stamped reports, not a live guarantee that any road remains closed. Check TrafficWatchNI's latest bulletin and follow local directions. No confirmed injury or casualty details have been published in the alerts reviewed."
+      ]
+    ],
+    "sources": [
+      [
+        "TrafficWatchNI: official live traffic and winter bulletins",
+        "https://trafficwatchni.com/twni/"
+      ],
+      [
+        "PSNI: official news and public information",
+        "https://www.psni.police.uk/latest-news"
+      ],
+      [
+        "Met Éireann: UK Met Office ice warning",
+        "https://www.met.ie/warnings/today/down"
+      ],
+      [
+        "Met Office: live UK weather warnings",
+        "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
+      ]
+    ],
+    "note": "Based on five OFFICIAL [PUBLIC] traffic releases received directly from PSNI between 10:34am and 3:13pm, plus the TrafficWatchNI bulletin updated at 3:24pm and the UK Met Office warning published by Met Éireann. Times are UK local. Road status may change; this is not a live incident feed."
+  },
+  {
+    "slug": "prime-minister-s-statement-on-the-middle-east-2-january-2027-45c207da42",
+    "title": "Burnham says UK does not support new Iran strikes, warns of pressure on household bills",
+    "abstract": "After a COBR meeting on 2 January, the Prime Minister said Britain was not involved in the latest strikes and warned of potential consequences for petrol, groceries and household costs.",
+    "category": "Politics",
+    "region": "United Kingdom / International",
+    "stamp": "2027-01-02T13:45:00Z",
+    "updated": "2027-01-02T15:54:00Z",
+    "url": "https://www.gov.uk/government/news/prime-ministers-statement-on-the-middle-east-2-january-2027",
+    "photo": "Andy_Burnham_in_Belfast_-_geograph.org.uk_-_8393829.jpg",
+    "caption": "Archive photograph of Andy Burnham in Belfast; not taken at the 2 January COBR meeting.",
+    "sections": [
+      [
+        "UK's position after emergency meeting",
+        "Prime Minister Andy Burnham chaired a COBR meeting on Saturday in response to the Middle East situation. In his published statement, he said the UK had not participated in the latest strikes and did not support them. He said he had spoken with US President Donald Trump the previous evening and advocated renewed economic pressure rather than military action."
+      ],
+      [
+        "Why households are concerned",
+        "Burnham warned that further conflict could worsen existing cost-of-living pressures, including fuel, food and household bills. This is a government warning about potential consequences, not a confirmed increase in prices or a quantified forecast. Actual prices will depend on developments in the region and wider markets."
+      ],
+      [
+        "Diplomacy and safety",
+        "The Prime Minister condemned actions by the Iranian regime and reiterated the UK's position that Iran must not develop a nuclear weapon. He said the government would work with European and Gulf partners towards a diplomatic resolution and protect British people and interests."
+      ],
+      [
+        "Advice for British nationals",
+        "The statement asks British nationals in the region to follow up-to-date FCDO travel advice and use the registration arrangements where offered. Anyone with a flight booking should check their airline's current status. Our separate travel report details Emirates cancellations and country-specific advice."
+      ]
+    ],
+    "sources": [
+      [
+        "Prime Minister's Office: 2 January statement",
+        "https://www.gov.uk/government/news/prime-ministers-statement-on-the-middle-east-2-january-2027"
+      ],
+      [
+        "FCDO: foreign travel advice",
+        "https://www.gov.uk/foreign-travel-advice"
+      ],
+      [
+        "UK Live Brief: Emirates flight cancellations and Gulf travel advice",
+        "https://www.uklivebrief.co.uk/stories/dubai-emirates-flight-cancellations-gulf-travel-advice-january-2027.html"
+      ]
+    ],
+    "note": "Original reporting based on the Prime Minister's official statement, replacing the earlier source brief at the same URL. Statements about possible household price impacts are attributed to the Prime Minister, not presented as market forecasts."
+  },
+  {
     "slug": "dubai-emirates-flight-cancellations-gulf-travel-advice-january-2027",
-    "title": "Dubai flight disruption: Emirates suspends check-in as UK issues Gulf travel warnings",
-    "abstract": "Emirates reported cancellations and temporarily suspended Dubai check-in on 2 January. The Foreign Office advises against non-essential travel to the UAE, Qatar, Bahrain and Kuwait, and asks British nationals to register for updates.",
+    "title": "Emirates cancels London Heathrow–Dubai flights as Gulf travel warnings continue",
+    "abstract": "Emirates' 1pm UK-time update lists EK5 and EK6 among cancelled services on 2 January, as well as flights to and from Chennai and other destinations. Passengers travelling on 2 or 3 January should check their flight status.",
     "category": "Traffic",
     "region": "United Kingdom / International",
     "stamp": "2027-01-02T09:03:12Z",
@@ -23,7 +120,15 @@ STORIES=json.loads(r'''[
     "caption": "Archive photograph of an Emirates aircraft at Dubai International Airport in August 2025. Not a photograph of the current disruption.",
     "sections": [
       [
-        "Emirates: check before going to Dubai airport",
+        "2 January afternoon update: Heathrow and Chennai cancellations confirmed",
+        "Emirates issued its latest notice at 5pm Dubai time (1pm in the UK). It lists the Heathrow–Dubai flights EK5 and EK6 and the Chennai services EK546 and EK547 among cancellations on 2 January. The list covers multiple other destinations on the same date and several Gulf routes on 3 January. This does not mean every UK–Dubai or India–Dubai service has been cancelled. Consult the live list for your individual flight."
+      ],
+      [
+        "Latest advice replaces earlier airport notice",
+        "The latest notice instructs passengers booked for 2 or 3 January to check their flight status before travelling to the airport. It also directs affected passengers to Manage Your Booking for available rebooking or refund options; travel-agent customers should contact their agent. Earlier check-in suspension instructions are included below as historical context, not as a claim that check-in remains suspended."
+      ],
+      [
+        "Earlier morning check-in suspension",
         "In a travel notice timestamped 8:31am Dubai time (4:31am UK time) on 2 January, Emirates said it was working to gradually resume departures from Dubai. Check-in was temporarily paused at the time of that notice, and passengers were asked not to go to the airport until advised. The airline listed cancellations covering multiple routes, including services within the Gulf and to other regions. This is not a blanket statement that every Dubai flight is cancelled."
       ],
       [
@@ -77,7 +182,134 @@ STORIES=json.loads(r'''[
         "https://www.uklivebrief.co.uk/stories/uk-iran-travel-advice-foreign-office-staff-withdrawn-january-2027.html"
       ]
     ],
-    "note": "Original service-journalism report based on airline notices and current country-specific FCDO advice as checked on 2 January. Flight statuses can change rapidly; use the airline's live information before travelling."
+    "note": "Originally published on 2 January; updated the same afternoon using Emirates' notice timestamped 17:00 Dubai time, together with the earlier country-specific FCDO advice. The cancellation list may change. No duplicate article created.",
+    "updated": "2027-01-02T15:54:00Z"
+  },
+  {
+    "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
+    "title": "Met Office ice warning for Northern Ireland from 8pm as cold weather continues",
+    "abstract": "A fresh yellow ice warning covers all six Northern Ireland counties from 8pm Saturday until 11am Sunday. Drivers should check live warnings and road conditions before travel after Storm Eric.",
+    "category": "UK News",
+    "region": "United Kingdom",
+    "stamp": "2026-12-29T07:15:00Z",
+    "updated": "2027-01-02T15:54:00Z",
+    "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
+    "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
+    "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
+    "sections": [
+      [
+        "Saturday evening and Sunday: fresh Northern Ireland ice warning",
+        "A Met Office yellow ice warning issued at 11:12am on 2 January covers Antrim, Armagh, Down, Fermanagh, Tyrone and Derry from 8pm Saturday until 11am Sunday. Rain, sleet and snow over higher ground may lead to icy stretches overnight. TrafficWatchNI's winter update at 2:40pm said salting of at-risk scheduled roads was planned for Saturday evening and Sunday morning. Conditions on untreated surfaces may remain hazardous. Check the warning map as timings and locations can change."
+      ],
+      [
+        "Earlier Saturday morning warning (expired as scheduled)",
+        "Earlier yellow ice warnings were scheduled through 11am on Saturday 2 January for affected parts of Scotland, Northern Ireland, England and Wales. They should not be assumed to remain in force. Check the live warning map for any replacement warnings."
+      ],
+      [
+        "Weekend forecast",
+        "The Met Office's national outlook calls for a cold Saturday with sunny intervals and showers, some wintry over high ground. Its early-morning regional forecasts indicate a maximum of 6°C in London and South East England and 4°C in North East England. Those forecasts refer to regional conditions, not every location."
+      ],
+      [
+        "Cold-health alerts",
+        "The UKHSA schedule previously confirmed amber cold-health alerts for North East England, North West England and Yorkshire and the Humber until 8am on 4 January, subject to review. The alerts concern the effects of cold weather on health and care services. Check the live dashboard for changes."
+      ],
+      [
+        "New Year’s Day disruption",
+        "Storm Eric brought snow, rain and travel disruption on Friday. Cheltenham Racecourse cancelled its New Year’s Day fixture and said ticket refunds would be processed automatically. Check current transport information and avoid relying on yesterday's expired snow and wind warnings."
+      ]
+    ],
+    "sources": [
+      [
+        "Met Éireann: UK Met Office warning for Northern Ireland, issued 2 January",
+        "https://www.met.ie/warnings/today/down"
+      ],
+      [
+        "TrafficWatchNI: current road and winter notices",
+        "https://trafficwatchni.com/twni/"
+      ],
+      [
+        "Met Office: regional forecast for London and South East England, issued 2 January",
+        "https://weather.metoffice.gov.uk/forecast/gcpvj0udg?locId=352409&tab=fiveDay"
+      ],
+      [
+        "Met Office: regional forecast for North East England, issued 2 January",
+        "https://weather.metoffice.gov.uk/forecast/gcybg8fct"
+      ],
+      [
+        "Met Office: live warning map",
+        "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
+      ],
+      [
+        "Met Office: national forecast",
+        "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001"
+      ],
+      [
+        "Met Office: Storm Eric and New Year outlook",
+        "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/further-warnings-issued-as-cold-weather-brings-in-the-new-year"
+      ],
+      [
+        "UKHSA: live regional cold-health alerts",
+        "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts/cold?type=cold"
+      ],
+      [
+        "Met Office: New Year's Day forecast",
+        "https://www.metoffice.gov.uk/syndication/syndicated-articles/msn-news/2026/december/met-office-weather-snow-and-strong-winds-to-mark-the-start-of-2027"
+      ],
+      [
+        "Cheltenham Racecourse: cancellation and refunds",
+        "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/new-years-day/"
+      ],
+      [
+        "National Rail: weather disruption and travel updates",
+        "https://www.nationalrail.co.uk/disruptions/poor-weather-20261230/"
+      ]
+    ],
+    "note": "Updated 2 January afternoon using the new UK Met Office warning displayed by Met Éireann and TrafficWatchNI's winter bulletin. Earlier warnings are timestamped to avoid presenting an expired alert as current."
+  },
+  {
+    "slug": "north-belfast-carlisle-parade-attempted-murder-arrest-december-2026",
+    "title": "Second man arrested after north Belfast assault; first suspect released unconditionally",
+    "abstract": "PSNI says a 39-year-old man was detained on suspicion of attempted grievous bodily harm with intent and assault on police. A 49-year-old previously arrested on suspicion of attempted murder has been released without conditions.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2026-12-31T16:19:48Z",
+    "url": "https://www.psni.police.uk/latest-news/attempted-murder-arrest-after-man-found-head-injury",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
+    "sections": [
+      [
+        "2 January: second arrest in Carlisle Parade investigation",
+        "A public police media release received at 10:19am on Saturday confirms that detectives have arrested a second man in the investigation into the 31 December assault. The 39-year-old was arrested on suspicion of attempted grievous bodily harm with intent and assault on police. He remained in custody when the force issued that statement. No charge or finding of guilt was announced."
+      ],
+      [
+        "New Year's Day police update",
+        "Police investigating an assault in the Carlisle Parade area of north Belfast on 31 December have released a 49-year-old man unconditionally. He had been arrested on suspicion of attempted murder. The PSNI confirmed the release in a public media statement sent to UK Live Brief on 1 January."
+      ],
+      [
+        "Injured man receiving treatment",
+        "Police said the injured man, who is in his 30s, was taken to hospital with a head injury. His injuries are serious but are less severe than officers initially feared. Police have not announced the end of the investigation."
+      ],
+      [
+        "Witness appeal remains open",
+        "Anyone with information is asked to contact the Police Service of Northern Ireland on 101, quoting reference 509 31/12/26. Information can also be submitted using the force's online witness appeal service. An arrest is not a finding of guilt; no conclusion about criminal responsibility is stated in the update."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: original public statement, 31 December",
+        "https://www.psni.police.uk/latest-news/attempted-murder-arrest-after-man-found-head-injury"
+      ],
+      [
+        "PSNI: 1 January investigation update",
+        "https://www.psni.police.uk/latest-news/police-continue-investigation-north-belfast-assault"
+      ],
+      [
+        "PSNI: online witness appeal reporting form",
+        "https://reporting.psni.police.uk/report/witness-appeals"
+      ]
+    ],
+    "note": "Originally published 31 December; updated 1 January and again 2 January following an OFFICIAL [PUBLIC] media release sent directly to UK Live Brief at 10:19am. The linked police statements provide the earlier published background. All references to arrests are allegations, not findings of guilt.",
+    "updated": "2027-01-02T15:54:00Z"
   },
   {
     "slug": "mbr-acres-wyton-dogs-burglary-seven-released-bail-january-2027",
@@ -1191,43 +1423,6 @@ STORIES=json.loads(r'''[
     "note": "Original report from PSNI's public release to the newsroom. Suspicions are not findings of guilt; custody and injury information may change."
   },
   {
-    "slug": "north-belfast-carlisle-parade-attempted-murder-arrest-december-2026",
-    "title": "Man released unconditionally after north Belfast attempted murder arrest",
-    "abstract": "The PSNI says a 49-year-old man has been released without conditions following his arrest. The assault investigation continues and the injured man's injuries are serious but less severe than first feared.",
-    "category": "UK News",
-    "region": "Northern Ireland",
-    "stamp": "2026-12-31T16:19:48Z",
-    "url": "https://www.psni.police.uk/latest-news/attempted-murder-arrest-after-man-found-head-injury",
-    "photo": "PSNI_Skoda_Octavia.jpg",
-    "caption": "Archive photograph of a PSNI vehicle; not a photograph of this incident.",
-    "sections": [
-      [
-        "New Year's Day police update",
-        "Police investigating an assault in the Carlisle Parade area of north Belfast on 31 December have released a 49-year-old man unconditionally. He had been arrested on suspicion of attempted murder. The PSNI confirmed the release in a public media statement sent to UK Live Brief on 1 January."
-      ],
-      [
-        "Injured man receiving treatment",
-        "Police said the injured man, who is in his 30s, was taken to hospital with a head injury. His injuries are serious but are less severe than officers initially feared. Police have not announced the end of the investigation."
-      ],
-      [
-        "Witness appeal remains open",
-        "Anyone with information is asked to contact the Police Service of Northern Ireland on 101, quoting reference 509 31/12/26. Information can also be submitted using the force's online witness appeal service. An arrest is not a finding of guilt; no conclusion about criminal responsibility is stated in the update."
-      ]
-    ],
-    "sources": [
-      [
-        "PSNI: original public statement, 31 December",
-        "https://www.psni.police.uk/latest-news/attempted-murder-arrest-after-man-found-head-injury"
-      ],
-      [
-        "PSNI: online witness appeal reporting form",
-        "https://reporting.psni.police.uk/report/witness-appeals"
-      ]
-    ],
-    "note": "Originally published 31 December. Updated on 1 January using the latest OFFICIAL [PUBLIC] media statement sent directly by PSNI to the newsroom at 12:16pm UK time; the linked police website carries the original report. No new article has been created for the same incident.",
-    "updated": "2027-01-01T12:16:28Z"
-  },
-  {
     "slug": "cookstown-kidnapping-renewed-witness-appeal-december-2026",
     "title": "Police renew appeal for witnesses to Cookstown kidnapping investigation",
     "abstract": "Detectives are seeking witnesses and dashcam footage in connection with the reported kidnapping of a 28-year-old man on 18 December.",
@@ -1731,75 +1926,6 @@ STORIES=json.loads(r'''[
       ]
     ],
     "note": "Original report from the directly received PSNI media release, verified against the police service's public announcement and the Home Office honours list. This is a distinct Northern Ireland report, not a duplicate of the national list."
-  },
-  {
-    "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
-    "title": "Storm Eric aftermath: Met Office yellow ice warnings on Saturday 2 January",
-    "abstract": "Yellow ice warnings are scheduled until 11am on Saturday in affected areas of the UK, after Storm Eric brought snow and rain on New Year’s Day. Check the live warning map before travelling.",
-    "category": "UK News",
-    "region": "United Kingdom",
-    "stamp": "2026-12-29T07:15:00Z",
-    "updated": "2027-01-02T06:34:15Z",
-    "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
-    "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
-    "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
-    "sections": [
-      [
-        "Saturday 2 January: new ice warnings",
-        "The Met Office's live warning map shows yellow ice warnings scheduled through 11am on Saturday 2 January for affected parts of Scotland, Northern Ireland, England and Wales. Overnight showers and freezing conditions may make untreated surfaces slippery. Warnings are local and may be revised; check your own area rather than assuming that an entire nation is affected."
-      ],
-      [
-        "Weekend forecast",
-        "The Met Office's national outlook calls for a cold Saturday with sunny intervals and showers, some wintry over high ground. Its early-morning regional forecasts indicate a maximum of 6°C in London and South East England and 4°C in North East England. Those forecasts refer to regional conditions, not every location."
-      ],
-      [
-        "Cold-health alerts",
-        "The UKHSA schedule previously confirmed amber cold-health alerts for North East England, North West England and Yorkshire and the Humber until 8am on 4 January, subject to review. The alerts concern the effects of cold weather on health and care services. Check the live dashboard for changes."
-      ],
-      [
-        "New Year’s Day disruption",
-        "Storm Eric brought snow, rain and travel disruption on Friday. Cheltenham Racecourse cancelled its New Year’s Day fixture and said ticket refunds would be processed automatically. Check current transport information and avoid relying on yesterday's expired snow and wind warnings."
-      ]
-    ],
-    "sources": [
-      [
-        "Met Office: regional forecast for London and South East England, issued 2 January",
-        "https://weather.metoffice.gov.uk/forecast/gcpvj0udg?locId=352409&tab=fiveDay"
-      ],
-      [
-        "Met Office: regional forecast for North East England, issued 2 January",
-        "https://weather.metoffice.gov.uk/forecast/gcybg8fct"
-      ],
-      [
-        "Met Office: live warning map",
-        "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
-      ],
-      [
-        "Met Office: national forecast",
-        "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001"
-      ],
-      [
-        "Met Office: Storm Eric and New Year outlook",
-        "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/further-warnings-issued-as-cold-weather-brings-in-the-new-year"
-      ],
-      [
-        "UKHSA: live regional cold-health alerts",
-        "https://ukhsa-dashboard.data.gov.uk/weather-health-alerts/cold?type=cold"
-      ],
-      [
-        "Met Office: New Year's Day forecast",
-        "https://www.metoffice.gov.uk/syndication/syndicated-articles/msn-news/2026/december/met-office-weather-snow-and-strong-winds-to-mark-the-start-of-2027"
-      ],
-      [
-        "Cheltenham Racecourse: cancellation and refunds",
-        "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/new-years-day/"
-      ],
-      [
-        "National Rail: weather disruption and travel updates",
-        "https://www.nationalrail.co.uk/disruptions/poor-weather-20261230/"
-      ]
-    ],
-    "note": "Updated on 2 January after checking the live Met Office warning map and current regional forecasts, preserving the original article address and explicitly distinguishing current warnings from yesterday's expired notices. Consult live official sources for subsequent changes."
   },
   {
     "slug": "portadown-fatal-collision-renewed-witness-appeal-december-2026",
@@ -2530,6 +2656,7 @@ def publish(site=SITE):
     targets={r['url'].rstrip('/'):r['article_path'] for r in rows}
     targets.update({"https://www.cornwall-insight.com/press-releases/energy-bills-forecast-to-fall-by-just-1-in-april-as-grid-costs-offset-wholesale-drop":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html","https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html","https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027":"stories/energy-bills-january-2027-100-payment-council-tax-bands.html"})
     targets.update({"https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years":"stories/small-boat-activity-in-the-english-channel-bf8eae9816.html","https://www.gov.uk/government/publications/response-to-a-report-on-an-inspection-of-administrative-reviews":"stories/improvements-to-administrative-review-processing-times-8a1c4ffb07.html","https://www.psni.police.uk/latest-news/man-arrested-lurgan-following-dangerous-driving":"stories/lurgan-man-charged-driving-offences-december-2026.html","https://www.cambsfire.gov.uk/news-and-incidents/incidents/2026-12-30-road-traffic-collision-a1101":"stories/cambridgeshire-fire-service-waterbeach-outwell-incidents-december-2026.html"})
+    targets["https://www.psni.police.uk/latest-news/police-continue-investigation-north-belfast-assault"]='stories/north-belfast-carlisle-parade-attempted-murder-arrest-december-2026.html'
     targets["https://www.gov.uk/guidance/2-national-bus-fare-cap"]='stories/england-bus-fares-disabled-pass-2027-transport-plan.html'
     if (site/WEATHER_PATH).is_file():
         targets[COLD_URL.rstrip('/')]=WEATHER_PATH
@@ -2570,7 +2697,7 @@ def publish(site=SITE):
     for s,r in zip(STORIES,rows):
         dest=site/r['article_path'];dest.parent.mkdir(parents=True,exist_ok=True)
         h=morning.article(s,r).replace('29 DECEMBER 2026</span>','30 DECEMBER 2026</span>').replace('editorial desk · 29 December 2026','editorial desk · 30 December 2026')
-        if s['category'] in ('Entertainment','Business','Immigration'):
+        if s['category'] in ('Entertainment','Business','Immigration','Politics'):
             h=h.replace('› <a href="../categories/uk-news.html">', '› <a href="../categories/'+s['category'].lower()+'.html">', 1).replace('Official sources and verification','Sources and verification')
         if r['article_path']==channel_path:
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>')
@@ -2632,6 +2759,7 @@ def publish(site=SITE):
         ('categories/entertainment.html','../','<section class="container category-results"','entertainment-30-dec','Entertainment · 30 December',[r for r in previous if r['category']=='Entertainment']),
         ('categories/uk-news.html','../','<section class="container category-results"','uk-news-30-dec','UK news · 30 December',[r for r in previous if r['category']=='UK News'])]
     panels.extend([
+        ('categories/politics.html','../','<section class="container category-results"','politics-2-jan','Politics · 2 January',[r for r in january2 if r['category']=='Politics']),
         ('categories/immigration.html','../','<section class="container category-results"','immigration-2-jan','Immigration · 2 January',[r for r in january2 if r['category']=='Immigration']),
         ('categories/traffic.html','../','<section class="container category-results"','traffic-2-jan','Travel · 2 January',[r for r in january2 if r['category']=='Traffic']),
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-1-jan"','news-desk-2-jan','2 January news desk',january2),
