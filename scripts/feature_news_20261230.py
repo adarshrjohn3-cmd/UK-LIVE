@@ -12,6 +12,126 @@ except ImportError:
 SITE=Path(__file__).resolve().parents[1]/'site'
 STORIES=json.loads(r'''[
   {
+    "slug": "uk-iran-travel-advice-foreign-office-staff-withdrawn-january-2027",
+    "title": "UK withdraws embassy staff from Iran: Foreign Office travel advice and what it means for British nationals",
+    "abstract": "The Foreign Office has temporarily withdrawn UK staff from Iran over security concerns. The embassy is operating remotely and the advice against travelling to Iran remains in force.",
+    "category": "UK News",
+    "region": "United Kingdom / International",
+    "stamp": "2027-01-02T06:34:15Z",
+    "url": "https://www.gov.uk/foreign-travel-advice/iran",
+    "photo": "Foreign_&_Commonwealth_Office_(15787730718).jpg",
+    "caption": "Archive photograph of the Foreign Office building in London, not the British Embassy in Tehran or a photograph of the withdrawal.",
+    "sections": [
+      [
+        "What changed on 1 January",
+        "The Foreign, Commonwealth and Development Office (FCDO) has temporarily removed its UK staff from Iran as a precaution because of the security situation. Its 1 January update, still current on 2 January, says the British embassy is continuing its work remotely."
+      ],
+      [
+        "What British nationals need to know",
+        "The department's existing advice against any travel to Iran remains unchanged. It warns that British nationals and dual British-Iranian nationals may face detention, questioning or arrest. People already in Iran should review the risks of remaining there using the latest government advice."
+      ],
+      [
+        "Consular support and travel insurance",
+        "The FCDO says in-person consular help is unavailable in an emergency. Travelling contrary to official advice may invalidate insurance. Anyone affected should check the FCDO's live travel guidance, including its getting-help page, and contact their airline or travel provider about changes to bookings."
+      ],
+      [
+        "What is confirmed",
+        "The staff withdrawal is a confirmed government decision; it does not on its own establish that any particular military action is imminent. Security conditions and flight arrangements can change quickly. The advice must be checked again before making a journey."
+      ]
+    ],
+    "sources": [
+      [
+        "FCDO: Iran travel advice, updated 1 January, current 2 January",
+        "https://www.gov.uk/foreign-travel-advice/iran"
+      ],
+      [
+        "FCDO: getting help in Iran",
+        "https://www.gov.uk/foreign-travel-advice/iran/getting-help"
+      ],
+      [
+        "Sky News: staff withdrawal, 1 January",
+        "https://news.sky.com/story/uk-staff-in-iran-temporarily-withdrawn-foreign-office-says-13629110"
+      ]
+    ],
+    "note": "Original reporting based on the official FCDO update and corroborating coverage. The photograph is a licensed archive image. Security advice is time-sensitive; refer to GOV.UK for the current position."
+  },
+  {
+    "slug": "ballyhornan-county-down-murder-charge-court-january-2027",
+    "title": "Man charged with murder after death of 85-year-old woman in Ballyhornan, County Down",
+    "abstract": "PSNI says a 61-year-old man has been charged in connection with the death of an 85-year-old woman in Ballyhornan. He is due before Belfast Magistrates’ Court on 2 January.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2027-01-02T06:34:15Z",
+    "url": "https://www.psni.police.uk/latest-news/murder-charge-follows-ballyhornan-death",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Archive photograph of a PSNI vehicle; it is unrelated to the specific investigation.",
+    "sections": [
+      [
+        "Police announce murder charge",
+        "The Police Service of Northern Ireland confirmed on 1 January that detectives in its Major Investigation Team have charged a 61-year-old man with murder. The charge concerns the death of an 85-year-old woman in the Killard Drive area of Ballyhornan on 29 November 2026."
+      ],
+      [
+        "Court appearance expected",
+        "The force said the man was due to appear at Belfast Magistrates’ Court on Saturday 2 January. The Public Prosecution Service will review the charge in the usual way. No outcome of that hearing had been confirmed when this article was prepared."
+      ],
+      [
+        "Proceedings remain active",
+        "A criminal charge is an allegation and does not establish guilt. UK Live Brief will report further verified developments without speculating about the circumstances of the death or the accused."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: official murder charge announcement, 1 January",
+        "https://www.psni.police.uk/latest-news/murder-charge-follows-ballyhornan-death"
+      ],
+      [
+        "UTV: corroborating report",
+        "https://www.itv.com/news/utv/2027-01-01/man-charged-with-murdering-elderly-woman-in-co-down"
+      ]
+    ],
+    "note": "Verified against an OFFICIAL [PUBLIC] PSNI media release sent directly to the UK Live Brief newsroom and the force's published statement. Active proceedings: presumption of innocence applies."
+  },
+  {
+    "slug": "east-belfast-castlereagh-road-serious-assault-witness-appeal-january-2027",
+    "title": "East Belfast assault leaves man seriously injured: PSNI appeals for CCTV and dashcam footage",
+    "abstract": "Police are seeking witnesses after a man in his 30s suffered serious injuries in the Castlereagh Road area of east Belfast over New Year.",
+    "category": "UK News",
+    "region": "Northern Ireland",
+    "stamp": "2027-01-02T06:34:15Z",
+    "url": "https://www.psni.police.uk/latest-news/appeal-information-following-east-belfast-assault-1",
+    "photo": "PSNI_Skoda_Octavia.jpg",
+    "caption": "Licensed archive photograph of a PSNI vehicle, not a photograph from Castlereagh Road or of the incident.",
+    "sections": [
+      [
+        "Police investigation",
+        "Police say a man in his 30s suffered serious facial injuries following a reported assault near commercial premises in the Castlereagh Road area of east Belfast over the New Year period. The force said on 1 January that he remained in hospital. Enquiries were continuing."
+      ],
+      [
+        "How witnesses can help",
+        "Anyone with relevant information or recordings from CCTV, dashcams or doorbell cameras is asked to contact police. The PSNI witness appeal reference is 50 of 01/01/27."
+      ],
+      [
+        "Report information safely",
+        "Information can be submitted using the PSNI online witness appeal form or by calling 101. People can also contact Crimestoppers anonymously on 0800 555 111. This appeal relates to the east Belfast incident, not the separate north Belfast investigation reported earlier."
+      ]
+    ],
+    "sources": [
+      [
+        "PSNI: east Belfast assault appeal, 1 January",
+        "https://www.psni.police.uk/latest-news/appeal-information-following-east-belfast-assault-1"
+      ],
+      [
+        "PSNI: submit witness information",
+        "https://reporting.psni.police.uk/report/witness-appeals"
+      ],
+      [
+        "Crimestoppers: anonymous reporting",
+        "https://crimestoppers-uk.org/"
+      ]
+    ],
+    "note": "Verified from the OFFICIAL [PUBLIC] media statement received directly by UK Live Brief and the matching police website appeal. No suspects have been identified by this report."
+  },
+  {
     "slug": "cheltenham-new-years-day-racing-cancelled-automatic-ticket-refunds-2027",
     "title": "Cheltenham New Year's Day racing cancelled: full refunds for ticket holders",
     "abstract": "Heavy rain and settling snow forced the Jockey Club to abandon its sold-out 1 January meeting. Ticket holders will receive automatic refunds.",
@@ -1449,34 +1569,42 @@ STORIES=json.loads(r'''[
   },
   {
     "slug": "uk-new-year-weather-snow-ice-rain-december-2026",
-    "title": "Storm Eric: amber cold-health alerts and New Year's Day snow and wind warnings",
-    "abstract": "Snow and wind warnings affected parts of the UK on New Year's Day, with amber cold-health alerts in northern England. Cheltenham's sold-out race meeting has been cancelled; passengers should check their routes.",
+    "title": "Storm Eric aftermath: Met Office yellow ice warnings on Saturday 2 January",
+    "abstract": "Yellow ice warnings are scheduled until 11am on Saturday in affected areas of the UK, after Storm Eric brought snow and rain on New Year’s Day. Check the live warning map before travelling.",
     "category": "UK News",
     "region": "United Kingdom",
     "stamp": "2026-12-29T07:15:00Z",
-    "updated": "2027-01-01T12:36:55Z",
+    "updated": "2027-01-02T06:34:15Z",
     "url": "https://weather.metoffice.gov.uk/forecast/uk?playlistVideoId=6264452258001",
     "photo": "Wet_along_Drumbarley_Road_-_geograph.org.uk_-_8419237.jpg",
     "caption": "Archive photograph of wet conditions in Northern Ireland. It does not depict the current weather.",
     "sections": [
       [
-        "Earlier ice warnings",
-        "Yellow ice warnings were in effect until 11am in affected areas earlier today. Untreated roads, pavements and cycle paths may remain slippery even after a warning expires. Consult the current Met Office warning map."
+        "Saturday 2 January: new ice warnings",
+        "The Met Office's live warning map shows yellow ice warnings scheduled through 11am on Saturday 2 January for affected parts of Scotland, Northern Ireland, England and Wales. Overnight showers and freezing conditions may make untreated surfaces slippery. Warnings are local and may be revised; check your own area rather than assuming that an entire nation is affected."
       ],
       [
-        "Snow and wind warnings",
-        "The morning yellow snow warning was scheduled to run until 3pm for parts of Wales and central, eastern and southern England. The Met Office expects snow to affect higher ground most, with slushy accumulations possible at lower levels. A separate wind warning for parts of Cornwall and the Isles of Scilly was scheduled until noon. Warning areas and timings can change."
+        "Weekend forecast",
+        "The Met Office's national outlook calls for a cold Saturday with sunny intervals and showers, some wintry over high ground. Its early-morning regional forecasts indicate a maximum of 6°C in London and South East England and 4°C in North East England. Those forecasts refer to regional conditions, not every location."
       ],
       [
-        "Three regions upgraded to amber",
-        "UKHSA's dashboard, updated at 11.30am on 31 December, shows amber cold-health alerts for North East England, North West England and Yorkshire and the Humber, with yellow alerts in the other six English regions. The amber alerts are due to expire at 8am on 4 January, subject to review. The health alert system signals risk to health and care services rather than the likelihood of snow."
+        "Cold-health alerts",
+        "The UKHSA schedule previously confirmed amber cold-health alerts for North East England, North West England and Yorkshire and the Humber until 8am on 4 January, subject to review. The alerts concern the effects of cold weather on health and care services. Check the live dashboard for changes."
       ],
       [
-        "Travel and events affected",
-        "The Jockey Club has cancelled Cheltenham's New Year's Day racing after heavy rain and settling snow made the track unsuitable. Ticket refunds are automatic, according to the organiser. National Rail also warns of possible weather-related disruption across parts of England, Scotland and Wales; check the live journey planner for your specific service."
+        "New Year’s Day disruption",
+        "Storm Eric brought snow, rain and travel disruption on Friday. Cheltenham Racecourse cancelled its New Year’s Day fixture and said ticket refunds would be processed automatically. Check current transport information and avoid relying on yesterday's expired snow and wind warnings."
       ]
     ],
     "sources": [
+      [
+        "Met Office: regional forecast for London and South East England, issued 2 January",
+        "https://weather.metoffice.gov.uk/forecast/gcpvj0udg?locId=352409&tab=fiveDay"
+      ],
+      [
+        "Met Office: regional forecast for North East England, issued 2 January",
+        "https://weather.metoffice.gov.uk/forecast/gcybg8fct"
+      ],
       [
         "Met Office: live warning map",
         "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
@@ -1506,7 +1634,7 @@ STORIES=json.loads(r'''[
         "https://www.nationalrail.co.uk/disruptions/poor-weather-20261230/"
       ]
     ],
-    "note": "Updated at midday on New Year's Day with confirmed event cancellation and National Rail advice, retaining the original story address. Travel and weather warnings are time-sensitive; check the official live pages."
+    "note": "Updated on 2 January after checking the live Met Office warning map and current regional forecasts, preserving the original article address and explicitly distinguishing current warnings from yesterday's expired notices. Consult live official sources for subsequent changes."
   },
   {
     "slug": "portadown-fatal-collision-renewed-witness-appeal-december-2026",
@@ -2290,7 +2418,13 @@ def publish(site=SITE):
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 21 December 2026 · Updated 31 December 2026')
         if r['article_path']==WEATHER_PATH:
             h=h.replace('30 DECEMBER 2026</span>','31 DECEMBER 2026</span>').replace('Published 29 December 2026 · Updated 30 December 2026','Published 29 December 2026 · Updated 31 December 2026')
-        if s.get('updated','').startswith('2027-01-01'):
+        if s.get('updated','').startswith('2027-01-02'):
+            original={'2027-01-01':'1 January 2027','2026-12-31':'31 December 2026','2026-12-30':'30 December 2026','2026-12-29':'29 December 2026'}.get(s['stamp'][:10],s['stamp'][:10])
+            h=re.sub(r'<span>(?:29|30|31) DECEMBER 2026</span>', '<span>2 JANUARY 2027</span>', h)
+            h=re.sub(r'UK Live Brief editorial desk · [^<]+', 'UK Live Brief editorial desk · Published '+original+' · Updated 2 January 2027', h, count=1)
+        elif s['stamp'].startswith('2027-01-02'):
+            h=h.replace('30 DECEMBER 2026</span>','2 JANUARY 2027</span>').replace('editorial desk · 30 December 2026','editorial desk · 2 January 2027')
+        elif s.get('updated','').startswith('2027-01-01'):
             original={'2027-01-01':'1 January 2027','2026-12-31':'31 December 2026','2026-12-30':'30 December 2026','2026-12-29':'29 December 2026'}.get(s['stamp'][:10],s['stamp'][:10])
             h=re.sub(r'<span>(?:29|30|31) DECEMBER 2026</span>', '<span>1 JANUARY 2027</span>', h)
             h=re.sub(r'UK Live Brief editorial desk · [^<]+', 'UK Live Brief editorial desk · Published '+original+' · Updated 1 January 2027', h, count=1)
@@ -2310,9 +2444,10 @@ def publish(site=SITE):
         u=morning.news.BASE+r['article_path']
         if u not in xml:xml=xml.replace('</urlset>','<url><loc>'+escape(u)+'</loc></url>\n</urlset>',1)
     sm.write_text(xml,encoding='utf-8')
-    january=[r for r in rows if r['published_at'].startswith('2027-01-01') or r.get('updated_at','').startswith('2027-01-01')]
-    latest=[r for r in rows if r not in january and ( r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path,'stories/energy-bills-january-2027-100-payment-council-tax-bands.html','stories/london-new-years-eve-fireworks-sold-out-ticket-warning-2026.html'))]
-    previous=[r for r in rows if r not in latest and r not in january]
+    january2=[r for r in rows if r['published_at'].startswith('2027-01-02') or r.get('updated_at','').startswith('2027-01-02')]
+    january=[r for r in rows if r not in january2 and ( r['published_at'].startswith('2027-01-01') or r.get('updated_at','').startswith('2027-01-01'))]
+    latest=[r for r in rows if r not in january2 and r not in january and ( r['published_at'].startswith('2026-12-31') or r['article_path'] in (WEATHER_PATH,channel_path,'stories/energy-bills-january-2027-100-payment-council-tax-bands.html','stories/london-new-years-eve-fireworks-sold-out-ticket-warning-2026.html'))]
+    previous=[r for r in rows if r not in latest and r not in january and r not in january2]
     panels=[
         ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-30-dec"','news-desk-1-jan','1 January news desk',january),
         ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-30-dec"','uk-news-1-jan','UK news · 1 January',[r for r in january if r['category']=='UK News']),
@@ -2331,6 +2466,12 @@ def publish(site=SITE):
         ('categories/business.html','../','<section class="container category-results"','business-30-dec','Business · 30 December',[r for r in previous if r['category']=='Business']),
         ('categories/entertainment.html','../','<section class="container category-results"','entertainment-30-dec','Entertainment · 30 December',[r for r in previous if r['category']=='Entertainment']),
         ('categories/uk-news.html','../','<section class="container category-results"','uk-news-30-dec','UK news · 30 December',[r for r in previous if r['category']=='UK News'])]
+    panels.extend([
+        ('index.html','','<section class="container morning-edition newspaper-desks" id="news-desk-1-jan"','news-desk-2-jan','2 January news desk',january2),
+        ('categories/uk-news.html','../','<section class="container morning-edition newspaper-desks" id="uk-news-1-jan"','uk-news-2-jan','UK news · 2 January',[r for r in january2 if r['category']=='UK News']),
+        ('index.html','','<section class="container newspaper-desks" id="news-desks"','news-desk-2-jan','2 January news desk',january2),
+        ('categories/uk-news.html','../','<section class="container category-results"','uk-news-2-jan','UK news · 2 January',[r for r in january2 if r['category']=='UK News'])
+    ])
     for filename,prefix,marker,ident,title,selected in panels:
         p=site/filename
         if not p.exists():continue
